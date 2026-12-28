@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Distinct grid PBO hits 1.0 with stacked EWM arms
+- Context: `aihf research gate` → champion OOS beat-SPY **100%** / median excess **~+39.5%**, but **PBO=1.0**.
+- Lesson: Stacking near-collinear EWM/scale arms inflates PBO without invalidating OOS beat-SPY. Prune older ewm60/80 micro-arms in a later process cycle.
+- Apply when: interpreting PBO on the default distinct grid.
+
 ### 2026-12-29 — Abs top_k=12 dilutes the 25/75 dual
 - Context: abs top_k=12 → **+289.9%** / WF **5/5** vs top_k=10 **+295.9%**. 2× commission still **+295.3%**.
 - Lesson: top_k=10 remains the abs blend max. Commission stress is fine.

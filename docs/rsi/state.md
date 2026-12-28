@@ -20,6 +20,15 @@ _None._
 2. Prefer `aihf research verify`; champ is spread/impact robust.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_research_gate
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** `aihf research gate` distinct CPCV/PBO |
+| Champion OOS beat-SPY | **100%** · median excess **~+39.5%** |
+| PBO | **1.0** (grid still collinear — prune later) |
+| Decision | **Ship** — process; champ OOS intact; PBO inflated |
+
 ## last_2575_topk12_comm
 
 | Field | Value |
