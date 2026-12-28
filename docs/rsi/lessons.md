@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Abs lb/hl and resid top_k±1 trail on 42/58 lb130
+- Context: abs lb=130 **+341.6%**, abs hl=120 **+341.9%**, resid top_k=2 **+313.0%**, top_k=4 **+305.7%** — all trail **+343.8%**.
+- Lesson: Keep abs lb=120 / hl=100 and resid top_k=3 at the 42/58 peak. Matching abs lookback to resid does not help.
+- Apply when: retuning abs sleeve or resid concentration on 42/58 lb130.
+
 ### 2026-12-29 — 42/58 resid lb=130 survives impact and us50
 - Context: 2× impact → **+341.5%** / WF **5/5**; us50 → **+272.5%** / WF **5/5** vs us20 **+343.8%**.
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.

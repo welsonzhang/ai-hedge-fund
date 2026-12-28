@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | PBO champ arm → resid lb130 | _pending_ | `done` — DEFAULT_CHAMPION lb=130; process |
+| 2026-12-29 | dual 42/58 abs/topk neighbors | _pending_ | `done` — abs lb130/hl120 + topk2/4 trail; no flip |
 | 2026-12-29 | dual 42/58 impact+us50 | _pending_ | `done` — **+341.5%** / us50 **+272.5%**; robust |
 | 2026-12-29 | dual lb130 weight → 42/58 | _pending_ | `done` — **CHAMPION FLIP** **+343.8%** / WF **5/5** |
 | 2026-12-29 | dual lb130 impact+us50+weights | _pending_ | `done` — impact **+337.9%**; us50 **+257.6%**; weight reopened |

@@ -20,6 +20,14 @@ _None._
 2. Stop weight micro-sweeps around 42/58 on lb=130 (30–50 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_research_gate_lb130
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** DEFAULT_CHAMPION resid EWM100 scale30 **lb=130** |
+| PBO | **90.0%** · OOS beat-SPY **100%** · median excess **+41.4%** |
+| Decision | **Ship** — PBO arm aligned to live resid lookback |
+
 ## last_grid_prune
 
 | Field | Value |
