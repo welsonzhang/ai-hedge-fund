@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Prune resid tilt0.5/weekly/lb60; PBO still 0.9
+- Context: Dropped three collinear resid arms (14 trials left, +don/ER). PBO **still 0.9**, OOS **100%**.
+- Lesson: Residual/mom family overlap still dominates PBO; further cuts need anti-correlated curves, not just fewer resid twins.
+- Apply when: next PBO hygiene pass — prefer dropping mid-tilt mom arms over champ-adjacent resid.
+
 ### 2026-12-29 — PBO grid +donchian +ER; PBO still 0.9
 - Context: Added ``donchian`` / ``efficiency_ratio`` arms to DEFAULT_DISTINCT_TRIALS (17 trials). Gate: PBO **0.9**, champ OOS **100%**, median excess **~+41.2%**.
 - Lesson: Non-momentum price arms diversify the catalog but do not by themselves collapse PBO when resid/mom arms still dominate collinear paths.

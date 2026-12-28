@@ -66,15 +66,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=1.0,
         rebalance="monthly",
     ),
-    DistinctTrialSpec(
-        "residual_momentum_monthly_tilt0.5",
-        "residual_momentum",
-        lookback_days=120,
-        tilt=0.5,
-        rebalance="monthly",
-    ),
-    DistinctTrialSpec("residual_momentum_weekly", "residual_momentum", lookback_days=120, tilt=0.5),
-    DistinctTrialSpec("residual_momentum_lb60", "residual_momentum", lookback_days=60, tilt=0.5),
+    # Pruned resid tilt0.5 / weekly / lb60 — collinear with champ path (PBO).
     DistinctTrialSpec("mom_lb60_tilt0.5", "momentum", lookback_days=60, tilt=0.5),
     DistinctTrialSpec("mom_lb120_tilt0.5", "momentum", lookback_days=120, tilt=0.5),
     DistinctTrialSpec("mom_lb252_tilt0.5", "momentum", lookback_days=252, tilt=0.5),

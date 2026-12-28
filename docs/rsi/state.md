@@ -50,6 +50,18 @@ _None._
 
 
 
+
+
+## last_pbo_prune_resid
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** drop resid tilt0.5 / weekly / lb60 from distinct grid |
+| Trials | **14** |
+| PBO | **0.9** (unchanged) · OOS **100%** |
+| Decision | **Ship** — hygiene; PBO needs anti-correlated families |
+
+
 ## last_research_gate_don_er
 
 | Field | Value |
