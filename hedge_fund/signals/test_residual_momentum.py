@@ -8,9 +8,10 @@ from hedge_fund.signals.residual_momentum import ResidualMomentumModel
 
 
 class _Bar:
-    def __init__(self, time: str, close: float) -> None:
+    def __init__(self, time: str, close: float, volume: int = 1_000_000) -> None:
         self.time = time
         self.close = close
+        self.volume = volume
 
 
 def _dated_path(start_px: float, *, n: int, end_ret: float, start: date) -> list[_Bar]:
@@ -326,4 +327,43 @@ def test_residual_momentum_min_efficiency_ratio_filters_choppy_leaders():
     assert plain.predict("AAPL", data.as_of, data).metadata["residual"] > 0.0
     assert plain.predict("AAPL", data.as_of, data).value > 0.0
     assert gated.predict("AAPL", data.as_of, data).metadata["er_ok"] is False
+    assert gated.predict("AAPL", data.as_of, data).value == 0.0
+
+
+def test_residual_momentum_min_rel_volume_requires_volume_thrust():
+    """Volume confirmation zeros a leader when the last bar is quiet."""
+    import pytest
+
+    with pytest.raises(ValueError, match="min_rel_volume"):
+        ResidualMomentumModel(min_rel_volume=0)
+
+    start = date(2024, 1, 1)
+
+    def path(end_ret: float, *, last_vol: int) -> list[_Bar]:
+        bars: list[_Bar] = []
+        for i in range(50):
+            d = (start + timedelta(days=i)).isoformat()
+            px = 100.0 if i < 49 else 100.0 * (1.0 + end_ret)
+            vol = last_vol if i == 49 else 1_000_000
+            bars.append(_Bar(d, px, volume=vol))
+        return bars
+
+    class Data:
+        def __init__(self):
+            self._series = {
+                "SPY": path(+0.05, last_vol=1_000_000),
+                "AAPL": path(+0.30, last_vol=100_000),  # quiet finish
+            }
+            self.as_of = (start + timedelta(days=49)).isoformat()
+
+        def get_prices(self, ticker, start, end, interval="day", interval_multiplier=1):
+            return [b for b in self._series[ticker] if start <= b.time[:10] <= end]
+
+    data = Data()
+    plain = ResidualMomentumModel(lookback_days=40, min_bars=20, tilt=1.0, scale=0.20)
+    gated = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, min_rel_volume=1.0
+    )
+    assert plain.predict("AAPL", data.as_of, data).value > 0.0
+    assert gated.predict("AAPL", data.as_of, data).metadata["vol_ok"] is False
     assert gated.predict("AAPL", data.as_of, data).value == 0.0

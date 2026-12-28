@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — resid min_rel_volume trails; top_k local max holds
+- Context: Volume confirmation 0.5/0.8/1.0 → **+1129.6% / +714% / +447%**. Resid top_k 1/3 and sa top_k2 also trail on scale29.
+- Lesson: Soft volume gates nearly match but do not clear the flip; keep volume as optional research knob. Concentration (resid tk2 + sa tk1) remains the local max.
+- Apply when: adding microstructure confirmations to price alphas.
+
 ### 2026-12-29 — resid min_efficiency_ratio trails; sa irreplaceable
 - Context: ``min_efficiency_ratio`` 0.10/0.20/0.30 → **+646% / +335% / +247%** vs **+1148%**. Replacing sa with ER/donchian → **+388% / +362%**.
 - Lesson: Path-efficiency gates and alternate diversifiers hurt the dual; keep sa lb17 as the diversifier. Ship ER floor as optional capability only.

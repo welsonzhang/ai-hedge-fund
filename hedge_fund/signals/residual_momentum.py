@@ -19,6 +19,10 @@ even when the residual vs the benchmark is positive. Default False.
 Optional ``min_efficiency_ratio`` applies a Kaufman ER floor on the same
 formation window (net move / path length). Residuals in choppy paths below
 the floor get zero hard conviction. Default None disables the gate.
+
+Optional ``min_rel_volume`` requires the latest bar's volume to be at least
+this multiple of the formation-window average volume before hard conviction
+fires (volume confirmation). Default None disables the gate.
 """
 
 from __future__ import annotations
@@ -54,6 +58,7 @@ class ResidualMomentumModel(QuantModel):
         skip_days: int = 0,
         require_abs_positive: bool = False,
         min_efficiency_ratio: float | None = None,
+        min_rel_volume: float | None = None,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
@@ -69,6 +74,8 @@ class ResidualMomentumModel(QuantModel):
             raise ValueError("skip_days must be >= 0")
         if min_efficiency_ratio is not None and not 0.0 <= min_efficiency_ratio <= 1.0:
             raise ValueError("min_efficiency_ratio must be in [0, 1]")
+        if min_rel_volume is not None and min_rel_volume <= 0:
+            raise ValueError("min_rel_volume must be positive")
         self._benchmark = benchmark
         self._lookback_days = lookback_days
         self._min_bars = min_bars
@@ -80,6 +87,7 @@ class ResidualMomentumModel(QuantModel):
         self._skip_days = skip_days
         self._require_abs_positive = require_abs_positive
         self._min_efficiency_ratio = min_efficiency_ratio
+        self._min_rel_volume = min_rel_volume
         self._bench_cache: dict[str, float | None] = {}
 
     @staticmethod
@@ -173,6 +181,7 @@ class ResidualMomentumModel(QuantModel):
             )
         # Align on common dates (Futu bars are session-dated).
         by_date_t = {b.time[:10]: b.close for b in bars}
+        by_vol_t = {b.time[:10]: getattr(b, "volume", 0) or 0 for b in bars}
         by_date_b = {b.time[:10]: b.close for b in bench_bars}
         dates = sorted(set(by_date_t) & set(by_date_b))
         if len(dates) < max(self._min_bars, min_needed):
@@ -184,6 +193,7 @@ class ResidualMomentumModel(QuantModel):
                 metadata={"abstained": True, "reason": "insufficient_aligned_bars"},
             )
         ticker_closes = [by_date_t[d] for d in dates]
+        ticker_vols = [int(by_vol_t.get(d, 0) or 0) for d in dates]
         bench_closes = [by_date_b[d] for d in dates]
         # Formation window ends skip_days before as-of (12–1 style when skip≈21).
         end_idx = len(dates) - 1 - self._skip_days
@@ -219,9 +229,17 @@ class ResidualMomentumModel(QuantModel):
         er_ok = self._min_efficiency_ratio is None or (
             er is not None and er >= self._min_efficiency_ratio
         )
+        rel_vol = None
+        vol_ok = True
+        if self._min_rel_volume is not None:
+            form_vols = ticker_vols[form_start : end_idx + 1]
+            avg_vol = sum(form_vols) / len(form_vols) if form_vols else 0.0
+            last_vol = float(ticker_vols[end_idx]) if 0 <= end_idx < len(ticker_vols) else 0.0
+            rel_vol = (last_vol / avg_vol) if avg_vol > 0 else 0.0
+            vol_ok = rel_vol >= self._min_rel_volume
         hard = (
             0.0
-            if residual <= 0.0 or not confirmed or not abs_ok or not er_ok
+            if residual <= 0.0 or not confirmed or not abs_ok or not er_ok or not vol_ok
             else min(1.0, residual / self._scale)
         )
         vol = None
@@ -258,6 +276,9 @@ class ResidualMomentumModel(QuantModel):
                 "efficiency_ratio": er,
                 "min_efficiency_ratio": self._min_efficiency_ratio,
                 "er_ok": er_ok,
+                "rel_volume": rel_vol,
+                "min_rel_volume": self._min_rel_volume,
+                "vol_ok": vol_ok,
                 "confirmed": confirmed,
                 "realized_vol": vol,
                 "vol_factor": vol_factor,

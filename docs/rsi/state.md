@@ -54,6 +54,18 @@ _None._
 
 
 
+
+
+## last_resid_relvol
+
+| Field | Value |
+|-------|-------|
+| Slice | **Capability:** `residual_momentum.min_rel_volume` |
+| Grid 0.5/0.8/1.0 | Best **+1129.6%** — trails **+1148.2%** |
+| top_k recheck | resid tk1/3 + sa tk2 all trail |
+| Decision | **Ship code; do not flip** |
+
+
 ## last_resid_min_er
 
 | Field | Value |
