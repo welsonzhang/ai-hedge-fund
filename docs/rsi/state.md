@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress statarb lb17 top_k=1 (impact/us50); concentration risk noted.
+1. New alpha/process vs concentrated statarb peak (impact/us50 robust).
 2. Stop statarb lb/topk micro-sweeps around lb17/topk1 (mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -101,6 +101,13 @@ _None._
 | Decision | **Flip champion** |
 | Artifact | `~/.hedge-fund/research/triple-sa-lb17-tk1-5y-*.json` |
 | Mandate | `sim-1m.yaml` (prior → `sim-1m-triple-statarb20.yaml`) |
+
+## last_sa_lb17tk1_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+508.5%** / WF **5/5** vs base **+513.9%** — robust |
+| us50 | **+343.5%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_statarb_lb_topk_frontier
 
