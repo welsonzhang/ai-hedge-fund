@@ -16,10 +16,22 @@ _None._
 
 ## next
 
-1. Vol-regime / HMM-lite gate (extend market_regime).
-2. Calendar-aware paper scheduler (ROADMAP autonomy).
+1. Calendar-aware paper scheduler (ROADMAP autonomy).
+2. Dual-sleeve momentum + stat_arb feed trial.
 3. Mean-reversion / quality / invvol / feed / regime / stat_arb remain trials — do not flip champion without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_regime_vol
+
+| Field | Value |
+|-------|-------|
+| Slice | `market_regime` + `vol_lookback=20` / `max_realized_vol=0.25` |
+| Window | 2021-01-01 → 2025-12-31 us20 |
+| Fund return | **+114.9%** vs SPY **+98.1%** (≈ plain regime **+113.3%**) |
+| Sharpe / Max DD | **1.23** / **32.7%** |
+| Walk-forward | **4/5** (miss 2022) |
+| Decision | **Ship vol dial; do not flip champion** |
+| Artifact | `~/.hedge-fund/research/regime-vol-5y-20261228-173442.json` |
 
 ## last_stat_arb
 

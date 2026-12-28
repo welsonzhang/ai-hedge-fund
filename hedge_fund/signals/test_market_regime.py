@@ -54,3 +54,34 @@ def test_market_regime_caches_per_date():
     a = model.predict("AAPL", "2024-02-20", data)
     b = model.predict("MSFT", "2024-02-20", data)
     assert a.value == b.value == 1.0
+
+
+def _spy_volatile_up() -> dict:
+    """Uptrend with huge day-to-day swings (realized vol >> calm path)."""
+    start = date(2024, 1, 1)
+    days = []
+    px = 100.0
+    for i in range(60):
+        d = start + timedelta(days=i)
+        # Alternate ±8% while drifting up — annualized vol is large.
+        px *= 1.08 if i % 2 == 0 else 0.95
+        days.append((d.isoformat(), float(px)))
+    return {"SPY": days, "AAPL": days}
+
+
+def test_market_regime_vol_cap_forces_risk_off_despite_uptrend():
+    model = MarketRegimeModel(
+        lookback_days=20, min_bars=10, vol_lookback_days=20, max_realized_vol=0.15,
+    )
+    sig = model.predict("AAPL", "2024-02-20", _Prices(_spy_volatile_up()))
+    assert sig.metadata["trend_on"] is True
+    assert sig.metadata["vol_ok"] is False
+    assert sig.value == 0.0
+
+
+def test_market_regime_vol_params_must_be_paired():
+    import pytest
+
+    with pytest.raises(ValueError, match="together"):
+        MarketRegimeModel(vol_lookback_days=20)
+

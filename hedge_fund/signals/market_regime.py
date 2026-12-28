@@ -1,14 +1,15 @@
 """Market-regime filter — prices only (Futu-safe).
 
-Uses the benchmark's trailing return to mark risk-on vs risk-off. Every
-ticker receives the same conviction so the sleeve behaves like a regime
-gate over an equal-weight book when blended long-only.
+Uses the benchmark's trailing return (and optional realized-vol cap) to mark
+risk-on vs risk-off. Every ticker receives the same conviction so the sleeve
+behaves like a regime gate over an equal-weight book when blended long-only.
 """
 
 from __future__ import annotations
 
 from datetime import date as date_cls
 from datetime import timedelta
+from math import sqrt
 
 from hedge_fund.data.protocol import DataClient
 from hedge_fund.models import Signal
@@ -16,7 +17,7 @@ from hedge_fund.signals.base import QuantModel
 
 
 class MarketRegimeModel(QuantModel):
-    """Long-only risk-on/risk-off from benchmark lookback return."""
+    """Long-only risk-on/risk-off from benchmark lookback return (+ optional vol)."""
 
     investment_approach = "long_only"
     horizon_days = 20
@@ -28,27 +29,48 @@ class MarketRegimeModel(QuantModel):
         lookback_days: int = 60,
         min_bars: int = 40,
         risk_off_conviction: float = 0.0,
+        vol_lookback_days: int | None = None,
+        max_realized_vol: float | None = None,
     ) -> None:
         # Default 0.0 → no positive views in risk-off → sleeve goes to cash
         # after long_only blend (equal positive convictions would still normalize
         # to a full EW book). Set >0 only if you want a partial EW floor.
         if not 0.0 <= risk_off_conviction <= 1.0:
             raise ValueError("risk_off_conviction must be in [0, 1]")
+        if (vol_lookback_days is None) ^ (max_realized_vol is None):
+            raise ValueError("vol_lookback_days and max_realized_vol must be set together")
+        if vol_lookback_days is not None and vol_lookback_days < 2:
+            raise ValueError("vol_lookback_days must be >= 2")
+        if max_realized_vol is not None and max_realized_vol <= 0:
+            raise ValueError("max_realized_vol must be positive")
         self._benchmark = benchmark
         self._lookback_days = lookback_days
         self._min_bars = min_bars
         self._risk_off = risk_off_conviction
+        self._vol_lookback = vol_lookback_days
+        self._max_vol = max_realized_vol
         self._cache: dict[str, tuple[float, dict]] = {}
 
     @property
     def name(self) -> str:
         return "market_regime"
 
+    @staticmethod
+    def _realized_vol(closes: list[float]) -> float:
+        """Annualized stdev of simple daily returns (252 * daily)."""
+        rets = [closes[i] / closes[i - 1] - 1.0 for i in range(1, len(closes)) if closes[i - 1] > 0]
+        if len(rets) < 2:
+            return 0.0
+        mean = sum(rets) / len(rets)
+        var = sum((r - mean) ** 2 for r in rets) / (len(rets) - 1)
+        return sqrt(var) * sqrt(252.0)
+
     def _regime(self, date: str, data_client: DataClient) -> tuple[float, dict]:
         hit = self._cache.get(date)
         if hit is not None:
             return hit
-        start = (date_cls.fromisoformat(date) - timedelta(days=self._lookback_days * 3)).isoformat()
+        need = max(self._lookback_days, self._vol_lookback or 0)
+        start = (date_cls.fromisoformat(date) - timedelta(days=need * 3)).isoformat()
         bars = [b for b in data_client.get_prices(self._benchmark, start, date) if b.time[:10] <= date]
         if len(bars) < self._min_bars:
             value, meta = 0.0, {"abstained": True, "reason": "insufficient_bars"}
@@ -59,12 +81,22 @@ class MarketRegimeModel(QuantModel):
                 value, meta = 0.0, {"abstained": True, "reason": "bad_price"}
             else:
                 ret = last / first - 1.0
-                risk_on = ret > 0.0
+                trend_on = ret > 0.0
+                vol = None
+                vol_ok = True
+                if self._vol_lookback is not None and self._max_vol is not None:
+                    vol_bars = bars[-self._vol_lookback :]
+                    vol = self._realized_vol([b.close for b in vol_bars])
+                    vol_ok = vol <= self._max_vol
+                risk_on = trend_on and vol_ok
                 value = 1.0 if risk_on else self._risk_off
                 meta = {
                     "benchmark": self._benchmark,
                     "lookback_return": ret,
                     "risk_on": risk_on,
+                    "trend_on": trend_on,
+                    "vol_ok": vol_ok,
+                    "realized_vol": vol,
                     "bars": len(window),
                 }
         self._cache[date] = (value, meta)

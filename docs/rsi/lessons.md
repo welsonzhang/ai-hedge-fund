@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — 25% SPY vol cap barely binds on 5y us20
+- Context: `market_regime` with `max_realized_vol=0.25` (20d) → **+114.9%** vs plain trend gate **+113.3%**; same WF **4/5**.
+- Lesson: A mild vol dial is a control, not free alpha in this window. Keep the optional params; tighten only with an explicit stress hypothesis (and expect more cash / lower return).
+- Apply when: tuning regime vol caps or reading near-identical regime vs regime-vol artifacts.
+
 ### 2026-12-29 — Residual stat-arb ≈ mean-rev; still no champion flip
 - Context: `stat_arb` (ticker−SPY residual, 20d, tilt=0.5) → **+205.5%** vs SPY, WF **4/5** (2022 miss). Absolute mean-reversion was **+200.6%**; momentum champion **+207.4%** / **5/5**.
 - Lesson: Single-factor residual reversion is a distinct PBO arm and nearly matches momentum full-sample, but calendar WF still loses a year. Ship; do not flip. Prefer residual over absolute MR when you want market-hedged identity in the grid.

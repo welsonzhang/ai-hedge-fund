@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Regime + realized-vol cap | _pending_ | `done` — **+114.9%** vs SPY; ≈ plain regime; vol dial ships |
 | 2026-12-29 | Stat-arb residual vs SPY | _pending_ | `done` — **+205.5%** vs SPY; WF 4/5; ship-only, no flip |
 | 2026-12-29 | Market-regime SPY-trend gate | _pending_ | `done` — **+113.3%** vs SPY; WF 4/5; cash risk-off; no flip |
 | 2026-12-29 | Multi-pod strategy generator (`--multi-pod`) | _pending_ | `done` — one fund, many sleeves from analyst set |
