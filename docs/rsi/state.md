@@ -4,7 +4,7 @@
 
 ## current
 
-_None — quality long-hold 5y verify recorded (not promoted)._
+_None — distinct PBO grid recorded; 24h RSI campaign continues on next slice._
 
 ## status
 
@@ -16,13 +16,24 @@ _None._
 
 ## next
 
-1. Broader trial grid for meaningful PBO (more distinct alphas / params), or research-lab wiring.
-2. Later: multi-factor or PEAD once an earnings source exists.
+1. Walk-forward / CPCV on `mom_lb60_tilt0.5` (full-sample +232% vs champion +207%) — promote only if OOS gate holds.
+2. Research-lab wiring, or a true alternate alpha (mean-reversion / multi-factor).
 3. Paper promote remains human-gated (VISION). Quality long-hold beats SPY but not the momentum champion or us20 buy-hold — do not promote.
 
 ## last_pr
 
-Branch `rsi/skill-scaffold` — local commits; do not merge. `gh` still needs login for PR.
+Branch `rsi/skill-scaffold` — push via SSH URL; `gh` may still need login for PR. Do not merge.
+
+## last_distinct_pbo
+
+| Field | Value |
+|-------|-------|
+| Slice | Structurally distinct PBO grid (lookbacks 60/120/252, EW/hybrid/hard, quality_q) |
+| Window | 2021-01-01 → 2025-12-31 · us20 (+ us50 quality) |
+| PBO | **50%** (prior collinear tilt grid **90%**) |
+| Champion | `mom_lb120_tilt0.5` · OOS beat-SPY **10/10** · median excess **+23.3%** |
+| Full-sample note | `mom_lb60_tilt0.5` **+232.2%** tops champion — not promoted pending its own gate |
+| Artifact | `~/.hedge-fund/research/validation-gate-distinct-20261228-171817.json` |
 
 ## last_quality_verify
 

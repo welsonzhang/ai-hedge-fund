@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Distinct PBO grid: 90% → 50%; never `tilt or 0.5`
+- Context: Collinear us20 micro-tilts reported PBO **90%**. Structurally distinct grid (lookbacks 60/120/252, EW/hybrid/hard poles, quality quarterly) → PBO **50%**; champion `mom_lb120_tilt0.5` still **10/10** OOS beat-SPY (median excess **+23.3%**). Full-sample lb60 **+232%** tops the champion but is not promoted without its own CPCV story. Runner bug: `float(trial.tilt or 0.5)` coerced **tilt=0** → 0.5 (identical NAV).
+- Lesson: Trust PBO only on **structurally distinct** trials (`assert_structurally_distinct`). Use `is None` checks for zero-valued params. Full-sample lookback winners ≠ gate champions.
+- Apply when: building validation grids or wiring mandate `params` with falsy floats.
+
 ### 2026-12-29 — Quality screen is statement-only; PE/leverage skipped until PIT-safe
 - Context: Historical quality hold reads `get_financial_metrics` (OpenD annual statements). Snapshot PE/PB is as-of request time, not as-of session `T`. Leverage ratios are not mapped from statements.
 - Lesson: Use **statement-derived** fields only (margins, EPS, revenue growth, ROE when present). **PE cap** and **leverage** rules stay inactive until a PIT-safe source exists. Missing filing stamps: **period-end + 60 calendar days**. OpenD default short page (10 mixed reports) poisons disk cache with empty `data: []` — `CachedDataClient` must not persist empty financials; still drop poisoned files after a bad pull.

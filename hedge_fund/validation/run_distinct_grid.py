@@ -1,0 +1,167 @@
+"""Run the structurally-distinct PBO grid against Futu OpenD (research only).
+
+Usage::
+
+    source .venv/bin/activate
+    export HEDGE_FUND_DATA_PROVIDER=futu
+    python -m hedge_fund.validation.run_distinct_grid
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from hedge_fund.backtesting import backtest_fund
+from hedge_fund.data import CachedDataClient, FutuClient
+from hedge_fund.fund import Fund, load_spec
+from hedge_fund.signals.momentum import MomentumModel
+from hedge_fund.signals.quality_hold import QualityHoldModel
+from hedge_fund.validation.distinct_trials import (
+    DEFAULT_CHAMPION,
+    DEFAULT_DISTINCT_TRIALS,
+    DistinctTrialSpec,
+    assert_structurally_distinct,
+)
+from hedge_fund.validation.gate import TrialCurve, run_validation_gate
+
+_REPO = Path(__file__).resolve().parents[2]
+_DEFAULT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m.yaml"
+_QUALITY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-quality.yaml"
+_US20 = _REPO / "docs/rsi/universes/us20.yaml"
+_US50 = _REPO / "docs/rsi/universes/us50.yaml"
+
+
+def _tickers(path: Path) -> list[str]:
+    return list(yaml.safe_load(path.read_text())["tickers"])
+
+
+def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
+    fund = Fund(load_spec(spec_path), blind=True)
+    _sspec, models = fund.strategies[0]
+    if trial.kind == "momentum":
+        lookback = 120 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = MomentumModel(lookback_days=lookback, tilt=tilt)
+    elif trial.kind == "quality_hold":
+        # Keep constructor defaults; env veto stays off for research grids.
+        models[0] = QualityHoldModel()
+    else:
+        raise ValueError(f"unknown trial kind {trial.kind!r}")
+    return fund
+
+
+def _with_rebalance(spec_path: Path, rebalance: str, dest: Path) -> Path:
+    raw = yaml.safe_load(spec_path.read_text())
+    raw["rebalance"] = rebalance
+    dest.write_text(yaml.safe_dump(raw, sort_keys=False))
+    return dest
+
+
+def run_trial(
+    trial: DistinctTrialSpec,
+    *,
+    data: CachedDataClient,
+    start: str,
+    end: str,
+    tmp_dir: Path,
+) -> tuple[list[float], list[float], dict[str, Any]]:
+    if trial.kind == "momentum":
+        mandate = _with_rebalance(_DEFAULT_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    else:
+        mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US50)
+    fund = _fund_for(mandate, trial)
+    result = backtest_fund(fund, start, end, data, universe)
+    meta = {
+        "name": trial.name,
+        "kind": trial.kind,
+        "final_nav": result.nav[-1],
+        "total_return": result.metrics.total_return_pct,
+        "bench_return": result.metrics.benchmark_return_pct,
+        "sharpe": result.metrics.sharpe_ratio,
+        "max_dd": result.metrics.max_drawdown_pct,
+        "n_sessions": len(result.dates),
+    }
+    return result.nav, result.benchmark_nav, meta
+
+
+def run_distinct_pbo_grid(
+    *,
+    start: str = "2021-01-01",
+    end: str = "2025-12-31",
+    champion: str = DEFAULT_CHAMPION,
+    trials: tuple[DistinctTrialSpec, ...] = DEFAULT_DISTINCT_TRIALS,
+    out_dir: Path | None = None,
+) -> dict[str, Any]:
+    assert_structurally_distinct(trials)
+    out_dir = out_dir or Path.home() / ".hedge-fund" / "research"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp_dir = out_dir / "_tmp_mandates"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+
+    curves: list[TrialCurve] = []
+    metas: list[dict[str, Any]] = []
+    with FutuClient() as raw:
+        data = CachedDataClient(raw)
+        for trial in trials:
+            print(f"running {trial.name} …", flush=True)
+            nav, bench, meta = run_trial(trial, data=data, start=start, end=end, tmp_dir=tmp_dir)
+            metas.append(meta)
+            curves.append(TrialCurve(trial.name, nav, bench))
+            print(
+                f"  {trial.name}: fund={meta['total_return']:+.1%} "
+                f"spy={meta['bench_return']:+.1%} sharpe={meta['sharpe']:.2f}",
+                flush=True,
+            )
+
+    # Align on shortest common length (quality/momentum calendars should match).
+    n = min(len(c.nav) for c in curves)
+    aligned = [TrialCurve(c.name, c.nav[:n], c.benchmark_nav[:n]) for c in curves]
+    report = run_validation_gate(aligned, champion=champion, n_groups=5, n_test_groups=2, purge=5, embargo=5)
+
+    payload = {
+        "window": {"start": start, "end": end, "nav_len": n},
+        "trials": metas,
+        "gate": {
+            "champion": report.champion,
+            "n_paths": report.n_paths,
+            "n_groups": report.n_groups,
+            "n_test_groups": report.n_test_groups,
+            "purge": 5,
+            "embargo": 5,
+            "pbo": report.pbo,
+            "champion_oos_beat_rate": report.champion_oos_beat_rate,
+            "champion_oos_excess_median": report.champion_oos_excess_median,
+            "path_omegas": report.path_omegas,
+            "trial_names": report.trial_names,
+        },
+    }
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    path = out_dir / f"validation-gate-distinct-{stamp}.json"
+    path.write_text(json.dumps(payload, indent=2))
+    payload["artifact"] = str(path)
+    return payload
+
+
+def main() -> None:
+    os.environ.setdefault("HEDGE_FUND_DATA_PROVIDER", "futu")
+    os.environ.setdefault("HEDGE_FUND_QUALITY_LLM", "off")
+    payload = run_distinct_pbo_grid()
+    gate = payload["gate"]
+    print(
+        f"PBO={gate['pbo']:.1%} champion_oos_beat={gate['champion_oos_beat_rate']:.0%} "
+        f"median_excess={gate['champion_oos_excess_median']:+.1%}",
+        flush=True,
+    )
+    print(f"artifact {payload['artifact']}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
