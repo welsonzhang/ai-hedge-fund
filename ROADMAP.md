@@ -95,7 +95,7 @@ can be backtested and combined — is a great first contribution:
 
 | Item | Status |
 |------|--------|
-| Scheduler / daemon — market-calendar cron, idempotent ticks, kill-switch | 🚧 (`aihf paper tick` is idempotent, never skips a session, and honours the kill switch — point any cron at it; the built-in calendar-aware daemon is next) |
+| Scheduler / daemon — market-calendar cron, idempotent ticks, kill-switch | 🚧 (`aihf paper due` + `tick` are cron-safe; `paper run` daemon ships; calendar-aware built-in next) |
 | Observability — per-cycle events, notifications, heartbeat | 🚧 (`events.jsonl` records every tick, failure, halt and resume; notifications and a heartbeat are next) |
 | Research lab — backtest candidate strategies/allocators alongside the live fund | 🚧 (`aihf research gate` ships distinct CPCV/PBO grid; allocator lab next) |
 | Strategy generator — composes candidate strategies from the building blocks (analysts × policies × parameters), driven by the fund's mandate | ⬜ |

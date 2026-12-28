@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | `aihf paper due` cron probe | _pending_ | `done` — exit 0/1 + JSON session; halt-aware |
 | 2026-12-29 | `aihf research gate` CLI + MR in distinct grid | _pending_ | `done` — research-lab entrypoint; validation ROADMAP ✅ |
 | 2026-12-29 | Mean-reversion alpha (5d tilt=0.5) | _pending_ | `done` — **+200.6%** vs SPY; WF 4/5; ship-only, no champion flip |
 | 2026-12-29 | lb60 challenger CPCV + WF gate | _pending_ | `done` — **no flip**; lb60 WF 4/5 vs lb120 5/5 despite hotter full-sample |

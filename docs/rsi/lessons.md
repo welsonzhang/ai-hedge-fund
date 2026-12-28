@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Cron paper ticks: `due && tick`
+- Context: Schedulers need a no-op-safe probe; `tick` already raises NothingDue.
+- Lesson: Prefer `aihf paper due NAME && aihf paper tick NAME`. `due` exits **1** when idle or halted (JSON `due:false`); exits **0** with the session id when work is available.
+- Apply when: wiring cron / launchd for paper funds.
+
 ### 2026-12-29 — Research lab entrypoint is `aihf research gate`
 - Context: Distinct PBO runner lived as `python -m hedge_fund.validation.run_distinct_grid`. Wired to `aihf research gate` (JSON on stdout, artifact path on stderr).
 - Lesson: RSI / cron should call the CLI, not the module. Keep `HEDGE_FUND_QUALITY_LLM=off` for gate runs. Mean-reversion is now a default distinct arm alongside quality.

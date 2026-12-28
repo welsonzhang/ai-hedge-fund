@@ -154,11 +154,22 @@ def test_paper_flow_create_tick_status_halt_resume(tmp_path, monkeypatch, capsys
     listed = capsys.readouterr().out
     assert "alpha" in listed and "not started" in listed
 
+    with pytest.raises(SystemExit) as due_exc:
+        _main(monkeypatch, "paper", "due", "alpha")
+    assert due_exc.value.code == 0
+    due_payload = json.loads(capsys.readouterr().out)
+    assert due_payload == {"due": True, "session": "2025-01-06", "halted": None}
+
     _main(monkeypatch, "paper", "tick", "alpha")
     output = capsys.readouterr()
     record = json.loads(output.out)
     assert record["session"] == "2025-01-06" and record["decision"] is not None and record["executed"] is None
     assert "decided on" in output.err and "executes next close" in output.err
+
+    with pytest.raises(SystemExit) as idle_due:
+        _main(monkeypatch, "paper", "due", "alpha")
+    assert idle_due.value.code == 1
+    assert json.loads(capsys.readouterr().out)["due"] is False
 
     with pytest.raises(SystemExit) as exc:
         _main(monkeypatch, "paper", "tick", "alpha")  # nothing new has closed

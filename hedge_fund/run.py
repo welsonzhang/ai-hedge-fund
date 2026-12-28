@@ -40,6 +40,12 @@ Usage::
 
     aihf paper status alpha | list | halt alpha --reason "..." | resume alpha
 
+    aihf paper due alpha
+        Exit 0 if a session is due (print JSON with the session id); exit 1
+        if nothing is due. Cron-safe probe before `paper tick`:
+
+            aihf paper due alpha && aihf paper tick alpha
+
     aihf paper scorecard alpha
         Grade every analyst (hit rate, slugging, IC) and every strategy
         (P&L between executions) on the fund's ledger. JSON on stdout.
@@ -77,6 +83,7 @@ from hedge_fund.paper import (
     LedgerError,
     list_deployed,
     load_deployed,
+    next_session,
     NothingDue,
     redo,
     serve,
@@ -177,6 +184,14 @@ def _parser() -> argparse.ArgumentParser:
 
     status = actions.add_parser("status", help="NAV, last session, pending decision, halt state")
     status.add_argument("name")
+
+    due = actions.add_parser(
+        "due",
+        help="exit 0 if a session is due (JSON on stdout); exit 1 if idle",
+        description="Cron-safe probe: exit 0 with {\"due\": true, \"session\": ...} "
+        "when the next unrecorded session is available; exit 1 with due=false otherwise.",
+    )
+    due.add_argument("name")
 
     actions.add_parser("list", help="every deployed paper fund")
 
@@ -405,6 +420,23 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
             for ticker, shares in sorted(latest.positions.items()):
                 print(f"    {ticker}: {shares:+d} @ {latest.marks[ticker]:,.2f}")
         return
+
+    if args.action == "due":
+        import json
+
+        deployed = load_deployed(directory)
+        ledger = Ledger(directory)
+        latest = ledger.latest()
+        last = None if latest is None else latest.session
+        halted = ledger.halted()
+        if halted:
+            print(json.dumps({"due": False, "session": None, "halted": halted}))
+            sys.exit(1)
+        with make_raw_client() as raw:
+            due_session = next_session(CachedDataClient(raw, live=deployed.spec.is_intraday), deployed.spec, last)
+        payload = {"due": due_session is not None, "session": due_session, "halted": None}
+        print(json.dumps(payload))
+        sys.exit(0 if due_session is not None else 1)
 
     if args.action == "scorecard":
         records = Ledger(directory).records()
