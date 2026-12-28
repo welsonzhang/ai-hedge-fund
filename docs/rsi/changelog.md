@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Flip gate requires ≥ full-sample return | _pending_ | `done` — process fix from inv-vol lesson |
 | 2026-12-29 | Residmom inv-vol hard scale | _pending_ | `done` — **+204.9%** / Sharpe 1.29; better risk; **no flip** |
 | 2026-12-29 | Dual residmom + stat_arb feed | _pending_ | `done` — **+208.4%** trails champ; WF 4/5; no flip |
 | 2026-12-29 | Opt-in paper tick digest notify | _pending_ | `done` — `HEDGE_FUND_NOTIFY_ON_TICK`; process slice |

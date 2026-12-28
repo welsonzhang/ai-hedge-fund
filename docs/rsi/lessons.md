@@ -3,9 +3,9 @@
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
 ### 2026-12-29 — Inv-vol residmom improves risk, not the champion return
-- Context: `inv_vol_ref=0.25` → **+204.9%**, Sharpe **1.29**, Max DD **23.7%**, WF **5/5** (2022 −17.4%). Champ **+208.6%** / 1.26 / 24.6% / 5/5. `should_flip_champion` was True on equal WF/OOS alone.
-- Lesson: Do **not** flip when full-sample return trails the incumbent, even if Sharpe/DD improve. Treat inv-vol as a risk dial; require a hotter (or equal) 5y return **and** non-regressing WF/OOS to promote.
-- Apply when: risk overlays pass the boolean flip helper but lose total return.
+- Context: `inv_vol_ref=0.25` → **+204.9%**, Sharpe **1.29**, Max DD **23.7%**, WF **5/5** (2022 −17.4%). Champ **+208.6%** / 1.26 / 24.6% / 5/5. Old flip helper was True on equal WF/OOS alone.
+- Lesson: Do **not** flip when full-sample return trails the incumbent, even if Sharpe/DD improve. `should_flip_champion` now takes optional `challenger_total_return` / `incumbent_total_return` and blocks a trailing 5y. Always pass them from RSI verifies.
+- Apply when: risk overlays look “flip-ready” on WF/OOS but lose total return.
 
 ### 2026-12-29 — Pairing residmom with residual MR dilutes the 2022 edge
 - Context: feed_winners residmom + stat_arb → **+208.4%**, WF **4/5** (2022 −19.9%); single residmom champ **+208.6%** / **5/5**.

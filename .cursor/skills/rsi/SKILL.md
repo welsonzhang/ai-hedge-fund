@@ -91,6 +91,7 @@ Branch `rsi/<short-slug>` if not already on a feature branch. Minimal diff. Appl
 
 - Focused pytest → pass  
 - If alpha/policy: 5y verify → compare to SPY + baseline  
+- Champion flip only via `should_flip_champion` (WF years ≥, CPCV OOS beat-rate ≥, **and** full-sample total return ≥ incumbent when returns are passed)  
 - Fail or underperform ⇒ fix once, or `blocked` with numbers; **no bad PR**
 
 ### 5. Update memory

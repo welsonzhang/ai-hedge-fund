@@ -75,3 +75,29 @@ def test_should_flip_requires_no_wf_regression():
         challenger_oos_beat_rate=1.0,
         incumbent_oos_beat_rate=1.0,
     ) is True
+
+
+def test_should_flip_blocks_trailing_full_sample_return():
+    equal = WalkForwardReport(
+        years=(
+            YearResult(2021, 0.4, 0.3),
+            YearResult(2022, -0.17, -0.18),
+            YearResult(2023, 0.5, 0.3),
+        )
+    )
+    assert should_flip_champion(
+        challenger_wf=equal,
+        incumbent_wf=equal,
+        challenger_oos_beat_rate=1.0,
+        incumbent_oos_beat_rate=1.0,
+        challenger_total_return=2.049,
+        incumbent_total_return=2.086,
+    ) is False
+    assert should_flip_champion(
+        challenger_wf=equal,
+        incumbent_wf=equal,
+        challenger_oos_beat_rate=1.0,
+        incumbent_oos_beat_rate=1.0,
+        challenger_total_return=2.086,
+        incumbent_total_return=2.074,
+    ) is True

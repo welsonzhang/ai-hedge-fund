@@ -65,10 +65,24 @@ def should_flip_champion(
     incumbent_wf: WalkForwardReport,
     challenger_oos_beat_rate: float,
     incumbent_oos_beat_rate: float,
+    challenger_total_return: float | None = None,
+    incumbent_total_return: float | None = None,
 ) -> bool:
-    """Promote challenger only if it does not regress WF years or OOS beat rate."""
+    """Promote challenger only if it does not regress WF, OOS, or full-sample return.
+
+    When *challenger_total_return* / *incumbent_total_return* are both provided,
+    a trailing full-sample return blocks the flip (risk overlays that improve
+    Sharpe but lose total return stay trials). Omitting them preserves the
+    older WF+OOS-only gate for callers that have not yet wired returns.
+    """
     if challenger_oos_beat_rate < incumbent_oos_beat_rate:
         return False
     if challenger_wf.n_beat < incumbent_wf.n_beat:
+        return False
+    if (
+        challenger_total_return is not None
+        and incumbent_total_return is not None
+        and challenger_total_return < incumbent_total_return
+    ):
         return False
     return True

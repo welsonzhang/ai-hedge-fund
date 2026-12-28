@@ -21,6 +21,14 @@ _None._
 3. Inv-vol residmom / dual books / meanrev remain trials — prefer risk dials without return regression.
 4. Paper promote remains human-gated (VISION).
 
+## last_flip_gate
+
+| Field | Value |
+|-------|-------|
+| Slice | `should_flip_champion` + optional total-return args |
+| Gate | Process — encodes inv-vol lesson |
+| Decision | **Ship** |
+
 ## last_residmom_invvol
 
 | Field | Value |
