@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Abs top_k/scale neighbors trail on 35/65 peak
+- Context: abs top_k=8 **+316.3%**, top_k=12 **+321.4%**, abs scale=0.35 **+315.7%**, resid scale=0.35 **+284.2%** / WF **4/5** — all trail champ **+326.2%**.
+- Lesson: After weight peak settles, abs top_k=10 and matched scale=0.30 remain local max. Resid scale>0.30 hurts 2025.
+- Apply when: retuning abs sleeve on the 35/65 resid-topk3 dual.
+
 ### 2026-12-29 — 35/65 resid top_k=3 survives impact and us50
 - Context: 2× impact → **+324.2%** / WF **5/5**; us50 → **+253.7%** / WF **5/5** vs us20 **+326.2%**.
 - Lesson: Heavier resid sleeve still cost- and universe-robust. us50 softens return but stays ≫ SPY.

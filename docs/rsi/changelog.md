@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | triple/hl/biweekly vs 35/65 | _pending_ | `done` — meanrev/quality/hl120/biweekly all trail; no flip |
+| 2026-12-29 | dual 35/65 abs topk/scale | _pending_ | `done` — topk8/12 + scale35 all trail; no flip |
 | 2026-12-29 | dual 35/65 impact+us50 | _pending_ | `done` — **+324.2%** / us50 **+253.7%**; robust |
 | 2026-12-29 | dual topk3 weight → 35/65 | _pending_ | `done` — **CHAMPION FLIP** **+326.2%** / WF **5/5** |
 | 2026-12-29 | dual topk3 weight frontier | _pending_ | `done` — 20→50 mapped; peak 35/65 |
