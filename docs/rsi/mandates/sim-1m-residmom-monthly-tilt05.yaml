@@ -1,0 +1,22 @@
+# Prior monthly champ (tilt=0.5) kept for regression.
+schema_version: 2
+name: sim-1m-residmom-monthly-tilt05
+strategies:
+  - name: residmom-sleeve
+    blend: {mode: long_only}
+    weight: 1.0
+    models:
+      - name: residual_momentum
+        params: {lookback_days: 120, tilt: 0.5, scale: 0.20}
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  max_drawdown_pct: 0.35
+costs:
+  spread_bps: 5
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: monthly
+benchmark: SPY

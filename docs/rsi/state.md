@@ -16,9 +16,23 @@ _None._
 
 ## next
 
-1. LLM CIO over scorecard (optional Ollama).
-2. Dual / pair / inv-vol / biweekly / weekly remain trials — do not flip without gate.
-3. Paper promote remains human-gated (VISION).
+1. Update distinct PBO grid champion to monthly tilt=0.7.
+2. LLM CIO over scorecard (optional Ollama).
+3. Dual / pair / inv-vol / biweekly / weekly / tilt0.5 remain trials — do not flip without gate.
+4. Paper promote remains human-gated (VISION).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** residual_momentum monthly **tilt=0.7** |
+| Fund return | **+219.4%** vs prior tilt0.5 **+213.6%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.25** / **23.6%** |
+| Walk-forward | **5/5** (2022 **−16.5%** vs SPY **−18.6%**) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+26.9%** (tilt0.5 **+25.1%**) |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/monthly-tilt07-5y-20261228-175409.json` |
+| Mandate | `sim-1m.yaml` (prior tilt0.5 → `sim-1m-residmom-monthly-tilt05.yaml`) |
 
 ## last_biweekly
 
@@ -50,18 +64,14 @@ _None._
 | Champion OOS beat-SPY | **10/10** · median excess **+25.1%** |
 | Artifact | `~/.hedge-fund/research/validation-gate-distinct-20261228-175231.json` |
 
-## last_accepted
+## prior_monthly_tilt05_champion
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** residual_momentum **monthly** rebalance |
+| Slice | residual_momentum monthly tilt=0.5 (superseded by tilt=0.7) |
 | Fund return | **+213.6%** vs prior weekly **+208.6%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.26** / (orders 799 vs 2505; costs ~$8k vs ~$15k) |
-| Walk-forward | **5/5** (2022 **−18.2%** vs SPY **−18.6%**) |
-| CPCV OOS beat-SPY | **10/10** · median excess **+25.1%** (weekly **+23.2%**) |
-| Decision | **Flip champion** |
-| Artifacts | `residmom-monthly-5y-20261228-175048.json`, `residmom-monthly-gate-20261228-175114.json` |
-| Mandate | `docs/rsi/mandates/sim-1m.yaml` (weekly → `sim-1m-residmom-weekly.yaml`) |
+| Walk-forward | **5/5** · CPCV OOS **10/10** · median excess **+25.1%** |
+| Mandate | `docs/rsi/mandates/sim-1m-residmom-monthly-tilt05.yaml` |
 
 ## last_scorecard_dual
 

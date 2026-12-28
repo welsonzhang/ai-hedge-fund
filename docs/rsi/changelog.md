@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Monthly residmom tilt=0.7 | _pending_ | `done` — **FLIP champion** **+219.4%**; WF 5/5; OOS 10/10 |
 | 2026-12-29 | Biweekly rebalance cadence | _pending_ | `done` — cadence ships; residmom **+212%**; WF 4/5; no flip |
 | 2026-12-29 | Monthly residmom + inv-vol | _pending_ | `done` — **+209%** / Sharpe 1.29; risk dial; no flip |
 | 2026-12-29 | Distinct grid monthly champion | _pending_ | `done` — PBO **60%**; OOS **10/10**; median excess **+25.1%** |

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Third champion flip: monthly residmom tilt=0.7
+- Context: Monthly residual_momentum tilt **0.7** → **+219.4%**, WF **5/5** (2022 **−16.5%**), CPCV OOS **10/10** (median excess **+26.9%** vs tilt0.5 **+25.1%**).
+- Lesson: On monthly cadence a harder residual tilt improves both full-sample and the 2022 hairline without breaking OOS. Two-trial PBO hits 100% (near-collinear) — trust WF+OOS+return, not that PBO.
+- Apply when: sweeping tilts on the monthly residmom book.
+
 ### 2026-12-29 — Biweekly sits between weekly and monthly — loses 2022
 - Context: New `biweekly` cadence on residmom → **+212.0%**, WF **4/5** (2022 −18.9%). Monthly champ **+213.6%** / **5/5**.
 - Lesson: Half-way rebalance frequency is not automatically better. Monthly remains the sweet spot on this window; ship biweekly as a mandate option.
