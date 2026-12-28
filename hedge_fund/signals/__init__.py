@@ -19,6 +19,7 @@ from hedge_fund.signals.donchian import DonchianModel
 from hedge_fund.signals.druckenmiller import DruckenmillerAgent
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.ema_spread import EmaSpreadModel
+from hedge_fund.signals.gap_fade import GapFadeModel
 from hedge_fund.signals.graham import GrahamAgent
 from hedge_fund.signals.llm_agent import LLMAgent
 from hedge_fund.signals.lynch import LynchAgent
@@ -64,6 +65,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "ema_spread": EmaSpreadModel,
     "atr_ratio": AtrRatioModel,
     "close_percentile": ClosePercentileModel,
+    "gap_fade": GapFadeModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

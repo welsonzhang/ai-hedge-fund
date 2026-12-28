@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — gap_fade ships; PBO 0.5→0.4 despite losing to SPY
+- Context: Down-gap fade solo **−21.5%**; PBO arm **+34.8%** vs SPY **+98.1%**. Distinct grid +fade → PBO **0.4** (was **0.5**), OOS **100%**.
+- Lesson: Structurally anti-correlated losers can still cut PBO when they are off the resid/mom path — keep fade as a hygiene arm, never dual-book.
+- Apply when: next PBO pass — anti-correlated controls can help even if they lose to SPY.
+
 ### 2026-12-29 — close_percentile ships; mild SPY-beater; PBO holds 0.5
 - Context: Close rank in lookback high–low solo **+103.2%**; PBO arm **+113.1%** vs SPY **+98.1%**. PBO stays **0.5**.
 - Lesson: Level-rank in the channel is a mild diversifier distinct from Donchian soft-floor — keep in default PBO.
