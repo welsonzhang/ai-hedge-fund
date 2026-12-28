@@ -1,4 +1,4 @@
-# EWM80s25 top_k=10 champ under stressed transaction costs · $1M.
+# EWM80 scale=0.30 top_k=10 champ under stressed costs · $1M.
 schema_version: 2
 name: sim-1m-impact-hi
 strategies:
@@ -7,7 +7,7 @@ strategies:
     weight: 1.0
     models:
       - name: residual_momentum
-        params: {lookback_days: 120, tilt: 1.0, scale: 0.25, halflife_days: 80}
+        params: {lookback_days: 120, tilt: 1.0, scale: 0.30, halflife_days: 80}
 risk:
   max_position_pct: 0.25
   max_gross_exposure: 1.0

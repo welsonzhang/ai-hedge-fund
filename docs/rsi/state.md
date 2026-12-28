@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Stop scale micro-sweeps near 0.30 — stress impact/duals on new champ.
+1. New levers vs scale30 top_k=10 — impact-robust (~8pp); stop scale micro-sweeps.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_scale30_topk10_impact
+
+| Field | Value |
+|-------|-------|
+| Slice | scale=0.30 top_k=10 under **2× impact** |
+| Fund return | **+270.4%** vs base **+278.6%** / SPY **+98.1%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship stress; robust** |
+| Artifact | `~/.hedge-fund/research/scale30-topk10-impact-5y-20261228-182833.json` |
 
 ## last_accepted
 
@@ -93,19 +103,6 @@ _None._
 | Walk-forward | **5/5** |
 | Decision | **Ship stress; robust** — still ≫ SPY |
 | Artifact | `~/.hedge-fund/research/topk10-impact-hi-5y-20261228-182553.json` |
-
-## last_accepted
-
-| Field | Value |
-|-------|-------|
-| Slice | **Champion flip:** EWM80 scale25 **top_k=10** |
-| Fund return | **+275.4%** vs prior full-book **+267.3%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.23** / **26.5%** |
-| Walk-forward | **5/5** (2022 **−13.4%** vs SPY **−18.6%**) |
-| CPCV OOS beat-SPY | **10/10** · median excess **+38.4%** |
-| Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/ewm80s25-topk10-5y-20261228-182516.json` |
-| Mandate | `sim-1m.yaml` (prior full-book → `sim-1m-residmom-monthly-ewm80-scale25.yaml`) |
 
 ## prior_monthly_ewm80s25_fullbook_champion
 
