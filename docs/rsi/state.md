@@ -20,6 +20,15 @@ _None._
 2. Prefer `aihf research verify`; champ is spread/impact robust.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_grid_prune
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** prune ewm60/80 micro-arms from distinct grid |
+| PBO | **0.9** (was **1.0**) · OOS beat-SPY still **100%** |
+| Trials | **14** (was 19) |
+| Decision | **Ship** — process; PBO improved without losing OOS |
+
 ## last_research_gate
 
 | Field | Value |

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Pruning stacked EWM arms cuts PBO 1.0→0.9
+- Context: Dropped ewm60/80/scale25 micro-arms → PBO **0.9** (from **1.0**), OOS beat-SPY still **100%**, 14 trials.
+- Lesson: Prefer one EWM resid + one EWM abs + true alternates over a ladder of half-lives/scales.
+- Apply when: editing `DEFAULT_DISTINCT_TRIALS`.
+
 ### 2026-12-29 — Distinct grid PBO hits 1.0 with stacked EWM arms
 - Context: `aihf research gate` → champion OOS beat-SPY **100%** / median excess **~+39.5%**, but **PBO=1.0**.
 - Lesson: Stacking near-collinear EWM/scale arms inflates PBO without invalidating OOS beat-SPY. Prune older ewm60/80 micro-arms in a later process cycle.

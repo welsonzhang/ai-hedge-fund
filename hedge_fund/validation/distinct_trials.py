@@ -36,6 +36,8 @@ class DistinctTrialSpec:
 # Deliberately avoids {0.3, 0.5, 0.7} micro-tilts that share one equity curve.
 DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     # PBO arms stay single-sleeve; live champ sim-1m.yaml is the dual book.
+    # Pruned stacked ewm60/80 micro-arms (PBO inflated to 1.0) — keep one EWM
+    # resid + one EWM abs + structurally distinct alternates.
     DistinctTrialSpec(
         "residual_momentum_monthly_ewm100_scale30",
         "residual_momentum",
@@ -55,51 +57,10 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         scale=0.30,
     ),
     DistinctTrialSpec(
-        "residual_momentum_monthly_ewm80_scale30",
-        "residual_momentum",
-        lookback_days=120,
-        tilt=1.0,
-        rebalance="monthly",
-        halflife_days=80,
-        scale=0.30,
-    ),
-    DistinctTrialSpec(
-        "residual_momentum_monthly_ewm80_scale25",
-        "residual_momentum",
-        lookback_days=120,
-        tilt=1.0,
-        rebalance="monthly",
-        halflife_days=80,
-        scale=0.25,
-    ),
-    DistinctTrialSpec(
-        "residual_momentum_monthly_ewm80_tilt1.0",
-        "residual_momentum",
-        lookback_days=120,
-        tilt=1.0,
-        rebalance="monthly",
-        halflife_days=80,
-    ),
-    DistinctTrialSpec(
-        "residual_momentum_monthly_ewm60_tilt1.0",
-        "residual_momentum",
-        lookback_days=120,
-        tilt=1.0,
-        rebalance="monthly",
-        halflife_days=60,
-    ),
-    DistinctTrialSpec(
         "residual_momentum_monthly_tilt1.0",
         "residual_momentum",
         lookback_days=120,
         tilt=1.0,
-        rebalance="monthly",
-    ),
-    DistinctTrialSpec(
-        "residual_momentum_monthly_tilt0.7",
-        "residual_momentum",
-        lookback_days=120,
-        tilt=0.7,
         rebalance="monthly",
     ),
     DistinctTrialSpec(
