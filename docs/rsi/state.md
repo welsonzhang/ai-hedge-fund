@@ -16,9 +16,17 @@ _None._
 
 ## next
 
-1. New alpha/process vs top_k=10 — us50 robust WF 5/5; keep us20 primary.
+1. New alpha levers vs top_k=10 — champ CLI now surfaces mandate params.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_champ_params_cli
+
+| Field | Value |
+|-------|-------|
+| Slice | `aihf research champ` shows mandate model/blend params |
+| Gate | Process |
+| Decision | **Ship** |
 
 ## last_topk10_us50_smoke
 

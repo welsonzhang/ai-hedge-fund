@@ -21,10 +21,27 @@ def test_read_champ_status_from_state(tmp_path: Path):
 """
     )
     mandate = tmp_path / "sim-1m.yaml"
-    mandate.write_text("name: sim-1m\n")
+    mandate.write_text(
+        """
+name: sim-1m
+strategies:
+  - name: sleeve
+    blend: {mode: long_only, top_k: 10}
+    models:
+      - name: residual_momentum
+        params: {lookback_days: 120, tilt: 1.0, scale: 0.25, halflife_days: 80}
+rebalance: monthly
+benchmark: SPY
+"""
+    )
     status = read_champ_status(state_path=state, mandate_path=mandate)
     assert status.decision and "Flip" in status.decision
     assert status.mandate_exists is True
+    assert status.mandate_params["top_k"] == 10
+    assert status.mandate_params["halflife_days"] == 80
+    assert status.mandate_params["scale"] == 0.25
     text = format_champ_status(status, mandate)
     assert "238.2%" in text
     assert "never deploys" in text
+    assert "top_k=10" in text
+    assert "halflife_days=80" in text
