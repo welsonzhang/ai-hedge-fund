@@ -4,6 +4,10 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual resid57/sa43 champion | _pending_ | `done` — **+954.4%** / WF **5/5**; impact **+924.3%**; us50 **+535.5%** WF **4/5** |
+| 2026-12-29 | resid weight climb / drop abs | _pending_ | `done` — quad r26→r55 climb then dual r57 peaks; r60+ trails |
+| 2026-12-29 | promote-check state schema | _pending_ | `done` — canonical `last_accepted` Decision + CPCV OOS rows |
+| 2026-12-29 | post-916 neighbors/allocators | _pending_ | `blocked` — dual-resid/pair/regime/invvol/maxpos±/scales trail; costs robust |
 | 2026-12-29 | dual-abs tk2 hl100/80 champion | _pending_ | `done` — **+916.5%** / WF **5/5**; impact **+891.1%**; us50 **+498.9%** |
 | 2026-12-29 | dual-abs path tk5→tk3→tk2→hl80 | _pending_ | `done` — stepwise flips to **+890.3%** before slowhl100 |
 | 2026-12-29 | dual-abs quad champion | _pending_ | `done` — **+776.4%** / WF **5/5** / OOS **10/10** flip; impact **+757.3%**; us50 **+462%** |

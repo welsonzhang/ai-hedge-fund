@@ -1,9 +1,9 @@
-# RSI champion: quad — resid EWM100 lb=130 top_k=2 (23.94%)
-# + abs EWM hl=100 top_k=2 (16.53%) + abs EWM hl=80 top_k=2 (16.53%)
+# RSI champion: dual — resid EWM100 lb=130 top_k=2 (57%)
 # + stat_arb lb=17 top_k=1 (43%), monthly. Risk: max_position_pct=0.43.
 # Universe: docs/rsi/universes/us20.yaml.
-# Flipped 2026-12-29 from hl120/hl80 topk2 (+890.3%) after slow hl=100 posted
-# +916.5%, WF 5/5, CPCV OOS 10/10, PROMOTE True.
+# Flipped 2026-12-29 from quad dual-abs (+916.5%→r26 path) after dropping abs
+# and setting resid 57% / sa 43% posted +954.4%, WF 5/5, CPCV OOS 10/10, PROMOTE True.
+# Lesson: once abs dual-horizon saturated, more resid weight + dropping abs wins.
 benchmark: SPY
 capital: 1000000
 costs:
@@ -30,31 +30,7 @@ strategies:
       scale: 0.3
       tilt: 1.0
   name: residmom-sleeve
-  weight: 0.2394
-- blend:
-    mode: long_only
-    top_k: 2
-  models:
-  - name: momentum
-    params:
-      halflife_days: 100
-      lookback_days: 120
-      scale: 0.3
-      tilt: 1.0
-  name: absmom-hl100-sleeve
-  weight: 0.1653
-- name: absmom-hl80-sleeve
-  weight: 0.1653
-  blend:
-    mode: long_only
-    top_k: 2
-  models:
-  - name: momentum
-    params:
-      halflife_days: 80
-      lookback_days: 120
-      scale: 0.3
-      tilt: 1.0
+  weight: 0.57
 - blend:
     mode: long_only
     top_k: 1

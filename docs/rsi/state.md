@@ -16,21 +16,25 @@ _None._
 
 ## next
 
-1. New alpha/process vs hl100/hl80 topk2 dual-abs peak (+916.5%; impact/us50 robust).
-2. Freeze abs dual-horizon micro-sweeps (topk2, hl100/80 local max).
+1. New alpha vs dual resid57/sa43 peak (+954.4%; impact robust; us50 WF 4/5).
+2. Freeze resid/sa weight micro-sweeps around 57/43; abs dropped on purpose.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted
 
 | Field | Value |
 |-------|-------|
-| Slice | **Quad dual-abs** — resid tk2 + abs hl120 tk5 (16.53%) + abs hl60 tk5 (16.53%) + sa lb17 tk1 43% |
-| Fund return | **+776.4%** vs prior abs-hl120-topk9 **+763.2%** / SPY **+98.1%** |
-| Walk-forward | **5/5** · CPCV OOS **10/10** · PROMOTE **True** |
-| Impact 2× | **+757.3%** / WF **5/5** — robust |
-| us50 | **+462.0%** / WF **5/5** — keep us20 primary |
+| Slice | **Champion flip:** dual resid EWM100 lb130 **top_k=2 @ 57%** + sa lb17 tk1 **43%** (abs dropped) |
+| Fund return | **+954.4%** vs prior quad dual-abs path **+916.5%** / SPY **+98.1%** |
+| Path | dual-abs peak → resid weight climb → drop abs at 57/43 |
+| Walk-forward | **5/5** |
+| CPCV OOS beat-SPY | **10/10** |
+| Impact 2× | **+924.3%** / WF **5/5** — robust |
+| us50 | **+535.5%** / WF **4/5** — us20 primary; us50 not fully robust |
+| Decision | **Flip champion** |
 | Mandate | `docs/rsi/mandates/sim-1m.yaml` |
-| Artifact | `~/.hedge-fund/research/quad-dual-abs-5y-*.json` |
+| Artifact | `~/.hedge-fund/research/dual-r57-sa43-5y-*.json` |
+
 
 ## last_stat_arb_ewm
 
@@ -48,19 +52,6 @@ _None._
 | resid tk1/3, abs lb90/150, mr-from-sa, resid scale25 | trail |
 | sa tilt no-op @ top_k=1; sa scale±; abs scale35/tk8; weekly | weekly **-26%**; others trail or matched |
 | sa QQQ / resid invvol / sa lb14 | trail |
-
-## last_accepted
-
-| Field | Value |
-|-------|-------|
-| Slice | **Quad dual-abs** resid tk2 + **abs hl=100 tk2** (16.53%) + **abs hl=80 tk2** (16.53%) + sa lb17 tk1 43% |
-| Fund return | **+916.5%** vs prior hl120/hl80 **+890.3%** / SPY **+98.1%** |
-| Path | dual-abs tk5 → tk3 → tk2 → fasthl80 → slowhl100 |
-| Walk-forward | **5/5** · CPCV OOS **10/10** · PROMOTE **True** |
-| Impact 2× | **+891.1%** / WF **5/5** — robust |
-| us50 | **+498.9%** / WF **5/5** — keep us20 primary |
-| Mandate | `docs/rsi/mandates/sim-1m.yaml` |
-| Artifact | `~/.hedge-fund/research/quad-topk2-slowhl100-5y-*.json` |
 
 ## last_research_gate_lb130
 

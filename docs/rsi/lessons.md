@@ -2,6 +2,26 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Thirty-ninth champion flip: drop abs, resid 57% / sa 43%
+- Context: Resid weight climb on the quad kept flipping until abs→0; dual **resid 57% + sa 43%** → **+954.4%** / WF **5/5** vs quad dual-abs **+916.5%**. Impact **+924.3%**. us50 **+535.5%** but WF **4/5**.
+- Lesson: After dual-abs saturates, **reallocate abs weight into resid** (then drop abs) beats keeping a tiny abs sleeve. Confirm us20 WF before trusting us50.
+- Apply when: abs sleeves shrink below ~15% total under a resid-weight climb.
+
+### 2026-12-29 — promote-check canonical last_accepted
+- Context: Checklist now green on Decision + CPCV OOS for the live champion (still never auto-deploys).
+- Lesson: Keep one schema-complete `last_accepted` at the top of `state.md`.
+- Apply when: flipping champion memory.
+
+### 2026-12-29 — promote-check needs Decision + CPCV OOS rows
+- Context: First `## last_accepted` lacked `Decision` / `CPCV OOS beat-SPY` keys → checklist false-negatives after dual-abs flips.
+- Lesson: Keep one canonical `last_accepted` at the top of `state.md` with the promote-check schema fields.
+- Apply when: updating memory after a champion flip.
+
+### 2026-12-29 — Post-+916.5% neighbor batch trails
+- Context: dual-resid, pair8, resid hl/lb, sa topk/lb, abs lb/scale, mid90, meanrev5, invvol/feed_winners/regime5, maxpos40/50 all trail. Comm2× **+913.8%**, spread2× **+880.8%** — cost-robust.
+- Lesson: hl100/80 topk2 + maxpos0.43 is a hard local max; next gains need new alpha code, not sleeve micro-sweeps.
+- Apply when: choosing the next RSI slice after this peak.
+
 ### 2026-12-29 — Thirty-eighth champion flip: abs slow hl=100 with hl=80
 - Context: On topk2 dual-abs, slow hl **100** + fast hl **80** → **+916.5%** vs hl120/80 **+890.3%**. Impact **+891.1%**; us50 **+498.9%**. Neighbors 95/105 trail.
 - Lesson: Dual-horizon abs prefers **closer** half-lives (100/80) over wide 120/60 once concentrated at top_k=2.
