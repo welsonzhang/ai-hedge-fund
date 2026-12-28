@@ -8,6 +8,7 @@ from datetime import timedelta
 from hedge_fund.data.protocol import DataClient
 from hedge_fund.models import Signal
 from hedge_fund.signals.base import QuantModel
+from hedge_fund.signals.residual_momentum import ResidualMomentumModel
 
 # Blend pure mean-reversion (1.0) with equal-weight floor (0.0). Default leans
 # on the reversion signal but keeps broad exposure so a momentum bull does not
@@ -20,6 +21,9 @@ class MeanReversionModel(QuantModel):
 
     Overweights names with negative lookback returns (sold-off → expect bounce).
     Uses only ``get_prices`` so it runs against Futu OpenD without FD keys.
+
+    Optional ``halflife_days`` switches the lookback return to the shared EWM
+    helper (recent selloffs weigh more).
     """
 
     investment_approach = "long_only"
@@ -32,15 +36,19 @@ class MeanReversionModel(QuantModel):
         min_bars: int = 5,
         tilt: float = _MEAN_REVERSION_TILT,
         scale: float = 0.10,
+        halflife_days: float | None = None,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
         if scale <= 0:
             raise ValueError("scale must be positive")
+        if halflife_days is not None and halflife_days <= 0:
+            raise ValueError("halflife_days must be positive when set")
         self._lookback_days = lookback_days
         self._min_bars = min_bars
         self._tilt = tilt
         self._scale = scale
+        self._halflife_days = halflife_days
 
     @property
     def name(self) -> str:
@@ -58,8 +66,10 @@ class MeanReversionModel(QuantModel):
                 metadata={"abstained": True, "reason": "insufficient_bars"},
             )
         window = bars[-self._lookback_days :]
-        first, last = window[0].close, window[-1].close
-        if first <= 0 or last <= 0:
+        ret = ResidualMomentumModel._window_return(
+            [b.close for b in window], halflife_days=self._halflife_days
+        )
+        if ret is None:
             return Signal(
                 model_name=self.name,
                 ticker=ticker,
@@ -67,7 +77,6 @@ class MeanReversionModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "bad_price"},
             )
-        ret = last / first - 1.0
         # Hard reversion in [0, 1]: only losers get the active sleeve.
         hard = 0.0 if ret >= 0.0 else min(1.0, (-ret) / self._scale)
         conviction = (1.0 - self._tilt) + self._tilt * hard
@@ -81,5 +90,6 @@ class MeanReversionModel(QuantModel):
                 "bars": len(window),
                 "hard": hard,
                 "tilt": self._tilt,
+                "halflife_days": self._halflife_days,
             },
         )

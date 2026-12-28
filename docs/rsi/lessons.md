@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — mean_reversion optional EWM ships
+- Context: ``halflife_days`` on mean_reversion for API parity. Tiny EWM meanrev sleeve trails the dual.
+- Lesson: Keep price-only alphas EWM-capable; do not expect short-horizon MR to lift the concentrated dual.
+- Apply when: adding diversifier sleeves later.
+
 ### 2026-12-29 — us30 smoke: dual still beats SPY WF 5/5
 - Context: Champion on us30 → **+496.8%** / WF **5/5** vs SPY **+98.1%** (us20 **+1143.3%**). inv_vol_ref=0.20 on resid trails (**+598%**).
 - Lesson: Keep us20 primary; us30 is a useful mid-universe stress between us20 and us50.
