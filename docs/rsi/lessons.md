@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — In-sleeve conviction blend loses to capital duals
+- Context: Equal-weight residmom+momentum *models* in one sleeve → **+226.9%** / WF **4/5** vs static capital dual **+237.6%** / **5/5** / champ **+238.2%**.
+- Lesson: Blending absolute and residual views before sizing dilutes the hard residual edge and can lose a calendar year. Prefer separate capital sleeves (static weights) over multi-model conviction blends for this book.
+- Apply when: tempted to stack momentum flavors inside one StrategySpec.
+
 ### 2026-12-29 — Quality sleeve dilutes hard residmom more than mean-rev or abs-mom
 - Context: Static 60/40 residmom+quality → **+225.5%** / Sharpe 1.24 / WF **5/5** vs meanrev dual **+233.5%** / abs-mom dual **+237.6%** / champ **+238.2%**.
 - Lesson: On us20, quality_hold is a weaker return companion for the hard monthly residmom sleeve. Rank diversifiers by full-sample gap: abs-mom ≻ meanrev ≻ quality ≻ regime.

@@ -1,0 +1,27 @@
+# Single-sleeve blend: residual_momentum + absolute momentum (equal model weights).
+# Differs from dual capital sleeves — convictions blend before sizing.
+schema_version: 2
+name: sim-1m-blend-residmom-mom
+strategies:
+  - name: blend-sleeve
+    blend: {mode: long_only}
+    weight: 1.0
+    models:
+      - name: residual_momentum
+        weight: 1.0
+        params: {lookback_days: 120, tilt: 1.0, scale: 0.20}
+      - name: momentum
+        weight: 1.0
+        params: {lookback_days: 120, tilt: 1.0}
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  max_drawdown_pct: 0.35
+costs:
+  spread_bps: 5
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: monthly
+benchmark: SPY

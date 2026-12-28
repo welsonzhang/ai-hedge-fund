@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. New alpha levers — in-sleeve blends / EWM residual; duals plateaued.
+1. EWM residual / other code levers — in-sleeve blend lost 2025.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_blend_residmom_mom
+
+| Field | Value |
+|-------|-------|
+| Slice | In-sleeve residmom+momentum equal blend |
+| Fund return | **+226.9%** vs champ **+238.2%** / dual-static **+237.6%** |
+| Sharpe / Max DD | **1.23** / **24.3%** |
+| Walk-forward | **4/5** (2025 miss) |
+| Decision | **Ship trial; do not flip** — capital duals beat conviction blends here |
+| Artifact | `~/.hedge-fund/research/blend-residmom-mom-5y-20261228-181940.json` |
 
 ## last_research_scoreboard
 
