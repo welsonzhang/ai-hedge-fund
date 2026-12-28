@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — max_adv_pct=0.10 is free realism on us20 monthly
+- Context: ADV caps 5%/10%/20% all **matched +1143.3%** — volume limits do not bind at monthly cadence on us20.
+- Lesson: Prefer shipping a modest `max_adv_pct` on the champion as a free realism constraint when returns match; do not treat matched promote as an alpha flip.
+- Apply when: hardening the dual book without changing the gate metrics.
+
 ### 2026-12-29 — Risk overlays trail the unconstrained dual
 - Context: `halve_drawdown` 15/20 trail; 25 matched (no-op). `max_volatility` 25–35 and `max_beta` 1.0–1.5 all sell return.
 - Lesson: On this concentrated dual, hard vol/beta/halve overlays do not improve the flip gate — keep risk as position+drawdown stop only.

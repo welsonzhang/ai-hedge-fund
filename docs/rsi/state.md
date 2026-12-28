@@ -31,6 +31,7 @@ _None._
 | CPCV OOS beat-SPY | **10/10** |
 | Impact 2× | **+1110.8%** / WF **5/5** — robust |
 | us50 | **+691.7%** / WF **5/5** |
+| Risk note | **max_adv_pct=0.10** added — matched return on us20 (non-binding) |
 | Decision | **Flip champion** |
 | Mandate | `docs/rsi/mandates/sim-1m.yaml` |
 | Artifact | `~/.hedge-fund/research/dual-lb137-residhl126-5y-*.json` |

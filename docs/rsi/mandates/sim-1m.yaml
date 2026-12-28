@@ -1,8 +1,8 @@
 # RSI champion: dual — resid EWM hl=126 lb=137 top_k=2 (57%)
-# + stat_arb lb=17 top_k=1 (43%), monthly. Risk: max_position_pct=0.43.
+# + stat_arb lb=17 top_k=1 (43%), monthly. Risk: max_position_pct=0.43,
+# max_adv_pct=0.10 (volume cap; matched +1143.3% on us20 — free realism).
 # Universe: docs/rsi/universes/us20.yaml.
-# Flipped 2026-12-29 from resid hl=125 (+1142.5%) after hl=126 posted
-# +1143.3%, WF 5/5, CPCV OOS 10/10, PROMOTE True. Freeze hl micro after neighbors.
+# Flipped 2026-12-29 hl path to +1143.3%; max_adv added as non-binding risk.
 benchmark: SPY
 capital: 1000000
 costs:
@@ -16,6 +16,7 @@ risk:
   max_drawdown_pct: 0.35
   max_gross_exposure: 1.0
   max_position_pct: 0.43
+  max_adv_pct: 0.1
 schema_version: 2
 strategies:
 - blend:

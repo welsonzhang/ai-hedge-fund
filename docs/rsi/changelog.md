@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | max_adv_pct=0.10 on champion | _pending_ | `done` — matched **+1143.3%**; free volume-cap realism |
 | 2026-12-29 | risk overlays (halve/vol/beta) | _pending_ | `blocked` — overlays trail or no-op; do not flip matched halve25 |
 | 2026-12-29 | resid+meanrev blend sleeve | _pending_ | `blocked` — multi-model resid/mr 80/20 trails (**+893%**) |
 | 2026-12-29 | hl126 maxpos/sa-scale micro | _pending_ | `blocked` — maxpos42/44/46 and sa scale 0.09/0.11 trail |
