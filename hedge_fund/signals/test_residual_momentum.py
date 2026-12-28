@@ -153,3 +153,47 @@ def test_residual_momentum_rejects_nonpositive_halflife():
 
     with pytest.raises(ValueError, match="halflife"):
         ResidualMomentumModel(halflife_days=0)
+
+
+def test_residual_momentum_confirm_days_requires_sustained_lead():
+    """confirm_days>1 zeros hard conviction unless residual stays positive."""
+    import pytest
+
+    with pytest.raises(ValueError, match="confirm_days"):
+        ResidualMomentumModel(confirm_days=0)
+
+    start = date(2024, 1, 1)
+
+    def path(rets: list[float]) -> list[_Bar]:
+        bars: list[_Bar] = []
+        px = 100.0
+        for i, r in enumerate(rets):
+            px *= 1.0 + r
+            bars.append(_Bar((start + timedelta(days=i)).isoformat(), px))
+        return bars
+
+    # 50 flat days then a one-day spike vs flat SPY → residual positive only at end.
+    n = 50
+    spy = path([0.0] * n)
+    # lag most of the window, then one big outperformance day
+    aapl_rets = [-0.001] * (n - 1) + [0.15]
+    aapl = path(aapl_rets)
+
+    class Data:
+        def __init__(self):
+            self._series = {"SPY": spy, "AAPL": aapl}
+            self.as_of = (start + timedelta(days=n - 1)).isoformat()
+
+        def get_prices(self, ticker, start, end, interval="day", interval_multiplier=1):
+            return [b for b in self._series[ticker] if start <= b.time[:10] <= end]
+
+    data = Data()
+    plain = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, confirm_days=1
+    )
+    sticky = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, confirm_days=5
+    )
+    assert plain.predict("AAPL", data.as_of, data).value > 0.0
+    assert sticky.predict("AAPL", data.as_of, data).value == 0.0
+    assert sticky.predict("AAPL", data.as_of, data).metadata["confirmed"] is False

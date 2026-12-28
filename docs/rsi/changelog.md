@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | resid confirm_days hysteresis | _pending_ | `done` — capability ships; matched champ on dual r57 (no flip) |
 | 2026-12-29 | dual-r57 neighbor probes | _pending_ | `blocked` — abs5/resid hl/sa lb/maxpos± trail |
 | 2026-12-29 | dual resid57/sa43 champion | _pending_ | `done` — **+954.4%** / WF **5/5**; impact **+924.3%**; us50 **+535.5%** WF **4/5** |
 | 2026-12-29 | resid weight climb / drop abs | _pending_ | `done` — quad r26→r55 climb then dual r57 peaks; r60+ trails |

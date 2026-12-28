@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — resid confirm_days ships; no-op on monthly top_k=2
+- Context: Optional `confirm_days` on `residual_momentum` (sustained positive residual). On dual r57, confirm 2/3/5 **matched +954.4%** exactly — monthly top_k=2 ranking unchanged.
+- Lesson: Ship hysteresis as capability; do not flip for matched returns. Re-test on higher-turnover books.
+- Apply when: adding confirm_days to concentrated monthly sleeves.
+
 ### 2026-12-29 — Dual r57 local max: neighbors trail
 - Context: tiny abs5, resid hl±, sa lb16/18, maxpos40/45/48 all trail **+954.4%**. maxpos0.43 remains best.
 - Lesson: Freeze dual resid57/sa43 micro-sweeps; next slice needs new alpha code or process, not weight/hl.

@@ -38,6 +38,7 @@ class ResidualMomentumModel(QuantModel):
         scale: float = 0.20,
         inv_vol_ref: float | None = None,
         halflife_days: float | None = None,
+        confirm_days: int = 1,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
@@ -47,6 +48,8 @@ class ResidualMomentumModel(QuantModel):
             raise ValueError("inv_vol_ref must be positive")
         if halflife_days is not None and halflife_days <= 0:
             raise ValueError("halflife_days must be positive")
+        if confirm_days < 1:
+            raise ValueError("confirm_days must be >= 1")
         self._benchmark = benchmark
         self._lookback_days = lookback_days
         self._min_bars = min_bars
@@ -54,6 +57,7 @@ class ResidualMomentumModel(QuantModel):
         self._scale = scale
         self._inv_vol_ref = inv_vol_ref
         self._halflife_days = halflife_days
+        self._confirm_days = confirm_days
         self._bench_cache: dict[str, float | None] = {}
 
     @staticmethod
@@ -107,19 +111,37 @@ class ResidualMomentumModel(QuantModel):
         self._bench_cache[date] = ret
         return ret
 
+    def _residual_ending_at(
+        self,
+        ticker_closes: list[float],
+        bench_closes: list[float],
+        end_idx: int,
+    ) -> float | None:
+        """Residual using lookback windows ending at ``end_idx`` (inclusive)."""
+        start = end_idx - self._lookback_days + 1
+        if start < 0 or end_idx >= len(ticker_closes) or end_idx >= len(bench_closes):
+            return None
+        t_ret = self._window_return(
+            ticker_closes[start : end_idx + 1], halflife_days=self._halflife_days
+        )
+        b_ret = self._window_return(
+            bench_closes[start : end_idx + 1], halflife_days=self._halflife_days
+        )
+        if t_ret is None or b_ret is None:
+            return None
+        return t_ret - b_ret
+
     def predict(self, ticker: str, date: str, data_client: DataClient) -> Signal:
-        bench_ret = self._benchmark_return(date, data_client)
-        if bench_ret is None:
-            return Signal(
-                model_name=self.name,
-                ticker=ticker,
-                date=date,
-                value=0.0,
-                metadata={"abstained": True, "reason": "benchmark_insufficient"},
-            )
-        start = (date_cls.fromisoformat(date) - timedelta(days=self._lookback_days * 2)).isoformat()
+        need = self._lookback_days + self._confirm_days + 5
+        start = (date_cls.fromisoformat(date) - timedelta(days=need * 3)).isoformat()
+        bench_bars = [
+            b for b in data_client.get_prices(self._benchmark, start, date) if b.time[:10] <= date
+        ]
         bars = [b for b in data_client.get_prices(ticker, start, date) if b.time[:10] <= date]
-        if len(bars) < self._min_bars:
+        min_needed = self._lookback_days + self._confirm_days - 1
+        if len(bars) < max(self._min_bars, min_needed) or len(bench_bars) < max(
+            self._min_bars, min_needed
+        ):
             return Signal(
                 model_name=self.name,
                 ticker=ticker,
@@ -127,9 +149,23 @@ class ResidualMomentumModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "insufficient_bars"},
             )
-        window = bars[-self._lookback_days :]
-        ticker_ret = self._window_return([b.close for b in window], halflife_days=self._halflife_days)
-        if ticker_ret is None:
+        # Align on common dates (Futu bars are session-dated).
+        by_date_t = {b.time[:10]: b.close for b in bars}
+        by_date_b = {b.time[:10]: b.close for b in bench_bars}
+        dates = sorted(set(by_date_t) & set(by_date_b))
+        if len(dates) < max(self._min_bars, min_needed):
+            return Signal(
+                model_name=self.name,
+                ticker=ticker,
+                date=date,
+                value=0.0,
+                metadata={"abstained": True, "reason": "insufficient_aligned_bars"},
+            )
+        ticker_closes = [by_date_t[d] for d in dates]
+        bench_closes = [by_date_b[d] for d in dates]
+        end_idx = len(dates) - 1
+        residual = self._residual_ending_at(ticker_closes, bench_closes, end_idx)
+        if residual is None:
             return Signal(
                 model_name=self.name,
                 ticker=ticker,
@@ -137,29 +173,44 @@ class ResidualMomentumModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "bad_price"},
             )
-        residual = ticker_ret - bench_ret
-        hard = 0.0 if residual <= 0.0 else min(1.0, residual / self._scale)
+        confirmed = True
+        if self._confirm_days > 1:
+            for back in range(self._confirm_days):
+                r = self._residual_ending_at(
+                    ticker_closes, bench_closes, end_idx - back
+                )
+                if r is None or r <= 0.0:
+                    confirmed = False
+                    break
+        hard = 0.0 if residual <= 0.0 or not confirmed else min(1.0, residual / self._scale)
         vol = None
         vol_factor = 1.0
+        window = ticker_closes[-self._lookback_days :]
         if self._inv_vol_ref is not None and hard > 0.0:
-            vol = self._realized_vol([b.close for b in window])
+            vol = self._realized_vol(window)
             if vol > 1e-9:
                 # Clip so a single calm name cannot dominate the sleeve.
                 vol_factor = min(2.0, max(0.5, self._inv_vol_ref / vol))
                 hard = min(1.0, hard * vol_factor)
         conviction = (1.0 - self._tilt) + self._tilt * hard
+        # Keep bench cache warm for callers / tests that inspect it.
+        self._bench_cache[date] = self._window_return(
+            bench_closes[-self._lookback_days :], halflife_days=self._halflife_days
+        )
         return Signal(
             model_name=self.name,
             ticker=ticker,
             date=date,
             value=float(conviction),
             metadata={
-                "ticker_return": ticker_ret,
-                "benchmark_return": bench_ret,
+                "ticker_return": residual + (self._bench_cache[date] or 0.0),
+                "benchmark_return": self._bench_cache[date],
                 "residual": residual,
                 "hard": hard,
                 "tilt": self._tilt,
                 "halflife_days": self._halflife_days,
+                "confirm_days": self._confirm_days,
+                "confirmed": confirmed,
                 "realized_vol": vol,
                 "vol_factor": vol_factor,
                 "bars": len(window),
