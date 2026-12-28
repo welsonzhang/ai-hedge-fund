@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Inv-vol on hard monthly residmom softens 2022, sells return
+- Context: Monthly tilt=1.0 + `inv_vol_ref=0.25` → **+214.8%** / Sharpe **1.22** / DD **22.8%** / 2022 **−6.3%** vs champ **+238.2%** / 1.16 / 25.4% / −9.5%. WF still **5/5**.
+- Lesson: Same as weekly inv-vol — risk dial improves hairline and Sharpe but fails the full-sample return flip gate. Keep as optional mandate, not champion.
+- Apply when: stacking risk dials on the hard-winner monthly book.
+
 ### 2026-12-29 — Fourth champion flip: monthly residmom hard tilt=1.0
 - Context: Monthly residual_momentum tilt **1.0** → **+238.2%**, WF **5/5** (2022 **−9.5%** vs SPY **−18.6%**), CPCV OOS **10/10** (median excess **+33.3%** vs tilt0.7 **+26.9%**). Sharpe drops 1.25→1.16 and DD rises 23.6%→25.4%, but return + WF + OOS all clear the flip gate.
 - Lesson: On monthly residual books, hard-winner concentration can still improve the 2022 hairline and OOS median excess. Accept a modest Sharpe/DD trade-off when the flip gate (WF years, OOS beat-rate, full-sample return) all pass; do not block solely on risk metrics.

@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. Monthly hard residmom + inv_vol_ref risk dial.
+1. Monthly residmom lookback-90 hard tilt challenger.
 2. LLM CIO over scorecard (optional Ollama).
 3. Dual / pair / biweekly / weekly / softer tilts remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_monthly_tilt10_invvol
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly residmom tilt=1.0 + `inv_vol_ref=0.25` |
+| Fund return | **+214.8%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.22** / **22.8%** (champ 1.16 / 25.4%) |
+| Walk-forward | **5/5** (2022 **−6.3%**) |
+| Decision | **Ship risk dial; do not flip** (return trails) |
+| Artifact | `~/.hedge-fund/research/monthly-tilt10-invvol-5y-20261228-175757.json` |
 
 ## last_distinct_pbo_tilt10
 
