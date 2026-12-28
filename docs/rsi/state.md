@@ -16,10 +16,20 @@ _None._
 
 ## next
 
-1. Scale dial on monthly hard residmom (scale=0.30).
+1. Scale dial scale=0.10 on monthly hard residmom.
 2. Top-k concentration on residual_momentum.
 3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_monthly_scale30
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly hard residmom `scale=0.30` |
+| Fund return | **+229.8%** vs champ **+238.2%** |
+| Walk-forward | **4/5** (miss 2025) |
+| Decision | **Ship dial; do not flip** — softer scale dilutes hard winners |
+| Artifact | `~/.hedge-fund/research/monthly-scale30-5y-20261228-180142.json` |
 
 ## last_dual_residmom_statarb_monthly
 
