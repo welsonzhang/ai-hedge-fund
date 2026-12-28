@@ -16,10 +16,18 @@ _None._
 
 ## next
 
-1. Early-close calendar awareness (half-days).
-2. Cost-aware trade size clamp (min_trade / impact feedback).
+1. Cost-aware trade size clamp (min_trade / impact feedback).
+2. Residual momentum + quality dual sleeve trial.
 3. Dual-lb / pair / inv-vol / meanrev remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_early_close
+
+| Field | Value |
+|-------|-------|
+| Slice | `nyse_early_closes` + `paper schedule` early-close hints |
+| Gate | Process |
+| Decision | **Ship** |
 
 ## last_impact_stress
 

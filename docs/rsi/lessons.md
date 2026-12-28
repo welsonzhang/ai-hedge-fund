@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Early-close hints are messaging, not execution clocks
+- Context: `nyse_early_closes` covers Jul-3 / day-after-Thanksgiving / Christmas Eve; `paper schedule` exposes `next_close_early` + `suggested_cron_et`.
+- Lesson: Half-day awareness helps cron authors; `due`/`tick` still key off completed benchmark bars. Do not invent intraday closes without a print.
+- Apply when: scheduling paper ticks around holiday weeks.
+
 ### 2026-12-29 — Champion survives 2× impact / wider spreads
 - Context: residual_momentum under spread 10bps, commission $0.01, impact 2.0 → **+205.8%** vs base **+208.6%** (costs ~$30k vs ~$15k); still beats SPY **+98.1%**.
 - Lesson: Weekly rebalance + us20 liquidity leave a large SPY margin even when costs double. Keep the stress mandate for regression; do not retune alpha for costs yet.

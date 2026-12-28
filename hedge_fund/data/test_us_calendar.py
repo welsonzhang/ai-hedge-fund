@@ -3,9 +3,11 @@
 from datetime import date
 
 from hedge_fund.data.us_calendar import (
+    is_nyse_early_close,
     is_nyse_holiday,
     is_nyse_trading_day,
     next_nyse_trading_day,
+    nyse_early_closes,
     nyse_holidays,
 )
 
@@ -40,3 +42,12 @@ def test_next_trading_day_skips_weekend_and_holiday():
 def test_weekday_non_holiday_is_trading():
     assert is_nyse_trading_day(date(2024, 6, 5))
     assert not is_nyse_trading_day(date(2024, 6, 8))  # Saturday
+
+
+def test_2024_early_closes():
+    early = nyse_early_closes(2024)
+    assert date(2024, 7, 3) in early  # day before Jul 4
+    assert date(2024, 11, 29) in early  # day after Thanksgiving
+    assert date(2024, 12, 24) in early  # Christmas Eve
+    assert is_nyse_early_close(date(2024, 11, 29))
+    assert not is_nyse_early_close(date(2024, 11, 28))  # full holiday

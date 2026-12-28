@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | NYSE early-close calendar hints | _pending_ | `done` — `paper schedule` suggests 13:30 ET on half-days |
 | 2026-12-29 | Champion 2x impact cost stress | _pending_ | `done` — **+205.8%** still beats SPY; costs ~2× |
 | 2026-12-29 | Distinct grid + pair + residmom lb60 | _pending_ | `done` — PBO **60%**; champ OOS **10/10** |
 | 2026-12-29 | Dual residmom 120+60 feed | _pending_ | `done` — **+215.2%** hotter; WF 4/5; **no flip** |

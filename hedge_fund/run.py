@@ -526,7 +526,14 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
         from datetime import datetime
 
         from hedge_fund.data.sessions import NEW_YORK
-        from hedge_fund.data.us_calendar import is_nyse_holiday, is_nyse_trading_day
+        from datetime import date as _date
+
+        from hedge_fund.data.us_calendar import (
+            is_nyse_early_close,
+            is_nyse_holiday,
+            is_nyse_trading_day,
+            next_nyse_trading_day,
+        )
         from hedge_fund.paper import following_session
 
         deployed = load_deployed(directory)
@@ -542,12 +549,24 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
                 due_session = next_session(
                     CachedDataClient(raw, live=deployed.spec.is_intraday), deployed.spec, last
                 )
+        if deployed.spec.is_intraday:
+            close_day = today
+            early = False
+        elif last:
+            close_day = next_nyse_trading_day(_date.fromisoformat(str(last)[:10]))
+            early = is_nyse_early_close(close_day)
+        else:
+            close_day = next_nyse_trading_day(today)
+            early = is_nyse_early_close(close_day)
         print(json.dumps({
             "name": deployed.name,
             "now_et": now.isoformat(),
             "today_trading_day": is_nyse_trading_day(today),
             "today_holiday": is_nyse_holiday(today),
+            "today_early_close": is_nyse_early_close(today),
             "next_close_hint": following_session(deployed.spec, last, now),
+            "next_close_early": early,
+            "suggested_cron_et": "13:30" if early else "16:30",
             "last_session": last,
             "due": due_session is not None,
             "due_session": due_session,

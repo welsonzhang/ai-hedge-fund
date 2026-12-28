@@ -75,6 +75,33 @@ def is_nyse_holiday(day: date) -> bool:
     return day in nyse_holidays(day.year)
 
 
+def nyse_early_closes(year: int) -> frozenset[date]:
+    """Full-session half-days (1:00 PM ET close) commonly observed by NYSE.
+
+    Approximate fixed rules used for scheduler messaging — not a substitute
+    for exchange notices. Includes day-before Independence Day when Jul 4
+    is a weekday, day after Thanksgiving, and Christmas Eve when a weekday.
+    """
+    days: set[date] = set()
+    july4 = date(year, 7, 4)
+    if july4.weekday() < 5:
+        days.add(july4 - timedelta(days=1))
+    elif july4.weekday() == 5:  # Sat → Fri is holiday observed; Thu early
+        days.add(july4 - timedelta(days=2))
+    # Sunday Jul 4 → Mon observed holiday; no separate early-close rule here.
+    thanksgiving = _nth_weekday(year, 11, 3, 4)
+    days.add(thanksgiving + timedelta(days=1))  # Friday after
+    xmas_eve = date(year, 12, 24)
+    if xmas_eve.weekday() < 5:
+        days.add(xmas_eve)
+    # Drop any day that is a full holiday.
+    return frozenset(d for d in days if d not in nyse_holidays(year) and d.weekday() < 5)
+
+
+def is_nyse_early_close(day: date) -> bool:
+    return day in nyse_early_closes(day.year)
+
+
 def is_nyse_trading_day(day: date) -> bool:
     return day.weekday() < 5 and not is_nyse_holiday(day)
 
