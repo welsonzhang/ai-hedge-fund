@@ -35,6 +35,14 @@ class DistinctTrialSpec:
 # Deliberately avoids {0.3, 0.5, 0.7} micro-tilts that share one equity curve.
 DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec(
+        "residual_momentum_monthly_ewm80_tilt1.0",
+        "residual_momentum",
+        lookback_days=120,
+        tilt=1.0,
+        rebalance="monthly",
+        halflife_days=80,
+    ),
+    DistinctTrialSpec(
         "residual_momentum_monthly_ewm60_tilt1.0",
         "residual_momentum",
         lookback_days=120,
@@ -75,7 +83,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
-DEFAULT_CHAMPION = "residual_momentum_monthly_ewm60_tilt1.0"
+DEFAULT_CHAMPION = "residual_momentum_monthly_ewm80_tilt1.0"
 
 
 def specs_to_dicts(specs: Iterable[DistinctTrialSpec] = DEFAULT_DISTINCT_TRIALS) -> list[dict[str, Any]]:

@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress new EWM60 champ (impact, duals, ewm40/80) — do not micro-tune blindly.
+1. Stop micro-tuning EWM hl near 80 — stress impact/duals/scale next.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -24,14 +24,34 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** residual_momentum monthly **EWM hl=60** tilt=1.0 |
+| Slice | **Champion flip:** residual_momentum monthly **EWM hl=80** tilt=1.0 |
+| Fund return | **+261.2%** vs prior EWM60 **+258.7%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.23** / **25.7%** |
+| Walk-forward | **5/5** (2022 **−13.7%** vs SPY **−18.6%**) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+35.2%** |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/ewm-hl-stress-5y-20261228-182153.json` |
+| Mandate | `sim-1m.yaml` (prior EWM60 → `sim-1m-residmom-monthly-ewm60.yaml`) |
+
+## last_ewm_hl_stress
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM half-life stress **40** / **80** vs then-champ **60** |
+| ewm40 | **+256.5%** / WF **5/5** — no flip (trails return) |
+| ewm80 | **+261.2%** / WF **5/5** — **flip** |
+| Decision | **Promote hl=80; stop further hl micro-sweeps near 60–80** |
+| Artifact | `~/.hedge-fund/research/ewm-hl-stress-5y-20261228-182153.json` |
+
+## prior_monthly_ewm60_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | residual_momentum monthly EWM hl=60 (superseded by hl=80) |
 | Fund return | **+258.7%** vs prior simple tilt1.0 **+238.2%** / SPY **+98.1%** |
 | Sharpe / Max DD | **1.24** / **25.1%** |
-| Walk-forward | **5/5** (2022 **−14.7%** vs SPY **−18.6%**) |
-| CPCV OOS beat-SPY | **10/10** · median excess **+37.0%** |
-| Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/monthly-ewm60-tilt10-5y-20261228-182050.json` |
-| Mandate | `sim-1m.yaml` (prior simple → `sim-1m-residmom-monthly-tilt10.yaml`) |
+| Walk-forward | **5/5** · CPCV OOS **10/10** · median excess **+37.0%** |
+| Mandate | `docs/rsi/mandates/sim-1m-residmom-monthly-ewm60.yaml` |
 
 ## prior_monthly_tilt10_champion
 

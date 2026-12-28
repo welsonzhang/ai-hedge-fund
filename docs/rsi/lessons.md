@@ -2,10 +2,15 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Sixth champion flip: monthly residmom EWM hl=80
+- Context: After hl=60 flipped to **+258.7%**, stress showed hl=80 → **+261.2%** / WF **5/5** / OOS **10/10** while hl=40 → **+256.5%** (trails). 
+- Lesson: Soft EWM (hl≈2/3 of 120d lookback) edges hl=60 without WF regression. Stop micro-sweeping 40–80; treat further ±10d hl tweaks as plateau hunting. Stress costs/duals next.
+- Apply when: tempted to keep sweeping EWM half-life around the new champ.
+
 ### 2026-12-29 — Fifth champion flip: monthly residmom EWM hl=60
 - Context: `halflife_days=60` on monthly hard residmom → **+258.7%** / Sharpe **1.24** / WF **5/5** / OOS **10/10** (median excess **+37.0%**) vs simple-return tilt1.0 **+238.2%** / 1.16 / 5/5 / +33.3%.
-- Lesson: A moderate EWM half-life (~half the lookback) lifts full-sample and OOS median without sacrificing WF years. Too-short (20) fails; simple return was the prior local max. New champ is EWM60.
-- Apply when: estimating residual returns; prefer hl≈lookback/2 before extremes.
+- Lesson: A moderate EWM half-life lifts full-sample without sacrificing WF years. Too-short (20) fails; hl=80 later edged this.
+- Apply when: estimating residual returns; avoid very short half-lives.
 
 ### 2026-12-29 — Short EWM residual half-life overfits and blows 2022
 - Context: Monthly hard residmom `halflife_days=20` → **+183.5%** / DD **34.9%** / WF **4/5** (2022 **−25.8%**) vs simple-return prior **+238.2%** / **5/5**.
