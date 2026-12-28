@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | sa lb17tk1 weight → 25% | _pending_ | `done` — **CHAMPION FLIP** **+543.6%** / WF **5/5** |
 | 2026-12-29 | sa lb17tk1 impact+us50 | _pending_ | `done` — **+508.5%** / us50 **+343.5%**; robust |
 | 2026-12-29 | triple statarb20 impact+us50 | _pending_ | `done` — **+360.4%** / us50 **+297.9%**; robust |
 | 2026-12-29 | triple pair lb/topk/spread | _pending_ | `done` — lb20/topk5 local max; spread2x robust |

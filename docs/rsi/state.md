@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs concentrated statarb peak (impact/us50 robust).
-2. Stop statarb lb/topk micro-sweeps around lb17/topk1 (mapped).
+1. Stress sa lb17tk1 @25% weight (impact/us50); then new alpha.
+2. Stop diversifier-weight micro-sweeps around 25% (15–30 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_research_gate_lb130
@@ -93,14 +93,35 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** triple resid+abs+**stat_arb lb=17 top_k=1** |
-| Fund return | **+513.9%** vs prior default-statarb20 **+362.8%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.55** / **26.6%** |
-| Walk-forward | **5/5** (2022 **+0.3%**, 2025 **+36.1%**) |
+| Slice | **Champion flip:** triple resid+abs+**stat_arb lb17/topk1 @25%** |
+| Fund return | **+543.6%** vs prior 20% **+513.9%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.58** / **26.1%** |
+| Walk-forward | **5/5** (2022 **+0.7%**, 2025 **+37.6%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/triple-sa-lb17-tk1-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior → `sim-1m-triple-statarb20.yaml`) |
+| Artifact | `~/.hedge-fund/research/sa-lb17tk1-w25-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior 20% → `sim-1m-triple-statarb-lb17-topk1.yaml`) |
+
+## last_sa_lb17tk1_weight_frontier
+
+| Field | Value |
+|-------|-------|
+| 15% | **+469.4%** — no flip |
+| 20% | **+513.9%** — prior |
+| 22% | **+527.8%** — flip |
+| 24% | **+538.6%** — flip |
+| 25% | **+543.6%** — **champion** |
+| 26% | **+534.3%** — trails |
+| 28% | **+518.2%** — trails |
+| 30% | **+500.8%** — no flip |
+
+## prior_sa_lb17tk1_w20_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Triple sa lb17/topk1 @20% (superseded by 25%) |
+| Fund return | **+513.9%** / Sharpe **1.55** / Max DD **26.6%** |
+| Mandate | `docs/rsi/mandates/sim-1m-triple-statarb-lb17-topk1.yaml` |
 
 ## last_sa_lb17tk1_stress
 

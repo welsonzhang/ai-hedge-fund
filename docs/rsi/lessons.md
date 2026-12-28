@@ -32,6 +32,11 @@
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
 - Apply when: stress-testing the 42/58 lb=130 dual.
 
+### 2026-12-29 — Twenty-second champion flip: raise concentrated sa sleeve to 25%
+- Context: After lb17/topk1, weight peak moves to **25% → +543.6%** / WF **5/5** vs 20% **+513.9%**. 26%+ trails; 30% fails return gate.
+- Lesson: Concentration × sleeve weight interact — re-sweep diversifier weight after any top_k=1 / lookback flip.
+- Apply when: locking weights on concentrated third sleeves.
+
 ### 2026-12-29 — Twenty-first champion flip: stat_arb lb=17 top_k=1
 - Context: Concentrating the 20% stat_arb sleeve to top_k=1 with lb=17 → **+513.9%** / WF **5/5** (2022 **+0.3%**) / Sharpe **1.55** vs default topk5 **+362.8%**. Peak over lb 14–25 on top_k=1.
 - Lesson: Hot single-name diversifier can dominate when WF/OOS still clear — but concentration risk is real; stress impact/us50 immediately and do not skip DD checks.
