@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs abs-topk9 + sa43 peak (impact/us50 robust).
-2. Freeze weight↔maxpos; abs top_k micro-sweeps around 9 mapped.
+1. Stress abs EWM hl=120 on topk9/sa43 (impact/us50); then new alpha.
+2. Freeze abs hl micro-sweeps around 120 (110–130 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_research_gate_lb130
@@ -93,14 +93,14 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** abs **top_k=9** on sa@43% + resid-topk2 |
-| Fund return | **+756.8%** vs prior abs top_k=10 **+745.1%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.62** / **24.5%** |
-| Walk-forward | **5/5** (2022 **+2.7%**, 2025 **+50.3%**) |
+| Slice | **Champion flip:** abs **EWM hl=120** on top_k=9 + sa@43% |
+| Fund return | **+763.2%** vs prior abs hl=100 **+756.8%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.62** / **24.6%** |
+| Walk-forward | **5/5** (2022 **+2.8%**, 2025 **+50.5%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/sa-w43-abs-topk9-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior abs top_k=10 archived) |
+| Artifact | `~/.hedge-fund/research/abstk9-abs-hl120-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior abs hl=100 archived) |
 
 ## last_abs_topk9_stress
 

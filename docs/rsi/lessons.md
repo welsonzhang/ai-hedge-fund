@@ -77,6 +77,11 @@
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
 - Apply when: stress-testing the 42/58 lb=130 dual.
 
+### 2026-12-29 — Thirty-third champion flip: abs EWM hl=120 on topk9 book
+- Context: abs halflife 100→120 → **+763.2%** / WF **5/5** vs **+756.8%**. Neighbors 110–130 also flip but trail.
+- Lesson: After abs top_k settles, re-sweep EWM half-life ±20d — matched resid hl=100 is not always optimal for abs.
+- Apply when: retuning abs EWM after top_k changes.
+
 ### 2026-12-29 — Thirty-second champion flip: abs top_k=9 on sa@43% book
 - Context: After freezing weight/maxpos, abs top_k=9 → **+756.8%** / WF **5/5** vs top_k=10 **+745.1%**. Neighbors 6/8 flip but trail; 7/12 no flip.
 - Lesson: Abs concentration still has room after sa/maxpos stabilize — map ±1–2 top_k before declaring done.

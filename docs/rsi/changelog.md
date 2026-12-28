@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | abs EWM hl → 120 | _pending_ | `done` — **CHAMPION FLIP** **+763.2%** / WF **5/5** |
 | 2026-12-29 | abs topk9 impact+us50 | _pending_ | `done` — **+738.9%** / us50 **+438.6%**; robust |
 | 2026-12-29 | abs top_k → 9 on sa43 | _pending_ | `done` — **CHAMPION FLIP** **+756.8%** / WF **5/5** |
 | 2026-12-29 | sa43 alpha neighbors | _pending_ | `done` — sa lb/resid trail; abs topk9 flips |

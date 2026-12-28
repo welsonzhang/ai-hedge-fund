@@ -1,9 +1,9 @@
 # RSI champion: triple — resid EWM100 lb=130 top_k=2 (23.94%)
-# + abs-mom EWM100 scale=0.30 top_k=9 (33.06%) + stat_arb lb=17 top_k=1 (43%), monthly.
+# + abs-mom EWM hl=120 scale=0.30 top_k=9 (33.06%) + stat_arb lb=17 top_k=1 (43%), monthly.
 # Risk: max_position_pct=0.43.
 # Universe: docs/rsi/universes/us20.yaml.
-# Flipped 2026-12-29 from abs top_k=10 (+745.1%) after top_k=9 posted +756.8%,
-# WF 5/5 (2022 +2.7%), CPCV OOS 10/10, PROMOTE True. Abs top_k peak at 9.
+# Flipped 2026-12-29 from abs hl=100 (+756.8%) after hl=120 posted +763.2%,
+# WF 5/5 (2022 +2.8%), CPCV OOS 10/10, PROMOTE True. Abs EWM peak at hl=120.
 benchmark: SPY
 capital: 1000000
 costs:
@@ -37,7 +37,7 @@ strategies:
   models:
   - name: momentum
     params:
-      halflife_days: 100
+      halflife_days: 120
       lookback_days: 120
       scale: 0.3
       tilt: 1.0
