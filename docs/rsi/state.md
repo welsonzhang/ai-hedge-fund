@@ -16,10 +16,19 @@ _None._
 
 ## next
 
-1. Cost-aware trade size clamp (min_trade / impact feedback).
-2. LLM CIO stub allocator (mandate-level reasoning over sleeve scorecards).
-3. Dual / pair / inv-vol / meanrev remain trials — do not flip without gate.
-4. Paper promote remains human-gated (VISION).
+1. LLM CIO stub allocator (scorecard-driven, optional LLM later).
+2. Dual / pair / inv-vol / meanrev / mintrade remain trials — do not flip without gate.
+3. Paper promote remains human-gated (VISION).
+
+## last_mintrade
+
+| Field | Value |
+|-------|-------|
+| Slice | Champ with `min_trade_pct=0.02` |
+| Fund return | **+188.7%** vs champ **+208.6%** (orders 1057 vs 2505) |
+| Walk-forward | **5/5** |
+| Decision | **Ship dial; do not flip** — saves costs, loses return |
+| Artifact | `~/.hedge-fund/research/mintrade-5y-20261228-174909.json` |
 
 ## last_residmom_quality
 

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Raising min_trade_pct saves costs, sells return
+- Context: `min_trade_pct=0.02` on residmom → **+188.7%**, 1057 orders, ~$8k costs vs champ **+208.6%** / 2505 / ~$15k; WF still **5/5**.
+- Lesson: Coarser rebalance thresholds are a cost dial, not a free lunch. Keep default 0.5%; use higher floors only when cost stress dominates the SPY margin.
+- Apply when: tuning `min_trade_pct` after impact stress tests.
+
 ### 2026-12-29 — Quality on us20 dilutes residmom without helping 2022
 - Context: feed_winners residmom + quality_hold on us20 → **+205.9%**, WF **4/5**. Quality alone needs us50/quarterly to shine; here it softens the champ.
 - Lesson: Do not mix quality into the us20 weekly residmom book expecting a flip. Keep quality as its own quarterly us50 sleeve.
