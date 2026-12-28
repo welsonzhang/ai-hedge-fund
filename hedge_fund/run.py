@@ -254,6 +254,22 @@ def _parser() -> argparse.ArgumentParser:
         default=None,
         help="trial name to score as champion (default: mom_lb120_tilt0.5)",
     )
+    champ = research_actions.add_parser(
+        "champ",
+        help="print current RSI champion snapshot from docs/rsi",
+        description="Show last_accepted champion metrics from RSI memory. "
+        "Educational only; never deploys or places trades.",
+    )
+    champ.add_argument(
+        "--state",
+        default=None,
+        help="path to docs/rsi/state.md (default: repo docs/rsi/state.md)",
+    )
+    champ.add_argument(
+        "--mandate",
+        default=None,
+        help="champion mandate path (default: docs/rsi/mandates/sim-1m.yaml)",
+    )
     promote = research_actions.add_parser(
         "promote-check",
         help="dry-run paper-promote checklist (never deploys)",
@@ -354,6 +370,25 @@ def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
             written.append(str(path))
         console.print(f"[dim]research generate[/] {len(written)} candidate(s) → {out_dir}")
         print(json.dumps({"n": len(written), "paths": written}, indent=2))
+        return
+
+    if args.action == "champ":
+        from hedge_fund.research.champ_status import (
+            champ_status_dict,
+            format_champ_status,
+            read_champ_status,
+        )
+
+        repo = Path(__file__).resolve().parents[1]
+        state = Path(args.state) if args.state else repo / "docs" / "rsi" / "state.md"
+        mandate = (
+            Path(args.mandate)
+            if args.mandate
+            else repo / "docs" / "rsi" / "mandates" / "sim-1m.yaml"
+        )
+        status = read_champ_status(state_path=state, mandate_path=mandate)
+        console.print(format_champ_status(status, mandate))
+        print(json.dumps(champ_status_dict(status), indent=2))
         return
 
     if args.action == "promote-check":

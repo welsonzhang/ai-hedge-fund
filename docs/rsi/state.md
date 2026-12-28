@@ -20,6 +20,14 @@ _None._
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_research_champ
+
+| Field | Value |
+|-------|-------|
+| Slice | `aihf research champ` snapshot CLI |
+| Gate | Process |
+| Decision | **Ship** |
+
 ## last_dual_micro_sweep
 
 | Field | Value |
