@@ -27,6 +27,11 @@
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
 - Apply when: stress-testing the 42/58 lb=130 dual.
 
+### 2026-12-29 — Twenty-first champion flip: stat_arb lb=17 top_k=1
+- Context: Concentrating the 20% stat_arb sleeve to top_k=1 with lb=17 → **+513.9%** / WF **5/5** (2022 **+0.3%**) / Sharpe **1.55** vs default topk5 **+362.8%**. Peak over lb 14–25 on top_k=1.
+- Lesson: Hot single-name diversifier can dominate when WF/OOS still clear — but concentration risk is real; stress impact/us50 immediately and do not skip DD checks.
+- Apply when: retuning `stat_arb` lookback/top_k on the triple.
+
 ### 2026-12-29 — Twentieth champion flip: replace pair with stat_arb 20%
 - Context: `stat_arb` third sleeve at 20% → **+362.8%** / WF **5/5** / Sharpe **1.39** vs pair20 **+352.8%**. Weight peak at 20%; 30% weakens 2025 margin vs SPY.
 - Lesson: Among diversifying third sleeves, SPY-residual stat_arb beats pair_distance and mean_reversion at matched 20% weight. Always re-sweep third-sleeve weight.

@@ -1,0 +1,52 @@
+# RSI champion: triple — resid EWM100 lb=130 top_k=3 (33.6%)
+# + abs-mom EWM100 scale=0.30 top_k=10 (46.4%) + stat_arb (20%), monthly.
+# Universe: docs/rsi/universes/us20.yaml.
+# Flipped 2026-12-29 from pair20 (+352.8%) after statarb20 posted +362.8%,
+# WF 5/5 (2022 −3.2%), CPCV OOS 10/10, PROMOTE True. Weight peak at 20%.
+benchmark: SPY
+capital: 1000000
+costs:
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+  spread_bps: 5
+name: sim-1m
+rebalance: monthly
+risk:
+  max_drawdown_pct: 0.35
+  max_gross_exposure: 1.0
+  max_position_pct: 0.25
+schema_version: 2
+strategies:
+- blend:
+    mode: long_only
+    top_k: 3
+  models:
+  - name: residual_momentum
+    params:
+      halflife_days: 100
+      lookback_days: 130
+      scale: 0.3
+      tilt: 1.0
+  name: residmom-sleeve
+  weight: 0.336
+- blend:
+    mode: long_only
+    top_k: 10
+  models:
+  - name: momentum
+    params:
+      halflife_days: 100
+      lookback_days: 120
+      scale: 0.3
+      tilt: 1.0
+  name: absmom-sleeve
+  weight: 0.464
+- name: statarb-sleeve
+  blend:
+    mode: long_only
+    top_k: 5
+  weight: 0.2
+  models:
+  - name: stat_arb
+    params: {}

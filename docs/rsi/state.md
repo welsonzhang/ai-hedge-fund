@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs triple statarb20 peak (impact/us50 robust).
-2. Stop third-sleeve weight micro-sweeps around 20% (10–30% mapped).
+1. Stress statarb lb17 top_k=1 (impact/us50); concentration risk noted.
+2. Stop statarb lb/topk micro-sweeps around lb17/topk1 (mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_research_gate_lb130
@@ -93,14 +93,36 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** triple resid+abs+**stat_arb 20%** |
-| Fund return | **+362.8%** vs prior pair20 **+352.8%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.39** / **28.4%** |
-| Walk-forward | **5/5** (2022 **−3.2%**, 2025 **+20.3%**) |
+| Slice | **Champion flip:** triple resid+abs+**stat_arb lb=17 top_k=1** |
+| Fund return | **+513.9%** vs prior default-statarb20 **+362.8%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.55** / **26.6%** |
+| Walk-forward | **5/5** (2022 **+0.3%**, 2025 **+36.1%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/triple-statarb20-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior pair20 → `sim-1m-triple-4258-pair20.yaml`) |
+| Artifact | `~/.hedge-fund/research/triple-sa-lb17-tk1-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior → `sim-1m-triple-statarb20.yaml`) |
+
+## last_statarb_lb_topk_frontier
+
+| Field | Value |
+|-------|-------|
+| default lb20 topk5 | **+362.8%** — prior |
+| lb15 topk5 | **+388.8%** |
+| lb15 topk4 | **+407.9%** |
+| lb15 topk2 | **+440.7%** |
+| lb15 topk1 | **+477.8%** |
+| lb16 topk1 | **+480.1%** |
+| lb17 topk1 | **+513.9%** — **champion** |
+| lb18 topk1 | **+510.0%** — trails |
+| lb19/20/22/25 topk1 | trail peak |
+
+## prior_triple_statarb20_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Triple resid+abs+stat_arb default lb20 topk5 (superseded) |
+| Fund return | **+362.8%** / Sharpe **1.39** / Max DD **28.4%** |
+| Mandate | `docs/rsi/mandates/sim-1m-triple-statarb20.yaml` |
 
 ## last_statarb20_stress
 
