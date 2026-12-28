@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | ewm100 soft tilt=0.8 | _pending_ | `done` — **+247.7%** / WF **5/5**; no flip |
 | 2026-12-29 | ewm100 lookback=150 | _pending_ | `done` — **+260.5%** / WF **5/5**; no flip |
 | 2026-12-29 | research verify CLI | _pending_ | `done` — process; smoke PROMOTE False |
 | 2026-12-29 | ewm100 lookback=90 | _pending_ | `done` — **+297.0%** / WF **4/5**; no flip |

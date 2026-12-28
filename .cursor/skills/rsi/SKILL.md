@@ -54,17 +54,24 @@ python -m pytest hedge_fund/data/test_futu_client.py hedge_fund/signals/test_mom
 
 ### 5y verify (alpha/policy slices)
 
+Prefer the packaged gate (full-sample + calendar WF + CPCV OOS + `should_flip_champion` + artifact):
+
 ```bash
-python - <<'PY'
-# use same window/universe as docs/rsi/state.md baseline unless state says otherwise
-PY
-# or:
-aihf backtest ~/.hedge-fund/mandates/sim-1m.yaml \
+aihf research verify docs/rsi/mandates/<challenger>.yaml \
+  --slug <short-slug>
+# optional: --champion docs/rsi/mandates/sim-1m.yaml
+# optional: --universe docs/rsi/universes/us20.yaml
+```
+
+Fallback smoke (no flip gate):
+
+```bash
+aihf backtest docs/rsi/mandates/sim-1m.yaml \
   --universe AAPL,MSFT,NVDA,GOOGL,AMZN \
   --start 2021-01-01 --end 2025-12-31
 ```
 
-Record fund return, SPY return, excess, Sharpe, max DD, artifact path into `state.md`.
+Record fund return, SPY return, excess, Sharpe, max DD, WF, OOS, promote, artifact path into `state.md`.
 
 After bad OpenD sessions: `rm -rf ~/.hedge-fund/cache/data` if cache may be poisoned (see lessons).
 
@@ -90,7 +97,7 @@ Branch `rsi/<short-slug>` if not already on a feature branch. Minimal diff. Appl
 ### 4. Test + verify
 
 - Focused pytest → pass  
-- If alpha/policy: 5y verify → compare to SPY + baseline  
+- If alpha/policy: `aihf research verify` → compare to SPY + champion; honor printed `PROMOTE`  
 - Champion flip only via `should_flip_champion` (WF years ≥, CPCV OOS beat-rate ≥, **and** full-sample total return ≥ incumbent when returns are passed)  
 - Fail or underperform ⇒ fix once, or `blocked` with numbers; **no bad PR**
 

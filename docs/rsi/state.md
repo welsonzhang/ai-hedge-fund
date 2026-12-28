@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 108 — soft tilt=0.8 on ewm100 scale30 top_k=10
+Cycle 109 — document `aihf research verify` in RSI skill
 
 ## status
 
@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify`; stop lookback/hl/scale/topk micro-sweeps (lb=120 local max).
-2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
+1. Prefer `aihf research verify`; stop soft-tilt / lookback / hl / scale / topk micro-sweeps.
+2. Biweekly / weekly / new alpha remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_tilt08
+
+| Field | Value |
+|-------|-------|
+| Slice | ewm100 scale30 top_k=10 **tilt=0.8** |
+| Fund return | **+247.7%** vs hard tilt=1.0 **+281.6%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — soft tilt sells return |
+| Artifact | `~/.hedge-fund/research/ewm100s30-tilt08-5y-*.json` |
 
 ## last_lb150
 
