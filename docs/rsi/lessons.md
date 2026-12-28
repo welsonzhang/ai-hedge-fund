@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — EWM80 champ stays SPY-beating under 2× impact stress
+- Context: Same EWM80 monthly hard book with spread 10bps / commission $0.01 / impact 2.0 → **+253.9%** / WF **5/5** vs base **+261.2%** / SPY **+98.1%**.
+- Lesson: Monthly cadence keeps turnover low enough that cost doubling only costs ~7pp. Champ remains educationally robust; do not loosen costs to invent edge.
+- Apply when: stress-testing the EWM80 champ before paper promote discussions.
+
 ### 2026-12-29 — Dual still buys 2022, sells ~10pp vs EWM80 champ
 - Context: Static 60/40 EWM80 residmom+abs-mom → **+251.1%** / Sharpe **1.27** / 2022 **−8.7%** / WF **5/5** vs champ **+261.2%** / 1.23 / −13.7%.
 - Lesson: Same dual lesson under the new champ — capital dual improves bear-year and Sharpe but cannot clear the return flip gate. Keep as risk overlay; do not weight-tune to chase a thin gap.

@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. Impact / scale stress on EWM80 champ — duals still trail return.
+1. New alpha/process vs EWM80 — impact-robust; duals trail return.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_ewm80_impact_hi
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM80 champ under **2× impact / wider spread** costs |
+| Fund return | **+253.9%** vs base **+261.2%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.22** / **25.8%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship stress; robust** — still beats SPY with ~7pp friction drag |
+| Artifact | `~/.hedge-fund/research/ewm80-impact-hi-5y-20261228-182302.json` |
 
 ## last_dual_ewm80_absmom
 
