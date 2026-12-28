@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Dual under EWM100 still buys 2022, sells return
+- Context: 60/40 ewm100 residmom + abs-mom → **+274.0%** / Sharpe **1.25** / 2022 **−8.8%** / WF **5/5** vs champ **+281.6%** / **−13.1%**.
+- Lesson: Same dual pattern under the new champ — risk overlay, not a flip. Keep as research sleeve; do not re-sweep dual weights.
+- Apply when: staffing multi-pod books against the EWM100 scale30 top_k=10 champ.
+
 ### 2026-12-29 — QQQ residual still trails SPY residual under EWM100
 - Context: ewm100 scale30 top_k=10 residual vs QQQ → **+262.4%** / WF **5/5** vs SPY-residual champ **+281.6%**.
 - Lesson: Mega-cap us20 still prefers SPY as residual benchmark even after EWM. Keep SPY residual as champ; QQQ remains a distinct PBO arm.

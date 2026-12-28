@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual ewm100+absmom 60/40 | _pending_ | `done` — **+274.0%** / WF **5/5**; no flip |
 | 2026-12-29 | ewm100 residual vs QQQ | _pending_ | `done` — **+262.4%** / WF **5/5**; no flip |
 | 2026-12-29 | RSI skill → research verify | _pending_ | `done` — process docs |
 | 2026-12-29 | ewm100 soft tilt=0.8 | _pending_ | `done` — **+247.7%** / WF **5/5**; no flip |

@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 111 — dual ewm100s30 + abs-mom static 60/40
+Cycle 112 — biweekly ewm100 scale30 top_k=10
 
 ## status
 
@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify`; stop soft-tilt / lookback / hl / scale / topk / QQQ-residual sweeps.
+1. Prefer `aihf research verify`; duals remain risk overlays (better 2022, sell return).
 2. Biweekly / weekly / new alpha remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_ewm100_absmom
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual ewm100s30 top_k=10 + abs-mom **static 60/40** |
+| Fund return | **+274.0%** vs champ **+281.6%** |
+| Sharpe / Max DD | **1.25** / **26.6%** (champ 1.21 / 28.2%) |
+| Walk-forward | **5/5** (2022 **−8.8%** vs champ **−13.1%**) |
+| Decision | **Ship trial; do not flip** — buys 2022, sells ~7.6pp return |
+| Artifact | `~/.hedge-fund/research/dual-ewm100s30-absmom-5y-*.json` |
 
 ## last_qqq_ewm100
 
