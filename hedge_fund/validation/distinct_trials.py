@@ -20,6 +20,7 @@ TrialKind = Literal[
     "donchian",
     "efficiency_ratio",
     "relative_volume",
+    "close_location",
 ]
 
 
@@ -69,7 +70,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     ),
     # Pruned resid tilt0.5 / weekly / lb60 — collinear with champ path (PBO).
     DistinctTrialSpec("mom_lb60_tilt0.5", "momentum", lookback_days=60, tilt=0.5),
-    DistinctTrialSpec("mom_lb120_tilt0.5", "momentum", lookback_days=120, tilt=0.5),
+    # Pruned mom_lb120_tilt0.5 — mid-tilt collinear with poles at lb120.
     DistinctTrialSpec("mom_lb252_tilt0.5", "momentum", lookback_days=252, tilt=0.5),
     DistinctTrialSpec("mom_lb120_tilt0.0", "momentum", lookback_days=120, tilt=0.0),
     DistinctTrialSpec("mom_lb120_tilt1.0", "momentum", lookback_days=120, tilt=1.0),
@@ -102,6 +103,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec(
         "relative_volume_monthly_20",
         "relative_volume",
+        lookback_days=20,
+        tilt=1.0,
+        rebalance="monthly",
+    ),
+    DistinctTrialSpec(
+        "close_location_monthly_20",
+        "close_location",
         lookback_days=20,
         tilt=1.0,
         rebalance="monthly",

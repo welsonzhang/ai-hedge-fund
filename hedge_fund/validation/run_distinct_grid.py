@@ -20,6 +20,7 @@ import yaml
 from hedge_fund.backtesting import backtest_fund
 from hedge_fund.data import CachedDataClient, FutuClient
 from hedge_fund.fund import Fund, load_spec
+from hedge_fund.signals.close_location import CloseLocationModel
 from hedge_fund.signals.donchian import DonchianModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
@@ -47,6 +48,7 @@ _STATARB_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-statarb.yaml"
 _DONCHIAN_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-donchian.yaml"
 _ER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-efficiency-ratio.yaml"
 _RELVOL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-relative-volume.yaml"
+_CLV_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-close-location.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -113,6 +115,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         models[0] = RelativeVolumeModel(
             lookback_days=lookback, tilt=tilt, min_rel_volume=1.5
         )
+    elif trial.kind == "close_location":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = CloseLocationModel(lookback_days=lookback, tilt=tilt)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -156,6 +162,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "relative_volume":
         mandate = _with_rebalance(_RELVOL_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "close_location":
+        mandate = _with_rebalance(_CLV_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

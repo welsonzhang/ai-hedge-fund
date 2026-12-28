@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — close_location + PBO 0.7 after mom mid-tilt prune
+- Context: New ``close_location`` (avg CLV) solo **+191.0%** vs SPY **+98.1%**; triple dilutes. True-high Donchian solo **+94.2%**. Distinct grid: drop ``mom_lb120_tilt0.5``, add CLV → PBO **0.7** (was **0.9**), OOS **100%**.
+- Lesson: Mid-tilt mom arms inflate PBO; OHLC buying-pressure (CLV) is a useful anti-collinear arm that also beats SPY solo.
+- Apply when: next PBO hygiene — prune interior mom tilts before adding more resid twins.
+
 ### 2026-12-29 — PBO grid +relative_volume; still 0.9
 - Context: Added ``relative_volume_monthly_20`` arm (15 trials). PBO **0.9**, OOS **100%**.
 - Lesson: Weak anti-correlated arms enrich the catalog but do not move PBO while resid/mom still dominate.

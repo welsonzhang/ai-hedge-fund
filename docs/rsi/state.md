@@ -17,7 +17,7 @@ _None._
 ## next
 
 1. New alpha vs dual resid scale0.29 / hl126 / lb137 peak (+1148.2%).
-2. Freeze micros; new families (donchian/ER/relvol + resid gates) ship as capability — prefer anti-correlated PBO arms.
+2. Freeze micros; PBO improved to 0.7 — prefer anti-correlated arms / further mom hygiene.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted
@@ -56,6 +56,19 @@ _None._
 
 
 
+
+
+
+
+## last_close_location_pbo07
+
+| Field | Value |
+|-------|-------|
+| Slice | **New alpha:** ``close_location`` + true-high Donchian + prune mom mid-tilt |
+| CLV solo | **+191.0%** vs SPY **+98.1%** |
+| Donchian (bar high) | **+94.2%** |
+| PBO | **0.7** (was **0.9**) · OOS **100%** · 15 trials |
+| Decision | **Ship** — process win on PBO; no champion flip |
 
 
 ## last_relative_volume

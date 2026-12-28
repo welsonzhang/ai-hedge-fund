@@ -60,8 +60,13 @@ class DonchianModel(QuantModel):
                 metadata={"abstained": True, "reason": "insufficient_bars"},
             )
         window = bars[-self._lookback_days :]
+        highs = [
+            float(getattr(b, "high", b.close) or b.close)
+            for b in window
+            if b.close > 0
+        ]
         closes = [b.close for b in window if b.close > 0]
-        if len(closes) < self._lookback_days:
+        if len(closes) < self._lookback_days or len(highs) < self._lookback_days:
             return Signal(
                 model_name=self.name,
                 ticker=ticker,
@@ -69,7 +74,8 @@ class DonchianModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "bad_price"},
             )
-        high = max(closes)
+        # True Donchian: channel high from bar highs; proximity from last close.
+        high = max(highs)
         last = closes[-1]
         proximity = last / high if high > 0 else 0.0
         # Map [soft_floor, 1] → [0, 1]; below soft_floor → hard 0.
