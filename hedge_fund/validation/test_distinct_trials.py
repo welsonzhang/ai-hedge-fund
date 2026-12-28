@@ -38,8 +38,9 @@ def test_poles_alone_pass_distinctness():
 
 def test_specs_to_dicts_roundtrip_keys():
     rows = specs_to_dicts(DEFAULT_DISTINCT_TRIALS[:2])
-    assert rows[0]["name"] == "mom_lb60_tilt0.5"
+    assert rows[0]["name"] == "residual_momentum_tilt0.5"
     assert "lookback_days" in rows[0]
+    assert DEFAULT_CHAMPION == "residual_momentum_tilt0.5"
 
 
 def test_fund_for_preserves_zero_tilt():
@@ -49,10 +50,25 @@ def test_fund_for_preserves_zero_tilt():
     from hedge_fund.validation.run_distinct_grid import _fund_for
 
     fund = _fund_for(
-        Path("docs/rsi/mandates/sim-1m.yaml"),
+        Path("docs/rsi/mandates/sim-1m-abs-mom.yaml"),
         DistinctTrialSpec("ew", "momentum", lookback_days=120, tilt=0.0),
     )
     assert fund.strategies[0][1][0]._tilt == 0.0
+
+
+def test_fund_for_residual_momentum():
+    from pathlib import Path
+
+    from hedge_fund.signals.residual_momentum import ResidualMomentumModel
+    from hedge_fund.validation.run_distinct_grid import _fund_for
+
+    fund = _fund_for(
+        Path("docs/rsi/mandates/sim-1m-residmom.yaml"),
+        DistinctTrialSpec("rm", "residual_momentum", lookback_days=120, tilt=0.5),
+    )
+    model = fund.strategies[0][1][0]
+    assert isinstance(model, ResidualMomentumModel)
+    assert model._tilt == 0.5
 
 
 def _nav(start: float, daily: float, n: int) -> list[float]:

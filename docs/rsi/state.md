@@ -16,10 +16,20 @@ _None._
 
 ## next
 
-1. Add residual_momentum to distinct PBO grid / research gate.
-2. Exchange early-close awareness / richer notify channels.
-3. Dual books / meanrev / quality / regime / abs-mom remain trials vs new champion.
+1. Notify digest on successful paper tick (observability).
+2. Dual residual_momentum + stat_arb feed trial vs new champion.
+3. Meanrev / quality / regime / abs-mom remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_distinct_pbo_residmom
+
+| Field | Value |
+|-------|-------|
+| Slice | Distinct grid + `residual_momentum_tilt0.5` as DEFAULT_CHAMPION |
+| PBO | **50%** |
+| Champion OOS beat-SPY | **10/10 (100%)** · median excess **+23.2%** |
+| Note | lb60 still hottest full-sample (**+232%**) — not promoted (prior WF lesson) |
+| Artifact | `~/.hedge-fund/research/validation-gate-distinct-20261228-173908.json` |
 
 ## last_accepted
 

@@ -23,6 +23,7 @@ from hedge_fund.fund import Fund, load_spec
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
 from hedge_fund.signals.quality_hold import QualityHoldModel
+from hedge_fund.signals.residual_momentum import ResidualMomentumModel
 from hedge_fund.validation.distinct_trials import (
     DEFAULT_CHAMPION,
     DEFAULT_DISTINCT_TRIALS,
@@ -32,7 +33,8 @@ from hedge_fund.validation.distinct_trials import (
 from hedge_fund.validation.gate import TrialCurve, run_validation_gate
 
 _REPO = Path(__file__).resolve().parents[2]
-_DEFAULT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m.yaml"
+_ABS_MOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-abs-mom.yaml"
+_RESIDMOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-residmom.yaml"
 _QUALITY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-quality.yaml"
 _MEANREV_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-meanrev.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
@@ -50,6 +52,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         lookback = 120 if trial.lookback_days is None else int(trial.lookback_days)
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         models[0] = MomentumModel(lookback_days=lookback, tilt=tilt)
+    elif trial.kind == "residual_momentum":
+        lookback = 120 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = ResidualMomentumModel(lookback_days=lookback, tilt=tilt)
     elif trial.kind == "mean_reversion":
         lookback = 5 if trial.lookback_days is None else int(trial.lookback_days)
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
@@ -78,7 +84,10 @@ def run_trial(
     tmp_dir: Path,
 ) -> tuple[list[float], list[float], dict[str, Any]]:
     if trial.kind == "momentum":
-        mandate = _with_rebalance(_DEFAULT_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        mandate = _with_rebalance(_ABS_MOM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "residual_momentum":
+        mandate = _with_rebalance(_RESIDMOM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     elif trial.kind == "mean_reversion":
         mandate = _with_rebalance(_MEANREV_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

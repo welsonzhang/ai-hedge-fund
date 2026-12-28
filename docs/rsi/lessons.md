@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Distinct grid champion key follows RSI flip
+- Context: `DEFAULT_CHAMPION` → `residual_momentum_tilt0.5`; abs-mom trials load `sim-1m-abs-mom.yaml`. Re-run PBO **50%**, OOS beat **10/10**, median excess **+23.2%**.
+- Lesson: After a champion flip, update the research-gate default name and keep absolute momentum as an explicit trial arm — not the mandate the injector mutates from.
+- Apply when: `aihf research gate` / `run_distinct_grid` after RSI promote.
+
 ### 2026-12-29 — First champion flip: residual momentum
 - Context: `residual_momentum` 120d tilt=0.5 → **+208.6%** vs SPY, WF **5/5** (2022 −18.4% vs −18.6%), CPCV OOS **10/10** (median excess +23.2%). Absolute mom **+207.4%** / **5/5** / **10/10**.
 - Lesson: A thin full-sample edge is enough to flip **when** WF beat-years and OOS beat-rate do not regress. Market-hedged residual ranking fixed the 2022 hair-loss vs absolute mom without giving up the bull years. Keep abs-mom as `sim-1m-abs-mom.yaml` for regression.
