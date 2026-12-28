@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. New levers vs top_k=10 champ — impact-robust (~8pp drag).
+1. New levers vs top_k=10 — dual trails ~14pp; try milder top_k=12.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_topk10_absmom
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual top_k=10 residmom+abs-mom **static 60/40** |
+| Fund return | **+261.3%** vs champ **+275.4%** |
+| Sharpe / Max DD | **1.27** / **25.2%** |
+| Walk-forward | **5/5** (2022 **−8.4%**) |
+| Decision | **Ship trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/dual-topk10-absmom-5y-20261228-182619.json` |
 
 ## last_topk10_impact_hi
 

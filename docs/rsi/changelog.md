@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual topk10+absmom 60/40 | _pending_ | `done` — **+261.3%** / WF **5/5**; no flip |
 | 2026-12-29 | top_k=10 impact-hi stress | _pending_ | `done` — **+267.5%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | EWM80s25 top_k=10 — **CHAMPION FLIP** | _pending_ | `done` — **+275.4%** / WF **5/5** / OOS **10/10** |
 | 2026-12-29 | EWM80s25 + inv_vol_ref | _pending_ | `done` — **+233.6%** / WF **5/5**; no flip |
