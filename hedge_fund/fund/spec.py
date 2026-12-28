@@ -152,13 +152,18 @@ class AllocationPolicy(BaseModel):
     mandate weights. Models keep scorecard multipliers (or mandate weights
     when evidence is thin). While any sleeve lacks ``min_evidence`` periods
     or a defined vol, every sleeve keeps its mandate weight.
+
+    ``mode=feed_winners``: sleeve slices proportional to
+    ``max(floor_eps, compounded period return)`` among sleeves with enough
+    evidence (losers keep a tiny floor share so they can recover). Thin
+    evidence freezes every sleeve at mandate weights.
     """
 
     model_config = ConfigDict(extra="forbid")
 
-    mode: Literal["scorecard", "inverse_vol"] = Field(
+    mode: Literal["scorecard", "inverse_vol", "feed_winners"] = Field(
         default="scorecard",
-        description="scorecard t-stat multipliers, or inverse-vol sleeve slices",
+        description="scorecard t-stat, inverse-vol, or feed-winners sleeve slices",
     )
     min_evidence: int = Field(
         default=20, ge=2, description="graded dates (analyst) or periods (strategy) before a weight moves"

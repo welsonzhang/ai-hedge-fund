@@ -97,6 +97,29 @@ def test_inverse_vol_freezes_until_every_sleeve_has_evidence():
     assert allocation.strategies["momo"].weight == 2.0
 
 
+def test_feed_winners_weights_by_compounded_return():
+    from hedge_fund.fund import AllocationPolicy
+    from hedge_fund.scorecard.models import StrategyScore
+    from hedge_fund.scorecard import allocation as alloc_mod
+
+    policy = AllocationPolicy(mode="feed_winners", min_evidence=2, floor=0.25)
+    spec = SPEC.model_copy(update={"allocation": policy})
+    fake_pods = {
+        "value": StrategyScore(
+            name="value", n_periods=10, pnl=1.0, return_pct=0.30, win_rate=0.5,
+            t_stat=1.0, vol=0.02, share_of_pnl=0.5, max_drawdown_pct=0.05,
+        ),
+        "momo": StrategyScore(
+            name="momo", n_periods=10, pnl=-1.0, return_pct=-0.10, win_rate=0.4,
+            t_stat=-0.5, vol=0.04, share_of_pnl=0.5, max_drawdown_pct=0.2,
+        ),
+    }
+    out = alloc_mod._feed_winners_strategies(policy, spec, fake_pods)
+    # scores 0.30 vs floor 0.25 → weights 3 * (0.30/0.55) and 3 * (0.25/0.55)
+    assert out["value"].weight == pytest.approx(3.0 * 0.30 / 0.55)
+    assert out["momo"].weight == pytest.approx(3.0 * 0.25 / 0.55)
+
+
 def test_inverse_vol_weights_sleeves_by_one_over_vol():
     from hedge_fund.fund import AllocationPolicy
     from hedge_fund.scorecard.models import StrategyScore

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Feed-winners and inverse-vol both trail single-sleeve momentum
+- Context: Dual mom+meanrev with `feed_winners` **+200.8%** / invvol **+201.7%** vs SPY; both WF **4/5**. Champion single mom **+207.4%** / **5/5**.
+- Lesson: Blending a weaker sleeve (mean-reversion) under either dynamic allocator does not beat the pure momentum book in this window. Keep modes as CIO toolkit; champion stays single-sleeve tilt=0.5.
+- Apply when: evaluating multi-pod books against the RSI champion.
+
 ### 2026-12-29 — Inverse-vol allocator ships; still loses champion flip
 - Context: `allocation.mode=inverse_vol` on mom+meanrev dual sleeve → **+201.7%** vs SPY, WF **4/5**. Momentum single-sleeve still **+207.4%** / **5/5**.
 - Lesson: New allocator modes are capability slices. Freeze at mandate weights until every sleeve has `min_evidence` periods and a defined vol. Do not flip the RSI champion without the WF/OOS gate.

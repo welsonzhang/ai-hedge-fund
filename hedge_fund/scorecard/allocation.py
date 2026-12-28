@@ -36,6 +36,8 @@ def allocate(spec: FundSpec, records: list[SessionRecord], as_of: str) -> Alloca
     models: dict[str, dict[str, Allocated]] = {}
     if policy.mode == "inverse_vol":
         strategies = _inverse_vol_strategies(policy, spec, pods)
+    elif policy.mode == "feed_winners":
+        strategies = _feed_winners_strategies(policy, spec, pods)
     else:
         for strategy in spec.strategies:
             pod = pods.get(strategy.name)
@@ -76,6 +78,18 @@ def _allocated(policy: AllocationPolicy, mandate: float, t_stat: float | None, n
     return Allocated(mandate=mandate, t_stat=t_stat, n=n, weight=mandate * policy.multiplier(t_stat, n))
 
 
+def _freeze_mandates(spec: FundSpec, pods: dict) -> dict[str, Allocated]:
+    return {
+        s.name: Allocated(
+            mandate=s.weight,
+            t_stat=(pods[s.name].t_stat if s.name in pods else None),
+            n=(pods[s.name].n_periods if s.name in pods else 0),
+            weight=s.weight,
+        )
+        for s in spec.strategies
+    }
+
+
 def _inverse_vol_strategies(
     policy: AllocationPolicy,
     spec: FundSpec,
@@ -89,21 +103,37 @@ def _inverse_vol_strategies(
         vol = pod.vol if pod is not None else None
         t_stat = pod.t_stat if pod is not None else None
         if n < policy.min_evidence or vol is None or vol <= 0:
-            # Any sleeve not ready → freeze every sleeve at mandate.
-            return {
-                s.name: Allocated(
-                    mandate=s.weight,
-                    t_stat=(pods[s.name].t_stat if s.name in pods else None),
-                    n=(pods[s.name].n_periods if s.name in pods else 0),
-                    weight=s.weight,
-                )
-                for s in spec.strategies
-            }
+            return _freeze_mandates(spec, pods)
         ready.append((strategy.name, strategy.weight, 1.0 / vol, n, t_stat))
     inv_sum = sum(inv for _, _, inv, _, _ in ready)
     mandate_sum = sum(m for _, m, _, _, _ in ready)
     out: dict[str, Allocated] = {}
     for name, mandate, inv, n, t_stat in ready:
         weight = mandate_sum * (inv / inv_sum) if inv_sum > 0 else mandate
+        out[name] = Allocated(mandate=mandate, t_stat=t_stat, n=n, weight=weight)
+    return out
+
+
+def _feed_winners_strategies(
+    policy: AllocationPolicy,
+    spec: FundSpec,
+    pods: dict,
+) -> dict[str, Allocated]:
+    """Map sleeves to weights proportional to compounded return (floor for losers)."""
+    floor_eps = max(policy.floor, 1e-6)
+    ready: list[tuple[str, float, float, int, float | None]] = []
+    for strategy in spec.strategies:
+        pod = pods.get(strategy.name)
+        n = pod.n_periods if pod is not None else 0
+        if n < policy.min_evidence or pod is None:
+            return _freeze_mandates(spec, pods)
+        # Positive compounded return feeds the sleeve; non-positive keeps floor_eps.
+        score = pod.return_pct if pod.return_pct > 0 else floor_eps
+        ready.append((strategy.name, strategy.weight, max(score, floor_eps), n, pod.t_stat))
+    score_sum = sum(score for _, _, score, _, _ in ready)
+    mandate_sum = sum(m for _, m, _, _, _ in ready)
+    out: dict[str, Allocated] = {}
+    for name, mandate, score, n, t_stat in ready:
+        weight = mandate_sum * (score / score_sum) if score_sum > 0 else mandate
         out[name] = Allocated(mandate=mandate, t_stat=t_stat, n=n, weight=weight)
     return out

@@ -4,7 +4,7 @@
 
 ## current
 
-_None — inverse-vol allocator shipped; 24h RSI continues._
+_None — feed_winners allocator shipped; 24h RSI continues on timer._
 
 ## status
 
@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. Dynamic allocator (feed winners / cut drawdowns) or LLM CIO — distinct from inverse-vol.
-2. Mean-reversion + quality + invvol remain trials — do not flip champion without gate.
+1. DD-cut tier on feed_winners, or LLM CIO (ROADMAP).
+2. Mean-reversion / quality / invvol / feed remain trials — do not flip champion without gate.
 3. Paper promote remains human-gated (VISION).
+
+## last_feed_winners
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual sleeve mom+meanrev, `allocation.mode=feed_winners` |
+| Fund return | **+200.8%** vs SPY **+98.1%** (trails momentum **+207.4%**) |
+| Sharpe / Max DD | **1.22** / **25.7%** |
+| Walk-forward | **4/5** |
+| Decision | **Ship mode; do not flip champion** |
+| Artifact | `~/.hedge-fund/research/feed-5y-20261228-172613.json` |
 
 ## last_inverse_vol
 
