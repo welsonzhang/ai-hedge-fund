@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Monthly lb90 hard is hotter but loses 2025
+- Context: Monthly residmom lookback **90** tilt=1.0 → **+290.4%** / Sharpe 1.29 vs champ **+238.2%**; WF **4/5** (2025 **+15.6%** vs SPY **+18.0%**). OOS median excess still strong.
+- Lesson: Same as lb60 — shorter residual lookbacks inflate full-sample return and can keep 2022, but they regress a different calendar year. Flip gate correctly blocks on WF years.
+- Apply when: sweeping residual lookbacks on the monthly hard book.
+
 ### 2026-12-29 — Inv-vol on hard monthly residmom softens 2022, sells return
 - Context: Monthly tilt=1.0 + `inv_vol_ref=0.25` → **+214.8%** / Sharpe **1.22** / DD **22.8%** / 2022 **−6.3%** vs champ **+238.2%** / 1.16 / 25.4% / −9.5%. WF still **5/5**.
 - Lesson: Same as weekly inv-vol — risk dial improves hairline and Sharpe but fails the full-sample return flip gate. Keep as optional mandate, not champion.

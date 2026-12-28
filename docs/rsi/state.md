@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. Monthly residmom lookback-90 hard tilt challenger.
-2. LLM CIO over scorecard (optional Ollama).
-3. Dual / pair / biweekly / weekly / softer tilts remain trials — do not flip without gate.
+1. LLM CIO over scorecard (optional Ollama).
+2. Dual monthly hard residmom + pair/statarb feed.
+3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_monthly_lb90
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly residmom lookback **90d** tilt=1.0 |
+| Fund return | **+290.4%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.29** / **24.6%** |
+| Walk-forward | **4/5** (miss 2025 **+15.6%** vs SPY **+18.0%**) |
+| Decision | **Ship trial; do not flip** — hotter full-sample, WF year regression |
+| Artifact | `~/.hedge-fund/research/monthly-lb90-tilt10-5y-20261228-175849.json` |
 
 ## last_monthly_tilt10_invvol
 
