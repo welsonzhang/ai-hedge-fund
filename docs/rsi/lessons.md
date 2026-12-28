@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — ema_spread ships; mild SPY-beater; PBO holds 0.5
+- Context: ``ema_spread`` (EMA12−EMA26)/close solo top_k5 **+14.7%**; PBO arm **+134.4%** vs SPY **+98.1%**. Grid PBO stays **0.5**, OOS **100%**.
+- Lesson: Dual-EMA spread is a usable mild diversifier even when concentrated top_k solos trail — keep in default PBO.
+- Apply when: staffing trend-filter pods alongside accel/ATR.
+
 ### 2026-12-29 — resid min_avg_clv capability trails
 - Context: Soft CLV floors on the dual book (−0.1 / 0.0 / 0.1, lb10/5) all trail **+1150.7%** (best **+984%** at −0.1).
 - Lesson: Buying-pressure CLV confirms are too aggressive even soft — unlike light relvol. Keep as research knob only.

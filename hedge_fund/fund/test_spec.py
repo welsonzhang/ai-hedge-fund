@@ -259,6 +259,7 @@ def test_all_profiles_are_explicit(name):
         ("return_accel", "long_only"),
         ("sma_distance", "long_only"),
         ("up_streak", "long_only"),
+        ("ema_spread", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -295,6 +296,7 @@ def test_initial_analyst_horizons():
         "return_accel": 20,
         "sma_distance": 20,
         "up_streak": 5,
+        "ema_spread": 20,
     }
 
 

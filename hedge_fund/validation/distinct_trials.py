@@ -27,6 +27,7 @@ TrialKind = Literal[
     "return_accel",
     "sma_distance",
     "up_streak",
+    "ema_spread",
 ]
 
 
@@ -154,6 +155,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     ),
     # sma_distance / up_streak wired in run_distinct_grid but omitted from
     # default grid — both lose to SPY and do not improve PBO hygiene.
+    DistinctTrialSpec(
+        "ema_spread_monthly_12_26",
+        "ema_spread",
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.03,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
