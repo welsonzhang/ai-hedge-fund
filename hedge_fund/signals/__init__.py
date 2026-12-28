@@ -13,12 +13,16 @@ from hedge_fund.signals.druckenmiller import DruckenmillerAgent
 from hedge_fund.signals.graham import GrahamAgent
 from hedge_fund.signals.llm_agent import LLMAgent
 from hedge_fund.signals.lynch import LynchAgent
-from hedge_fund.signals.michael_burry import MichaelBurryAgent
-from hedge_fund.signals.munger import MungerAgent
 from hedge_fund.signals.mean_reversion import MeanReversionModel
+from hedge_fund.signals.michael_burry import MichaelBurryAgent
+from hedge_fund.signals.mohnish_pabrai import MohnishPabraiAgent
 from hedge_fund.signals.momentum import MomentumModel
+from hedge_fund.signals.munger import MungerAgent
+from hedge_fund.signals.nassim_taleb import NassimTalebAgent
 from hedge_fund.signals.pead import PEADModel
+from hedge_fund.signals.phil_fisher import PhilFisherAgent
 from hedge_fund.signals.quality_hold import QualityHoldModel
+from hedge_fund.signals.rakesh_jhunjhunwala import RakeshJhunjhunwalaAgent
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -36,6 +40,10 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "michael_burry": MichaelBurryAgent,
     "bill_ackman": BillAckmanAgent,
     "aswath_damodaran": AswathDamodaranAgent,
+    "phil_fisher": PhilFisherAgent,
+    "mohnish_pabrai": MohnishPabraiAgent,
+    "nassim_taleb": NassimTalebAgent,
+    "rakesh_jhunjhunwala": RakeshJhunjhunwalaAgent,
 }
 
 
@@ -81,6 +89,10 @@ __all__ = [
     "MichaelBurryAgent",
     "BillAckmanAgent",
     "AswathDamodaranAgent",
+    "PhilFisherAgent",
+    "MohnishPabraiAgent",
+    "NassimTalebAgent",
+    "RakeshJhunjhunwalaAgent",
     "PEADModel",
     "MomentumModel",
     "MeanReversionModel",

@@ -4,7 +4,7 @@
 
 ## current
 
-_None — strategy generator shipped; 24h RSI continues on timer._
+_None — Fisher/Pabrai/Taleb/Jhunjhunwala shipped; 24h RSI continues._
 
 ## status
 
@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Multi-pod strategy generator / Fisher·Pabrai·Taleb personas.
+1. Multi-pod strategy generator, or market-regime / stat-arb quant models.
 2. Mean-reversion / quality / invvol / feed remain trials — do not flip champion without gate.
 3. Paper promote remains human-gated (VISION).
 

@@ -239,6 +239,9 @@ def test_all_profiles_are_explicit(name):
         ("graham", "long_only"),
         ("lynch", "long_only"),
         ("cathie_wood", "long_only"),
+        ("phil_fisher", "long_only"),
+        ("mohnish_pabrai", "long_only"),
+        ("rakesh_jhunjhunwala", "long_only"),
         ("momentum", "long_only"),
         ("mean_reversion", "long_only"),
         ("quality_hold", "long_only"),
@@ -246,6 +249,7 @@ def test_all_profiles_are_explicit(name):
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
         ("aswath_damodaran", "long_short"),
+        ("nassim_taleb", "long_short"),
         ("pead", "long_short"),
     ],
 )
@@ -263,8 +267,9 @@ def test_initial_analyst_horizons():
         "buffett": 252, "munger": 252, "graham": 252, "lynch": 252,
         "cathie_wood": 252, "michael_burry": 252,
         "bill_ackman": 252, "aswath_damodaran": 252,
-        "druckenmiller": 126, "pead": 60, "momentum": 20, "mean_reversion": 5,
-        "quality_hold": 63,
+        "phil_fisher": 252, "mohnish_pabrai": 252, "rakesh_jhunjhunwala": 252,
+        "druckenmiller": 126, "nassim_taleb": 126,
+        "pead": 60, "momentum": 20, "mean_reversion": 5, "quality_hold": 63,
     }
 
 
