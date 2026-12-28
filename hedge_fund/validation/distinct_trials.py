@@ -25,6 +25,7 @@ TrialKind = Literal[
     "atr_breakout",
     "bollinger_z",
     "return_accel",
+    "sma_distance",
 ]
 
 
@@ -150,6 +151,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=0.10,
     ),
+    # sma_distance wired in run_distinct_grid but omitted from default grid —
+    # solo/grid arm lose to SPY and do not improve PBO vs return_accel-only.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

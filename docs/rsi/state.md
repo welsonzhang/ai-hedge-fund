@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); bollinger_z + return_accel shipped (trail dual; PBO **0.5**).
+1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.5** (accel arm). sma_distance shipped but not PBO-default.
 2. Freeze resid scale/hl/lb/weights/maxpos; freeze relvol ±0.05 around 0.4.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 

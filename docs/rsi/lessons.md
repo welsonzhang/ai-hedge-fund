@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — sma_distance ships; omit from default PBO grid
+- Context: ``sma_distance`` (close vs SMA) solo **+3.3%**; grid arm **−2.4%** vs SPY. Adding it held PBO at **0.5** but does not improve hygiene.
+- Lesson: Keep SPY-losing level-vs-average arms out of the default distinct grid; prefer near-SPY or mild beaters (accel/ATR/CLV).
+- Apply when: staffing SMA pods for research only — not PBO diversification.
+
 ### 2026-12-29 — return_accel ships; PBO 0.6→0.5
 - Context: ``return_accel`` (2nd-half − 1st-half lookback return) solo **+56.7%**; triple accel5 **+1045%** dilutes dual. Distinct grid +accel arm → PBO **0.5** (was **0.6**), OOS **100%**.
 - Lesson: Mild SPY-tied acceleration arms that are off the resid/mom path can cut PBO further without hurting OOS — still not dual-book material.
