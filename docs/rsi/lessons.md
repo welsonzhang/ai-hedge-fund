@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Residmom+abs-mom dual nearly ties champ with better 2022
+- Context: Dual monthly hard residmom + abs-mom feed → **+236.7%** / Sharpe 1.23 / 2022 **−6.2%** / WF **5/5** vs champ **+238.2%** / 1.16 / −9.5% / 5/5.
+- Lesson: Closest multi-pod yet. Flip gate correctly blocks on a thin full-sample shortfall even when risk and the bear year improve. Keep as the leading dual book for LLM CIO / scorecard overlays to beat.
+- Apply when: staffing multi-pod challengers against the hard monthly residmom champ.
+
 ### 2026-12-29 — Quarterly residmom undershoots monthly hard champ
 - Context: Same hard residmom with quarterly rebalance → **+176.7%** / WF **4/5** vs monthly **+238.2%** / **5/5**.
 - Lesson: Cadence sweet spot is monthly on this window — weekly churned, biweekly lost 2022, quarterly is too slow. Do not jump past monthly without a full flip gate.

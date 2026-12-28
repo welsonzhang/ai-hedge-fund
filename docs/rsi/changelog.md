@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Dual residmom+abs-mom monthly | _pending_ | `done` — **+236.7%**; WF 5/5; near miss; better 2022; no flip |
 | 2026-12-29 | Residmom quarterly hard | _pending_ | `done` — **+176.7%**; WF 4/5; monthly stays sweet spot; no flip |
 | 2026-12-29 | Abs-mom monthly hard tilt | _pending_ | `done` — **+232.1%**; WF 4/5; trails residmom champ; no flip |
 | 2026-12-29 | Regime confirm_days hysteresis | _pending_ | `done` — dial ships; confirm=5 dual **+190%** WF 3/5; no flip |

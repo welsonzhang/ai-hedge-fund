@@ -20,6 +20,17 @@ _None._
 2. HMM / richer regime model (ROADMAP) when bandwidth allows.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_dual_residmom_absmom
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual monthly hard residmom + abs-mom feed |
+| Fund return | **+236.7%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.23** / **24.4%** (champ 1.16 / 25.4%) |
+| Walk-forward | **5/5** (2022 **−6.2%**) |
+| Decision | **Ship trial; do not flip** — near miss on return; better 2022 hairline |
+| Artifact | `~/.hedge-fund/research/dual-residmom-absmom-monthly-5y-20261228-181116.json` |
+
 ## last_residmom_quarterly
 
 | Field | Value |
