@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha vs dual resid hl126/lb137 / sa43 peak (+1143.3%; impact/us50 robust).
-2. Freeze resid hl ±1 around 126 and lb ±1 around 137; freeze 57/43 weights.
+1. New alpha code vs dual resid hl126/lb137 / sa43 peak (+1143.3% local max).
+2. Freeze resid hl/lb, 57/43 weights, maxpos0.43 — mandate micro-sweeps exhausted.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted
