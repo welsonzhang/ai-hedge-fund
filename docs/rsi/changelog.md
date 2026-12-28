@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual EWM80+absmom 60/40 | _pending_ | `done` — **+251.1%** / WF **5/5**; no flip |
 | 2026-12-29 | residmom EWM hl=80 — **CHAMPION FLIP** | _pending_ | `done` — **+261.2%** / WF **5/5**; hl=40 no flip |
 | 2026-12-29 | residmom EWM hl=60 — **CHAMPION FLIP** | _pending_ | `done` — **+258.7%** / WF **5/5** / OOS **10/10** |
 | 2026-12-29 | residmom EWM hl=20 | _pending_ | `done` — dial + **+183.5%** / WF **4/5**; no flip |

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Dual still buys 2022, sells ~10pp vs EWM80 champ
+- Context: Static 60/40 EWM80 residmom+abs-mom → **+251.1%** / Sharpe **1.27** / 2022 **−8.7%** / WF **5/5** vs champ **+261.2%** / 1.23 / −13.7%.
+- Lesson: Same dual lesson under the new champ — capital dual improves bear-year and Sharpe but cannot clear the return flip gate. Keep as risk overlay; do not weight-tune to chase a thin gap.
+- Apply when: staffing multi-pod books against the EWM80 monthly residmom champ.
+
 ### 2026-12-29 — Sixth champion flip: monthly residmom EWM hl=80
 - Context: After hl=60 flipped to **+258.7%**, stress showed hl=80 → **+261.2%** / WF **5/5** / OOS **10/10** while hl=40 → **+256.5%** (trails). 
 - Lesson: Soft EWM (hl≈2/3 of 120d lookback) edges hl=60 without WF regression. Stop micro-sweeping 40–80; treat further ±10d hl tweaks as plateau hunting. Stress costs/duals next.

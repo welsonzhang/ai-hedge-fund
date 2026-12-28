@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. Stop micro-tuning EWM hl near 80 — stress impact/duals/scale next.
+1. Impact / scale stress on EWM80 champ — duals still trail return.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_ewm80_absmom
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM80 residmom+abs-mom **static 60/40** |
+| Fund return | **+251.1%** vs champ **+261.2%** |
+| Sharpe / Max DD | **1.27** / **24.9%** |
+| Walk-forward | **5/5** (2022 **−8.7%** vs champ **−13.7%**) |
+| Decision | **Ship trial; do not flip** — best dual risk vs EWM80; return gap ~10pp |
+| Artifact | `~/.hedge-fund/research/dual-ewm80-absmom-static-5y-20261228-182235.json` |
 
 ## last_accepted
 
