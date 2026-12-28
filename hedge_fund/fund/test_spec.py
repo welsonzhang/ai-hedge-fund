@@ -239,6 +239,7 @@ def test_all_profiles_are_explicit(name):
         ("graham", "long_only"),
         ("lynch", "long_only"),
         ("momentum", "long_only"),
+        ("quality_hold", "long_only"),
         ("druckenmiller", "long_short"),
         ("pead", "long_short"),
     ],
@@ -255,7 +256,7 @@ def test_all_horizons_are_explicit(name):
 def test_initial_analyst_horizons():
     assert {name: get_horizon_days(name) for name in ALPHA_MODEL_REGISTRY} == {
         "buffett": 252, "munger": 252, "graham": 252, "lynch": 252,
-        "druckenmiller": 126, "pead": 60, "momentum": 20,
+        "druckenmiller": 126, "pead": 60, "momentum": 20, "quality_hold": 63,
     }
 
 

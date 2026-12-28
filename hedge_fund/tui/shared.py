@@ -40,6 +40,7 @@ DISPLAY_NAMES = {
     "druckenmiller": "Stanley Druckenmiller",
     "pead": "post-earnings drift",
     "momentum": "price momentum",
+    "quality_hold": "quality long-hold",
 }
 
 SHORT_NAMES = {
@@ -50,6 +51,7 @@ SHORT_NAMES = {
     "druckenmiller": "Druckenmiller",
     "pead": "PEAD",
     "momentum": "Momentum",
+    "quality_hold": "Quality",
 }
 
 MODE_LABELS: dict[PortfolioMode, str] = {"long_only": "Long-only", "long_short": "Long/short", "dollar_neutral": "Dollar-neutral"}
