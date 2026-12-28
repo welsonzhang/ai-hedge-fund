@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | hl126 maxpos/sa-scale micro | _pending_ | `blocked` — maxpos42/44/46 and sa scale 0.09/0.11 trail |
 | 2026-12-29 | sa EWM / simple resid / hl150 | _pending_ | `blocked` — sa EWM trails; confirm3 matched; simple/hl150 trail |
 | 2026-12-29 | momentum confirm_days | _pending_ | `done` — capability ships (champ has no abs sleeve) |
 | 2026-12-29 | hl126 weight/biweekly/spy-qqq | _pending_ | `blocked` — r54–60 trail; biweekly fails; spy+qqq resid trail |
