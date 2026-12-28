@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | short_upper_wick alpha + PBO | _pending_ | `done` — PBO arm **+106.6%**; PBO holds **0.4** |
 | 2026-12-29 | range_momentum alpha + PBO | _pending_ | `done` — PBO arm **+127%**; PBO holds **0.4** |
 | 2026-12-29 | typical_momentum alpha + PBO | _pending_ | `done` — solo **+272%**; PBO holds **0.4**; triple dilutes |
 | 2026-12-29 | prune relvol from default PBO | _pending_ | `done` — PBO holds **0.4**; hard SPY-loser omitted |

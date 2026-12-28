@@ -36,6 +36,7 @@ TrialKind = Literal[
     "vol_contraction",
     "typical_momentum",
     "range_momentum",
+    "short_upper_wick",
 ]
 
 
@@ -203,6 +204,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=1.0,
         rebalance="monthly",
         scale=0.5,
+    ),
+    DistinctTrialSpec(
+        "short_upper_wick_weekly",
+        "short_upper_wick",
+        lookback_days=5,
+        tilt=1.0,
+        rebalance="weekly",
     ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — short_upper_wick ships; mild SPY-beater; PBO holds 0.4
+- Context: Small upper-wick acceptance solo **+100.1%**; PBO arm **+106.6%** vs SPY. PBO stays **0.4**.
+- Lesson: Acceptance-at-highs is a mild candle diversifier that does not inflate PBO (unlike lower_wick) — keep in default grid.
+- Apply when: staffing rejection/acceptance candle pods next to CLV/body.
+
 ### 2026-12-29 — range_momentum ships; PBO holds 0.4
 - Context: Expanding high−low halves solo top_k5 **−5.5%**; PBO arm **+127.1%** vs SPY. PBO stays **0.4**.
 - Lesson: Range-expansion momentum is a usable diversifier at broad allocation even when concentrated solos fail — keep in default PBO.
