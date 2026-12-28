@@ -46,6 +46,18 @@ _None._
 
 
 
+
+
+## last_efficiency_ratio
+
+| Field | Value |
+|-------|-------|
+| Slice | **New alpha:** Kaufman ``efficiency_ratio`` |
+| Solo | **+161.8%** vs SPY **+98.1%** |
+| Triple/blend | **+1073%** / **+853%** — dilute dual |
+| Decision | **Ship code; do not flip** |
+
+
 ## last_donchian
 
 | Field | Value |

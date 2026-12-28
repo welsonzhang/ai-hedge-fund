@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Kaufman ER ships; beats SPY solo, dilutes dual
+- Context: ``efficiency_ratio`` solo **+161.8%** vs SPY **+98.1%**; triple er5 **+1073%** and resid+ER blend **+853%** trail dual **+1148%**.
+- Lesson: Smooth-trend ER is a useful alternate arm; do not mix into the concentrated resid sleeve on us20.
+- Apply when: staffing trend-quality pods or diversifying the PBO grid away from residual collinearity.
+
 ### 2026-12-29 — donchian breakout ships; dilutes dual
 - Context: New ``donchian`` proximity-to-high alpha. Solo **+99.2%** barely > SPY; triple don5/10 trail (**+1061%** / **+980%**) vs dual **+1148%**.
 - Lesson: Ship breakout as a distinct PBO/research arm; do not dilute the concentrated resid+sa dual on us20.

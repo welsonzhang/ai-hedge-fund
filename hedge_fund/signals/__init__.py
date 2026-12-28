@@ -11,6 +11,7 @@ from hedge_fund.signals.buffett import BuffettAgent
 from hedge_fund.signals.cathie_wood import CathieWoodAgent
 from hedge_fund.signals.donchian import DonchianModel
 from hedge_fund.signals.druckenmiller import DruckenmillerAgent
+from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.graham import GrahamAgent
 from hedge_fund.signals.llm_agent import LLMAgent
 from hedge_fund.signals.lynch import LynchAgent
@@ -40,6 +41,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "residual_momentum": ResidualMomentumModel,
     "pair_distance": PairDistanceModel,
     "donchian": DonchianModel,
+    "efficiency_ratio": EfficiencyRatioModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
@@ -112,6 +114,7 @@ __all__ = [
     "ResidualMomentumModel",
     "PairDistanceModel",
     "DonchianModel",
+    "EfficiencyRatioModel",
     "ALPHA_MODEL_REGISTRY",
     "get_investment_approach",
     "get_horizon_days",
