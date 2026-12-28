@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 126 — abs-mom scale=0.35 on dual (one step past 0.30)
+Cycle 127 — resid scale=0.35 + abs scale=0.30 dual
 
 ## status
 
@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify`; new champ is impact/us50 robust.
-2. One abs-scale step then stop if trails; do not re-sweep dual weights.
+1. Prefer `aihf research verify`; abs-mom scale=0.30 local max vs 0.35.
+2. Stop abs-scale micro-sweeps; do not re-sweep dual weights.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_abs_scale35
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual with abs-mom **scale=0.35** |
+| Fund return | **+288.0%** vs champ scale0.30 **+290.3%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — abs scale=0.30 local max |
+| Artifact | `~/.hedge-fund/research/dual-ewm-absmom-s35-5y-*.json` |
 
 ## last_dual_s30_us50
 

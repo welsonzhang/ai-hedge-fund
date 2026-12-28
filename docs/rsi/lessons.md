@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Abs-mom scale=0.30 local max under dual EWM
+- Context: abs-mom scale=0.35 → **+288.0%** / WF **5/5** vs champ scale=0.30 **+290.3%**.
+- Lesson: Looser abs hard map past 0.30 dilutes. Stop ±0.05 abs-scale sweeps on this dual.
+- Apply when: retuning absolute-momentum `scale` on the dual EWM champ.
+
 ### 2026-12-29 — Dual abs-scale30 champ survives impact and us50
 - Context: 2× impact → **+288.9%** / WF **5/5**; us50 → **+191.2%** / WF **5/5** vs us20 **+290.3%**.
 - Lesson: New dual remains cost- and universe-robust. Keep us20 primary.
