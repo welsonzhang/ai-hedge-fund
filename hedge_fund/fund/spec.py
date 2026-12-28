@@ -22,7 +22,7 @@ from hedge_fund.signals import ALPHA_MODEL_REGISTRY, LLMAgent, get_horizon_days,
 from hedge_fund.signals.base import AlphaModel
 
 PortfolioMode: TypeAlias = Literal["long_only", "long_short", "dollar_neutral"]
-Cadence: TypeAlias = Literal["minute", "daily", "weekly", "monthly", "quarterly"]
+Cadence: TypeAlias = Literal["minute", "daily", "weekly", "biweekly", "monthly", "quarterly"]
 
 # The shortest interval a minute fund may run at: a session key is stamped
 # to the second, so one second is the finest bar there is. A snapshot round

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Biweekly sits between weekly and monthly — loses 2022
+- Context: New `biweekly` cadence on residmom → **+212.0%**, WF **4/5** (2022 −18.9%). Monthly champ **+213.6%** / **5/5**.
+- Lesson: Half-way rebalance frequency is not automatically better. Monthly remains the sweet spot on this window; ship biweekly as a mandate option.
+- Apply when: sweeping cadences between weekly and monthly.
+
 ### 2026-12-29 — Second champion flip: monthly residmom
 - Context: Same residual_momentum 120d tilt=0.5 with **monthly** rebalance → **+213.6%**, WF **5/5**, CPCV OOS **10/10** (median excess **+25.1%** vs weekly **+23.2%**), ~half the orders/costs.
 - Lesson: Cadence is a first-class lever. Weekly churned without adding edge; monthly kept the 2022 hairline win and improved full-sample + OOS median excess. Keep weekly as regression mandate.

@@ -17,8 +17,18 @@ _None._
 ## next
 
 1. LLM CIO over scorecard (optional Ollama).
-2. Dual / pair / inv-vol / meanrev / weekly remain trials — do not flip without gate.
+2. Dual / pair / inv-vol / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (VISION).
+
+## last_biweekly
+
+| Field | Value |
+|-------|-------|
+| Slice | New `biweekly` cadence + residmom trial |
+| Fund return | **+212.0%** vs monthly champ **+213.6%** |
+| Walk-forward | **4/5** (2022 miss −18.9%) |
+| Decision | **Ship cadence; do not flip** |
+| Artifact | `~/.hedge-fund/research/residmom-biweekly-5y-20261228-175339.json` |
 
 ## last_monthly_invvol
 

@@ -64,6 +64,9 @@ def test_first_session_of_period_rule_looks_back_only():
     assert is_rebalance_session("2024-06-11", "2024-06-07", "weekly")      # Monday was a holiday
     assert not is_rebalance_session("2024-06-28", "2024-06-27", "monthly")
     assert is_rebalance_session("2024-07-01", "2024-06-28", "monthly")
+    # Biweekly: ISO week 23 and 24 share a bucket; week 25 opens the next.
+    assert not is_rebalance_session("2024-06-14", "2024-06-10", "biweekly")  # W24 after W23
+    assert is_rebalance_session("2024-06-17", "2024-06-14", "biweekly")  # W25
     # Dec 30 2024 – Jan 2 2025: one ISO week, two calendar months.
     assert not is_rebalance_session("2025-01-02", "2024-12-31", "weekly")
     assert is_rebalance_session("2025-01-02", "2024-12-31", "monthly")
