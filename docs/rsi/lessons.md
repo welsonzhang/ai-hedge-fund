@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — equal_weight top_k blend trails conviction
+- Context: ``blend.method=equal_weight`` on resid top_k=2 → **+1116.4%** vs conviction **+1148.2%**. Same when both sleeves equal-weight (sa top_k=1 is a no-op).
+- Lesson: Conviction-weighted top_k still wins on this dual; ship equal_weight as capability for diversified sleeves.
+- Apply when: building equal-weight top-N pods or stress-testing concentration.
+
 ### 2026-12-29 — resid require_abs_positive matched (non-binding)
 - Context: Asness-style dual-momentum gate on resid → **exact match +1148.2%** / WF 5/5 / OOS 10/10 / PROMOTE True on equal return.
 - Lesson: On bullish us20, resid winners already have positive absolute returns — gate is free realism, not edge. Do not flip for matched returns.

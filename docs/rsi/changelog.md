@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | blend equal_weight top_k | _pending_ | `done` — capability; resid EW **+1116.4%** trails conviction |
 | 2026-12-29 | resid require_abs_positive gate | _pending_ | `done` — capability; matched **+1148.2%** (non-binding); no flip |
 | 2026-12-29 | resid skip_days + dual-horizon probe | _pending_ | `done` — capability ships; skip2 **+1043.8%** trails; dualhl best **+1056%** |
 | 2026-12-29 | resid scale=0.29 champion | _pending_ | `done` — **+1148.2%** / WF **5/5**; impact **+1115.1%**; us50 **+693.6%** |

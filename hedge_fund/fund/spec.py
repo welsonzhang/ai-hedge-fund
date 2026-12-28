@@ -105,7 +105,7 @@ class BlendPolicy(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    method: Literal["conviction_weighted"] = "conviction_weighted"
+    method: Literal["conviction_weighted", "equal_weight"] = "conviction_weighted"
     gross_target: float = Field(default=1.0, gt=0, description="desired sum of |weights| when views exist")
     mode: PortfolioMode
     top_k: int | None = Field(

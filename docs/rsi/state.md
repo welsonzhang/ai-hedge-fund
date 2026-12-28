@@ -42,6 +42,17 @@ _None._
 
 
 
+
+
+## last_equal_weight_blend
+
+| Field | Value |
+|-------|-------|
+| Slice | **Capability:** `blend.method=equal_weight` (post top_k) |
+| Result | Resid EW **+1116.4%** trails conviction **+1148.2%** |
+| Decision | **Ship code; do not flip** |
+
+
 ## last_resid_absgate
 
 | Field | Value |

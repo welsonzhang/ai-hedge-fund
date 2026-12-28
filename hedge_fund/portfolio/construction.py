@@ -34,6 +34,7 @@ def blend_signals(
     mode: PortfolioMode,
     investment_approaches: Mapping[str, InvestmentApproach],
     top_k: int | None = None,
+    method: Literal["conviction_weighted", "equal_weight"] = "conviction_weighted",
 ) -> BlendResult:
     """Blend voting opinions, respecting each analyst's permission to short.
 
@@ -83,6 +84,8 @@ def blend_signals(
     convictions = {t: weighted_sum[t] / weight_total[t] if weight_total.get(t) else 0.0 for t in tickers}
     short_assessments = {t: short_sum[t] / weight_total[t] if weight_total.get(t) else 0.0 for t in tickers}
     scores = {t: max(convictions[t], 0.0) + (min(short_assessments[t], 0.0) if mode != "long_only" else 0.0) for t in tickers}
+    if method not in ("conviction_weighted", "equal_weight"):
+        raise ValueError(f"unknown blend method {method!r}")
     if top_k is not None:
         if top_k < 1:
             raise ValueError("top_k must be >= 1")
@@ -90,6 +93,15 @@ def blend_signals(
         ranked = sorted(scores.items(), key=lambda kv: (-abs(kv[1]), kv[0]))
         keep = {t for t, s in ranked[:top_k] if abs(s) > WEIGHT_TOLERANCE}
         scores = {t: (s if t in keep else 0.0) for t, s in scores.items()}
+    if method == "equal_weight":
+        # Rank by conviction (top_k already applied); then size kept names equally.
+        kept = {t for t, s in scores.items() if abs(s) > WEIGHT_TOLERANCE}
+        scores = {
+            t: (1.0 if s > WEIGHT_TOLERANCE else (-1.0 if s < -WEIGHT_TOLERANCE else 0.0))
+            if t in kept
+            else 0.0
+            for t, s in scores.items()
+        }
     weights = dict.fromkeys(tickers, 0.0)
     flat_reason: FlatReason | None = None
     if mode == "dollar_neutral":

@@ -6,9 +6,26 @@ from hedge_fund.models import Signal
 from hedge_fund.portfolio.construction import blend_signals as _blend_signals
 
 
-def blend_signals(signals, model_weights, gross_target, *, mode="long_short", investment_approaches=None, top_k=None):
-    return _blend_signals(signals, model_weights, gross_target, mode=mode, top_k=top_k,
-                          investment_approaches=investment_approaches or {m: "long_short" for m in model_weights})
+def blend_signals(
+    signals,
+    model_weights,
+    gross_target,
+    *,
+    mode="long_short",
+    investment_approaches=None,
+    top_k=None,
+    method="conviction_weighted",
+):
+    return _blend_signals(
+        signals,
+        model_weights,
+        gross_target,
+        mode=mode,
+        top_k=top_k,
+        method=method,
+        investment_approaches=investment_approaches
+        or {m: "long_short" for m in model_weights},
+    )
 
 
 def _sig(model, ticker, value, abstained=False):
@@ -175,3 +192,25 @@ def test_top_k_keeps_strongest_longs_only():
     assert result.weights["C"] == 0.0
     assert result.weights["D"] == 0.0
     assert result.eligible_scores["C"] == 0.0
+
+
+def test_equal_weight_top_k_sizes_kept_names_evenly():
+    signals = [
+        _sig("a", "A", 1.0),
+        _sig("a", "B", 0.8),
+        _sig("a", "C", 0.5),
+        _sig("a", "D", 0.1),
+    ]
+    result = blend_signals(
+        signals,
+        {"a": 1.0},
+        gross_target=1.0,
+        mode="long_only",
+        top_k=2,
+        method="equal_weight",
+    )
+    assert result.weights["A"] == pytest.approx(0.5)
+    assert result.weights["B"] == pytest.approx(0.5)
+    assert result.weights["C"] == 0.0
+    assert result.eligible_scores["A"] == 1.0
+    assert result.eligible_scores["B"] == 1.0
