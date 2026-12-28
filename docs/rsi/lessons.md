@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Regime overlay buys Sharpe, sells return and 2025
+- Context: Dual monthly hard residmom + market_regime feed → **+218.6%** / Sharpe **1.38** / DD **18.7%** vs champ **+238.2%** / 1.16 / 25.4%; WF **4/5** (2025 miss).
+- Lesson: Best risk profile yet still fails the flip gate on return + WF years. Keep as a risk-overlay mandate; do not confuse Sharpe/DD wins with champion flips.
+- Apply when: staffing multi-pod books that want a cash-able regime sleeve.
+
 ### 2026-12-29 — IWM residual underperforms SPY residual on mega-cap us20
 - Context: Monthly hard residmom with `benchmark=IWM` → **+192.5%** / WF **4/5** (miss 2021) vs SPY-residual champ **+238.2%** / **5/5**.
 - Lesson: Same family as QQQ — residualizing mega-caps against the wrong common factor destroys edge. Keep SPY as the residual benchmark on us20.

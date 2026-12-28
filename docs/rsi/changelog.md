@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Dual residmom + market_regime | _pending_ | `done` — **+218.6%** / Sharpe **1.38** / DD **18.7%**; WF 4/5; no flip |
 | 2026-12-29 | Residmom residual vs IWM | _pending_ | `done` — **+192.5%**; WF 4/5 (2021 miss); no flip |
 | 2026-12-29 | Monthly residmom lb150 hard | _pending_ | `done` — **+216.5%**; WF 4/5; no flip (120d stays) |
 | 2026-12-29 | Paper promote-check dry-run CLI | _pending_ | `done` — `aihf research promote-check`; never auto-deploys |

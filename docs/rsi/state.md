@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. Dual monthly hard residmom + market_regime risk overlay.
-2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
+1. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
+2. HMM regime model (ROADMAP) when bandwidth allows.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_residmom_regime
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual monthly hard residmom + market_regime feed |
+| Fund return | **+218.6%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.38** / **18.7%** (champ 1.16 / 25.4%) |
+| Walk-forward | **4/5** (miss 2025) |
+| Decision | **Ship risk overlay; do not flip** — best risk so far, trails return |
+| Artifact | `~/.hedge-fund/research/dual-residmom-regime-monthly-5y-20261228-180747.json` |
 
 ## last_residmom_iwm
 
