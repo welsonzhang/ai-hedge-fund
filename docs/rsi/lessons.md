@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Seventeenth champion flip: resid lb=130 on 35/65
+- Context: resid lookback=130 → **+340.0%** / WF **5/5** (2022 **−2.9%**) / OOS **10/10** vs lb=120 **+326.2%**. Neighbors 125/135/140 also flip but trail; lb=90 heats more but fails WF.
+- Lesson: Longer resid lookback can improve both return and 2022 DD when concentration is already hot. Map ±10d around candidates; do not stop at first PROMOTE.
+- Apply when: retuning resid `lookback_days` on the 35/65 dual.
+
+### 2026-12-29 — Resid lb=90 heats return but fails WF 2025
+- Context: resid lookback=90 on 35/65 → **+341.5%** vs champ **+326.2%**, but WF **4/5** (2025 **+16.4%** < SPY **+18.0%**) → PROMOTE False. Spread 2× still **+319.3%** / **5/5**.
+- Lesson: Full-sample heat ≠ flip. Honor WF years gate; do not promote lb shortcuts that miss a calendar year vs SPY.
+- Apply when: shortening resid lookback on the 35/65 dual.
+
 ### 2026-12-29 — Abs top_k/scale neighbors trail on 35/65 peak
 - Context: abs top_k=8 **+316.3%**, top_k=12 **+321.4%**, abs scale=0.35 **+315.7%**, resid scale=0.35 **+284.2%** / WF **4/5** — all trail champ **+326.2%**.
 - Lesson: After weight peak settles, abs top_k=10 and matched scale=0.30 remain local max. Resid scale>0.30 hurts 2025.

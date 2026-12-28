@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs 35/65 resid top_k=3 peak (impact/us50 robust).
-2. Stop fine weight micro-sweeps around 35/65 (±5pp already mapped).
+1. Stress resid lb=130 35/65 (impact/us50); re-check weight ±5pp after lb change.
+2. Stop resid lookback micro-sweeps around 130 (125–140 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_grid_prune
@@ -85,14 +85,36 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual **35/65** resid **top_k=3** |
-| Fund return | **+326.2%** vs prior 25/75 top_k=3 **+318.3%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.29** / **29.4%** |
-| Walk-forward | **5/5** (2022 **−8.0%**, 2025 **+22.4%**) |
+| Slice | **Champion flip:** dual **35/65** resid **lb=130** top_k=3 |
+| Fund return | **+340.0%** vs prior lb=120 **+326.2%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.33** / **28.5%** |
+| Walk-forward | **5/5** (2022 **−2.9%**, 2025 **+22.4%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/dual-3565-resid-topk3-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior 25/75 → `sim-1m-dual-2575-resid-topk3.yaml`) |
+| Artifact | `~/.hedge-fund/research/dual-3565-resid-lb130-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior lb=120 → `sim-1m-dual-3565-resid-topk3.yaml`) |
+
+## last_resid_lb_frontier
+
+| Field | Value |
+|-------|-------|
+| lb=90 | **+341.5%** / WF **4/5** — no flip (2025 miss) |
+| lb=100 | **+308.8%** / **5/5** — trails |
+| lb=110 | **+328.0%** / **4/5** — no flip |
+| lb=120 | **+326.2%** — prior champ |
+| lb=125 | **+339.7%** / **5/5** — flip but trails 130 |
+| lb=130 | **+340.0%** — **champion** |
+| lb=135 | **+337.7%** / **5/5** — trails |
+| lb=140 | **+331.1%** / **5/5** — trails |
+| lb=150 | **+315.8%** / **5/5** — trails |
+
+## prior_dual_3565_lb120_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual 35/65 resid top_k=3 lb=120 (superseded by lb=130) |
+| Fund return | **+326.2%** / Sharpe **1.29** / Max DD **29.4%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-3565-resid-topk3.yaml` |
 
 ## last_topk3_weight_frontier
 
