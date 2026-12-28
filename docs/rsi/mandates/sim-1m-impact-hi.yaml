@@ -1,9 +1,9 @@
-# EWM80 scale=0.25 monthly residual momentum under stressed costs · $1M.
+# EWM80s25 top_k=10 champ under stressed transaction costs · $1M.
 schema_version: 2
 name: sim-1m-impact-hi
 strategies:
   - name: residmom-sleeve
-    blend: {mode: long_only}
+    blend: {mode: long_only, top_k: 10}
     weight: 1.0
     models:
       - name: residual_momentum
