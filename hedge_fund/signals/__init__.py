@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import cast
 
 from hedge_fund.signals.base import AlphaModel, InvestmentApproach, QuantModel
+from hedge_fund.signals.aswath_damodaran import AswathDamodaranAgent
+from hedge_fund.signals.bill_ackman import BillAckmanAgent
 from hedge_fund.signals.buffett import BuffettAgent
 from hedge_fund.signals.cathie_wood import CathieWoodAgent
 from hedge_fund.signals.druckenmiller import DruckenmillerAgent
@@ -32,6 +34,8 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "druckenmiller": DruckenmillerAgent,
     "cathie_wood": CathieWoodAgent,
     "michael_burry": MichaelBurryAgent,
+    "bill_ackman": BillAckmanAgent,
+    "aswath_damodaran": AswathDamodaranAgent,
 }
 
 
@@ -75,6 +79,8 @@ __all__ = [
     "DruckenmillerAgent",
     "CathieWoodAgent",
     "MichaelBurryAgent",
+    "BillAckmanAgent",
+    "AswathDamodaranAgent",
     "PEADModel",
     "MomentumModel",
     "MeanReversionModel",
