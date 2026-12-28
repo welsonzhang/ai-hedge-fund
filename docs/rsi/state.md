@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress 35/65 resid top_k=3 (impact/us50); then new alpha vs this peak.
+1. New alpha/process vs 35/65 resid top_k=3 peak (impact/us50 robust).
 2. Stop fine weight micro-sweeps around 35/65 (±5pp already mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -114,6 +114,13 @@ _None._
 | Slice | Dual 25/75 resid top_k=3 (superseded by 35/65) |
 | Fund return | **+318.3%** / Sharpe **1.31** / Max DD **27.9%** |
 | Mandate | `docs/rsi/mandates/sim-1m-dual-2575-resid-topk3.yaml` |
+
+## last_3565_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+324.2%** / WF **5/5** vs base **+326.2%** — robust |
+| us50 | **+253.7%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_topk3_stress
 
