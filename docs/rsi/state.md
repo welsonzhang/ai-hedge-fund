@@ -16,10 +16,18 @@ _None._
 
 ## next
 
-1. Re-run distinct PBO grid with monthly champion cadence.
-2. LLM CIO over scorecard (optional Ollama).
-3. Dual / pair / inv-vol / meanrev / weekly remain trials — do not flip without gate.
-4. Paper promote remains human-gated (VISION).
+1. LLM CIO over scorecard (optional Ollama).
+2. Dual / pair / inv-vol / meanrev / weekly remain trials — do not flip without gate.
+3. Paper promote remains human-gated (VISION).
+
+## last_distinct_pbo_monthly
+
+| Field | Value |
+|-------|-------|
+| Slice | Distinct grid with `residual_momentum_monthly` champion |
+| PBO | **60%** |
+| Champion OOS beat-SPY | **10/10** · median excess **+25.1%** |
+| Artifact | `~/.hedge-fund/research/validation-gate-distinct-20261228-175231.json` |
 
 ## last_accepted
 

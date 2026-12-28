@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Distinct grid monthly champion | _pending_ | `done` — PBO **60%**; OOS **10/10**; median excess **+25.1%** |
 | 2026-12-29 | Residmom monthly rebalance | _pending_ | `done` — **FLIP champion** **+213.6%**; WF 5/5; OOS 10/10 |
 | 2026-12-29 | Scorecard CIO on residmom+statarb | _pending_ | `done` — **+209.6%** thin edge; WF 4/5; no flip |
 | 2026-12-29 | Higher min_trade_pct clamp | _pending_ | `done` — **+188.7%**; fewer orders; WF 5/5; no flip |
