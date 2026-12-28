@@ -16,9 +16,18 @@ _None._
 
 ## next
 
-1. Close the ~0.6pp gap on static 60/40 residmom+abs-mom dual.
+1. New alpha / process slices — dual weight micro-sweep plateaued at ~+237.6%.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_micro_sweep
+
+| Field | Value |
+|-------|-------|
+| Slice | Micro static dual weights 58/42 · 62/38 · 68/32 |
+| Best | **~+237.6%** (plateau); none beat champ **+238.2%** |
+| Decision | **Stop weight-tuning dual** — plateau; need new idea |
+| Artifact | `~/.hedge-fund/research/dual-micro-sweep-5y-20261228-181513.json` |
 
 ## last_dual_static_sweep
 

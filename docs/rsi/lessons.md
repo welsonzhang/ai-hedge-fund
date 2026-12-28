@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Dual weight micro-sweep plateaus under the hard champ
+- Context: Static duals from 55/45 through 75/25 and micro 58/62/68 all top out near **+237.6%** vs champ **+238.2%**; WF stays **5/5**.
+- Lesson: Further sleeve-weight tuning will not clear the flip gate. Stop micro-optimizing the dual; pursue a new alpha lever or accept the dual as a risk-improved overlay.
+- Apply when: tempted to keep sweeping dual weights around a near miss.
+
 ### 2026-12-29 — Static 60/40 residmom+abs-mom is the closest multi-pod yet
 - Context: Fixed 60/40 residmom+abs-mom (no allocator) → **+237.6%** / WF **5/5** / 2022 **−6.0%** vs llm_cio **+237.0%** / champ **+238.2%**. Gap shrinks to ~0.6pp.
 - Lesson: Dynamic allocators (feed/scorecard/llm_cio) can slightly *hurt* a well-chosen static dual on this window. Prefer static weights first; only add CIO if it clears the return gate.
