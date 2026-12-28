@@ -112,6 +112,7 @@ class FutuClient:
         self._bars: dict[str, dict[str, Price]] = {}
         self._span: dict[str, tuple[str, str]] = {}
         self._last_history_call = 0.0
+        self._financials: dict[str, dict] = {}
 
     def __enter__(self) -> FutuClient:
         from futu import OpenQuoteContext
@@ -263,7 +264,26 @@ class FutuClient:
     # ------------------------------------------------------------------
 
     def get_financial_metrics(self, ticker, end_date, period="ttm", limit=10) -> list[FinancialMetrics]:
-        return []
+        from futu import RET_OK
+
+        from hedge_fund.data.futu_financials import reports_as_financial_metrics
+
+        code = to_futu_code(ticker)
+        engine_ticker = from_futu_code(code)
+        if engine_ticker not in self._financials:
+            ctx = self._quote()
+            ret, data = ctx.get_financials_statements(code)
+            if ret != RET_OK:
+                raise FutuClientError(f"get_financials_statements({code}): {data}", path=code)
+            self._financials[engine_ticker] = data if isinstance(data, dict) else {}
+        payload = self._financials[engine_ticker]
+        return reports_as_financial_metrics(
+            engine_ticker,
+            payload,
+            as_of=end_date,
+            period=period,
+            limit=limit,
+        )
 
     def get_news(self, ticker, end_date, start_date=None, limit=1000) -> list[CompanyNews]:
         return []
