@@ -225,16 +225,9 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=0.20,
     ),
-    DistinctTrialSpec(
-        "high_momentum_monthly_60",
-        "high_momentum",
-        lookback_days=60,
-        tilt=1.0,
-        rebalance="monthly",
-        scale=0.20,
-    ),
-    # low/open_momentum / down_streak wired but omitted from default grid —
-    # each beat SPY yet raised PBO above the gap_fade hygiene floor of 0.4.
+    # high_momentum wired but omitted from default grid — collinear with mid/typical
+    # path poles; prune probe keeps PBO hygiene floor without losing mid diversifier.
+    # low/open_momentum / down_streak also omitted (each raised PBO above 0.4).
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

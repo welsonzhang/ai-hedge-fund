@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | prune high_momentum from default PBO | _pending_ | `done` — PBO holds **0.4**; keep mid/typical poles |
 | 2026-12-29 | down_streak alpha | _pending_ | `done` — solo **+138.2%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | open_momentum alpha | _pending_ | `done` — solo **+261.2%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | low_momentum alpha | _pending_ | `done` — solo **+245.7%**; omit default PBO (inflates to **0.5**) |

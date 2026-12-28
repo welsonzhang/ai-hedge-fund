@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — prune high_momentum from default PBO grid
+- Context: Dropped ``high_momentum_monthly_60`` (~**+253%**). PBO holds **0.4**; mid/typical remain.
+- Lesson: Once mid+typical cover HL-path diversity, high-path is redundant for PBO hygiene.
+- Apply when: next grid cleanup among OHLC-path clones.
+
 ### 2026-12-29 — down_streak ships; omit from default PBO (inflates)
 - Context: Down-streak fade solo **+138.2%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
 - Lesson: Even anti-trend streak fades can inflate PBO once gap_fade already anchors hygiene — keep research-only.
