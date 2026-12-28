@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — mid_momentum ships; SPY-beater; PBO holds 0.4
+- Context: Mid-price (H+L)/2 momentum solo **+278%**; PBO arm **+278%** vs SPY. PBO stays **0.4**.
+- Lesson: Mid-price path is another close-alternative momentum diversifier that does not inflate PBO (like typical) — keep in default grid, not dual book.
+- Apply when: staffing HL-path pods next to typical (HLC/3) and close momentum.
+
 ### 2026-12-29 — resid max_avg_upper_wick soft ceiling trails/matches
 - Context: Soft dual probes uw60 matched +1150.7% (no-op); uw50/40/35 → +1068%/+952%/+927% trail.
 - Lesson: Upper-wick rejection ceilings cut the same winners relvol already filters; too-loose ceilings are no-ops. Freeze with other micros.

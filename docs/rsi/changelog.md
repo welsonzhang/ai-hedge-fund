@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | mid_momentum alpha + PBO | _pending_ | `done` — solo **+278.0%**; PBO arm **+278%**; PBO holds **0.4** |
 | 2026-12-29 | resid max_avg_upper_wick gate | _pending_ | `done` — capability; uw60 matched; uw50/40/35 trail (**+1068%**/**+952%**/**+927%**) |
 | 2026-12-29 | short_upper_wick alpha + PBO | _pending_ | `done` — PBO arm **+106.6%**; PBO holds **0.4** |
 | 2026-12-29 | range_momentum alpha + PBO | _pending_ | `done` — PBO arm **+127%**; PBO holds **0.4** |
