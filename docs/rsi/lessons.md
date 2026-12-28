@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Sixteenth champion flip: 35/65 on resid top_k=3
+- Context: After top_k=3, weight re-opened: 35/65 → **+326.2%** / WF **5/5** vs 25/75 **+318.3%**. Peak over 20→50 resid weight; 40/60 trails (**+324.7%**).
+- Lesson: **Weight × top_k interact.** After a top_k flip, re-sweep sleeve weights (±5–10pp) before declaring a weight stop. Prior “stop weight sweeps” was premature once concentration changed.
+- Apply when: any resid/abs top_k or concentration change on a dual.
+
 ### 2026-12-29 — Resid top_k=3 dual survives impact and us50
 - Context: 2× impact → **+316.5%** / WF **5/5**; us50 → **+234.9%** / WF **5/5** vs us20 **+318.3%**.
 - Lesson: Hotter concentration still cost- and universe-robust. Keep us20 primary.

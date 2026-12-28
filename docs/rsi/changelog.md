@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual topk3 weight → 35/65 | _pending_ | `done` — **CHAMPION FLIP** **+326.2%** / WF **5/5** |
+| 2026-12-29 | dual topk3 weight frontier | _pending_ | `done` — 20→50 mapped; peak 35/65 |
 | 2026-12-29 | dual topk3 impact+us50 | _pending_ | `done` — **+316.5%** / us50 **+234.9%**; robust |
 | 2026-12-29 | dual resid top_k=3 | _pending_ | `done` — **CHAMPION FLIP** **+318.3%** / WF **5/5** |
 | 2026-12-29 | resid top_k neighborhood | _pending_ | `done` — 2/4/7 trail; 3 local max |

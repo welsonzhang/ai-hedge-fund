@@ -1,8 +1,8 @@
-# RSI champion: dual EWM100 residual momentum (25%, scale=0.30, top_k=3)
-# + absolute momentum with EWM hl=100 and scale=0.30 (75%, top_k=10), monthly.
+# RSI champion: dual EWM100 residual momentum (35%, scale=0.30, top_k=3)
+# + absolute momentum with EWM hl=100 and scale=0.30 (65%, top_k=10), monthly.
 # Universe: docs/rsi/universes/us20.yaml (pass via --universe).
-# Flipped 2026-12-29 from resid top_k=5 (+296.5%) after top_k=3 posted +318.3%,
-# WF 5/5 (2022 −8.2%), CPCV OOS 10/10, PROMOTE True.
+# Flipped 2026-12-29 from 25/75 top_k=3 (+318.3%) after 35/65 posted +326.2%,
+# WF 5/5 (2022 −8.0%), CPCV OOS 10/10, PROMOTE True. Weight peak on topk3 grid.
 schema_version: 2
 name: sim-1m
 strategies:
@@ -10,7 +10,7 @@ strategies:
   blend:
     mode: long_only
     top_k: 3
-  weight: 0.25
+  weight: 0.35
   models:
   - name: residual_momentum
     params:
@@ -22,7 +22,7 @@ strategies:
   blend:
     mode: long_only
     top_k: 10
-  weight: 0.75
+  weight: 0.65
   models:
   - name: momentum
     params:

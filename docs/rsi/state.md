@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs resid top_k=3 dual (impact/us50 robust).
-2. Stop resid top_k / weight / abs soft-tilt micro-sweeps.
+1. Stress 35/65 resid top_k=3 (impact/us50); then new alpha vs this peak.
+2. Stop fine weight micro-sweeps around 35/65 (±5pp already mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_grid_prune
@@ -85,14 +85,35 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual 25/75 resid **top_k=3** |
-| Fund return | **+318.3%** vs prior top_k=5 **+296.5%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.31** / **27.9%** |
-| Walk-forward | **5/5** (2022 **−8.2%**, 2025 **+22.9%**) |
+| Slice | **Champion flip:** dual **35/65** resid **top_k=3** |
+| Fund return | **+326.2%** vs prior 25/75 top_k=3 **+318.3%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.29** / **29.4%** |
+| Walk-forward | **5/5** (2022 **−8.0%**, 2025 **+22.4%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/dual-2575-resid-topk3-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior top_k=5 → `sim-1m-dual-2575-resid-topk5.yaml`) |
+| Artifact | `~/.hedge-fund/research/dual-3565-resid-topk3-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior 25/75 → `sim-1m-dual-2575-resid-topk3.yaml`) |
+
+## last_topk3_weight_frontier
+
+| Field | Value |
+|-------|-------|
+| 20/80 | **+313.8%** — no flip |
+| 25/75 | **+318.3%** — prior champ |
+| 30/70 | **+322.2%** — flip candidate |
+| 35/65 | **+326.2%** — **champion** (peak) |
+| 40/60 | **+324.7%** — trails peak |
+| 45/55 | **+321.3%** — trails |
+| 50/50 | **+315.3%** — no flip |
+| Decision | **35/65 local max** on resid-topk3 grid |
+
+## prior_dual_2575_resid_topk3_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual 25/75 resid top_k=3 (superseded by 35/65) |
+| Fund return | **+318.3%** / Sharpe **1.31** / Max DD **27.9%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-2575-resid-topk3.yaml` |
 
 ## last_topk3_stress
 
