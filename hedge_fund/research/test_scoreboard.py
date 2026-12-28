@@ -18,6 +18,30 @@ def test_load_scoreboard_ranks_by_fund(tmp_path: Path):
     assert rows[0].flip is False
 
 
+def test_load_scoreboard_reads_verify_cli_schema(tmp_path: Path):
+    path = tmp_path / "ewm100s30-tilt08-5y-20261228-183438.json"
+    path.write_text(
+        json.dumps(
+            {
+                "challenger_return": 2.476,
+                "incumbent_return": 2.816,
+                "challenger_sharpe": 1.17,
+                "challenger_max_dd": 0.27,
+                "challenger_wf_beat": 5,
+                "challenger_wf_years": 5,
+                "promote": False,
+            }
+        )
+    )
+    rows = load_scoreboard(tmp_path, limit=5)
+    assert len(rows) == 1
+    assert rows[0].name == "ewm100s30-tilt08"
+    assert rows[0].fund == 2.476
+    assert rows[0].champ == 2.816
+    assert rows[0].wf == "5/5"
+    assert rows[0].flip is False
+
+
 def test_format_scoreboard_includes_gap():
     from hedge_fund.research.scoreboard import ScoreboardRow
 

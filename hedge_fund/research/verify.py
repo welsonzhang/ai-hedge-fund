@@ -186,7 +186,21 @@ def run_verify(
             incumbent_path=str(champ),
             artifact=str(path),
         )
-        path.write_text(json.dumps(verify_report_dict(report), indent=2))
+        payload = verify_report_dict(report)
+        # Legacy scoreboard keys so `aihf research scoreboard` ranks verify runs.
+        payload.update(
+            {
+                "fund": report.challenger_return,
+                "champ": report.incumbent_return,
+                "spy": report.spy_return,
+                "sharpe": report.challenger_sharpe,
+                "max_dd": report.challenger_max_dd,
+                "wf": f"{report.challenger_wf_beat}/{report.challenger_wf_years}",
+                "oos": report.challenger_oos_beat_rate,
+                "flip": report.promote,
+            }
+        )
+        path.write_text(json.dumps(payload, indent=2))
         return report
 
     return build_verify_report(

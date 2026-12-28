@@ -45,18 +45,28 @@ def load_scoreboard(
             data = json.loads(path.read_text())
         except (OSError, json.JSONDecodeError):
             continue
-        if "fund" not in data:
+        # Legacy RSI snippets wrote fund/champ/flip; `aihf research verify`
+        # writes challenger_return/incumbent_return/promote (+ optional aliases).
+        fund = data.get("fund", data.get("challenger_return"))
+        if fund is None:
             continue
-        fund = data.get("fund")
+        champ = data.get("champ", data.get("incumbent_return"))
+        sharpe = data.get("sharpe", data.get("challenger_sharpe"))
+        max_dd = data.get("max_dd", data.get("challenger_max_dd"))
+        wf = data.get("wf")
+        if wf is None and data.get("challenger_wf_beat") is not None:
+            years = data.get("challenger_wf_years")
+            wf = f"{data['challenger_wf_beat']}/{years}" if years is not None else str(data["challenger_wf_beat"])
+        flip_raw = data.get("flip", data.get("promote"))
         rows.append(
             ScoreboardRow(
                 name=_stem_label(path),
                 fund=float(fund) if fund is not None else None,
-                champ=float(data["champ"]) if data.get("champ") is not None else None,
-                sharpe=float(data["sharpe"]) if data.get("sharpe") is not None else None,
-                max_dd=float(data["max_dd"]) if data.get("max_dd") is not None else None,
-                wf=str(data["wf"]) if data.get("wf") is not None else None,
-                flip=bool(data["flip"]) if data.get("flip") is not None else None,
+                champ=float(champ) if champ is not None else None,
+                sharpe=float(sharpe) if sharpe is not None else None,
+                max_dd=float(max_dd) if max_dd is not None else None,
+                wf=str(wf) if wf is not None else None,
+                flip=bool(flip_raw) if flip_raw is not None else None,
                 path=str(path),
             )
         )

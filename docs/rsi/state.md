@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 112 — biweekly ewm100 scale30 top_k=10
+Cycle 114 — ewm100 residual vs IWM
 
 ## status
 
@@ -16,9 +16,26 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify`; duals remain risk overlays (better 2022, sell return).
-2. Biweekly / weekly / new alpha remain trials — do not flip without gate.
+1. Prefer `aihf research verify` + scoreboard (reads verify schema).
+2. New alpha / process remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_scoreboard_schema
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** scoreboard accepts verify-CLI schema; verify writes legacy aliases |
+| Decision | **Ship** — process only; no champion change |
+
+## last_biweekly
+
+| Field | Value |
+|-------|-------|
+| Slice | ewm100 scale30 top_k=10 **biweekly** |
+| Fund return | **+201.1%** vs monthly champ **+281.6%** |
+| Walk-forward | **3/5** (2022 **−22.9%**, 2025 miss) |
+| Decision | **Ship trial; do not flip** — monthly remains cadence max |
+| Artifact | `~/.hedge-fund/research/ewm100s30-biweekly-5y-*.json` |
 
 ## last_dual_ewm100_absmom
 

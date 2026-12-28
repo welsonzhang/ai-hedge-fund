@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Scoreboard must read verify-CLI artifact keys
+- Context: `aihf research verify` wrote `challenger_return`/`promote` without legacy `fund`/`flip`, so scoreboard skipped those artifacts.
+- Lesson: Keep dual keys (legacy aliases + rich verify fields) so process tools stay compatible across RSI eras.
+- Apply when: changing research artifact JSON shape.
+
+### 2026-12-29 — Biweekly under EWM100 still loses 2022 and 2025
+- Context: biweekly ewm100 scale30 top_k=10 → **+201.1%** / WF **3/5** (2022 −22.9%, 2025 miss) vs monthly **+281.6%** / **5/5**.
+- Lesson: Cadence sweet spot remains monthly even after EWM. Do not retest biweekly/weekly without a structural change.
+- Apply when: changing `rebalance` on the EWM100 scale30 top_k=10 champ.
+
 ### 2026-12-29 — Dual under EWM100 still buys 2022, sells return
 - Context: 60/40 ewm100 residmom + abs-mom → **+274.0%** / Sharpe **1.25** / 2022 **−8.8%** / WF **5/5** vs champ **+281.6%** / **−13.1%**.
 - Lesson: Same dual pattern under the new champ — risk overlay, not a flip. Keep as research sleeve; do not re-sweep dual weights.
