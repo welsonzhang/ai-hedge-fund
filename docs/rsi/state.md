@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
-2. HMM regime model (ROADMAP) when bandwidth allows.
+1. HMM regime model stub (ROADMAP) or process improvements.
+2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_monthly_tilt09
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly residmom tilt=0.9 |
+| Fund return | **+228.5%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.20** / **23.9%** |
+| Walk-forward | **5/5** · OOS **10/10** · median excess **+29.8%** |
+| Decision | **Ship trial; do not flip** — better risk, trails return |
+| Artifact | `~/.hedge-fund/research/monthly-tilt09-5y-20261228-180814.json` |
 
 ## last_dual_residmom_regime
 
