@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — IWM residual underperforms SPY residual on mega-cap us20
+- Context: Monthly hard residmom with `benchmark=IWM` → **+192.5%** / WF **4/5** (miss 2021) vs SPY-residual champ **+238.2%** / **5/5**.
+- Lesson: Same family as QQQ — residualizing mega-caps against the wrong common factor destroys edge. Keep SPY as the residual benchmark on us20.
+- Apply when: sweeping residual benchmarks (SPY/QQQ/IWM).
+
 ### 2026-12-29 — Hard monthly champ dilutes on us50 but still beats SPY
 - Context: Same tilt=1.0 monthly residmom on us50 → **+150.9%** / WF **4/5** vs us20 **+238.2%** / **5/5**; still clears SPY **+98.1%**.
 - Lesson: Broadening the universe softens concentration edge and can lose a hairline year. Do not promote a universe change without its own flip gate; keep us20 as the RSI primary book.

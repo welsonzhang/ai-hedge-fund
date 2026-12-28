@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Residmom residual vs IWM | _pending_ | `done` — **+192.5%**; WF 4/5 (2021 miss); no flip |
 | 2026-12-29 | Monthly residmom lb150 hard | _pending_ | `done` — **+216.5%**; WF 4/5; no flip (120d stays) |
 | 2026-12-29 | Paper promote-check dry-run CLI | _pending_ | `done` — `aihf research promote-check`; never auto-deploys |
 | 2026-12-29 | top_k=8 + champ impact stress | _pending_ | `done` — top8 **+249%** WF 4/5 no flip; stress **+231.5%** still beats SPY |

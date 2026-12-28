@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Residual momentum vs IWM (small-cap residual).
+1. Dual monthly hard residmom + market_regime risk overlay.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_residmom_iwm
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly hard residmom residual vs **IWM** |
+| Fund return | **+192.5%** vs champ **+238.2%** |
+| Walk-forward | **4/5** (miss 2021) |
+| Decision | **Ship trial; do not flip** — SPY residual stays |
+| Artifact | `~/.hedge-fund/research/residmom-iwm-5y-20261228-180716.json` |
 
 ## last_monthly_lb150
 
