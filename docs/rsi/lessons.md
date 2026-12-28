@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — overnight_gap ships; loses on us20 weekly
+- Context: New ``overnight_gap`` alpha. Solo weekly **−12.2%**; triple gap5 **+1026%** dilutes dual.
+- Lesson: Overnight gap continuation is a useful negative/control arm for PBO, not a dual diversifier on mega-cap us20.
+- Apply when: staffing short-horizon event pods or needing a losing collinear-opposite curve.
+
 ### 2026-12-29 — min_conviction AND-blend trails hard
 - Context: ``blend.method=min_conviction`` (per-ticker min across models). Resid∧CLV **+619%**, resid∧ER **+605%** vs dual **+1148%**.
 - Lesson: AND-gating resid with quality/trend overlays over-filters the concentrated sleeve. Ship as capability for multi-model pods; do not apply to the champ resid sleeve.

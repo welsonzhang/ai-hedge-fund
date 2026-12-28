@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | overnight_gap alpha | _pending_ | `done` — solo **−12.2%**; triple dilutes dual |
 | 2026-12-29 | blend min_conviction AND-gate | _pending_ | `done` — capability; resid∧CLV/ER trail (**+619%** / **+605%**) |
 | 2026-12-29 | skip_days Spec field; skip21 grid trial | _pending_ | `done` — field ships; skip21 arm omitted (PBO **0.9**); CLV blend blocked |
 | 2026-12-29 | momentum skip_days capability | _pending_ | `done` — skip0 **+326.7%** > skip21 **+316.5%**; no flip |

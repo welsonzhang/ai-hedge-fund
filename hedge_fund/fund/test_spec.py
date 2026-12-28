@@ -253,6 +253,7 @@ def test_all_profiles_are_explicit(name):
         ("efficiency_ratio", "long_only"),
         ("relative_volume", "long_only"),
         ("close_location", "long_only"),
+        ("overnight_gap", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -283,6 +284,7 @@ def test_initial_analyst_horizons():
         "efficiency_ratio": 20,
         "relative_volume": 5,
         "close_location": 10,
+        "overnight_gap": 5,
     }
 
 

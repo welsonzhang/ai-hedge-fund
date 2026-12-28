@@ -68,6 +68,18 @@ _None._
 
 
 
+
+
+## last_overnight_gap
+
+| Field | Value |
+|-------|-------|
+| Slice | **New alpha:** ``overnight_gap`` |
+| Solo weekly | **−12.2%** (control/losing arm) |
+| Triple gap5 | **+1026%** — dilutes dual |
+| Decision | **Ship code; do not flip** |
+
+
 ## last_min_conviction
 
 | Field | Value |
