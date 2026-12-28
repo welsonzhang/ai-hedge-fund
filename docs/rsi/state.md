@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. New alpha / process slices — meanrev dual trails abs-mom dual; need new lever.
+1. New alpha / process — diversifier duals plateau under champ; try code levers.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_quality_static
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual residmom+quality **static 60/40** |
+| Fund return | **+225.5%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.24** / **22.9%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — risk overlay only |
+| Artifact | `~/.hedge-fund/research/dual-quality-static-5y-20261228-181835.json` |
 
 ## last_dual_meanrev_static
 

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Quality sleeve dilutes hard residmom more than mean-rev or abs-mom
+- Context: Static 60/40 residmom+quality → **+225.5%** / Sharpe 1.24 / WF **5/5** vs meanrev dual **+233.5%** / abs-mom dual **+237.6%** / champ **+238.2%**.
+- Lesson: On us20, quality_hold is a weaker return companion for the hard monthly residmom sleeve. Rank diversifiers by full-sample gap: abs-mom ≻ meanrev ≻ quality ≻ regime.
+- Apply when: choosing a secondary sleeve against the hard monthly residmom champ.
+
 ### 2026-12-29 — Mean-reversion sleeve buys Sharpe, sells more return than abs-mom
 - Context: Static 60/40 residmom+meanrev → **+233.5%** / Sharpe **1.25** / DD **23.0%** / WF **5/5** vs abs-mom dual **+237.6%** / champ **+238.2%**.
 - Lesson: Short-horizon mean-rev diversifies risk but dilutes the hard residmom sleeve more than absolute momentum. Prefer abs-mom as the secondary sleeve when hunting return-near duals.
