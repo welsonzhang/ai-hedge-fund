@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — QQQ residual still trails SPY residual under EWM100
+- Context: ewm100 scale30 top_k=10 residual vs QQQ → **+262.4%** / WF **5/5** vs SPY-residual champ **+281.6%**.
+- Lesson: Mega-cap us20 still prefers SPY as residual benchmark even after EWM. Keep SPY residual as champ; QQQ remains a distinct PBO arm.
+- Apply when: swapping `benchmark` on residual_momentum under the EWM100 book.
+
 ### 2026-12-29 — Soft tilt under EWM100 sells return, keeps WF
 - Context: tilt=0.8 on ewm100 scale30 top_k=10 → **+247.7%** / WF **5/5** vs hard tilt=1.0 **+281.6%**.
 - Lesson: Softening the residual→hard map under the EWM champ only dilutes. Stop soft-tilt sweeps (0.8/0.9) on this book.

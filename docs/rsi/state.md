@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 109 — document `aihf research verify` in RSI skill
+Cycle 111 — dual ewm100s30 + abs-mom static 60/40
 
 ## status
 
@@ -16,9 +16,26 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify`; stop soft-tilt / lookback / hl / scale / topk micro-sweeps.
+1. Prefer `aihf research verify`; stop soft-tilt / lookback / hl / scale / topk / QQQ-residual sweeps.
 2. Biweekly / weekly / new alpha remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_qqq_ewm100
+
+| Field | Value |
+|-------|-------|
+| Slice | ewm100 scale30 top_k=10 residual vs **QQQ** |
+| Fund return | **+262.4%** vs SPY-residual champ **+281.6%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — SPY residual still wins on us20 |
+| Artifact | `~/.hedge-fund/research/ewm100s30-qqq-5y-*.json` |
+
+## last_skill_verify
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** RSI skill documents `aihf research verify` |
+| Decision | **Ship** — process only; no champion change |
 
 ## last_tilt08
 
