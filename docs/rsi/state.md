@@ -16,9 +16,32 @@ _None._
 
 ## next
 
-1. Concentration / other levers vs EWM80s25 — inv_vol sells return.
+1. Stop tightening top_k below 10 — stress impact/duals on new champ.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** EWM80 scale25 **top_k=10** |
+| Fund return | **+275.4%** vs prior full-book **+267.3%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.23** / **26.5%** |
+| Walk-forward | **5/5** (2022 **−13.4%** vs SPY **−18.6%**) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+38.4%** |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/ewm80s25-topk10-5y-20261228-182516.json` |
+| Mandate | `sim-1m.yaml` (prior full-book → `sim-1m-residmom-monthly-ewm80-scale25.yaml`) |
+
+## prior_monthly_ewm80s25_fullbook_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM80 scale=0.25 full book (superseded by top_k=10) |
+| Fund return | **+267.3%** vs prior scale0.20 **+261.2%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.22** / **26.7%** |
+| Walk-forward | **5/5** · CPCV OOS **10/10** · median excess **+37.0%** |
+| Mandate | `docs/rsi/mandates/sim-1m-residmom-monthly-ewm80-scale25.yaml` |
 
 ## last_ewm80s25_invvol
 

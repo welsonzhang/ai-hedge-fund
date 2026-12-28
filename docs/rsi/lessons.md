@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Eighth champion flip: EWM80s25 top_k=10
+- Context: Mild concentration `blend.top_k=10` on EWM80 scale25 → **+275.4%** / WF **5/5** / OOS **10/10** (median **+38.4%**) vs full-book **+267.3%**. Earlier top_k=5/8 on simple-return books lost calendar years.
+- Lesson: On the EWM80s25 estimator, trimming to the top half of us20 clears the flip gate; aggressive top_k still fails historically. Do not jump to top_k≤8 without a fresh WF gate.
+- Apply when: sweeping portfolio concentration on the current residual champ.
+
 ### 2026-12-29 — Seventh champion flip: EWM80 scale=0.25
 - Context: On EWM hl=80, scale=0.25 → **+267.3%** / WF **5/5** / OOS **10/10** vs scale=0.20 **+261.2%**; scale=0.15 trails at **+253.1%**.
 - Lesson: With EWM residuals, a slightly looser residual→hard scale (0.25) lifts return without WF regression — opposite of the old simple-return lesson where scale=0.30 lost a year. Stop ±0.05 scale micro-sweeps next; re-stress impact/duals on the new champ.

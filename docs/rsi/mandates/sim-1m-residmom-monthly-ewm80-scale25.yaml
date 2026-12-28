@@ -1,4 +1,4 @@
-# EWM80 monthly residmom scale=0.25 · challenger vs champ scale=0.20.
+# Prior champ: EWM80 monthly residmom scale=0.25 full book (no top_k) · $1M.
 schema_version: 2
 name: sim-1m-residmom-monthly-ewm80-scale25
 strategies:
