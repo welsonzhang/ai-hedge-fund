@@ -3,6 +3,12 @@
 Set ``HEDGE_FUND_NOTIFY_WEBHOOK`` to a URL that accepts POST JSON. When unset,
 ``notify`` is a no-op. Failures are returned as strings so callers can log
 them without breaking halt/resume.
+
+``HEDGE_FUND_NOTIFY_FORMAT`` selects the payload shape:
+
+- ``raw`` (default) — ``{event, ...fields}``
+- ``slack`` — ``{text: "…"}`` Incoming Webhook text
+- ``discord`` — ``{content: "…"}`` Discord webhook content
 """
 
 from __future__ import annotations
@@ -15,6 +21,7 @@ from typing import Any
 
 _ENV = "HEDGE_FUND_NOTIFY_WEBHOOK"
 _TICK_ENV = "HEDGE_FUND_NOTIFY_ON_TICK"
+_FORMAT_ENV = "HEDGE_FUND_NOTIFY_FORMAT"
 _TIMEOUT_S = 5.0
 
 
@@ -28,15 +35,45 @@ def notify_on_tick_enabled() -> bool:
     return (os.environ.get(_TICK_ENV) or "").strip().lower() in {"1", "true", "yes", "on"}
 
 
+def notify_format() -> str:
+    raw = (os.environ.get(_FORMAT_ENV) or "raw").strip().lower()
+    if raw in {"raw", "slack", "discord"}:
+        return raw
+    return "raw"
+
+
+def format_message(event: str, **fields: Any) -> str:
+    """Human-readable one-liner for Slack/Discord content fields."""
+    fund = fields.get("fund") or fields.get("name") or "?"
+    parts = [f"aihf [{event}] {fund}"]
+    for key in ("session", "reason", "error", "nav", "due_session", "bars_skipped"):
+        if key in fields and fields[key] is not None:
+            val = fields[key]
+            if key == "nav" and isinstance(val, (int, float)):
+                parts.append(f"nav={val:,.0f}")
+            else:
+                parts.append(f"{key}={val}")
+    return " · ".join(parts)
+
+
+def build_payload(event: str, **fields: Any) -> dict[str, Any]:
+    fmt = notify_format()
+    if fmt == "slack":
+        return {"text": format_message(event, **fields)}
+    if fmt == "discord":
+        return {"content": format_message(event, **fields)}
+    return {"event": event, **fields}
+
+
 def notify(event: str, **fields: Any) -> str | None:
-    """POST ``{event, ...fields}`` to the configured webhook.
+    """POST a formatted payload to the configured webhook.
 
     Returns ``None`` on success / no webhook, or an error string on failure.
     """
     url = webhook_url()
     if url is None:
         return None
-    body = json.dumps({"event": event, **fields}, default=str).encode("utf-8")
+    body = json.dumps(build_payload(event, **fields), default=str).encode("utf-8")
     req = urllib.request.Request(
         url,
         data=body,

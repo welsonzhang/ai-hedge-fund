@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Slack/Discord want text/content, not raw event JSON
+- Context: Incoming Slack/Discord webhooks ignore `{event:…}` unless wrapped as `{text}` / `{content}`. `HEDGE_FUND_NOTIFY_FORMAT` selects the shape; default stays `raw` for generic sinks.
+- Lesson: Keep one formatter; do not special-case URLs. NAV is comma-formatted in the human line.
+- Apply when: wiring paper alerts into chat ops channels.
+
 ### 2026-12-29 — Fixed-peer pair distance is a thin, SPY-beating sleeve
 - Context: `pair_distance` on us20 (V↔MA, AMD↔NVDA, …) → **+196.8%** vs SPY, WF **4/5**. Many names abstain (no peer); XOM→CVX missing from universe.
 - Lesson: Pair sleeves need peers **inside** the universe. Thin coverage beats SPY but loses concentration vs residual momentum. Prefer expanding the peer map before promoting.

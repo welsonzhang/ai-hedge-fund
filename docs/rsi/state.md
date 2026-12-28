@@ -16,10 +16,18 @@ _None._
 
 ## next
 
-1. Slack/Discord notify formatter (richer channels).
-2. Cointegration / rolling-hedge ratio pairs (upgrade pair_distance).
+1. Residual-momentum lookback-60 challenger (WF/OOS/return gate).
+2. Expand pair_distance peer map inside us20.
 3. Pair / inv-vol / dual / meanrev remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_notify_format
+
+| Field | Value |
+|-------|-------|
+| Slice | `HEDGE_FUND_NOTIFY_FORMAT=raw\|slack\|discord` |
+| Gate | Process |
+| Decision | **Ship** |
 
 ## last_pair_distance
 

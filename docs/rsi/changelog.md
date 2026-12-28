@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Slack/Discord notify payload formats | _pending_ | `done` — `HEDGE_FUND_NOTIFY_FORMAT`; process |
 | 2026-12-29 | Pair-distance fixed-peer alpha | _pending_ | `done` — **+196.8%** vs SPY; WF 4/5; ship-only |
 | 2026-12-29 | Flip gate requires ≥ full-sample return | _pending_ | `done` — process fix from inv-vol lesson |
 | 2026-12-29 | Residmom inv-vol hard scale | _pending_ | `done` — **+204.9%** / Sharpe 1.29; better risk; **no flip** |

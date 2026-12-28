@@ -32,11 +32,42 @@ def test_notify_posts_json(monkeypatch):
         return Resp()
 
     monkeypatch.setenv("HEDGE_FUND_NOTIFY_WEBHOOK", "https://example.test/hook")
+    monkeypatch.delenv("HEDGE_FUND_NOTIFY_FORMAT", raising=False)
     monkeypatch.setattr(notify.urllib.request, "urlopen", fake_urlopen)
     assert notify.notify("halt", fund="alpha", reason="review") is None
     assert seen["url"] == "https://example.test/hook"
     assert seen["body"] == {"event": "halt", "fund": "alpha", "reason": "review"}
     assert seen["timeout"] == pytest.approx(5.0)
+
+
+def test_notify_slack_and_discord_formats(monkeypatch):
+    seen = {}
+
+    class Resp:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=None):
+        seen["body"] = json.loads(req.data.decode())
+        return Resp()
+
+    monkeypatch.setenv("HEDGE_FUND_NOTIFY_WEBHOOK", "https://example.test/hook")
+    monkeypatch.setattr(notify.urllib.request, "urlopen", fake_urlopen)
+
+    monkeypatch.setenv("HEDGE_FUND_NOTIFY_FORMAT", "slack")
+    notify.notify("halt", fund="alpha", reason="review")
+    assert "text" in seen["body"]
+    assert "halt" in seen["body"]["text"] and "alpha" in seen["body"]["text"]
+
+    monkeypatch.setenv("HEDGE_FUND_NOTIFY_FORMAT", "discord")
+    notify.notify("tick", fund="alpha", session="2024-06-05", nav=1_050_000.0)
+    assert "content" in seen["body"]
+    assert "1,050,000" in seen["body"]["content"]
 
 
 def test_notify_returns_error_string(monkeypatch):
