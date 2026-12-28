@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Short abs lookback under 25/75 loses 2025
+- Context: abs lookback=90 on 25/75 → **+272.6%** / WF **4/5** (2025 miss). 2× spread still **+290.2%** / **5/5**.
+- Lesson: Keep abs lookback=120. Cost stress remains fine; short-lb is the failure mode.
+- Apply when: retuning absolute-momentum lookback on the 25/75 dual.
+
 ### 2026-12-29 — Abs top_k=8 on 25/75 dual concentrates and trails
 - Context: abs sleeve top_k=8 → **+290.6%** / WF **5/5** vs champ top_k=10 **+295.9%**.
 - Lesson: Keep abs top_k=10 on the 25/75 dual. Concentration sells return.

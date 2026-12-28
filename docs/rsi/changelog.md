@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual 25/75 abs lb90 | _pending_ | `done` — **+272.6%** / WF **4/5**; no flip |
+| 2026-12-29 | dual 25/75 2× spread | _pending_ | `done` — **+290.2%** / WF **5/5**; robust |
 | 2026-12-29 | dual 25/75 abs top_k=8 | _pending_ | `done` — **+290.6%** / WF **5/5**; no flip |
 | 2026-12-29 | distinct mom EWM scale30 | _pending_ | `done` — process; PBO arm + `_fund_for` scale |
 | 2026-12-29 | dual s30 25/75 peak | _pending_ | `done` — **CHAMPION FLIP** **+295.9%** / WF **5/5** |

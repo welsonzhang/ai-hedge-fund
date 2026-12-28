@@ -4,11 +4,11 @@
 
 ## current
 
-_None — pick `next[0]`._
+Cycle 137 — abs EWM hl=80 inside 25/75 dual
 
 ## status
 
-`idle`
+`in_progress`
 
 ## blocked
 
@@ -16,9 +16,17 @@ _None._
 
 ## next
 
-1. New alpha/process vs 25/75 dual; stop weight/top_k micro-sweeps on abs sleeve.
-2. Prefer `aihf research verify`; scale levers plateaued at 0.30.
+1. New alpha/process vs 25/75 dual; stop weight/top_k/short-lb sweeps.
+2. Prefer `aihf research verify`; champ is spread/impact robust.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_2575_spread_lb90
+
+| Field | Value |
+|-------|-------|
+| abs lb=90 | **+272.6%** / WF **4/5** (2025 miss) — no flip |
+| 2× spread | **+290.2%** / WF **5/5** — robust |
+| Artifacts | `dual-2575-absmom-lb90-5y-*.json`, `dual-2575-spread2x-5y-*.json` |
 
 ## last_absmom_topk8
 
