@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — CPCV OOS-vs-SPY ≠ PBO on a collinear tilt grid
+- Context: new `hedge_fund/validation` gate; 5 tilts {0,0.3,0.5,0.7,1.0} on us20; CPCV 5×leave-2, purge/embargo 5.
+- Lesson: Champion `tilt_0.5` **beats SPY on 10/10 OOS paths** (median excess +23.3%). PBO on this grid is **90%** because the trials are nearly the same equity curve — IS “winner” flips randomly OOS. Treat high PBO among micro-variants as “not identifiable,” not “strategy is fake.” Need a wider, distinct trial set before trusting PBO as a kill switch.
+- Apply when: reading validation-gate output after small hyperparameter sweeps.
+
 ### 2026-12-29 — 2025 miss was anti-EW concentration; tilt=0.5 fixes WF
 - Context: 2025 hard-winner +8.3% vs SPY +18%; equal-weight us20 alone +22.3%. Worst DD ~2025-04-08.
 - Lesson: Pure hard-winner abandoned broad exposure into the April shock. Hybrid `conviction=(1-α)+α·hard` with **α=0.5** → 2025 **+20.2%** (beats SPY), full 5y still **~+207%**, walk-forward **5/5 years**. α=0.3 better in 2025 but loses 2022 by a hair. Prefer α=0.5.

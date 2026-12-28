@@ -37,7 +37,7 @@ through one session in backtest or paper mode, live later (see [VISION.md](./VIS
 | Transaction cost model — half-spread and commission charged on every fill, in backtest and paper; the mandate's `costs:` block | ✅ (market impact from daily volume, and cost-aware sizing, next) |
 | LLM provider layer — one client factory (`make_llm`) routed by the model registry: Anthropic · OpenAI · DeepSeek · Google · xAI · Kimi | ✅ (Ollama next — the free local path, and the last blocker v1 holds over v2) |
 | Point-in-time data correctness — as-of / filing-date queries, no lookahead | 🚧 |
-| Validation gate — CPCV, probability of backtest overfitting (PBO) | ⬜ |
+| Validation gate — CPCV, probability of backtest overfitting (PBO) | 🚧 |
 
 ## Analysts (alpha models) — the main contribution surface
 
