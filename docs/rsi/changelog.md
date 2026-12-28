@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | blend min_conviction AND-gate | _pending_ | `done` — capability; resid∧CLV/ER trail (**+619%** / **+605%**) |
 | 2026-12-29 | skip_days Spec field; skip21 grid trial | _pending_ | `done` — field ships; skip21 arm omitted (PBO **0.9**); CLV blend blocked |
 | 2026-12-29 | momentum skip_days capability | _pending_ | `done` — skip0 **+326.7%** > skip21 **+316.5%**; no flip |
 | 2026-12-29 | CLV lb10 PBO arm + mom60 hold | _pending_ | `done` — solo **+204.7%**; PBO holds **0.7**; mom60 necessary |

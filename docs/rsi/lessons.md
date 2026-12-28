@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — min_conviction AND-blend trails hard
+- Context: ``blend.method=min_conviction`` (per-ticker min across models). Resid∧CLV **+619%**, resid∧ER **+605%** vs dual **+1148%**.
+- Lesson: AND-gating resid with quality/trend overlays over-filters the concentrated sleeve. Ship as capability for multi-model pods; do not apply to the champ resid sleeve.
+- Apply when: staffing confirmation stacks that need all analysts to agree.
+
 ### 2026-12-29 — mom skip21 PBO arm collinear; CLV blend dilutes
 - Context: Adding ``momentum_monthly_skip21`` raised PBO **0.7→0.9**. Resid+CLV in-sleeve blend **+1047%**; weekly CLV10 **+126.9%** (worse than monthly **+204.7%**).
 - Lesson: Keep skip_days as a wired Spec field but off the default grid. Prefer monthly CLV; do not blend CLV into resid.

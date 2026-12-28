@@ -214,3 +214,26 @@ def test_equal_weight_top_k_sizes_kept_names_evenly():
     assert result.weights["C"] == 0.0
     assert result.eligible_scores["A"] == 1.0
     assert result.eligible_scores["B"] == 1.0
+
+
+def test_min_conviction_and_gates_across_models():
+    signals = [
+        _sig("a", "A", 1.0),
+        _sig("b", "A", 0.4),
+        _sig("a", "B", 0.9),
+        _sig("b", "B", 0.0),  # veto
+        _sig("a", "C", 0.8),
+        # C missing b → veto
+    ]
+    result = blend_signals(
+        signals,
+        {"a": 1.0, "b": 1.0},
+        gross_target=1.0,
+        mode="long_only",
+        method="min_conviction",
+        investment_approaches={"a": "long_only", "b": "long_only"},
+    )
+    assert result.eligible_scores["A"] == pytest.approx(0.4)
+    assert result.eligible_scores["B"] == 0.0
+    assert result.eligible_scores["C"] == 0.0
+    assert result.weights["A"] == pytest.approx(1.0)

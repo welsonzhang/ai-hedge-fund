@@ -66,6 +66,17 @@ _None._
 
 
 
+
+
+## last_min_conviction
+
+| Field | Value |
+|-------|-------|
+| Slice | **Capability:** ``blend.method=min_conviction`` (AND across models) |
+| Resid∧CLV / Resid∧ER | **+619.1%** / **+605.9%** — trail dual |
+| Decision | **Ship code; do not flip** |
+
+
 ## last_skip21_pbo_probe
 
 | Field | Value |
