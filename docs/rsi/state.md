@@ -16,9 +16,38 @@ _None._
 
 ## next
 
-1. New alpha/process vs abs-hl120 + topk9 + sa43 peak (impact/us50 robust).
-2. Freeze abs hl micro-sweeps around 120 (110–130 mapped).
+1. Tune dual-abs quad neighbors (hl60/hl120 top_k, weights) then new alpha.
+2. Prefer multi-horizon abs sleeves over single top_k sweeps.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Quad dual-abs** — resid tk2 + abs hl120 tk5 (16.53%) + abs hl60 tk5 (16.53%) + sa lb17 tk1 43% |
+| Fund return | **+776.4%** vs prior abs-hl120-topk9 **+763.2%** / SPY **+98.1%** |
+| Walk-forward | **5/5** · CPCV OOS **10/10** · PROMOTE **True** |
+| Impact 2× | **+757.3%** / WF **5/5** — robust |
+| us50 | **+462.0%** / WF **5/5** — keep us20 primary |
+| Mandate | `docs/rsi/mandates/sim-1m.yaml` |
+| Artifact | `~/.hedge-fund/research/quad-dual-abs-5y-*.json` |
+
+## last_stat_arb_ewm
+
+| Field | Value |
+|-------|-------|
+| Slice | **Capability:** `stat_arb` optional `halflife_days` (EWM residual) |
+| Grid hl=5/8/10/12/17 on champ | Peak **+542.5%** (hl17) vs simple **+763.2%** — **do not flip** |
+| Decision | **Ship code; keep simple sa** — EWM hurts concentrated lb17 sleeve |
+
+## last_blocked_neighbors_pre_dualabs
+
+| Field | Value |
+|-------|-------|
+| meanrev quad / resid hl120 / abs tk10 / abs scale25 | all trail ~+734–748% |
+| resid tk1/3, abs lb90/150, mr-from-sa, resid scale25 | trail |
+| sa tilt no-op @ top_k=1; sa scale±; abs scale35/tk8; weekly | weekly **-26%**; others trail or matched |
+| sa QQQ / resid invvol / sa lb14 | trail |
 
 ## last_research_gate_lb130
 

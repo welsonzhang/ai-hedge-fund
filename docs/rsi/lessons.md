@@ -2,6 +2,21 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Thirty-fourth champion flip: dual-horizon abs sleeves
+- Context: Split abs 33.06% into **hl=120 top_k=5** + **hl=60 top_k=5** → **+776.4%** / WF **5/5** vs single hl120 topk9 **+763.2%**. Impact **+757.3%**; us50 **+462%**.
+- Lesson: Multi-horizon abs diversification beats concentrating one abs EWM into more names. Prefer dual abs sleeves next.
+- Apply when: abs sleeve is a large weight and a single half-life looks saturated.
+
+### 2026-12-29 — Stat-arb EWM trails simple residual on concentrated sleeve
+- Context: Optional `halflife_days` on `stat_arb` ships; hl grid 5–17 peaks at **+542.5%** vs simple **+763%**.
+- Lesson: Short-horizon residual reversion wants equal-weight lookback, not EWM. Keep simple sa; use EWM on momentum sleeves.
+- Apply when: tempted to EWM-ify stat_arb on lb≈17 top_k=1.
+
+### 2026-12-29 — sa tilt is a no-op under top_k=1
+- Context: tilt 0.8/1.0 matched champ return exactly with promote True on equal returns.
+- Lesson: Do not flip for matched returns; tilt only ranks within the sleeve — useless at top_k=1.
+- Apply when: evaluating tilt on concentrated one-name sleeves.
+
 ### 2026-12-29 — abs EWM hl=120 survives impact and us50
 - Context: 2× impact → **+745.1%** / WF **5/5**; us50 → **+433.7%** / WF **5/5** vs us20 **+763.2%**.
 - Lesson: Longer abs EWM remains cost- and universe-robust.

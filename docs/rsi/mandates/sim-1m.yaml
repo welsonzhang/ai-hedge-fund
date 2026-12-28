@@ -1,9 +1,9 @@
-# RSI champion: triple — resid EWM100 lb=130 top_k=2 (23.94%)
-# + abs-mom EWM hl=120 scale=0.30 top_k=9 (33.06%) + stat_arb lb=17 top_k=1 (43%), monthly.
-# Risk: max_position_pct=0.43.
+# RSI champion: quad — resid EWM100 lb=130 top_k=2 (23.94%)
+# + abs EWM hl=120 top_k=5 (16.53%) + abs EWM hl=60 top_k=5 (16.53%)
+# + stat_arb lb=17 top_k=1 (43%), monthly. Risk: max_position_pct=0.43.
 # Universe: docs/rsi/universes/us20.yaml.
-# Flipped 2026-12-29 from abs hl=100 (+756.8%) after hl=120 posted +763.2%,
-# WF 5/5 (2022 +2.8%), CPCV OOS 10/10, PROMOTE True. Abs EWM peak at hl=120.
+# Flipped 2026-12-29 from single abs hl120 topk9 (+763.2%) after dual-abs
+# posted +776.4%, WF 5/5, CPCV OOS 10/10, PROMOTE True.
 benchmark: SPY
 capital: 1000000
 costs:
@@ -33,7 +33,7 @@ strategies:
   weight: 0.2394
 - blend:
     mode: long_only
-    top_k: 9
+    top_k: 5
   models:
   - name: momentum
     params:
@@ -41,8 +41,20 @@ strategies:
       lookback_days: 120
       scale: 0.3
       tilt: 1.0
-  name: absmom-sleeve
-  weight: 0.3306
+  name: absmom-hl120-sleeve
+  weight: 0.1653
+- name: absmom-hl60-sleeve
+  weight: 0.1653
+  blend:
+    mode: long_only
+    top_k: 5
+  models:
+  - name: momentum
+    params:
+      halflife_days: 60
+      lookback_days: 120
+      scale: 0.3
+      tilt: 1.0
 - blend:
     mode: long_only
     top_k: 1

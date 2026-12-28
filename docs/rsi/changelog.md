@@ -4,6 +4,9 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual-abs quad champion | _pending_ | `done` — **+776.4%** / WF **5/5** / OOS **10/10** flip; impact **+757.3%**; us50 **+462%** |
+| 2026-12-29 | stat_arb EWM halflife | _pending_ | `done` — capability ships; grid trails simple sa (peak +542.5%) |
+| 2026-12-29 | meanrev/neighbors batch | _pending_ | `blocked` — meanrev, resid hl/topk/scale, abs lb/scale/topk, weekly, sa QQQ/lb14 trail |
 | 2026-12-29 | abs hl120 impact+us50 | _pending_ | `done` — **+745.1%** / us50 **+433.7%**; robust |
 | 2026-12-29 | abs EWM hl → 120 | _pending_ | `done` — **CHAMPION FLIP** **+763.2%** / WF **5/5** |
 | 2026-12-29 | abs topk9 impact+us50 | _pending_ | `done` — **+738.9%** / us50 **+438.6%**; robust |
