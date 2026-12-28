@@ -43,6 +43,7 @@ from hedge_fund.signals.return_accel import ReturnAccelModel
 from hedge_fund.signals.sma_distance import SmaDistanceModel
 from hedge_fund.signals.stat_arb import StatArbModel
 from hedge_fund.signals.up_streak import UpStreakModel
+from hedge_fund.signals.vol_contraction import VolContractionModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -70,6 +71,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "gap_fade": GapFadeModel,
     "body_ratio": BodyRatioModel,
     "lower_wick": LowerWickModel,
+    "vol_contraction": VolContractionModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

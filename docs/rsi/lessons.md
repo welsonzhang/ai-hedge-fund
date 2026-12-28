@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vol_contraction ships; omit from default PBO (inflates hard)
+- Context: ATR squeeze solo **−20.3%**; weekly PBO arm **+149.1%**. Adding it raised PBO **0.4→0.6**.
+- Lesson: Squeeze arms are unstable across rebalance/topk and can sharply inflate PBO — research-only.
+- Apply when: tempted to add anti-expansion poles after atr_ratio.
+
 ### 2026-12-29 — lower_wick ships; omit from default PBO (inflates)
 - Context: Avg lower-wick pressure solo **+126.6%**; PBO arm **+161.0%**. Adding it raised PBO **0.4→0.5**.
 - Lesson: Hammer-style wick arms beat SPY but still inflate PBO vs gap_fade hygiene — keep research-only.
