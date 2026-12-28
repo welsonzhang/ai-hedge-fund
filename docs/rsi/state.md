@@ -22,7 +22,7 @@ _None._
 
 ## last_pr
 
-_None (push/PR pending on `rsi/skill-scaffold`)._
+_Blocked:_ `git push` / `gh pr create` need GitHub auth (`gh auth login`). Branch `rsi/skill-scaffold` is **ahead 2** locally (`c6ed46e`, `279c3bf`).
 
 ## last_accepted
 
