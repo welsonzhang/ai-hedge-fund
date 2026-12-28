@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Eighteenth champion flip: 42/58 after lb=130 reopened weights
+- Context: After lb=130, weight peak moved to **42/58 → +343.8%** / WF **5/5** (2022 **−1.8%**) vs 35/65 **+340.0%**. 40/60 nearly tied (**+343.6%**); 50/50 no flip.
+- Lesson: Confirm weight×lookback interaction again — re-sweep ±10pp after any resid lookback flip before stopping.
+- Apply when: any resid lookback or concentration change on the dual.
+
 ### 2026-12-29 — Seventeenth champion flip: resid lb=130 on 35/65
 - Context: resid lookback=130 → **+340.0%** / WF **5/5** (2022 **−2.9%**) / OOS **10/10** vs lb=120 **+326.2%**. Neighbors 125/135/140 also flip but trail; lb=90 heats more but fails WF.
 - Lesson: Longer resid lookback can improve both return and 2022 DD when concentration is already hot. Map ±10d around candidates; do not stop at first PROMOTE.

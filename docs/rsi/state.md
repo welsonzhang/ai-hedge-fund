@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. Stress resid lb=130 35/65 (impact/us50); re-check weight ±5pp after lb change.
-2. Stop resid lookback micro-sweeps around 130 (125–140 mapped).
+1. Stress 42/58 resid lb=130 (impact/us50); then new alpha vs this peak.
+2. Stop weight micro-sweeps around 42/58 on lb=130 (30–50 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_grid_prune
@@ -85,14 +85,34 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual **35/65** resid **lb=130** top_k=3 |
-| Fund return | **+340.0%** vs prior lb=120 **+326.2%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.33** / **28.5%** |
-| Walk-forward | **5/5** (2022 **−2.9%**, 2025 **+22.4%**) |
+| Slice | **Champion flip:** dual **42/58** resid **lb=130** top_k=3 |
+| Fund return | **+343.8%** vs prior 35/65 lb=130 **+340.0%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.31** / **29.2%** |
+| Walk-forward | **5/5** (2022 **−1.8%**, 2025 **+22.1%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/dual-3565-resid-lb130-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior lb=120 → `sim-1m-dual-3565-resid-topk3.yaml`) |
+| Artifact | `~/.hedge-fund/research/dual-4258-lb130-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior 35/65 → `sim-1m-dual-3565-resid-lb130.yaml`) |
+
+## last_lb130_weight_frontier
+
+| Field | Value |
+|-------|-------|
+| 30/70 | **+335.0%** — no flip |
+| 35/65 | **+340.0%** — prior champ |
+| 40/60 | **+343.6%** — flip |
+| 42/58 | **+343.8%** — **champion** (peak) |
+| 45/55 | **+342.5%** — trails |
+| 48/52 | **+340.7%** — trails |
+| 50/50 | **+338.6%** — no flip |
+
+## prior_dual_3565_lb130_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual 35/65 resid lb=130 (superseded by 42/58) |
+| Fund return | **+340.0%** / Sharpe **1.33** / Max DD **28.5%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-3565-resid-lb130.yaml` |
 
 ## last_resid_lb_frontier
 

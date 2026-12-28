@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual lb130 weight → 42/58 | _pending_ | `done` — **CHAMPION FLIP** **+343.8%** / WF **5/5** |
+| 2026-12-29 | dual lb130 impact+us50+weights | _pending_ | `done` — impact **+337.9%**; us50 **+257.6%**; weight reopened |
 | 2026-12-29 | dual 35/65 resid lb=130 | _pending_ | `done` — **CHAMPION FLIP** **+340.0%** / WF **5/5** |
 | 2026-12-29 | dual 35/65 resid lb frontier | _pending_ | `done` — 90–150 mapped; peak 130 |
 | 2026-12-29 | dual 35/65 pead/spread/qqq | _pending_ | `done` — pead/qqq trail; spread2x robust |
