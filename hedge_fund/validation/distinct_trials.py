@@ -42,6 +42,7 @@ TrialKind = Literal[
     "low_momentum",
     "open_momentum",
     "down_streak",
+    "volume_trend",
 ]
 
 
@@ -225,9 +226,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=0.20,
     ),
-    # high_momentum wired but omitted from default grid — collinear with mid/typical
-    # path poles; prune probe keeps PBO hygiene floor without losing mid diversifier.
-    # low/open_momentum / down_streak also omitted (each raised PBO above 0.4).
+    # high_momentum / low/open / down_streak / volume_trend wired but omitted —
+    # path clones inflate PBO; volume_trend loses SPY without cutting PBO further.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

@@ -274,6 +274,7 @@ def test_all_profiles_are_explicit(name):
         ("low_momentum", "long_only"),
         ("open_momentum", "long_only"),
         ("down_streak", "long_only"),
+        ("volume_trend", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -325,6 +326,7 @@ def test_initial_analyst_horizons():
         "low_momentum": 20,
         "open_momentum": 20,
         "down_streak": 5,
+        "volume_trend": 10,
     }
 
 

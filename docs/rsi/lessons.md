@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — volume_trend ships; omit from default PBO (loses SPY)
+- Context: Short/long volume-avg ratio solo **+53.9%** loses SPY; PBO stayed **0.4** with or without it.
+- Lesson: Pure volume-acceleration without price confirmation is a weak diversifier — research-only like relative_volume.
+- Apply when: staffing volume pods; prefer price×volume gates (min_rel_volume) over volume-only sleeves.
+
 ### 2026-12-29 — prune high_momentum from default PBO grid
 - Context: Dropped ``high_momentum_monthly_60`` (~**+253%**). PBO holds **0.4**; mid/typical remain.
 - Lesson: Once mid+typical cover HL-path diversity, high-path is redundant for PBO hygiene.
