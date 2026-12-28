@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. New levers vs scale30 top_k=10 — impact-robust (~8pp); stop scale micro-sweeps.
+1. New levers vs scale30 top_k=10 — dual trails ~15pp; stop sleeve-weight tuning.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_s30topk10_absmom
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual scale30 top_k=10 + abs-mom **static 60/40** |
+| Fund return | **+264.0%** vs champ **+278.6%** |
+| Sharpe / Max DD | **1.27** / **25.6%** |
+| Walk-forward | **5/5** (2022 **−8.2%**) |
+| Decision | **Ship trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/dual-s30topk10-absmom-5y-20261228-182858.json` |
 
 ## last_scale30_topk10_impact
 

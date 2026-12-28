@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual s30topk10+absmom | _pending_ | `done` — **+264.0%** / WF **5/5**; no flip |
 | 2026-12-29 | scale30 top_k=10 impact stress | _pending_ | `done` — **+270.4%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | EWM80 scale=0.30 top_k=10 — **CHAMPION FLIP** | _pending_ | `done` — **+278.6%** / WF **5/5** / OOS **10/10** |
 | 2026-12-29 | champ CLI mandate params | _pending_ | `done` — surfaces EWM/scale/top_k; process |
