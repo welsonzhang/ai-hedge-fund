@@ -39,6 +39,7 @@ TrialKind = Literal[
     "short_upper_wick",
     "mid_momentum",
     "high_momentum",
+    "low_momentum",
 ]
 
 
@@ -230,6 +231,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=0.20,
     ),
+    # low_momentum wired in run_distinct_grid but omitted from default grid —
+    # solo beats SPY (+245.7%) yet raised PBO 0.4→0.5 (collinear with high/mid path).
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

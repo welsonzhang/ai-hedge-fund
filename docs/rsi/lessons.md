@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — low_momentum ships; omit from default PBO (inflates)
+- Context: Low-path solo **+245.7%** beats SPY, but adding it raised PBO **0.4→0.5**. Omitting restores **0.4**.
+- Lesson: Support-trail momentum is too collinear with high/mid/typical poles for PBO hygiene — research-only.
+- Apply when: tempted to stack all OHLC path variants into the distinct grid.
+
 ### 2026-12-29 — high_momentum ships; SPY-beater; PBO holds 0.4
 - Context: High-path lookback solo **+253.5%**; PBO arm **+253.5%** vs SPY. PBO stays **0.4**.
 - Lesson: Session-high momentum diversifies close/mid/typical without inflating PBO — keep in default grid.
