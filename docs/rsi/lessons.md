@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft ema/atrr triples dilute dual
+- Context: 3% ema_spread / atr_ratio sleeves → **+1105%** / **+1082%** vs dual **+1150.7%**.
+- Lesson: Even mild SPY-beating diversifiers dilute the concentrated resid+sa book at tiny weights.
+- Apply when: tempted to mix PBO diversifiers into the live dual.
+
 ### 2026-12-29 — atr_ratio ships; near-SPY; PBO holds 0.5
 - Context: Pure TR/ATR expansion (no near-high) solo **+87.5%**; PBO arm **+96.8%** vs SPY **+98.1%**. PBO stays **0.5**.
 - Lesson: Expansion-without-breakout is a near-SPY control arm distinct from atr_breakout — keep for diversity.
