@@ -20,6 +20,16 @@ _None._
 2. HMM / richer regime model (ROADMAP) when bandwidth allows.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_dual_8515
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual residmom/abs-mom **0.85/0.15** feed |
+| Fund return | **+235.6%** vs champ **+238.2%** |
+| Walk-forward | **4/5** (miss 2025) |
+| Decision | **Ship trial; do not flip** — 0.60/0.40 dual remains the better blend |
+| Artifact | `~/.hedge-fund/research/dual-8515-5y-20261228-181142.json` |
+
 ## last_dual_residmom_absmom
 
 | Field | Value |
