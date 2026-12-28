@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Quality long-hold 5y verify (us50, LLM off) | _local_ | `done` — fund **+171.2%** vs SPY **+98.1%**; trails momentum **+207.4%** and us20 BH **~+235%**; not promoted |
 | 2026-12-29 | CPCV/PBO validation gate + us20 tilt report | _pending_ | `done` — OOS beat-SPY **10/10**; PBO 90% on collinear tilts (see lesson) |
 | 2026-12-29 | EW–momentum hybrid tilt=0.5 (2025 fix) | _pushed_ | `done` — 5y **+207.4%**; WF **5/5** (2025 +20.2% vs SPY +18%) |
 | 2026-12-28 | Hard-winner momentum on us20 | _pushed_ | `done` — fund **+207.4%** vs SPY +98.1%; WF 4/5 years (miss 2025) |

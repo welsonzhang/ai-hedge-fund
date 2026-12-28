@@ -4,7 +4,7 @@
 
 ## current
 
-_None — cycle 6 accepted (CPCV/PBO validation gate scaffold + us20 report)._
+_None — quality long-hold 5y verify recorded (not promoted)._
 
 ## status
 
@@ -18,11 +18,25 @@ _None._
 
 1. Broader trial grid for meaningful PBO (more distinct alphas / params), or research-lab wiring.
 2. Later: multi-factor or PEAD once an earnings source exists.
-3. Paper promote remains human-gated (VISION).
+3. Paper promote remains human-gated (VISION). Quality long-hold beats SPY but not the momentum champion or us20 buy-hold — do not promote.
 
 ## last_pr
 
-Branch `rsi/skill-scaffold` — push this cycle; `gh` still needs login for PR.
+Branch `rsi/skill-scaffold` — local commits; do not merge. `gh` still needs login for PR.
+
+## last_quality_verify
+
+| Field | Value |
+|-------|-------|
+| Slice | Quality long-hold (rules-only, `HEDGE_FUND_QUALITY_LLM=off`) on **us50**, quarterly, Futu OpenD |
+| Window | **2021-01-04 → 2025-12-31** (1255 sessions, 20 rebalances) |
+| Fund return | **+171.2%** vs SPY **+98.1%** (excess **+73.1%**) |
+| Sharpe / Max DD | **1.12** / **31.0%** |
+| vs momentum hybrid | Trails us20 tilt=0.5 **+207.4%** |
+| vs us20 buy-hold | Trails **~+235%** |
+| Walk-forward vs SPY | **4/5** years (miss 2022: **−23.4%** vs SPY **−18.2%**) |
+| 2024 smoke (isolated) | **+35.9%** vs SPY **+25.6%** · Sharpe 2.35 · Max DD 7.5% |
+| Artifact | `~/.hedge-fund/research/sim-1m-quality-2021-01-04-2025-12-31-20261229-010822.json` |
 
 ## last_accepted
 

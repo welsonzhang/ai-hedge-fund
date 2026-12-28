@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Quality us50 beats SPY, not momentum or buy-hold
+- Context: `sim-1m-quality`, us50, quarterly, LLM off, Futu 2021-01-04→2025-12-31. Isolated 2024 smoke **+35.9%** vs SPY **+25.6%** first; full 5y **+171.2%** vs SPY **+98.1%** (Sharpe 1.12, Max DD 31.0%). Calendar: 2021 +47.6 / 2022 **−23.4** / 2023 +41.0 / 2024 +33.3 / 2025 +27.6 vs SPY +30.5 / −18.2 / +26.2 / +24.9 / +17.7.
+- Lesson: Quality long-hold **beats SPY** but **trails** us20 momentum hybrid **+207.4%** and us20 buy-hold **~+235%**. 2022 is the miss (quality worse than SPY). Do not promote over tilt=0.5. OpenD default `get_financials_statements` page is **10 mixed reports (~2y)** — a 2024 run then **0 trades**; request **`financial_type=ANNUAL`, `num=50`**. Financials quota is **30 calls / 30s** (retry + ~1.1s gap), same class of bug as history-kline nibbling. Empty disk-cache rows from a short page poison later as_of keys — drop `data: []` cache files after a bad financials pull.
+- Apply when: quality/OpenD fundamentals backtests look like cash, or comparing a new sleeve to the momentum champion.
+
 ### 2026-12-29 — CPCV OOS-vs-SPY ≠ PBO on a collinear tilt grid
 - Context: new `hedge_fund/validation` gate; 5 tilts {0,0.3,0.5,0.7,1.0} on us20; CPCV 5×leave-2, purge/embargo 5.
 - Lesson: Champion `tilt_0.5` **beats SPY on 10/10 OOS paths** (median excess +23.3%). PBO on this grid is **90%** because the trials are nearly the same equity curve — IS “winner” flips randomly OOS. Treat high PBO among micro-variants as “not identifiable,” not “strategy is fake.” Need a wider, distinct trial set before trusting PBO as a kill switch.
