@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Scorecard CIO ≈ feed on residmom+statarb; still no 2022
+- Context: `mode=scorecard` dual → **+209.6%** vs feed **+208.4%** / champ **+208.6%**; WF **4/5**.
+- Lesson: t-stat sleeve scaling is already a non-LLM CIO. It can edge feed_winners on full-sample without fixing the bear-year miss. LLM CIO should beat this bar, not replace it blindly.
+- Apply when: staffing allocator modes or scoping an LLM CIO.
+
 ### 2026-12-29 — Raising min_trade_pct saves costs, sells return
 - Context: `min_trade_pct=0.02` on residmom → **+188.7%**, 1057 orders, ~$8k costs vs champ **+208.6%** / 2505 / ~$15k; WF still **5/5**.
 - Lesson: Coarser rebalance thresholds are a cost dial, not a free lunch. Keep default 0.5%; use higher floors only when cost stress dominates the SPY margin.

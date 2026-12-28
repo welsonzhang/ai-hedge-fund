@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. LLM CIO stub allocator (scorecard-driven, optional LLM later).
-2. Dual / pair / inv-vol / meanrev / mintrade remain trials — do not flip without gate.
-3. Paper promote remains human-gated (VISION).
+1. Residual momentum monthly rebalance challenger.
+2. LLM CIO over scorecard (optional Ollama) — after more dual trials.
+3. Dual / pair / inv-vol / meanrev / mintrade remain trials — do not flip without gate.
+4. Paper promote remains human-gated (VISION).
+
+## last_scorecard_dual
+
+| Field | Value |
+|-------|-------|
+| Slice | residmom + stat_arb, `allocation.mode=scorecard` |
+| Fund return | **+209.6%** (feed **+208.4%**, champ **+208.6%**) |
+| Walk-forward | **4/5** (2022 miss) |
+| Decision | **Ship trial; do not flip** — thin full-sample edge, WF regression |
+| Artifact | `~/.hedge-fund/research/scorecard-dual-5y-20261228-175012.json` |
 
 ## last_mintrade
 
