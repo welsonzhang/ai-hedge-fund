@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Residual stat-arb ≈ mean-rev; still no champion flip
+- Context: `stat_arb` (ticker−SPY residual, 20d, tilt=0.5) → **+205.5%** vs SPY, WF **4/5** (2022 miss). Absolute mean-reversion was **+200.6%**; momentum champion **+207.4%** / **5/5**.
+- Lesson: Single-factor residual reversion is a distinct PBO arm and nearly matches momentum full-sample, but calendar WF still loses a year. Ship; do not flip. Prefer residual over absolute MR when you want market-hedged identity in the grid.
+- Apply when: adding pairs/cointegration or staffing `stat_arb` into multi-pod books.
+
 ### 2026-12-29 — Regime gate needs cash (0 conviction), not a floor
 - Context: First `market_regime` draft used `risk_off_conviction=0.25` for every name → long_only blend still normalized to a full EW book (**+205%**, identical to EW). With `0.0`, risk-off abstains → cash; 5y **+113.3%** vs SPY **+98.1%**, WF **4/5** (2022 −31.6%).
 - Lesson: Equal positive convictions never reduce gross. A regime filter that should de-risk must emit **0** (or shrink `gross_target` at the portfolio layer). Ship the SPY-trend gate; do not flip over `mom_lb120_tilt0.5` (**5/5** / **+207.4%**).

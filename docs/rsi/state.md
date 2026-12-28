@@ -16,10 +16,22 @@ _None._
 
 ## next
 
-1. Statistical arbitrage quant model (residual vs SPY).
-2. HMM / richer regime-switching on top of the SPY-trend gate.
-3. Mean-reversion / quality / invvol / feed / regime remain trials — do not flip champion without gate.
+1. Vol-regime / HMM-lite gate (extend market_regime).
+2. Calendar-aware paper scheduler (ROADMAP autonomy).
+3. Mean-reversion / quality / invvol / feed / regime / stat_arb remain trials — do not flip champion without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_stat_arb
+
+| Field | Value |
+|-------|-------|
+| Slice | `StatArbModel` residual vs SPY 20d tilt=0.5 |
+| Window | 2021-01-01 → 2025-12-31 us20 |
+| Fund return | **+205.5%** vs SPY **+98.1%** (beats SPY; trails momentum **+207.4%**) |
+| Sharpe / Max DD | **1.21** / **26.1%** |
+| Walk-forward | **4/5** (miss 2022 **−21.7%** vs SPY **−18.6%**) |
+| Decision | **Ship as alpha; do not flip champion** |
+| Artifact | `~/.hedge-fund/research/statarb-5y-20261228-173352.json` |
 
 ## last_market_regime
 
