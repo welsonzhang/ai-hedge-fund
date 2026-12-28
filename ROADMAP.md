@@ -79,7 +79,7 @@ can be backtested and combined — is a great first contribution:
 | ↳ Static (human-set dial) | ✅ (capital slices in the mandate) |
 | ↳ Risk-parity / inverse-vol | ✅ (`allocation.mode: inverse_vol`) |
 | ↳ Dynamic — feed winners, cut drawdowns (Millennium-style) | ✅ (`feed_winners` + optional `cut_drawdown_pct`) |
-| ↳ LLM CIO — reasons over regime + each pod's track record | ⬜ |
+| ↳ LLM CIO — reasons over regime + each pod's track record | 🚧 (`allocation.mode=llm_cio` rules CIO + opt-in Ollama overlay via `HEDGE_FUND_LLM_CIO`) |
 
 ## Risk & execution
 

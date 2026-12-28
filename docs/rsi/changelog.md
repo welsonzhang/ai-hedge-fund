@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | LLM CIO allocator mode | _pending_ | `done` — `mode=llm_cio` ships; dual trial **+224.2%**; WF 5/5; no flip |
 | 2026-12-29 | Monthly residmom lb90 hard | _pending_ | `done` — **+290.4%** hotter; WF 4/5 (2025 miss); **no flip** |
 | 2026-12-29 | Monthly tilt=1.0 + inv-vol | _pending_ | `done` — **+214.8%** / Sharpe 1.22 / DD 22.8%; risk dial; no flip |
 | 2026-12-29 | Distinct grid monthly tilt=1.0 | _pending_ | `done` — PBO **70%**; OOS **10/10**; median excess **+33.3%** |

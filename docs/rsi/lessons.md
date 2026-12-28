@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — LLM CIO rules path diversifies but trails hard champ
+- Context: `allocation.mode=llm_cio` on dual monthly hard residmom + pair → **+224.2%** / Sharpe 1.23 / DD 22.8% / WF **5/5** vs single-sleeve champ **+238.2%**. Opt-in Ollama overlay stays behind `HEDGE_FUND_LLM_CIO`.
+- Lesson: A rules CIO that renormalizes scorecard×DD-cut is a real multi-pod control plane and improves risk vs concentrated hard-winner, but it will not beat a single dominant sleeve on full-sample return. Require the LLM overlay to clear the same flip gate — do not promote for “AI” alone.
+- Apply when: staffing multi-pod books or enabling `HEDGE_FUND_LLM_CIO`.
+
 ### 2026-12-29 — Monthly lb90 hard is hotter but loses 2025
 - Context: Monthly residmom lookback **90** tilt=1.0 → **+290.4%** / Sharpe 1.29 vs champ **+238.2%**; WF **4/5** (2025 **+15.6%** vs SPY **+18.0%**). OOS median excess still strong.
 - Lesson: Same as lb60 — shorter residual lookbacks inflate full-sample return and can keep 2022, but they regress a different calendar year. Flip gate correctly blocks on WF years.

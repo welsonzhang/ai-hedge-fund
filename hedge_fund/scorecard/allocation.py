@@ -11,6 +11,9 @@ DecisionRecord carries the weights it was made with.
 
 from __future__ import annotations
 
+import json
+import logging
+import os
 from typing import Callable
 
 from hedge_fund.fund import AllocationPolicy, FundSpec
@@ -19,6 +22,8 @@ from hedge_fund.pipeline.session import FundState, SessionRecord
 from hedge_fund.scorecard.analysts import score_analysts
 from hedge_fund.scorecard.strategies import score_strategies
 
+_log = logging.getLogger(__name__)
+
 
 def allocate(spec: FundSpec, records: list[SessionRecord], as_of: str) -> AllocationRecord:
     """Every strategy slice and model weight the mandate names, moved by the
@@ -26,7 +31,8 @@ def allocate(spec: FundSpec, records: list[SessionRecord], as_of: str) -> Alloca
     scorecard has not graded, keeps the mandate's weight. An analyst is
     graded fund-wide, so a persona in two strategies moves the same way in
     both. With ``mode=inverse_vol``, sleeve slices follow ``1/vol`` once
-    every sleeve has enough period evidence."""
+    every sleeve has enough period evidence. ``mode=llm_cio`` uses a rules
+    CIO (scorecard + optional DD cut) with an optional LLM overlay."""
     policy = spec.allocation
     if policy is None:
         raise ValueError(f"{spec.name}: the mandate has no allocation policy")
@@ -38,6 +44,8 @@ def allocate(spec: FundSpec, records: list[SessionRecord], as_of: str) -> Alloca
         strategies = _inverse_vol_strategies(policy, spec, pods)
     elif policy.mode == "feed_winners":
         strategies = _feed_winners_strategies(policy, spec, pods)
+    elif policy.mode == "llm_cio":
+        strategies = _llm_cio_strategies(policy, spec, pods)
     else:
         for strategy in spec.strategies:
             pod = pods.get(strategy.name)
@@ -142,3 +150,98 @@ def _feed_winners_strategies(
         weight = mandate_sum * (score / score_sum) if score_sum > 0 else mandate
         out[name] = Allocated(mandate=mandate, t_stat=t_stat, n=n, weight=weight)
     return out
+
+
+def _llm_cio_strategies(
+    policy: AllocationPolicy,
+    spec: FundSpec,
+    pods: dict,
+) -> dict[str, Allocated]:
+    """Rules CIO (scorecard × DD cut) with optional LLM relative-weight overlay."""
+    ready: list[tuple[str, float, float, int, float | None]] = []
+    for strategy in spec.strategies:
+        pod = pods.get(strategy.name)
+        n = pod.n_periods if pod is not None else 0
+        if n < policy.min_evidence or pod is None:
+            return _freeze_mandates(spec, pods)
+        t_stat = pod.t_stat
+        mult = policy.multiplier(t_stat, n)
+        if (
+            policy.cut_drawdown_pct is not None
+            and pod.max_drawdown_pct >= policy.cut_drawdown_pct
+        ):
+            mult = policy.floor
+        score = max(policy.floor, mult)
+        ready.append((strategy.name, strategy.weight, score, n, t_stat))
+
+    overlay = _try_llm_cio_overlay(spec, pods)
+    if overlay is not None:
+        names = {name for name, _, _, _, _ in ready}
+        if names <= set(overlay) and all(overlay[n] > 0 for n in names):
+            ov_sum = sum(overlay[n] for n in names)
+            mandate_sum = sum(m for _, m, _, _, _ in ready)
+            return {
+                name: Allocated(
+                    mandate=mandate,
+                    t_stat=t_stat,
+                    n=n,
+                    weight=mandate_sum * (overlay[name] / ov_sum),
+                )
+                for name, mandate, _, n, t_stat in ready
+            }
+
+    score_sum = sum(score for _, _, score, _, _ in ready)
+    mandate_sum = sum(m for _, m, _, _, _ in ready)
+    out: dict[str, Allocated] = {}
+    for name, mandate, score, n, t_stat in ready:
+        weight = mandate_sum * (score / score_sum) if score_sum > 0 else mandate
+        out[name] = Allocated(mandate=mandate, t_stat=t_stat, n=n, weight=weight)
+    return out
+
+
+def _try_llm_cio_overlay(spec: FundSpec, pods: dict) -> dict[str, float] | None:
+    """Optional LLM relative weights. Off by default; never raises into allocate."""
+    flag = (os.getenv("HEDGE_FUND_LLM_CIO") or "off").strip().lower()
+    if flag not in {"1", "on", "true", "yes"}:
+        return None
+    try:
+        from hedge_fund.llm.client import extract_json, make_llm
+
+        model = os.getenv("HEDGE_FUND_LLM_CIO_MODEL") or "llama3.2"
+        rows = []
+        for strategy in spec.strategies:
+            pod = pods.get(strategy.name)
+            rows.append(
+                {
+                    "name": strategy.name,
+                    "mandate": strategy.weight,
+                    "t_stat": None if pod is None else pod.t_stat,
+                    "return_pct": None if pod is None else pod.return_pct,
+                    "max_drawdown_pct": None if pod is None else pod.max_drawdown_pct,
+                    "n_periods": 0 if pod is None else pod.n_periods,
+                }
+            )
+        system = (
+            "You are a multi-pod CIO. Reply with JSON only: "
+            "{\"weights\": {\"<name>\": <positive number>, ...}}. "
+            "Do not place trades. Prefer higher t_stat / return; penalize deep drawdowns."
+        )
+        user = f"sleeves={json.dumps(rows)}"
+        text = make_llm(model).complete(system, user)
+        parsed = extract_json(text)
+        weights = parsed.get("weights") if isinstance(parsed, dict) else None
+        if not isinstance(weights, dict):
+            return None
+        out: dict[str, float] = {}
+        for name, raw in weights.items():
+            try:
+                val = float(raw)
+            except (TypeError, ValueError):
+                return None
+            if val <= 0:
+                return None
+            out[str(name)] = val
+        return out or None
+    except Exception as exc:  # noqa: BLE001 — CIO must degrade to rules
+        _log.warning("llm_cio overlay skipped: %s", exc)
+        return None

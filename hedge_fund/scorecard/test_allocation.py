@@ -168,6 +168,84 @@ def test_inverse_vol_weights_sleeves_by_one_over_vol():
     assert out["momo"].weight == pytest.approx(1.0)   # 3 * (25/75)
 
 
+def test_llm_cio_rules_renormalizes_scorecard_multipliers(monkeypatch):
+    from hedge_fund.fund import AllocationPolicy
+    from hedge_fund.scorecard.models import StrategyScore
+    from hedge_fund.scorecard import allocation as alloc_mod
+
+    monkeypatch.delenv("HEDGE_FUND_LLM_CIO", raising=False)
+    policy = AllocationPolicy(mode="llm_cio", min_evidence=2, slope=0.25, floor=0.25, cap=2.0)
+    spec = SPEC.model_copy(update={"allocation": policy})
+    fake_pods = {
+        "value": StrategyScore(
+            name="value", n_periods=10, pnl=1.0, return_pct=0.30, win_rate=0.5,
+            t_stat=4.0, vol=0.02, share_of_pnl=0.5, max_drawdown_pct=0.05,
+        ),
+        "momo": StrategyScore(
+            name="momo", n_periods=10, pnl=0.2, return_pct=0.05, win_rate=0.5,
+            t_stat=0.0, vol=0.04, share_of_pnl=0.5, max_drawdown_pct=0.05,
+        ),
+    }
+    # value mult=min(2, 1+0.25*4)=2.0; momo mult=1.0 → shares 2/3 and 1/3 of mandate sum 3
+    out = alloc_mod._llm_cio_strategies(policy, spec, fake_pods)
+    assert out["value"].weight == pytest.approx(2.0)
+    assert out["momo"].weight == pytest.approx(1.0)
+
+
+def test_llm_cio_dd_cut_forces_floor_multiplier(monkeypatch):
+    from hedge_fund.fund import AllocationPolicy
+    from hedge_fund.scorecard.models import StrategyScore
+    from hedge_fund.scorecard import allocation as alloc_mod
+
+    monkeypatch.delenv("HEDGE_FUND_LLM_CIO", raising=False)
+    policy = AllocationPolicy(
+        mode="llm_cio", min_evidence=2, slope=0.25, floor=0.25, cap=2.0, cut_drawdown_pct=0.15,
+    )
+    spec = SPEC.model_copy(update={"allocation": policy})
+    fake_pods = {
+        "value": StrategyScore(
+            name="value", n_periods=10, pnl=1.0, return_pct=0.50, win_rate=0.5,
+            t_stat=4.0, vol=0.02, share_of_pnl=0.5, max_drawdown_pct=0.20,
+        ),
+        "momo": StrategyScore(
+            name="momo", n_periods=10, pnl=0.5, return_pct=0.40, win_rate=0.5,
+            t_stat=0.0, vol=0.04, share_of_pnl=0.5, max_drawdown_pct=0.05,
+        ),
+    }
+    out = alloc_mod._llm_cio_strategies(policy, spec, fake_pods)
+    # value forced to floor 0.25; momo score 1.0 → 3 * 0.25/1.25 and 3 * 1.0/1.25
+    assert out["value"].weight == pytest.approx(3.0 * 0.25 / 1.25)
+    assert out["momo"].weight == pytest.approx(3.0 * 1.0 / 1.25)
+
+
+def test_llm_cio_overlay_used_when_env_on(monkeypatch):
+    from hedge_fund.fund import AllocationPolicy
+    from hedge_fund.scorecard.models import StrategyScore
+    from hedge_fund.scorecard import allocation as alloc_mod
+
+    monkeypatch.setenv("HEDGE_FUND_LLM_CIO", "on")
+    monkeypatch.setattr(
+        alloc_mod,
+        "_try_llm_cio_overlay",
+        lambda spec, pods: {"value": 1.0, "momo": 2.0},
+    )
+    policy = AllocationPolicy(mode="llm_cio", min_evidence=2)
+    spec = SPEC.model_copy(update={"allocation": policy})
+    fake_pods = {
+        "value": StrategyScore(
+            name="value", n_periods=10, pnl=1.0, return_pct=0.30, win_rate=0.5,
+            t_stat=1.0, vol=0.02, share_of_pnl=0.5, max_drawdown_pct=0.05,
+        ),
+        "momo": StrategyScore(
+            name="momo", n_periods=10, pnl=0.2, return_pct=0.05, win_rate=0.5,
+            t_stat=0.0, vol=0.04, share_of_pnl=0.5, max_drawdown_pct=0.05,
+        ),
+    }
+    out = alloc_mod._llm_cio_strategies(policy, spec, fake_pods)
+    assert out["value"].weight == pytest.approx(1.0)  # 3 * 1/3
+    assert out["momo"].weight == pytest.approx(2.0)   # 3 * 2/3
+
+
 def test_current_allocation_scores_once_a_day():
     untouched = Mock(side_effect=AssertionError("the ledger must not be read"))
     assert current_allocation(SPEC.model_copy(update={"allocation": None}), FundState(cash=1.0), "2024-06-04", untouched) is None

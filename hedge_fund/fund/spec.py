@@ -159,13 +159,19 @@ class AllocationPolicy(BaseModel):
     ``cut_drawdown_pct`` is set, a sleeve whose ``max_drawdown_pct`` meets or
     exceeds it is forced to the floor share (Millennium-style cut). Thin
     evidence freezes every sleeve at mandate weights.
+
+    ``mode=llm_cio``: rules CIO blends scorecard t-stat multipliers with an
+    optional drawdown cut, then renormalizes sleeve capital to the mandate
+    sum. When ``HEDGE_FUND_LLM_CIO=on``, an optional local LLM (Ollama by
+    default) may propose relative weights; parse/validation failure falls
+    back to the rules path. LLM never places trades — weights only.
     """
 
     model_config = ConfigDict(extra="forbid")
 
-    mode: Literal["scorecard", "inverse_vol", "feed_winners"] = Field(
+    mode: Literal["scorecard", "inverse_vol", "feed_winners", "llm_cio"] = Field(
         default="scorecard",
-        description="scorecard t-stat, inverse-vol, or feed-winners sleeve slices",
+        description="scorecard t-stat, inverse-vol, feed-winners, or llm_cio sleeve slices",
     )
     min_evidence: int = Field(
         default=20, ge=2, description="graded dates (analyst) or periods (strategy) before a weight moves"
@@ -177,7 +183,7 @@ class AllocationPolicy(BaseModel):
         default=None,
         gt=0,
         le=1,
-        description="feed_winners only: force floor share when sleeve max DD ≥ this",
+        description="feed_winners / llm_cio: force floor share when sleeve max DD ≥ this",
     )
 
     def multiplier(self, t_stat: float | None, n: int) -> float:

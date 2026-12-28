@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. LLM CIO over scorecard (optional Ollama).
-2. Dual monthly hard residmom + pair/statarb feed.
+1. Monthly hard residmom residual vs QQQ (alt benchmark residual).
+2. Dual monthly hard residmom + stat_arb feed_winners.
 3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_llm_cio
+
+| Field | Value |
+|-------|-------|
+| Slice | `allocation.mode=llm_cio` + dual residmom/pair trial (rules path) |
+| Fund return | **+224.2%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.23** / **22.8%** (champ 1.16 / 25.4%) |
+| Walk-forward | **5/5** |
+| Decision | **Ship allocator mode; do not flip** — better risk, trails return |
+| Artifact | `~/.hedge-fund/research/llm-cio-dual-5y-20261228-180024.json` |
 
 ## last_monthly_lb90
 
