@@ -29,6 +29,7 @@ TrialKind = Literal[
     "up_streak",
     "ema_spread",
     "atr_ratio",
+    "close_percentile",
 ]
 
 
@@ -169,6 +170,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=1.0,
         rebalance="weekly",
         scale=1.0,
+    ),
+    DistinctTrialSpec(
+        "close_percentile_monthly_55",
+        "close_percentile",
+        lookback_days=55,
+        tilt=1.0,
+        rebalance="monthly",
     ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )

@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | close_percentile alpha + PBO | _pending_ | `done` — PBO arm **+113.1%**; PBO holds **0.5** |
 | 2026-12-29 | soft ema3 / atrr3 triples | _pending_ | `blocked` — **+1105%** / **+1082%** dilute dual |
 | 2026-12-29 | atr_ratio alpha + PBO arm | _pending_ | `done` — near-SPY **+96.8%**; PBO holds **0.5** |
 | 2026-12-29 | ema_spread alpha + PBO arm | _pending_ | `done` — PBO arm **+134.4%**; PBO holds **0.5** |

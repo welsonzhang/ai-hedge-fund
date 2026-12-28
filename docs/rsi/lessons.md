@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — close_percentile ships; mild SPY-beater; PBO holds 0.5
+- Context: Close rank in lookback high–low solo **+103.2%**; PBO arm **+113.1%** vs SPY **+98.1%**. PBO stays **0.5**.
+- Lesson: Level-rank in the channel is a mild diversifier distinct from Donchian soft-floor — keep in default PBO.
+- Apply when: staffing channel-rank pods alongside Donchian/ATR.
+
 ### 2026-12-29 — soft ema/atrr triples dilute dual
 - Context: 3% ema_spread / atr_ratio sleeves → **+1105%** / **+1082%** vs dual **+1150.7%**.
 - Lesson: Even mild SPY-beating diversifiers dilute the concentrated resid+sa book at tiny weights.

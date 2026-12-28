@@ -13,6 +13,7 @@ from hedge_fund.signals.bollinger_z import BollingerZModel
 from hedge_fund.signals.buffett import BuffettAgent
 from hedge_fund.signals.cathie_wood import CathieWoodAgent
 from hedge_fund.signals.close_location import CloseLocationModel
+from hedge_fund.signals.close_percentile import ClosePercentileModel
 from hedge_fund.signals.overnight_gap import OvernightGapModel
 from hedge_fund.signals.donchian import DonchianModel
 from hedge_fund.signals.druckenmiller import DruckenmillerAgent
@@ -62,6 +63,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "up_streak": UpStreakModel,
     "ema_spread": EmaSpreadModel,
     "atr_ratio": AtrRatioModel,
+    "close_percentile": ClosePercentileModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
