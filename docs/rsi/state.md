@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. New levers vs top_k=10 — dual trails ~14pp; try milder top_k=12.
+1. Stop top_k micro-sweeps — 10 beats 12; try universe/other levers.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_topk12
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM80s25 **top_k=12** vs champ **top_k=10** |
+| Fund return | **+270.3%** vs champ **+275.4%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — stop top_k micro-sweeps; 10 is local max |
+| Artifact | `~/.hedge-fund/research/ewm80s25-topk12-5y-20261228-182645.json` |
 
 ## last_dual_topk10_absmom
 

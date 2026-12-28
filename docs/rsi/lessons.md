@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — top_k=10 local max vs milder top_k=12
+- Context: top_k=12 on EWM80s25 → **+270.3%** / WF **5/5** vs champ top_k=10 **+275.4%** / **5/5**.
+- Lesson: Loosening concentration from 10→12 gives back ~5pp without helping risk enough to matter. Stop ±2 top_k sweeps; next concentration tests need a different lever (sector caps, max_position).
+- Apply when: tempted to keep sweeping blend.top_k around the current champ.
+
 ### 2026-12-29 — Eighth champion flip: EWM80s25 top_k=10
 - Context: Mild concentration `blend.top_k=10` on EWM80 scale25 → **+275.4%** / WF **5/5** / OOS **10/10** (median **+38.4%**) vs full-book **+267.3%**. Earlier top_k=5/8 on simple-return books lost calendar years.
 - Lesson: On the EWM80s25 estimator, trimming to the top half of us20 clears the flip gate; aggressive top_k still fails historically. Do not jump to top_k≤8 without a fresh WF gate.
