@@ -20,6 +20,7 @@ import yaml
 from hedge_fund.backtesting import backtest_fund
 from hedge_fund.data import CachedDataClient, FutuClient
 from hedge_fund.fund import Fund, load_spec
+from hedge_fund.signals.atr_breakout import AtrBreakoutModel
 from hedge_fund.signals.close_location import CloseLocationModel
 from hedge_fund.signals.overnight_gap import OvernightGapModel
 from hedge_fund.signals.donchian import DonchianModel
@@ -51,6 +52,7 @@ _ER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-efficiency-ratio.yaml"
 _RELVOL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-relative-volume.yaml"
 _CLV_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-close-location.yaml"
 _GAP_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-overnight-gap.yaml"
+_ATR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-atr-breakout.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -129,6 +131,12 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale_kw = {} if trial.scale is None else {"scale": float(trial.scale)}
         models[0] = OvernightGapModel(tilt=tilt, **scale_kw)
+    elif trial.kind == "atr_breakout":
+        lookback = 55 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = AtrBreakoutModel(
+            lookback_days=lookback, atr_days=14, tilt=tilt, soft_floor=0.95, min_atr_ratio=1.1
+        )
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -178,6 +186,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "overnight_gap":
         mandate = _with_rebalance(_GAP_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "atr_breakout":
+        mandate = _with_rebalance(_ATR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

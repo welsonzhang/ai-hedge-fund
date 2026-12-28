@@ -17,7 +17,7 @@ _None._
 ## next
 
 1. New alpha vs dual resid scale0.29 / hl126 / lb137 peak (+1148.2%).
-2. Freeze micros; PBO improved to 0.7 — prefer anti-correlated arms / further mom hygiene.
+2. Freeze micros; PBO improved to 0.6 — prefer structurally distinct OHLC arms.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted
@@ -70,6 +70,19 @@ _None._
 
 
 
+
+
+
+
+## last_research_gate_atr
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** distinct grid + ``atr_breakout`` arm |
+| Trials | **17** |
+| PBO | **0.6** (was **0.7**) · OOS beat-SPY **100%** |
+| promote-check | checklist ok · ``ready: false`` (human) |
+| Decision | **Ship** — PBO win; no champion flip |
 
 
 ## last_atr_breakout

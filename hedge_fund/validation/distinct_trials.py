@@ -22,6 +22,7 @@ TrialKind = Literal[
     "relative_volume",
     "close_location",
     "overnight_gap",
+    "atr_breakout",
 ]
 
 
@@ -123,6 +124,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         "overnight_gap",
         tilt=1.0,
         rebalance="weekly",
+    ),
+    DistinctTrialSpec(
+        "atr_breakout_monthly_55",
+        "atr_breakout",
+        lookback_days=55,
+        tilt=1.0,
+        rebalance="monthly",
     ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )

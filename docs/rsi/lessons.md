@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — atr_breakout PBO arm cuts PBO to 0.6
+- Context: Added ``atr_breakout_monthly_55`` to distinct grid (17 trials). PBO **0.6** (was **0.7**), OOS **100%**. promote-check checklist still complete but ``ready: false`` (human gate).
+- Lesson: Mild SPY-beating breakout arms that are structurally off the resid/mom path can improve PBO without hurting OOS.
+- Apply when: next PBO pass — prefer OHLC breakout/CLV-style arms over more mom tilts.
+
 ### 2026-12-29 — atr_breakout ships; beats SPY solo, dilutes dual
 - Context: ``atr_breakout`` (near high + ATR expansion) solo **+119.7%** vs SPY **+98.1%**; triple atr5 **+1061%** dilutes dual.
 - Lesson: Vol-expansion breakouts are a mild alternate arm; do not mix into the concentrated resid+sa book.
