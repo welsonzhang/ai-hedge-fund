@@ -33,6 +33,7 @@ from hedge_fund.signals.quality_hold import QualityHoldModel
 from hedge_fund.signals.rakesh_jhunjhunwala import RakeshJhunjhunwalaAgent
 from hedge_fund.signals.relative_volume import RelativeVolumeModel
 from hedge_fund.signals.residual_momentum import ResidualMomentumModel
+from hedge_fund.signals.return_accel import ReturnAccelModel
 from hedge_fund.signals.stat_arb import StatArbModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
@@ -52,6 +53,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "overnight_gap": OvernightGapModel,
     "atr_breakout": AtrBreakoutModel,
     "bollinger_z": BollingerZModel,
+    "return_accel": ReturnAccelModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

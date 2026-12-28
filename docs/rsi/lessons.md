@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — return_accel ships; PBO 0.6→0.5
+- Context: ``return_accel`` (2nd-half − 1st-half lookback return) solo **+56.7%**; triple accel5 **+1045%** dilutes dual. Distinct grid +accel arm → PBO **0.5** (was **0.6**), OOS **100%**.
+- Lesson: Mild SPY-tied acceleration arms that are off the resid/mom path can cut PBO further without hurting OOS — still not dual-book material.
+- Apply when: next PBO pass — prefer structurally off-path OHLC arms over more mom tilts.
+
 ### 2026-12-29 — bollinger_z ships; dilutes dual; PBO holds 0.6
 - Context: ``bollinger_z`` (positive close z vs lookback mean/std) solo **+95.3%**; triple bz5 **+1053.5%** dilutes dual **+1150.7%**. Distinct grid +bz arm → PBO still **0.6**, OOS **100%**.
 - Lesson: Upper-band z stretch is a mild alternate OHLC arm; do not mix into concentrated resid+sa.

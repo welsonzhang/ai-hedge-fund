@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | return_accel alpha + PBO arm | _pending_ | `done` — solo **+56.7%**; triple dilutes; PBO **0.6→0.5** |
 | 2026-12-29 | bollinger_z alpha + PBO arm | _pending_ | `done` — solo **+95.3%**; triple dilutes; PBO holds **0.6** |
 | 2026-12-29 | resid min_rel_volume=0.4 champion | _pending_ | `done` — **+1150.7%** / WF **5/5**; impact **+1117.3%**; us50 **+691.8%** |
 | 2026-12-29 | PBO grid +atr_breakout; promote-check | _pending_ | `done` — PBO **0.6** OOS **100%**; checklist ok, never auto-ready |
