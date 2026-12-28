@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — inv_vol on dual resid sleeve sells more return than it buys
+- Context: inv_vol_ref=0.20 on dual residmom → **+258.4%** / Sharpe **1.29** / 2022 **−8.8%** vs champ **+282.4%**.
+- Lesson: Same inv_vol pattern under the dual — risk overlay, not a flip. Leave the resid sleeve un-vol-scaled.
+- Apply when: adding `inv_vol_ref` to the dual EWM champion.
+
 ### 2026-12-29 — Triple sleeve dilutes the dual EWM champ
 - Context: 50/30/20 resid+abs+meanrev → **+274.3%** / WF **5/5** vs dual **+282.4%**.
 - Lesson: Adding mean-rev as a third sleeve sells return without clearing the flip gate. Keep the two-sleeve EWM dual.

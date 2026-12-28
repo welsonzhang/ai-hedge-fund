@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual EWM + inv_vol resid | _pending_ | `done` — **+258.4%** / WF **5/5**; no flip |
 | 2026-12-29 | triple EWM+meanrev | _pending_ | `done` — **+274.3%** / WF **5/5**; no flip |
 | 2026-12-29 | ROADMAP research verify | _pending_ | `done` — process docs |
 | 2026-12-29 | champ dual-sleeve status | _pending_ | `done` — process; lists both sleeves |

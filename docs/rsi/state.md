@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 123 — dual with inv_vol on residmom sleeve
+Cycle 124 — momentum `scale` param + dual trial scale=0.30 abs sleeve
 
 ## status
 
@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. New levers vs dual EWM champ; triples dilute — keep two sleeves.
+1. New levers vs dual EWM champ; inv_vol on resid sleeve sells return.
 2. Dual weight micro-sweeps plateaued historically — do not re-sweep ±5%.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_invvol
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM with **inv_vol_ref=0.20** on residmom |
+| Fund return | **+258.4%** vs champ **+282.4%** |
+| Sharpe / Max DD | **1.29** / **23.5%** (2022 **−8.8%**) |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — risk overlay, sells return |
+| Artifact | `~/.hedge-fund/research/dual-ewm-invvol-5y-*.json` |
 
 ## last_triple
 
