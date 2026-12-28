@@ -4,11 +4,11 @@
 
 ## current
 
-Cycle 116 — EWM half-life on absolute momentum (+ dual trial)
+_None — pick `next[0]`._
 
 ## status
 
-`in_progress`
+`idle`
 
 ## blocked
 
@@ -16,9 +16,31 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify`; champ remains impact/spread robust.
-2. New alpha / process remain trials — do not flip without gate.
+1. Stress/impact/us50 on new dual champ; prefer `aihf research verify`.
+2. Dual weight micro-sweeps plateaued historically — do not re-sweep ±5%.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** dual EWM100 residmom 60% + **EWM abs-mom** 40% |
+| Fund return | **+282.4%** vs prior single-sleeve **+281.6%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.27** / **26.1%** |
+| Walk-forward | **5/5** (2022 **−10.7%**, 2025 **+24.4%**) |
+| CPCV OOS beat-SPY | **10/10** |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/dual-ewm100-absmom-ewm100-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior single-sleeve → `sim-1m-residmom-monthly-ewm100s30-topk10.yaml`) |
+
+## prior_ewm100_single_sleeve_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM hl=100 scale=0.30 top_k=10 single-sleeve (superseded by dual) |
+| Fund return | **+281.6%** / Sharpe **1.21** / Max DD **28.2%** |
+| Walk-forward | **5/5** · CPCV OOS **10/10** |
+| Mandate | `docs/rsi/mandates/sim-1m-residmom-monthly-ewm100s30-topk10.yaml` |
 
 ## last_spread2x
 
@@ -163,18 +185,18 @@ _None._
 | Decision | **Ship stress; robust** |
 | Artifact | `~/.hedge-fund/research/ewm100s30-impact-5y-20261228-183103.json` |
 
-## last_accepted
+## archived_single_sleeve_ewm100_flip
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** EWM **hl=100** scale=0.30 top_k=10 |
+| Slice | **Champion flip:** EWM **hl=100** scale=0.30 top_k=10 (later superseded by dual) |
 | Fund return | **+281.6%** vs prior hl=80 **+278.6%** / SPY **+98.1%** |
 | Sharpe / Max DD | **1.21** / **28.2%** |
 | Walk-forward | **5/5** (2022 **−13.1%** vs SPY **−18.6%**) |
 | CPCV OOS beat-SPY | **10/10** · median excess **+41.0%** |
-| Decision | **Flip champion** |
+| Decision | **Flip champion** (archived) |
 | Artifact | `~/.hedge-fund/research/ewm100s30-topk10-5y-20261228-183013.json` |
-| Mandate | `sim-1m.yaml` (prior hl=80 → `sim-1m-residmom-monthly-ewm80s30-topk10.yaml`) |
+| Mandate | `sim-1m-residmom-monthly-ewm100s30-topk10.yaml` |
 
 ## prior_monthly_ewm80s30_topk10_champion
 

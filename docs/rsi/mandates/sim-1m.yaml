@@ -1,16 +1,23 @@
-# RSI champion: residual momentum vs SPY (120d, tilt=1.0, EWM hl=100, scale=0.30),
-# monthly, top_k=10. Universe: docs/rsi/universes/us20.yaml (pass via --universe).
-# Flipped 2026-12-29 from EWM hl=80 scale=0.30 top_k=10 (+278.6%) after hl=100 posted
-# +281.6%, WF 5/5 (2022 −13.1%), CPCV OOS 10/10 (median excess +41.0%).
+# RSI champion: dual EWM100 residual momentum (60%, scale=0.30, top_k=10)
+# + absolute momentum with EWM hl=100 (40%), monthly.
+# Universe: docs/rsi/universes/us20.yaml (pass via --universe).
+# Flipped 2026-12-29 from single-sleeve ewm100s30 top_k=10 (+281.6%) after
+# dual posted +282.4%, WF 5/5 (2022 −10.7%), CPCV OOS 10/10, PROMOTE True.
 schema_version: 2
 name: sim-1m
 strategies:
   - name: residmom-sleeve
     blend: {mode: long_only, top_k: 10}
-    weight: 1.0
+    weight: 0.60
     models:
       - name: residual_momentum
         params: {lookback_days: 120, tilt: 1.0, scale: 0.30, halflife_days: 100}
+  - name: absmom-sleeve
+    blend: {mode: long_only, top_k: 10}
+    weight: 0.40
+    models:
+      - name: momentum
+        params: {lookback_days: 120, tilt: 1.0, halflife_days: 100}
 risk:
   max_position_pct: 0.25
   max_gross_exposure: 1.0

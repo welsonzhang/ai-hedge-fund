@@ -35,6 +35,7 @@ class DistinctTrialSpec:
 # Default grid: champion + lookback extremes + EW/hard poles + alternate alphas.
 # Deliberately avoids {0.3, 0.5, 0.7} micro-tilts that share one equity curve.
 DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
+    # PBO arms stay single-sleeve; live champ sim-1m.yaml is the dual book.
     DistinctTrialSpec(
         "residual_momentum_monthly_ewm100_scale30",
         "residual_momentum",
@@ -43,6 +44,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         halflife_days=100,
         scale=0.30,
+    ),
+    DistinctTrialSpec(
+        "momentum_monthly_ewm100_tilt1.0",
+        "momentum",
+        lookback_days=120,
+        tilt=1.0,
+        rebalance="monthly",
+        halflife_days=100,
     ),
     DistinctTrialSpec(
         "residual_momentum_monthly_ewm80_scale30",

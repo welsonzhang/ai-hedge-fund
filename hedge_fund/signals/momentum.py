@@ -8,6 +8,7 @@ from datetime import timedelta
 from hedge_fund.data.protocol import DataClient
 from hedge_fund.models import Signal
 from hedge_fund.signals.base import QuantModel
+from hedge_fund.signals.residual_momentum import ResidualMomentumModel
 
 # Blend pure hard-winner (1.0) with equal-weight floor (0.0). RSI: α=0.5 fixes
 # 2025 underperformance vs SPY without giving up the 5y excess on us20.
@@ -21,17 +22,30 @@ class MomentumModel(QuantModel):
     Hard-winner tilt (positive lookback only) is blended with a constant floor
     so the book does not abandon broad exposure when momentum flips — the
     failure mode behind the 2025 walk-forward miss vs SPY.
+
+    Optional ``halflife_days`` switches the lookback return to an exponentially
+    weighted sum of daily returns (same helper as residual_momentum).
     """
 
     investment_approach = "long_only"
     horizon_days = 20
 
-    def __init__(self, *, lookback_days: int = 120, min_bars: int = 40, tilt: float = _MOMENTUM_TILT) -> None:
+    def __init__(
+        self,
+        *,
+        lookback_days: int = 120,
+        min_bars: int = 40,
+        tilt: float = _MOMENTUM_TILT,
+        halflife_days: float | None = None,
+    ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
+        if halflife_days is not None and halflife_days <= 0:
+            raise ValueError("halflife_days must be positive")
         self._lookback_days = lookback_days
         self._min_bars = min_bars
         self._tilt = tilt
+        self._halflife_days = halflife_days
 
     @property
     def name(self) -> str:
@@ -49,8 +63,10 @@ class MomentumModel(QuantModel):
                 metadata={"abstained": True, "reason": "insufficient_bars"},
             )
         window = bars[-self._lookback_days :]
-        first, last = window[0].close, window[-1].close
-        if first <= 0 or last <= 0:
+        ret = ResidualMomentumModel._window_return(
+            [b.close for b in window], halflife_days=self._halflife_days
+        )
+        if ret is None:
             return Signal(
                 model_name=self.name,
                 ticker=ticker,
@@ -58,7 +74,6 @@ class MomentumModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "bad_price"},
             )
-        ret = last / first - 1.0
         # Hard winner in [0, 1]; blend with EW floor (1 - tilt).
         hard = 0.0 if ret <= 0 else min(1.0, ret / 0.20)
         conviction = (1.0 - self._tilt) + self._tilt * hard
@@ -67,5 +82,11 @@ class MomentumModel(QuantModel):
             ticker=ticker,
             date=date,
             value=float(conviction),
-            metadata={"lookback_return": ret, "bars": len(window), "hard": hard, "tilt": self._tilt},
+            metadata={
+                "lookback_return": ret,
+                "bars": len(window),
+                "hard": hard,
+                "tilt": self._tilt,
+                "halflife_days": self._halflife_days,
+            },
         )

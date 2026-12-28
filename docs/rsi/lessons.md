@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Eleventh champion flip: dual EWM residmom + EWM abs-mom
+- Context: 60/40 ewm100 residmom + abs-mom with `halflife_days=100` → **+282.4%** / Sharpe **1.27** / DD **26.1%** / WF **5/5** (2022 **−10.7%**) vs single-sleeve **+281.6%**. Plain abs-mom dual trailed; EWM on abs-mom cleared the flip gate.
+- Lesson: Matching EWM half-lives across residual and absolute sleeves was the missing dual lever. Do not re-sweep dual weights ±5%; stress the new champ next.
+- Apply when: staffing multi-pod books against residmom — prefer EWM abs-mom over simple abs-mom.
+
 ### 2026-12-29 — EWM100 champ survives 2× spread stress
 - Context: 2× `spread_bps` (10 vs 5) on ewm100 scale30 top_k=10 → **+275.6%** / WF **5/5** vs base **+281.6%**.
 - Lesson: Edge is not a thin cost mirage under wider spreads. Pair with prior 2× impact stress.
