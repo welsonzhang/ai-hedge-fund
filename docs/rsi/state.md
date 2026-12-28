@@ -20,6 +20,17 @@ _None._
 2. HMM / richer regime model (ROADMAP) when bandwidth allows.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_abs_mom_monthly
+
+| Field | Value |
+|-------|-------|
+| Slice | Absolute momentum monthly tilt=1.0 |
+| Fund return | **+232.1%** vs residmom champ **+238.2%** |
+| Sharpe / Max DD | **1.31** / **23.8%** |
+| Walk-forward | **4/5** (miss 2025) |
+| Decision | **Ship trial; do not flip** — residual still wins return+WF |
+| Artifact | `~/.hedge-fund/research/abs-mom-monthly-tilt10-5y-20261228-181024.json` |
+
 ## last_regime_confirm
 
 | Field | Value |
