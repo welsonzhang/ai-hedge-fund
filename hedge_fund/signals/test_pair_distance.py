@@ -58,3 +58,18 @@ def test_pair_distance_ew_floor():
     data = _Prices()
     ma = model.predict("MA", data.as_of, data)
     assert ma.value == 0.5
+
+
+def test_pair_distance_rejects_nonpositive_halflife():
+    import pytest
+
+    with pytest.raises(ValueError, match="halflife"):
+        PairDistanceModel(halflife_days=0)
+
+
+def test_pair_distance_ewm_sets_metadata():
+    model = PairDistanceModel(lookback_days=20, min_bars=15, tilt=1.0, halflife_days=5)
+    data = _Prices()
+    v = model.predict("V", data.as_of, data)
+    assert v.metadata["halflife_days"] == 5
+    assert v.value > 0.0

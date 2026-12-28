@@ -14,6 +14,7 @@ from datetime import timedelta
 from hedge_fund.data.protocol import DataClient
 from hedge_fund.models import Signal
 from hedge_fund.signals.base import QuantModel
+from hedge_fund.signals.residual_momentum import ResidualMomentumModel
 
 # Liquid us20-friendly peers (symmetric where possible). Not cointegration.
 # Prefer both legs inside docs/rsi/universes/us20.yaml so books stay dense.
@@ -55,16 +56,20 @@ class PairDistanceModel(QuantModel):
         tilt: float = 0.5,
         scale: float = 0.10,
         peers: dict[str, str] | None = None,
+        halflife_days: float | None = None,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
         if scale <= 0:
             raise ValueError("scale must be positive")
+        if halflife_days is not None and halflife_days <= 0:
+            raise ValueError("halflife_days must be positive when set")
         self._lookback_days = lookback_days
         self._min_bars = min_bars
         self._tilt = tilt
         self._scale = scale
         self._peers = dict(peers) if peers is not None else dict(_DEFAULT_PEERS)
+        self._halflife_days = halflife_days
 
     @property
     def name(self) -> str:
@@ -76,10 +81,12 @@ class PairDistanceModel(QuantModel):
         if len(bars) < self._min_bars:
             return None, len(bars)
         window = bars[-self._lookback_days :]
-        first, last = window[0].close, window[-1].close
-        if first <= 0 or last <= 0:
+        ret = ResidualMomentumModel._window_return(
+            [b.close for b in window], halflife_days=self._halflife_days
+        )
+        if ret is None:
             return None, len(window)
-        return last / first - 1.0, len(window)
+        return ret, len(window)
 
     def predict(self, ticker: str, date: str, data_client: DataClient) -> Signal:
         peer = self._peers.get(ticker)
@@ -124,6 +131,7 @@ class PairDistanceModel(QuantModel):
                 "residual": residual,
                 "hard": hard,
                 "tilt": self._tilt,
+                "halflife_days": self._halflife_days,
                 "bars": bars,
             },
         )

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — pair_distance optional EWM ships
+- Context: ``halflife_days`` on pair_distance mirrors momentum/sa. Tiny EWM pair sleeve trails the dual (**~ pead5**).
+- Lesson: Ship pair EWM as capability; do not expect it to beat concentrated resid+sa on us20 monthly.
+- Apply when: diversifying into pairs later.
+
 ### 2026-12-29 — max_adv_pct=0.10 is free realism on us20 monthly
 - Context: ADV caps 5%/10%/20% all **matched +1143.3%** — volume limits do not bind at monthly cadence on us20.
 - Lesson: Prefer shipping a modest `max_adv_pct` on the champion as a free realism constraint when returns match; do not treat matched promote as an alpha flip.
