@@ -4,7 +4,7 @@
 
 ## current
 
-_None — paper due CLI shipped; 24h RSI continues._
+_None — heartbeat CLI shipped; 24h RSI continues on timer._
 
 ## status
 
@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Observability heartbeat / notifications (ROADMAP Autonomy).
+1. Notifications channel (email/webhook) on halt / tick failure.
 2. Mean-reversion + quality remain distinct PBO arms — do not flip champion without gate.
 3. Paper promote remains human-gated (VISION).
 

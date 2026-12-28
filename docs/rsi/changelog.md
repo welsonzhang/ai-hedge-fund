@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | `aihf paper heartbeat` observability pulse | _pending_ | `done` — events.jsonl + JSON NAV/due/halt |
 | 2026-12-29 | `aihf paper due` cron probe | _pending_ | `done` — exit 0/1 + JSON session; halt-aware |
 | 2026-12-29 | `aihf research gate` CLI + MR in distinct grid | _pending_ | `done` — research-lab entrypoint; validation ROADMAP ✅ |
 | 2026-12-29 | Mean-reversion alpha (5d tilt=0.5) | _pending_ | `done` — **+200.6%** vs SPY; WF 4/5; ship-only, no champion flip |

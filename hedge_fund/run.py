@@ -46,6 +46,10 @@ Usage::
 
             aihf paper due alpha && aihf paper tick alpha
 
+    aihf paper heartbeat alpha
+        Append a heartbeat line to events.jsonl and print a JSON pulse
+        (NAV, last session, halt, due). Safe for monitoring cron.
+
     aihf paper scorecard alpha
         Grade every analyst (hit rate, slugging, IC) and every strategy
         (P&L between executions) on the fund's ledger. JSON on stdout.
@@ -192,6 +196,14 @@ def _parser() -> argparse.ArgumentParser:
         "when the next unrecorded session is available; exit 1 with due=false otherwise.",
     )
     due.add_argument("name")
+
+    heartbeat = actions.add_parser(
+        "heartbeat",
+        help="append events.jsonl pulse and print JSON status",
+        description="Observability ping: log a heartbeat event and print NAV / "
+        "last session / halt / whether a tick is due.",
+    )
+    heartbeat.add_argument("name")
 
     actions.add_parser("list", help="every deployed paper fund")
 
@@ -437,6 +449,34 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
         payload = {"due": due_session is not None, "session": due_session, "halted": None}
         print(json.dumps(payload))
         sys.exit(0 if due_session is not None else 1)
+
+    if args.action == "heartbeat":
+        import json
+
+        deployed = load_deployed(directory)
+        ledger = Ledger(directory)
+        latest = ledger.latest()
+        last = None if latest is None else latest.session
+        nav = None if latest is None else latest.nav
+        halted = ledger.halted()
+        due_session = None
+        if not halted:
+            with make_raw_client() as raw:
+                due_session = next_session(
+                    CachedDataClient(raw, live=deployed.spec.is_intraday), deployed.spec, last
+                )
+        pulse = {
+            "name": deployed.name,
+            "nav": nav,
+            "last_session": last,
+            "halted": halted or None,
+            "due": due_session is not None,
+            "due_session": due_session,
+            "n_sessions": len(ledger.sessions()),
+        }
+        ledger.log_event("heartbeat", **{k: v for k, v in pulse.items() if k != "name"})
+        print(json.dumps(pulse))
+        return
 
     if args.action == "scorecard":
         records = Ledger(directory).records()

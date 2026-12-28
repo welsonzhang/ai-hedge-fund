@@ -188,6 +188,13 @@ def test_paper_flow_create_tick_status_halt_resume(tmp_path, monkeypatch, capsys
     assert "alpha" in status and "2 sessions" in status and "last 2025-01-07" in status
     assert "AAPL:" in status and "book:" in status and "HALTED" not in status
 
+    _main(monkeypatch, "paper", "heartbeat", "alpha")
+    pulse = json.loads(capsys.readouterr().out)
+    assert pulse["name"] == "alpha" and pulse["last_session"] == "2025-01-07"
+    assert pulse["n_sessions"] == 2 and pulse["halted"] is None
+    events = (tmp_path / "paper" / "alpha" / "events.jsonl").read_text()
+    assert '"kind": "heartbeat"' in events
+
     _main(monkeypatch, "paper", "halt", "alpha", "--reason", "operator review")
     _main(monkeypatch, "paper", "status", "alpha")
     assert "HALTED: operator review" in capsys.readouterr().out
