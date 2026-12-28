@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.5** (ema_spread mild diversifier kept).
+1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.5** (ema/atr_ratio diversifiers).
 2. Freeze resid scale/hl/lb/weights/maxpos/relvol/min_avg_clv.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 

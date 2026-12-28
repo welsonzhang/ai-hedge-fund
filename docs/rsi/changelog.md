@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | atr_ratio alpha + PBO arm | _pending_ | `done` — near-SPY **+96.8%**; PBO holds **0.5** |
 | 2026-12-29 | ema_spread alpha + PBO arm | _pending_ | `done` — PBO arm **+134.4%**; PBO holds **0.5** |
 | 2026-12-29 | resid min_avg_clv gate | _pending_ | `blocked` — soft floors trail (**best −0.1 → +984%**) |
 | 2026-12-29 | up_streak alpha | _pending_ | `done` — solo **−13.0%**; omit from default PBO |

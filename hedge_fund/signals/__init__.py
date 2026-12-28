@@ -6,6 +6,7 @@ from typing import cast
 
 from hedge_fund.signals.base import AlphaModel, InvestmentApproach, QuantModel
 from hedge_fund.signals.atr_breakout import AtrBreakoutModel
+from hedge_fund.signals.atr_ratio import AtrRatioModel
 from hedge_fund.signals.aswath_damodaran import AswathDamodaranAgent
 from hedge_fund.signals.bill_ackman import BillAckmanAgent
 from hedge_fund.signals.bollinger_z import BollingerZModel
@@ -60,6 +61,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "sma_distance": SmaDistanceModel,
     "up_streak": UpStreakModel,
     "ema_spread": EmaSpreadModel,
+    "atr_ratio": AtrRatioModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

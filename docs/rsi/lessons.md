@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — atr_ratio ships; near-SPY; PBO holds 0.5
+- Context: Pure TR/ATR expansion (no near-high) solo **+87.5%**; PBO arm **+96.8%** vs SPY **+98.1%**. PBO stays **0.5**.
+- Lesson: Expansion-without-breakout is a near-SPY control arm distinct from atr_breakout — keep for diversity.
+- Apply when: staffing vol-expansion pods that should not require channel highs.
+
 ### 2026-12-29 — ema_spread ships; mild SPY-beater; PBO holds 0.5
 - Context: ``ema_spread`` (EMA12−EMA26)/close solo top_k5 **+14.7%**; PBO arm **+134.4%** vs SPY **+98.1%**. Grid PBO stays **0.5**, OOS **100%**.
 - Lesson: Dual-EMA spread is a usable mild diversifier even when concentrated top_k solos trail — keep in default PBO.

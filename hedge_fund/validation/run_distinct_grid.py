@@ -21,6 +21,7 @@ from hedge_fund.backtesting import backtest_fund
 from hedge_fund.data import CachedDataClient, FutuClient
 from hedge_fund.fund import Fund, load_spec
 from hedge_fund.signals.atr_breakout import AtrBreakoutModel
+from hedge_fund.signals.atr_ratio import AtrRatioModel
 from hedge_fund.signals.bollinger_z import BollingerZModel
 from hedge_fund.signals.close_location import CloseLocationModel
 from hedge_fund.signals.overnight_gap import OvernightGapModel
@@ -63,6 +64,7 @@ _ACCEL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-return-accel.yaml"
 _SMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-sma-distance.yaml"
 _STREAK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-up-streak.yaml"
 _EMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ema-spread.yaml"
+_ATRR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-atr-ratio.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -170,6 +172,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.03 if trial.scale is None else float(trial.scale)
         models[0] = EmaSpreadModel(tilt=tilt, scale=scale)
+    elif trial.kind == "atr_ratio":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.0 if trial.scale is None else float(trial.scale)
+        models[0] = AtrRatioModel(tilt=tilt, scale=scale, min_atr_ratio=1.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -237,6 +243,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "ema_spread":
         mandate = _with_rebalance(_EMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "atr_ratio":
+        mandate = _with_rebalance(_ATRR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
