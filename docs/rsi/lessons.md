@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — up_streak ships; omit from default PBO grid
+- Context: ``up_streak`` (consecutive up closes) solo **−13.0%**; grid arm **−12.7%**. PBO held **0.5** but hygiene unchanged.
+- Lesson: Short-horizon streak continuation loses hard on us20 — research-only, not a PBO diversifier.
+- Apply when: tempted to add path-dependent streak arms after gap/CLV.
+
 ### 2026-12-29 — sma_distance ships; omit from default PBO grid
 - Context: ``sma_distance`` (close vs SMA) solo **+3.3%**; grid arm **−2.4%** vs SPY. Adding it held PBO at **0.5** but does not improve hygiene.
 - Lesson: Keep SPY-losing level-vs-average arms out of the default distinct grid; prefer near-SPY or mild beaters (accel/ATR/CLV).

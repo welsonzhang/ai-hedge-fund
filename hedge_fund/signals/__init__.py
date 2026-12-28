@@ -36,6 +36,7 @@ from hedge_fund.signals.residual_momentum import ResidualMomentumModel
 from hedge_fund.signals.return_accel import ReturnAccelModel
 from hedge_fund.signals.sma_distance import SmaDistanceModel
 from hedge_fund.signals.stat_arb import StatArbModel
+from hedge_fund.signals.up_streak import UpStreakModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -56,6 +57,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "bollinger_z": BollingerZModel,
     "return_accel": ReturnAccelModel,
     "sma_distance": SmaDistanceModel,
+    "up_streak": UpStreakModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
