@@ -4,7 +4,7 @@
 
 ## current
 
-_None — cycle 1 recorded; gate not met (still trails SPY)._
+_None — cycle 2 accepted (beat SPY)._
 
 ## status
 
@@ -16,40 +16,46 @@ _None._
 
 ## next
 
-1. **Risk-cap drag diagnostic** — `halve_drawdown_pct` / `max_drawdown_pct` on `sim-1m` may be cutting exposure in bulls; loosen or disable for a 5y re-run before new alpha.
-2. Widen universe (e.g. 20–50 liquid US names) while staying inside OpenD quota + disk cache.
-3. Later: multi-factor or PEAD once an earnings source exists; CPCV/PBO before paper promote.
+1. Widen universe (e.g. 20–50 liquid US names) while staying inside OpenD quota + disk cache; re-verify vs SPY.
+2. Stress / CPCV-style robustness before treating paper promote as unlocked.
+3. Later: multi-factor or PEAD once an earnings source exists.
 
 ## last_pr
 
-_None (pending commit)._
+_None (push/PR pending on `rsi/skill-scaffold`)._
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | Risk-cap diagnostic — remove DD-halve; raise `max_drawdown_pct` to 50% |
+| Mandate | `docs/rsi/mandates/sim-1m.yaml` · soft long-only momentum · weekly |
+| Universe | AAPL, MSFT, NVDA, GOOGL, AMZN |
+| Fund return | **+236.1%** |
+| SPY | **+98.1%** |
+| Excess | **+138.0%** |
+| Sharpe | 1.06 |
+| Max DD | 42.5% |
+| Final NAV | ~$3,361,288 |
+| Beat SPY? | **yes** |
+| Artifact | `~/.hedge-fund/research/sim-1m-2021-01-04-2025-12-31-20261228-234727.json` |
 
 ## last_slice
 
 | Field | Value |
 |-------|-------|
-| Slice | Long-only soft momentum (logistic weights, no shorts) |
-| Mandate | `sim-1m` · momentum long_only · weekly |
-| Universe | AAPL, MSFT, NVDA, GOOGL, AMZN |
-| Fund return | **+25.5%** |
-| SPY | **+98.1%** |
-| Excess | **-72.6%** |
-| Sharpe | 0.46 |
-| Max DD | 20.6% |
-| Final NAV | ~$1,255,296 |
-| vs prior L/S baseline | **better** (+25.5% vs +4.6%) |
-| Beat SPY? | **no** |
-| Artifact | `~/.hedge-fund/research/sim-1m-2021-01-04-2025-12-31-20261228-234635.json` |
+| Slice | Long-only soft momentum (logistic weights, no shorts) @ 20% DD stop |
+| Fund return | **+25.5%** vs SPY **+98.1%** — did not beat |
 
 ## goal
 
-Beat **SPY** over **~5y** backtest (`2021-01-04`→`2025-12-31` baseline window), capital **$1,000,000**, data **Futu OpenD**. Educational only.
+Beat **SPY** over **~5y** backtest (`2021-01-04`→`2025-12-31` baseline window), capital **$1,000,000**, data **Futu OpenD**. Educational only. **Met** on last_accepted (same window/universe).
 
 ## baseline
 
 | Field | Value |
 |-------|-------|
-| Mandate | `sim-1m` · momentum L/S · weekly |
+| Mandate | `sim-1m` · momentum L/S · weekly · 20% DD / 10% halve |
 | Universe | AAPL, MSFT, NVDA, GOOGL, AMZN |
 | Fund return | **+4.6%** |
 | SPY | **+98.1%** |

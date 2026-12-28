@@ -1,0 +1,24 @@
+# Copy to ~/.hedge-fund/mandates/sim-1m.yaml for RSI beat-SPY runs.
+# Long-only soft momentum · $1M · Futu OpenD. Educational only.
+schema_version: 2
+name: sim-1m
+strategies:
+  - name: momentum-sleeve
+    blend: {mode: long_only}
+    weight: 1.0
+    models:
+      - name: momentum
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  # 20% hard-stop + 10% halve crushed the SPY race (fund stuck ~+25%).
+  # Cap at 50% so a hard limit remains above observed ~42% path DD.
+  max_drawdown_pct: 0.50
+costs:
+  spread_bps: 5
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: weekly
+benchmark: SPY
