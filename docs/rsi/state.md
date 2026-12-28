@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. Volatility-scaled residual momentum (risk parity sizing on signal).
+1. Pair-distance / cointegration lite stat-arb (two-name residual).
 2. Richer notify channels / early-close calendar.
-3. Dual books / meanrev / quality / regime remain trials — do not flip without gate.
+3. Inv-vol residmom / dual books / meanrev remain trials — prefer risk dials without return regression.
 4. Paper promote remains human-gated (VISION).
+
+## last_residmom_invvol
+
+| Field | Value |
+|-------|-------|
+| Slice | `residual_momentum` + `inv_vol_ref=0.25` |
+| Fund return | **+204.9%** vs champ **+208.6%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.29** / **23.7%** (champ 1.26 / 24.6%) |
+| Walk-forward | **5/5** (2022 **−17.4%** vs SPY **−18.6%**) |
+| Decision | **Ship dial; do not flip** — trails full-sample return despite better risk |
+| Artifact | `~/.hedge-fund/research/residmom-invvol-5y-20261228-174121.json` |
 
 ## last_residmom_statarb
 

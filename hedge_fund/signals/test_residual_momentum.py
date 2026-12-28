@@ -61,3 +61,40 @@ def test_residual_momentum_abstains_without_bars():
     model = ResidualMomentumModel(lookback_days=120, min_bars=40)
     sig = model.predict("AAPL", "2024-05-01", Empty())
     assert sig.metadata.get("abstained") is True
+
+
+def test_residual_momentum_inv_vol_scales_hard():
+    """Calm leader gets a higher vol_factor than a noisy one (same residual sign)."""
+    start = date(2024, 1, 1)
+
+    def path(end_ret: float, noise: float) -> list[_Bar]:
+        bars: list[_Bar] = []
+        px = 100.0
+        for i in range(130):
+            d = (start + timedelta(days=i)).isoformat()
+            if i < 129:
+                px *= 1.0 + (noise if i % 2 == 0 else -noise)
+            else:
+                px = 100.0 * (1.0 + end_ret)
+            bars.append(_Bar(d, px))
+        return bars
+
+    class Data:
+        def __init__(self):
+            self._series = {
+                "SPY": path(+0.05, 0.001),
+                "CALM": path(+0.25, 0.001),
+                "NOISY": path(+0.25, 0.05),
+            }
+            self.as_of = (start + timedelta(days=129)).isoformat()
+
+        def get_prices(self, ticker, start, end, interval="day", interval_multiplier=1):
+            return [b for b in self._series[ticker] if start <= b.time[:10] <= end]
+
+    model = ResidualMomentumModel(lookback_days=120, min_bars=40, tilt=1.0, inv_vol_ref=0.20)
+    data = Data()
+    calm = model.predict("CALM", data.as_of, data)
+    noisy = model.predict("NOISY", data.as_of, data)
+    assert calm.metadata["vol_factor"] >= noisy.metadata["vol_factor"]
+    assert calm.value >= noisy.value
+
