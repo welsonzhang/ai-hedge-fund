@@ -12,6 +12,11 @@
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
 - Apply when: stress-testing the 42/58 lb=130 dual.
 
+### 2026-12-29 — Nineteenth champion flip: triple + pair_distance 20%
+- Context: Adding a 20% `pair_distance` sleeve (resid/abs scaled to ~33.6/46.4) → **+352.8%** / WF **5/5** / Sharpe **1.37** vs dual **+343.8%**. Pair weight peak ~18–20%; 25% trails.
+- Lesson: A small structurally distinct third sleeve can clear the dual peak when WF/OOS hold. Sweep pair weight 5–25% before locking.
+- Apply when: testing diversifying sleeves against the resid+abs dual.
+
 ### 2026-12-29 — Eighteenth champion flip: 42/58 after lb=130 reopened weights
 - Context: After lb=130, weight peak moved to **42/58 → +343.8%** / WF **5/5** (2022 **−1.8%**) vs 35/65 **+340.0%**. 40/60 nearly tied (**+343.6%**); 50/50 no flip.
 - Lesson: Confirm weight×lookback interaction again — re-sweep ±10pp after any resid lookback flip before stopping.

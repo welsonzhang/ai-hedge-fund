@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs 42/58 resid lb=130 peak (impact/us50 robust).
-2. Stop weight micro-sweeps around 42/58 on lb=130 (30–50 mapped).
+1. Stress triple pair20 (impact/us50); then new alpha vs this peak.
+2. Stop pair-weight micro-sweeps around 20% (5–25% mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_research_gate_lb130
@@ -93,14 +93,35 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual **42/58** resid **lb=130** top_k=3 |
-| Fund return | **+343.8%** vs prior 35/65 lb=130 **+340.0%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.31** / **29.2%** |
-| Walk-forward | **5/5** (2022 **−1.8%**, 2025 **+22.1%**) |
+| Slice | **Champion flip:** triple resid+abs+**pair_distance 20%** |
+| Fund return | **+352.8%** vs prior dual 42/58 **+343.8%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.37** / **27.6%** |
+| Walk-forward | **5/5** (2022 **−3.5%**, 2025 **+25.0%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/dual-4258-lb130-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior 35/65 → `sim-1m-dual-3565-resid-lb130.yaml`) |
+| Artifact | `~/.hedge-fund/research/triple-pair20-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior dual → `sim-1m-dual-4258-lb130.yaml`) |
+
+## last_pair_weight_frontier
+
+| Field | Value |
+|-------|-------|
+| pair 5% | **+348.0%** — flip |
+| pair 8% | **+350.2%** — flip |
+| pair 10% | **+349.2%** — flip |
+| pair 12% | **+352.1%** — flip |
+| pair 15% | **+352.2%** — flip |
+| pair 18% | **+352.8%** — tied peak |
+| pair 20% | **+352.8%** — **champion** (round peak) |
+| pair 25% | **+351.4%** — trails |
+
+## prior_dual_4258_lb130_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual 42/58 resid lb=130 (superseded by triple pair20) |
+| Fund return | **+343.8%** / Sharpe **1.31** / Max DD **29.2%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-4258-lb130.yaml` |
 
 ## last_lb130_weight_frontier
 

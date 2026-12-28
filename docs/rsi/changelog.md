@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | triple pair_distance 20% | _pending_ | `done` — **CHAMPION FLIP** **+352.8%** / WF **5/5** |
+| 2026-12-29 | pair weight frontier 5–25% | _pending_ | `done` — peak ~18–20% |
 | 2026-12-29 | PBO champ arm → resid lb130 | _pending_ | `done` — DEFAULT_CHAMPION lb=130; process |
 | 2026-12-29 | dual 42/58 abs/topk neighbors | _pending_ | `done` — abs lb130/hl120 + topk2/4 trail; no flip |
 | 2026-12-29 | dual 42/58 impact+us50 | _pending_ | `done` — **+341.5%** / us50 **+272.5%**; robust |
