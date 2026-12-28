@@ -50,7 +50,7 @@ the engine. Two flavors:
 |-------|--------|
 | Post-Earnings Announcement Drift (PEAD) | ✅ |
 | Market-regime detection (HMM / regime-switching) | 🚧 (`market_regime` trend + optional vol cap; HMM next) |
-| Momentum | ✅ |
+| Momentum | ✅ (absolute + `residual_momentum` vs SPY) |
 | Mean reversion | ✅ |
 | Value / quality factors | ✅ (`quality_hold` screener + quarterly sleeve) |
 | Statistical arbitrage | ✅ (`stat_arb` residual vs SPY; pairs/cointegration next) |

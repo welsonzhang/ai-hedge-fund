@@ -16,10 +16,23 @@ _None._
 
 ## next
 
-1. Residual-momentum (opposite of residual MR) distinct arm.
+1. Add residual_momentum to distinct PBO grid / research gate.
 2. Exchange early-close awareness / richer notify channels.
-3. Dual mom+statarb / meanrev / quality / regime remain trials — do not flip without WF gate (even if full-sample hotter).
+3. Dual books / meanrev / quality / regime / abs-mom remain trials vs new champion.
 4. Paper promote remains human-gated (VISION).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** `residual_momentum` 120d tilt=0.5 |
+| Fund return | **+208.6%** vs SPY **+98.1%** (prior abs-mom **+207.4%**) |
+| Sharpe / Max DD | **1.26** / **24.6%** |
+| Walk-forward | **5/5** (2022 **−18.4%** vs SPY **−18.6%**) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+23.2%** (prior **+23.3%**) |
+| Decision | **Flip champion** — `should_flip_champion` True |
+| Artifacts | `~/.hedge-fund/research/residmom-5y-20261228-173718.json`, `residmom-gate-20261228-173752.json` |
+| Mandate | `docs/rsi/mandates/sim-1m.yaml` (prior abs-mom → `sim-1m-abs-mom.yaml`) |
 
 ## last_mom_statarb
 
@@ -161,25 +174,25 @@ Branch `rsi/skill-scaffold` — push via SSH URL; `gh` may still need login for 
 | 2024 smoke (isolated) | **+35.9%** vs SPY **+25.6%** · Sharpe 2.35 · Max DD 7.5% |
 | Artifact | `~/.hedge-fund/research/sim-1m-quality-2021-01-04-2025-12-31-20261229-010822.json` |
 
-## last_accepted
+## prior_validation_gate
 
 | Field | Value |
 |-------|-------|
 | Slice | Validation gate: CPCV + PBO library; us20 tilt-grid report |
 | Code | `hedge_fund/validation/{cpcv,pbo,returns,gate}.py` |
-| Champion | `tilt_0.5` (EW–momentum hybrid) |
+| Then-champion | `tilt_0.5` absolute momentum |
 | CPCV | 5 groups × leave-2-out → **10 paths**; purge/embargo = 5 |
-| **Champion OOS beat-SPY** | **10/10 (100%)** · median OOS excess **+23.3%** |
-| PBO (tilt grid 0/0.3/0.5/0.7/1.0) | **90%** — trials near-collinear; not a SPY-gate fail |
+| OOS beat-SPY | **10/10** · median excess **+23.3%** |
 | Artifact | `~/.hedge-fund/research/validation-gate-us20-tilts-20261229.json` |
 
 ## prior_alpha_champion
 
 | Field | Value |
 |-------|-------|
-| Slice | EW–momentum hybrid tilt=0.5 on us20 |
+| Slice | Absolute EW–momentum hybrid tilt=0.5 on us20 (`sim-1m-abs-mom.yaml`) |
 | Fund return | **+207.4%** vs SPY **+98.1%** · Sharpe 1.26 · Max DD 24.8% |
 | Walk-forward | **5/5** calendar years beat SPY |
+| Note | Superseded by residual_momentum 2026-12-29 |
 
 ## goal
 

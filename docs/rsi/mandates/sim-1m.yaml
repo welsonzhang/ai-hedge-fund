@@ -1,18 +1,19 @@
-# Copy to ~/.hedge-fund/mandates/sim-1m.yaml for RSI beat-SPY runs.
-# Long-only EW floor + hard-winner tilt=0.5 (120d) · $1M · Futu OpenD.
+# RSI champion: residual momentum vs SPY (120d, tilt=0.5) · $1M · Futu OpenD.
 # Universe: docs/rsi/universes/us20.yaml (pass via --universe).
+# Prior champion was absolute momentum tilt=0.5 (+207.4%, WF 5/5); flipped
+# 2026-12-29 after residual_momentum posted +208.6%, WF 5/5, CPCV OOS 10/10.
 schema_version: 2
 name: sim-1m
 strategies:
-  - name: momentum-sleeve
+  - name: residmom-sleeve
     blend: {mode: long_only}
     weight: 1.0
     models:
-      - name: momentum
+      - name: residual_momentum
+        params: {lookback_days: 120, tilt: 0.5, scale: 0.20}
 risk:
   max_position_pct: 0.25
   max_gross_exposure: 1.0
-  # Tightened after us20+120d path Max DD ~22% (was 50% for 5-name/60d ~42%).
   max_drawdown_pct: 0.35
 costs:
   spread_bps: 5

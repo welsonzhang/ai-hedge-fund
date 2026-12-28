@@ -24,6 +24,7 @@ from hedge_fund.signals.pead import PEADModel
 from hedge_fund.signals.phil_fisher import PhilFisherAgent
 from hedge_fund.signals.quality_hold import QualityHoldModel
 from hedge_fund.signals.rakesh_jhunjhunwala import RakeshJhunjhunwalaAgent
+from hedge_fund.signals.residual_momentum import ResidualMomentumModel
 from hedge_fund.signals.stat_arb import StatArbModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
@@ -34,6 +35,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "quality_hold": QualityHoldModel,
     "market_regime": MarketRegimeModel,
     "stat_arb": StatArbModel,
+    "residual_momentum": ResidualMomentumModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
@@ -103,6 +105,7 @@ __all__ = [
     "QualityHoldModel",
     "MarketRegimeModel",
     "StatArbModel",
+    "ResidualMomentumModel",
     "ALPHA_MODEL_REGISTRY",
     "get_investment_approach",
     "get_horizon_days",

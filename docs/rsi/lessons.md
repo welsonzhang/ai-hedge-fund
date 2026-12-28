@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — First champion flip: residual momentum
+- Context: `residual_momentum` 120d tilt=0.5 → **+208.6%** vs SPY, WF **5/5** (2022 −18.4% vs −18.6%), CPCV OOS **10/10** (median excess +23.2%). Absolute mom **+207.4%** / **5/5** / **10/10**.
+- Lesson: A thin full-sample edge is enough to flip **when** WF beat-years and OOS beat-rate do not regress. Market-hedged residual ranking fixed the 2022 hair-loss vs absolute mom without giving up the bull years. Keep abs-mom as `sim-1m-abs-mom.yaml` for regression.
+- Apply when: next challenger claims a flip — require CPCV OOS ≥ incumbent **and** WF years ≥ incumbent.
+
 ### 2026-12-29 — Dual mom+statarb can beat full-sample and still fail flip
 - Context: feed_winners mom + residual stat-arb → **+208.1%** (above single mom **+207.4%**) but WF **4/5** (2022 −19.9% vs SPY −18.6%); incumbent **5/5**.
 - Lesson: A hotter 5y total return is not enough. `should_flip_champion` blocks on any calendar-year regression vs the incumbent's beat count. Keep dual books as research sleeves.
