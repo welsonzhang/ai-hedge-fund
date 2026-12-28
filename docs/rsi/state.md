@@ -20,6 +20,16 @@ _None._
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_dual_7030
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual residmom/abs-mom **0.70/0.30** feed |
+| Fund return | **+236.4%** vs cio **+237.0%** / champ **+238.2%** |
+| Walk-forward | **4/5** |
+| Decision | **Ship trial; do not flip** — 60/40+llm_cio remains best dual |
+| Artifact | `~/.hedge-fund/research/dual-7030-5y-20261228-181256.json` |
+
 ## last_dual_absmom_llm_cio
 
 | Field | Value |

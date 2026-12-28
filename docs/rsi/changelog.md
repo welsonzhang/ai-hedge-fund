@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Dual residmom/abs-mom 70/30 | _pending_ | `done` — **+236.4%**; WF 4/5; trails 60/40+cio; no flip |
 | 2026-12-29 | Dual residmom+abs-mom llm_cio | _pending_ | `done` — **+237.0%**; WF 5/5; closest multi-pod; no flip |
 | 2026-12-29 | Dual residmom/abs-mom 85/15 | _pending_ | `done` — **+235.6%**; WF 4/5; worse than 60/40 blend; no flip |
 | 2026-12-29 | Dual residmom+abs-mom monthly | _pending_ | `done` — **+236.7%**; WF 5/5; near miss; better 2022; no flip |
