@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Distinct grid + pair + residmom lb60 | _pending_ | `done` — PBO **60%**; champ OOS **10/10** |
 | 2026-12-29 | Dual residmom 120+60 feed | _pending_ | `done` — **+215.2%** hotter; WF 4/5; **no flip** |
 | 2026-12-29 | Denser us20 pair peer map | _pending_ | `done` — pair **+202.3%** (was +196.8%); still no flip |
 | 2026-12-29 | Residmom lookback-60 challenger | _pending_ | `done` — **+223%** hotter; WF 4/5; **no flip** |

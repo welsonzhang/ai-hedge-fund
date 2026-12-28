@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Wider distinct grid nudges PBO 50%→60%
+- Context: Adding `residual_momentum_lb60` + `pair_distance_20d` → PBO **60%**; champion residmom 120d still OOS beat-SPY **10/10**.
+- Lesson: More structurally different losers raise PBO without killing the champion. Track PBO as a grid health metric, not a single kill switch.
+- Apply when: reading `aihf research gate` after expanding DEFAULT_DISTINCT_TRIALS.
+
 ### 2026-12-29 — Feeding lb60 into residmom still fails 2022
 - Context: feed_winners 120d+60d residual momentum → **+215.2%** (above champ) but WF **4/5** (2022 −19.1%).
 - Lesson: Blending a hotter short lookback cannot repair its bear-year miss when the allocator still funds it. Keep lb60 as a research arm, not a co-champion.

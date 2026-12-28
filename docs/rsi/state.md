@@ -16,10 +16,19 @@ _None._
 
 ## next
 
-1. Add pair_distance + residmom_lb60 to distinct PBO grid.
-2. Cost-aware sizing / impact coefficient trial.
+1. Cost-aware sizing / impact coefficient trial.
+2. Early-close calendar awareness.
 3. Dual-lb / pair / inv-vol / meanrev remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_distinct_pbo_expanded
+
+| Field | Value |
+|-------|-------|
+| Slice | Grid + `residual_momentum_lb60` + `pair_distance_20d` |
+| PBO | **60%** (was 50% on smaller grid) |
+| Champion OOS beat-SPY | **10/10** · median excess **+23.2%** |
+| Artifact | `~/.hedge-fund/research/validation-gate-distinct-20261228-174623.json` |
 
 ## last_residmom_dual_lb
 

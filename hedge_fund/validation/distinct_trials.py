@@ -10,7 +10,13 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any, Iterable, Literal
 
-TrialKind = Literal["momentum", "quality_hold", "mean_reversion", "residual_momentum"]
+TrialKind = Literal[
+    "momentum",
+    "quality_hold",
+    "mean_reversion",
+    "residual_momentum",
+    "pair_distance",
+]
 
 
 @dataclass(frozen=True)
@@ -28,12 +34,14 @@ class DistinctTrialSpec:
 # Deliberately avoids {0.3, 0.5, 0.7} micro-tilts that share one equity curve.
 DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec("residual_momentum_tilt0.5", "residual_momentum", lookback_days=120, tilt=0.5),
+    DistinctTrialSpec("residual_momentum_lb60", "residual_momentum", lookback_days=60, tilt=0.5),
     DistinctTrialSpec("mom_lb60_tilt0.5", "momentum", lookback_days=60, tilt=0.5),
     DistinctTrialSpec("mom_lb120_tilt0.5", "momentum", lookback_days=120, tilt=0.5),
     DistinctTrialSpec("mom_lb252_tilt0.5", "momentum", lookback_days=252, tilt=0.5),
     DistinctTrialSpec("mom_lb120_tilt0.0", "momentum", lookback_days=120, tilt=0.0),
     DistinctTrialSpec("mom_lb120_tilt1.0", "momentum", lookback_days=120, tilt=1.0),
     DistinctTrialSpec("mean_reversion_5d", "mean_reversion", lookback_days=5, tilt=0.5),
+    DistinctTrialSpec("pair_distance_20d", "pair_distance", lookback_days=20, tilt=0.5),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
