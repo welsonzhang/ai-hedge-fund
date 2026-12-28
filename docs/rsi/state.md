@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. New alpha / process slices — dual weight micro-sweep plateaued at ~+237.6%.
+1. New alpha / process slices — lb252 longer lookback blocked; dual weight plateaued.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_monthly_lb252
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly residmom lookback **252** tilt=1.0 |
+| Fund return | **+209.9%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.07** / **28.4%** |
+| Walk-forward | **4/5** (2025 **+15.1%** vs SPY **+18.0%**) |
+| Decision | **Ship trial; do not flip** — longer lookback softens return + loses 2025 |
+| Artifact | `~/.hedge-fund/research/monthly-lb252-tilt10-5y-20261228-181705.json` |
 
 ## last_research_champ
 

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Year-long residual lookback softens edge and loses 2025
+- Context: Monthly hard residmom `lookback_days=252` → **+209.9%** / WF **4/5** (2025 miss) vs champ 120d **+238.2%** / **5/5**.
+- Lesson: Longer residual windows lag regime turns the same way shorter ones overfit — 120d remains the sweet spot. Do not chase lb252 as a “safer” champion substitute.
+- Apply when: sweeping residual lookbacks beyond 150d on the monthly hard book.
+
 ### 2026-12-29 — Dual weight micro-sweep plateaus under the hard champ
 - Context: Static duals from 55/45 through 75/25 and micro 58/62/68 all top out near **+237.6%** vs champ **+238.2%**; WF stays **5/5**.
 - Lesson: Further sleeve-weight tuning will not clear the flip gate. Stop micro-optimizing the dual; pursue a new alpha lever or accept the dual as a risk-improved overlay.
