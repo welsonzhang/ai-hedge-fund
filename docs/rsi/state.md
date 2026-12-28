@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. Dual monthly hard residmom + stat_arb feed_winners.
-2. Scale / top-k concentration dials on hard champ.
+1. Scale dial on monthly hard residmom (scale=0.30).
+2. Top-k concentration on residual_momentum.
 3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_dual_residmom_statarb_monthly
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual monthly hard residmom + stat_arb, feed_winners |
+| Fund return | **+234.0%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.25** / **22.9%** |
+| Walk-forward | **4/5** (2025 hairline miss) |
+| Decision | **Ship trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/dual-residmom-statarb-monthly-5y-20261228-180119.json` |
 
 ## last_residmom_qqq
 

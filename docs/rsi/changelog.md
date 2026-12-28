@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Dual monthly residmom+statarb | _pending_ | `done` — **+234.0%**; WF 4/5; better risk; no flip |
 | 2026-12-29 | Residmom residual vs QQQ | _pending_ | `done` — **+227.7%**; WF 4/5; no flip (SPY residual stays champ) |
 | 2026-12-29 | LLM CIO allocator mode | _pending_ | `done` — `mode=llm_cio` ships; dual trial **+224.2%**; WF 5/5; no flip |
 | 2026-12-29 | Monthly residmom lb90 hard | _pending_ | `done` — **+290.4%** hotter; WF 4/5 (2025 miss); **no flip** |
