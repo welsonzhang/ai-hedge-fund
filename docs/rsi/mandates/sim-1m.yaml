@@ -1,5 +1,6 @@
 # Copy to ~/.hedge-fund/mandates/sim-1m.yaml for RSI beat-SPY runs.
-# Long-only soft momentum · $1M · Futu OpenD. Educational only.
+# Long-only soft momentum (120d) · $1M · Futu OpenD. Educational only.
+# Universe: docs/rsi/universes/us20.yaml (pass via --universe).
 schema_version: 2
 name: sim-1m
 strategies:
@@ -11,9 +12,8 @@ strategies:
 risk:
   max_position_pct: 0.25
   max_gross_exposure: 1.0
-  # 20% hard-stop + 10% halve crushed the SPY race (fund stuck ~+25%).
-  # Cap at 50% so a hard limit remains above observed ~42% path DD.
-  max_drawdown_pct: 0.50
+  # Tightened after us20+120d path Max DD ~22% (was 50% for 5-name/60d ~42%).
+  max_drawdown_pct: 0.35
 costs:
   spread_bps: 5
   commission_per_share: 0.005

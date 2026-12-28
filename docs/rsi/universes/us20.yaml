@@ -1,0 +1,22 @@
+# RSI liquid US large-cap universe (~20).
+tickers:
+  - AAPL
+  - MSFT
+  - NVDA
+  - GOOGL
+  - AMZN
+  - META
+  - AVGO
+  - TSLA
+  - JPM
+  - V
+  - MA
+  - UNH
+  - XOM
+  - JNJ
+  - PG
+  - COST
+  - HD
+  - LLY
+  - ORCL
+  - AMD

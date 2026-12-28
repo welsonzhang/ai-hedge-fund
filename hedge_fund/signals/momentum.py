@@ -22,7 +22,7 @@ class MomentumModel(QuantModel):
     investment_approach = "long_only"
     horizon_days = 20
 
-    def __init__(self, *, lookback_days: int = 60, min_bars: int = 20) -> None:
+    def __init__(self, *, lookback_days: int = 120, min_bars: int = 40) -> None:
         self._lookback_days = lookback_days
         self._min_bars = min_bars
 

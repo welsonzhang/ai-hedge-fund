@@ -4,7 +4,7 @@
 
 ## current
 
-_None — cycle 2 accepted (beat SPY)._
+_None — cycle 3 accepted (wider universe + longer lookback)._
 
 ## status
 
@@ -16,40 +16,49 @@ _None._
 
 ## next
 
-1. Widen universe (e.g. 20–50 liquid US names) while staying inside OpenD quota + disk cache; re-verify vs SPY.
-2. Stress / CPCV-style robustness before treating paper promote as unlocked.
-3. Later: multi-factor or PEAD once an earnings source exists.
+1. Stress / CPCV-style robustness (walk-forward / holdout years) before paper promote.
+2. Later: multi-factor or PEAD once an earnings source exists.
+3. Optional: top-k concentration overlay if absolute return must reclaim the 5-name peak.
 
 ## last_pr
 
-_Blocked:_ `git push` / `gh pr create` need GitHub auth (`gh auth login`). Branch `rsi/skill-scaffold` is **ahead 2** locally (`c6ed46e`, `279c3bf`).
+Branch `rsi/skill-scaffold` — push after this cycle; `gh` may still need login for PR create.
 
 ## last_accepted
 
 | Field | Value |
 |-------|-------|
-| Slice | Risk-cap diagnostic — remove DD-halve; raise `max_drawdown_pct` to 50% |
-| Mandate | `docs/rsi/mandates/sim-1m.yaml` · soft long-only momentum · weekly |
-| Universe | AAPL, MSFT, NVDA, GOOGL, AMZN |
-| Fund return | **+236.1%** |
+| Slice | Widen to us20 + momentum lookback 60→120; DD cap 50%→35% |
+| Mandate | `docs/rsi/mandates/sim-1m.yaml` |
+| Universe | `docs/rsi/universes/us20.yaml` (20 liquid US large-caps) |
+| Fund return | **+193.9%** |
 | SPY | **+98.1%** |
-| Excess | **+138.0%** |
-| Sharpe | 1.06 |
-| Max DD | 42.5% |
-| Final NAV | ~$3,361,288 |
+| Excess | **+95.8%** |
+| Sharpe | **1.27** |
+| Max DD | **22.1%** |
+| Final NAV | ~$2,938,906 |
 | Beat SPY? | **yes** |
-| Artifact | `~/.hedge-fund/research/sim-1m-2021-01-04-2025-12-31-20261228-234727.json` |
+| vs prior 5-name absolute (+236%) | lower return; **better Sharpe/DD** (was 1.06 / 42.5%) |
+| Artifact | `~/.hedge-fund/research/sim-1m-2021-01-04-2025-12-31-20261228-235302.json` |
 
 ## last_slice
 
 | Field | Value |
 |-------|-------|
-| Slice | Long-only soft momentum (logistic weights, no shorts) @ 20% DD stop |
-| Fund return | **+25.5%** vs SPY **+98.1%** — did not beat |
+| Slice | us20 weekly @ 60d lookback (pre-120d) |
+| Fund return | **+193.3%** · Sharpe 1.28 · Max DD 29.4% |
 
 ## goal
 
-Beat **SPY** over **~5y** backtest (`2021-01-04`→`2025-12-31` baseline window), capital **$1,000,000**, data **Futu OpenD**. Educational only. **Met** on last_accepted (same window/universe).
+Beat **SPY** over **~5y** backtest, capital **$1,000,000**, data **Futu OpenD**. Educational only. **Met** on last_accepted (us20). Prefer risk-adjusted progress when absolute return trades off vs a concentrated 5-name book.
+
+## prior_champion_5name
+
+| Field | Value |
+|-------|-------|
+| Universe | AAPL, MSFT, NVDA, GOOGL, AMZN |
+| Fund return | **+236.1%** · SPY +98.1% · Sharpe 1.06 · Max DD 42.5% |
+| Artifact | `~/.hedge-fund/research/sim-1m-2021-01-04-2025-12-31-20261228-234727.json` |
 
 ## baseline
 
@@ -62,5 +71,4 @@ Beat **SPY** over **~5y** backtest (`2021-01-04`→`2025-12-31` baseline window)
 | Excess | **-93.5%** |
 | Sharpe | 0.15 |
 | Max DD | 20.8% |
-| Final NAV | ~$1,045,791 |
 | Artifact | `~/.hedge-fund/research/sim-1m-2021-01-04-2025-12-31-20261228-234220.json` |
