@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Pair lb=20 and top_k=5 are local max on the triple
+- Context: pair lb 10/15/30/40 and top_k 3/8 all trail **+352.8%**; 2× spread still **+344.7%** / WF **5/5**.
+- Lesson: Keep pair lookback=20 / top_k=5 at the triple peak. Stop pair micro-sweeps.
+- Apply when: retuning the pair_distance sleeve on the resid+abs+pair book.
+
 ### 2026-12-29 — Triple pair20 survives impact and us50
 - Context: 2× impact → **+350.7%** / WF **5/5**; us50 → **+279.4%** / WF **5/5** vs us20 **+352.8%**.
 - Lesson: Pair sleeve does not break cost or universe robustness.
