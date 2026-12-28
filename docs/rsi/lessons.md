@@ -7,6 +7,11 @@
 - Lesson: New champ remains cost- and universe-robust. Keep us20 primary.
 - Apply when: stress-testing the resid-topk5 25/75 dual.
 
+### 2026-12-29 — Resid top_k=5 dual survives impact and us50
+- Context: 2× impact → **+295.0%** / WF **5/5**; us50 → **+207.8%** / WF **5/5** vs us20 **+296.5%**.
+- Lesson: New champ remains cost- and universe-robust. Keep us20 primary.
+- Apply when: stress-testing the resid-topk5 25/75 dual.
+
 ### 2026-12-29 — Fourteenth champion flip: resid top_k=5 on 25/75 dual
 - Context: Concentrating the 25% resid sleeve to top_k=5 → **+296.5%** / WF **5/5** vs top_k=10 **+295.9%**. Abs soft-tilt=0.9 trails hard.
 - Lesson: Small resid sleeve can run hotter concentration; abs majority sleeve should stay hard+top_k=10.
