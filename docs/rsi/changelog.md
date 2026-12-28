@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | ewm100 scale=0.35 | _pending_ | `done` — **+276.5%** / WF **5/5**; no flip |
 | 2026-12-29 | ewm100 us50 smoke | _pending_ | `done` — **+184.8%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | ewm100 impact stress | _pending_ | `done` — **+273.7%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | EWM hl=100 scale30 top_k=10 — **CHAMPION FLIP** | _pending_ | `done` — **+281.6%** / WF **5/5** / OOS **10/10** |

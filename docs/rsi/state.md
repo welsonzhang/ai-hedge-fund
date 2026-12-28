@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. New alpha/process vs ewm100s30 — us50 WF 5/5; keep us20 primary.
+1. Stop scale micro-sweeps — 0.30 beats 0.35; try non-param levers.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_scale35
+
+| Field | Value |
+|-------|-------|
+| Slice | ewm100 top_k=10 **scale=0.35** |
+| Fund return | **+276.5%** vs champ **+281.6%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — scale=0.30 local max |
+| Artifact | `~/.hedge-fund/research/ewm100s35-topk10-5y-20261228-183150.json` |
 
 ## last_ewm100_us50_smoke
 

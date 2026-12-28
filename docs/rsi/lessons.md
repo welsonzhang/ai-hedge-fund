@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — scale=0.30 local max under EWM100 top_k=10
+- Context: scale=0.35 on ewm100 top_k=10 → **+276.5%** / WF **5/5** vs champ scale=0.30 **+281.6%**.
+- Lesson: Looser residual→hard scale past 0.30 dilutes conviction without helping WF. Stop ±0.05 scale sweeps on this book.
+- Apply when: retuning `scale` on the EWM100 top_k=10 champ.
+
 ### 2026-12-29 — Tenth champion flip: EWM hl=100 scale30 top_k=10
 - Context: Softening EWM from hl=80→100 on scale30 top_k=10 → **+281.6%** / WF **5/5** / OOS **10/10** (median **+41.0%**) vs hl=80 **+278.6%**.
 - Lesson: Longer half-lives (approaching lookback) still edge the book without WF regression. Stop ±20d EWM micro-sweeps next; re-stress impact before chasing hl=120 (≈simple return).
