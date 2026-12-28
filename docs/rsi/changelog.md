@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | top_k=10 us50 smoke | _pending_ | `done` — **+187.3%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | top_k=12 vs champ 10 | _pending_ | `done` — **+270.3%** / WF **5/5**; no flip |
 | 2026-12-29 | dual topk10+absmom 60/40 | _pending_ | `done` — **+261.3%** / WF **5/5**; no flip |
 | 2026-12-29 | top_k=10 impact-hi stress | _pending_ | `done` — **+267.5%** / WF **5/5**; still ≫ SPY |

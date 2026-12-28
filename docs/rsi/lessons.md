@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — EWM80s25 top_k=10 keeps WF 5/5 on us50
+- Context: Same champ on us50 → **+187.3%** / WF **5/5** vs us20 **+275.4%** / SPY **+98.1%**. Prior simple-return hard book lost a year on us50.
+- Lesson: EWM+scale25+mild top_k improves cross-universe robustness vs the old simple champ. Still keep us20 as the RSI primary book; do not promote universe without its own flip gate.
+- Apply when: expanding beyond us20 or comparing universe robustness.
+
 ### 2026-12-29 — top_k=10 local max vs milder top_k=12
 - Context: top_k=12 on EWM80s25 → **+270.3%** / WF **5/5** vs champ top_k=10 **+275.4%** / **5/5**.
 - Lesson: Loosening concentration from 10→12 gives back ~5pp without helping risk enough to matter. Stop ±2 top_k sweeps; next concentration tests need a different lever (sector caps, max_position).

@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. Stop top_k micro-sweeps — 10 beats 12; try universe/other levers.
+1. New alpha/process vs top_k=10 — us50 robust WF 5/5; keep us20 primary.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_topk10_us50_smoke
+
+| Field | Value |
+|-------|-------|
+| Slice | top_k=10 EWM80s25 champ on **us50** (robustness) |
+| Fund return | **+187.3%** vs us20 **+275.4%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.07** / **26.2%** |
+| Walk-forward | **5/5** (prior simple us50 was **4/5**) |
+| Decision | **Ship smoke; do not flip universe** — still clears SPY with full WF |
+| Artifact | `~/.hedge-fund/research/topk10-us50-smoke-5y-20261228-182710.json` |
 
 ## last_topk12
 
