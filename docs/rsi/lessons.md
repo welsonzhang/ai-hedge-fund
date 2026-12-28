@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Dual EWM champ dilutes on us50 but keeps WF 5/5
+- Context: dual EWM on us50 → **+179.5%** / WF **5/5** vs us20 **+282.4%** / SPY **+98.1%**.
+- Lesson: Same dilution pattern as single-sleeve — keep us20 primary; us50 is robustness only.
+- Apply when: changing universe on the dual EWM champion.
+
+### 2026-12-29 — Dual EWM champ survives 2× impact stress
+- Context: 2× `impact_coefficient` on dual EWM champ → **+281.0%** / WF **5/5** vs base **+282.4%**.
+- Lesson: Multi-pod EWM book remains cost-robust. Pair with prior single-sleeve impact/spread stresses.
+- Apply when: stress-testing the dual EWM champion.
+
 ### 2026-12-29 — Eleventh champion flip: dual EWM residmom + EWM abs-mom
 - Context: 60/40 ewm100 residmom + abs-mom with `halflife_days=100` → **+282.4%** / Sharpe **1.27** / DD **26.1%** / WF **5/5** (2022 **−10.7%**) vs single-sleeve **+281.6%**. Plain abs-mom dual trailed; EWM on abs-mom cleared the flip gate.
 - Lesson: Matching EWM half-lives across residual and absolute sleeves was the missing dual lever. Do not re-sweep dual weights ±5%; stress the new champ next.

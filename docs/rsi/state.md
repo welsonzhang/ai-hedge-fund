@@ -16,9 +16,29 @@ _None._
 
 ## next
 
-1. Stress/impact/us50 on new dual champ; prefer `aihf research verify`.
+1. New levers vs dual EWM champ (impact/us50 robust); prefer `aihf research verify`.
 2. Dual weight micro-sweeps plateaued historically — do not re-sweep ±5%.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_us50
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM champ on **us50** |
+| Fund return | **+179.5%** vs us20 **+282.4%** / SPY **+98.1%** |
+| Walk-forward | **5/5** (2022 **−10.3%**) |
+| Decision | **Ship smoke; do not flip universe** — dilutes vs us20, still ≫ SPY |
+| Artifact | `~/.hedge-fund/research/dual-ewm-us50-5y-*.json` |
+
+## last_dual_impact
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM champ under **2× impact** |
+| Fund return | **+281.0%** vs base **+282.4%** / SPY **+98.1%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship stress; robust** |
+| Artifact | `~/.hedge-fund/research/dual-ewm-impact2x-5y-*.json` |
 
 ## last_accepted
 
