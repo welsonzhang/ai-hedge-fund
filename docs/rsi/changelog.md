@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | hl126 weight/biweekly/spy-qqq | _pending_ | `blocked` — r54–60 trail; biweekly fails; spy+qqq resid trail |
 | 2026-12-29 | distinct grid + stat_arb lb17 | _pending_ | `done` — TrialKind/stat_arb arm; PBO **0.9** OOS **100%** |
 | 2026-12-29 | hl126 topk/abs/pair/qqq/comm | _pending_ | `blocked` — all trail; comm2× **+1140%** robust |
 | 2026-12-29 | PBO champ arm → hl126/lb137 | _pending_ | `done` — DEFAULT_CHAMPION aligned; PBO **0.9** OOS **100%** |
