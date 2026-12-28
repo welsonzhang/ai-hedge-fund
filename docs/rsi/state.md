@@ -16,10 +16,19 @@ _None._
 
 ## next
 
-1. Distinct PBO grid with monthly tilt=1.0 champion.
+1. Monthly hard residmom + inv_vol_ref risk dial.
 2. LLM CIO over scorecard (optional Ollama).
-3. Dual / pair / inv-vol / biweekly / weekly / softer tilts remain trials — do not flip without gate.
+3. Dual / pair / biweekly / weekly / softer tilts remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_distinct_pbo_tilt10
+
+| Field | Value |
+|-------|-------|
+| Slice | Distinct grid · champ `residual_momentum_monthly_tilt1.0` |
+| PBO | **70%** |
+| Champion OOS beat-SPY | **10/10** · median excess **+33.3%** |
+| Artifact | `~/.hedge-fund/research/validation-gate-distinct-20261228-175730.json` |
 
 ## last_accepted
 
