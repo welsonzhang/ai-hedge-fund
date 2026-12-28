@@ -280,6 +280,14 @@ def make_llm(
             model=model, api_key=api_key, timeout=timeout, max_retries=1,
             base_url=(os.getenv("MOONSHOT_BASE_URL")
                       or "https://api.moonshot.ai/v1"))
+    elif provider == "Ollama":
+        # Local OpenAI-compatible server (no cloud key). Override host with
+        # OLLAMA_BASE_URL; pull models with `ollama pull <name>`.
+        from langchain_openai import ChatOpenAI
+        chat = ChatOpenAI(
+            model=model, api_key=api_key, timeout=timeout, max_retries=1,
+            base_url=(os.getenv("OLLAMA_BASE_URL") or "http://127.0.0.1:11434/v1"),
+        )
     else:  # pragma: no cover - SUPPORTED_PROVIDERS is checked above
         raise ValueError(f"Unhandled provider {provider}")
 
@@ -323,6 +331,9 @@ def _require_key(provider: str) -> str:
     # Kimi accepts either name; v1 reads MOONSHOT_API_KEY first.
     key = (os.getenv("MOONSHOT_API_KEY") if provider == "Kimi" else None)
     key = key or (os.getenv(env_var) if env_var else None)
+    if not key and provider == "Ollama":
+        # Local daemon ignores the key; langchain still wants a non-empty string.
+        return "ollama"
     if not key:
         raise ValueError(
             f"{env_var} not found. Set it in your .env to use {provider} models."

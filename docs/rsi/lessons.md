@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Ollama is OpenAI-wire local; no key required
+- Context: Provider `Ollama` in `api_models.json` (`llama3.2`). `make_llm` uses ChatOpenAI against `OLLAMA_BASE_URL` (default `http://127.0.0.1:11434/v1`); missing `OLLAMA_API_KEY` → sentinel `"ollama"`.
+- Lesson: Free local path unblocks v1→v2 without cloud keys. Pull models with `ollama pull`; override host via env. Still not a trading edge by itself.
+- Apply when: picking models in the TUI or setting `HEDGE_FUND_LLM_MODEL=llama3.2`.
+
 ### 2026-12-29 — DD-cut on feed_winners is a control, not free alpha
 - Context: `cut_drawdown_pct=0.15` on dual mom+meanrev matched plain feed (**+200.8%**) in the 5y window — sleeves rarely tripped the cut, or freeze-at-mandate dominated early.
 - Lesson: Ship DD-cut as a CIO safety dial. Prove it moves capital with unit tests (forced high DD); do not expect a hotter 5y vs SPY by default.

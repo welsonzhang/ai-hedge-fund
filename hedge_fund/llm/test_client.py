@@ -98,11 +98,22 @@ def test_kimi_accepts_moonshot_key(monkeypatch):
     assert make_llm(_BY_PROVIDER["Kimi"]).model == _BY_PROVIDER["Kimi"]
 
 
+def test_ollama_works_without_api_key(monkeypatch):
+    """Local Ollama needs no cloud credential — default key is the sentinel."""
+    monkeypatch.delenv("HEDGE_FUND_LLM_MODEL", raising=False)
+    monkeypatch.delenv("OLLAMA_API_KEY", raising=False)
+    monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
+    llm = make_llm("llama3.2")
+    assert llm.model == "llama3.2"
+    assert provider_for("llama3.2") == "Ollama"
+
+
 def test_provider_for_reads_the_registry():
     assert provider_for("claude-opus-5-5") == "Anthropic"
     assert provider_for("claude-fable-5-2") == "Anthropic"
     assert provider_for("gpt-6-sol") == "OpenAI"
     assert provider_for("gpt-6-astra") == "OpenAI"
+    assert provider_for("llama3.2") == "Ollama"
     assert provider_for("not-a-model") is None
 
 

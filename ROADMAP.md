@@ -15,7 +15,7 @@ backtest and paper, on one verb (`advance`), and a paper fund carries its book
 between sessions in a hash-chained ledger with a kill switch. `aihf paper tick` is
 idempotent and cron-safe, so the next step is the scheduler itself (market-calendar
 timing, notifications, a heartbeat) and observability over the event log. In
-parallel: retiring the v1 CLI, which needs Ollama (the free, local, no-key path) and
+parallel: retiring the v1 CLI (Ollama local path now ships in v2) and
 the remaining investor personas ported.
 
 The tables below are a capability map, not a strict order; where items depend on
@@ -35,7 +35,7 @@ through one session in backtest or paper mode, live later (see [VISION.md](./VIS
 | Persistent ledger — positions, every decision + thesis, orders, fills, NAV history | ✅ (append-only `SessionRecord`s, hash-chained; replay verifies the chain and rebuilds state; the broker book is reconciled against it before every tick) |
 | Kill switch — halt/resume a paper fund; any failure inside a tick halts it | ✅ |
 | Transaction cost model — half-spread and commission charged on every fill, in backtest and paper; the mandate's `costs:` block | ✅ (market impact from daily volume, and cost-aware sizing, next) |
-| LLM provider layer — one client factory (`make_llm`) routed by the model registry: Anthropic · OpenAI · DeepSeek · Google · xAI · Kimi | ✅ (Ollama next — the free local path, and the last blocker v1 holds over v2) |
+| LLM provider layer — one client factory (`make_llm`) routed by the model registry: Anthropic · OpenAI · DeepSeek · Google · xAI · Kimi · Ollama | ✅ (local Ollama via OpenAI-compatible `/v1`) |
 | Point-in-time data correctness — as-of / filing-date queries, no lookahead | 🚧 |
 | Validation gate — CPCV, probability of backtest overfitting (PBO) | ✅ (`aihf research gate`; distinct-trial PBO) |
 
@@ -52,7 +52,7 @@ the engine. Two flavors:
 | Market-regime detection (HMM / regime-switching) | ⬜ |
 | Momentum | ✅ |
 | Mean reversion | ✅ |
-| Value / quality factors | ⬜ |
+| Value / quality factors | ✅ (`quality_hold` screener + quarterly sleeve) |
 | Statistical arbitrage | ⬜ |
 | *Your model here* | ⬜ |
 
@@ -108,7 +108,7 @@ Thin clients over the engine — pick the surface, the core stays the same.
 | Item | Status |
 |------|--------|
 | TUI — the main interface (Textual): backtest a mandate, paper trade one (deploy, advance a session with the analysts' live board, halt/resume, browse every session's report), build a mandate, model picker, in-app API-key setup | 🚧 (ships and is the default `aihf`; watch mode remains) |
-| CLI — thin machine client over the engine: `aihf backtest mandate.yaml --universe …` and `aihf paper create\|tick\|status\|list\|halt\|resume`, JSON on stdout | ✅ |
+| CLI — thin machine client over the engine: `aihf backtest` / `paper` (`due`, `heartbeat`, …) / `research gate`, JSON on stdout | ✅ |
 | Web dashboard — replayable, time-scrubbable reasoning ledger | 🚧 (frontend scaffold exists; still runs on the v1 engine) |
 | Conversational control plane — operate the fund in natural language | ⬜ |
 
