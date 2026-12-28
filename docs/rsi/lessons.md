@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Regime confirm_days hysteresis over-smooths
+- Context: `confirm_days=5` on dual residmom+regime → **+190.2%** / WF **3/5** vs confirm=1 dual **+218.6%** / Sharpe 1.38. Champ still **+238.2%** / 5/5.
+- Lesson: Requiring multi-day risk-on confirmation delays re-entry and loses calendar years. Keep default confirm_days=1; treat higher values as experimental only.
+- Apply when: tuning regime stickiness / HMM-like hold periods.
+
 ### 2026-12-29 — FOMC hints are messaging, not execution gates
 - Context: Static FOMC decision-day table (2021–2026) surfaces on `aihf paper schedule` as `today_fomc_decision` / `next_fomc_decision`.
 - Lesson: Same as early-close — help cron authors notice event days; do not skip `due`/`tick` or invent intraday closes from the Fed calendar alone.

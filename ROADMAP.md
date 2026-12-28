@@ -49,7 +49,7 @@ the engine. Two flavors:
 | Model | Status |
 |-------|--------|
 | Post-Earnings Announcement Drift (PEAD) | ✅ |
-| Market-regime detection (HMM / regime-switching) | 🚧 (`market_regime` trend + optional vol cap; HMM next) |
+| Market-regime detection (HMM / regime-switching) | 🚧 (`market_regime` trend + vol cap + `confirm_days` hysteresis; full HMM next) |
 | Momentum | ✅ (absolute + `residual_momentum` vs SPY) |
 | Mean reversion | ✅ |
 | Value / quality factors | ✅ (`quality_hold` screener + quarterly sleeve) |

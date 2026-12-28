@@ -16,9 +16,18 @@ _None._
 
 ## next
 
-1. HMM / richer regime model (ROADMAP).
-2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
+1. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
+2. HMM / richer regime model (ROADMAP) when bandwidth allows.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_regime_confirm
+
+| Field | Value |
+|-------|-------|
+| Slice | `market_regime.confirm_days` + dual trial confirm=5 |
+| confirm=5 | **+190.2%** / WF **3/5** vs confirm=1 dual **+218.6%** / champ **+238.2%** |
+| Decision | **Ship dial; do not flip** — hysteresis hurts on this window |
+| Artifact | `~/.hedge-fund/research/regime-confirm5-5y-20261228-180957.json` |
 
 ## last_fomc_calendar
 

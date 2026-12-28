@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Regime confirm_days hysteresis | _pending_ | `done` — dial ships; confirm=5 dual **+190%** WF 3/5; no flip |
 | 2026-12-29 | FOMC decision calendar hints | _pending_ | `done` — `paper schedule` exposes FOMC days; messaging only |
 | 2026-12-29 | Monthly residmom tilt=0.9 | _pending_ | `done` — **+228.5%**; WF 5/5; better risk; trails return; no flip |
 | 2026-12-29 | Dual residmom + market_regime | _pending_ | `done` — **+218.6%** / Sharpe **1.38** / DD **18.7%**; WF 4/5; no flip |

@@ -85,3 +85,18 @@ def test_market_regime_vol_params_must_be_paired():
     with pytest.raises(ValueError, match="together"):
         MarketRegimeModel(vol_lookback_days=20)
 
+
+def test_market_regime_confirm_days_still_risk_on_in_sustained_rally():
+    model = MarketRegimeModel(lookback_days=20, min_bars=10, confirm_days=3)
+    sig = model.predict("AAPL", "2024-02-20", _Prices(_spy_days(True)))
+    assert sig.value == 1.0
+    assert sig.metadata["confirm_days"] == 3
+    assert sig.metadata["confirm_flags"] == [True, True, True]
+
+
+def test_market_regime_rejects_bad_confirm_days():
+    import pytest
+
+    with pytest.raises(ValueError, match="confirm_days"):
+        MarketRegimeModel(confirm_days=0)
+
