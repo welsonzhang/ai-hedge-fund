@@ -66,6 +66,58 @@ def test_notify_logged_records_errors(monkeypatch, tmp_path):
     assert ledger.events()[0]["event"] == "gap"
 
 
+def test_successful_tick_digest_is_opt_in(monkeypatch, tmp_path):
+    from datetime import datetime
+
+    from hedge_fund.backtesting.test_fund import FakeAnalyst, FakeDataClient, SERIES
+    from hedge_fund.data import sessions
+    from hedge_fund.fund import Fund, FundSpec
+    from hedge_fund.paper import deploy, tick
+    from hedge_fund.signals import ALPHA_MODEL_REGISTRY
+
+    monkeypatch.setitem(ALPHA_MODEL_REGISTRY, "a", FakeAnalyst)
+
+    def set_today(day: str, hour: int = 12):
+        y, m, d = map(int, day.split("-"))
+
+        class Clock:
+            @staticmethod
+            def now(tz):
+                return datetime(y, m, d, hour, tzinfo=tz)
+
+        monkeypatch.setattr(sessions, "datetime", Clock)
+
+    seen: list[str] = []
+
+    def capture(event, **fields):
+        seen.append(event)
+        return None
+
+    monkeypatch.setattr(notify, "notify", capture)
+    monkeypatch.setenv("HEDGE_FUND_NOTIFY_WEBHOOK", "https://example.test/hook")
+
+    spec = FundSpec(
+        schema_version=2,
+        name="solo",
+        strategies=[{"name": "s", "models": [{"name": "a"}], "blend": {"mode": "long_only"}}],
+        risk={"max_position_pct": 0.25, "max_gross_exposure": 1},
+    )
+    set_today("2024-06-05")
+    directory = deploy("alpha", spec, ["AAPL"], root=tmp_path)
+
+    def build(s):
+        return Fund(s, models={"s": [FakeAnalyst("a", {"AAPL": 0.8})]})
+
+    monkeypatch.delenv("HEDGE_FUND_NOTIFY_ON_TICK", raising=False)
+    tick(directory, FakeDataClient(SERIES), build_fund=build)
+    assert seen == []
+
+    monkeypatch.setenv("HEDGE_FUND_NOTIFY_ON_TICK", "1")
+    set_today("2024-06-06")
+    tick(directory, FakeDataClient(SERIES), build_fund=build)
+    assert seen == ["tick"]
+
+
 def test_tick_failed_notifies_before_halt(monkeypatch, tmp_path):
     """A failed tick fires tick_failed then halt webhooks (soft, opt-in)."""
     from datetime import datetime

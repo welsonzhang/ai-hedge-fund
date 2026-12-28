@@ -281,6 +281,17 @@ def _run(
         "tick", session=session, nav=record.nav,
         executed=record.executed is not None, decided=record.decision is not None,
     )
+    from hedge_fund.paper.notify import notify_logged, notify_on_tick_enabled
+
+    if notify_on_tick_enabled():
+        notify_logged(
+            ledger,
+            "tick",
+            session=session,
+            nav=record.nav,
+            executed=record.executed is not None,
+            decided=record.decision is not None,
+        )
     if is_intraday(session) and is_last_bar(session, deployed.spec.window):
         ledger.checkpoint(next_state(state, record))
     return record

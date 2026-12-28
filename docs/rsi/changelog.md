@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Opt-in paper tick digest notify | _pending_ | `done` — `HEDGE_FUND_NOTIFY_ON_TICK`; process slice |
 | 2026-12-29 | Residmom in distinct PBO grid | _pending_ | `done` — DEFAULT_CHAMPION updated; PBO **50%**; OOS **10/10** |
 | 2026-12-29 | Residual momentum vs SPY | _pending_ | `done` — **FLIP champion** **+208.6%**; WF 5/5; CPCV OOS 10/10 |
 | 2026-12-29 | Dual mom + stat_arb feed_winners | _pending_ | `done` — **+208.1%** vs SPY (hotter full-sample); WF 4/5; **no flip** |

@@ -16,10 +16,18 @@ _None._
 
 ## next
 
-1. Notify digest on successful paper tick (observability).
-2. Dual residual_momentum + stat_arb feed trial vs new champion.
+1. Dual residual_momentum + stat_arb feed trial vs new champion.
+2. Richer notify channels / early-close calendar.
 3. Meanrev / quality / regime / abs-mom remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_tick_digest
+
+| Field | Value |
+|-------|-------|
+| Slice | Opt-in successful-tick webhook via `HEDGE_FUND_NOTIFY_ON_TICK` |
+| Gate | Process |
+| Decision | **Ship** |
 
 ## last_distinct_pbo_residmom
 

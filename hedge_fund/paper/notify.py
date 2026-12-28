@@ -14,12 +14,18 @@ import urllib.request
 from typing import Any
 
 _ENV = "HEDGE_FUND_NOTIFY_WEBHOOK"
+_TICK_ENV = "HEDGE_FUND_NOTIFY_ON_TICK"
 _TIMEOUT_S = 5.0
 
 
 def webhook_url() -> str | None:
     url = (os.environ.get(_ENV) or "").strip()
     return url or None
+
+
+def notify_on_tick_enabled() -> bool:
+    """Successful-tick digests are opt-in (halt/fail/gap always post when webhook set)."""
+    return (os.environ.get(_TICK_ENV) or "").strip().lower() in {"1", "true", "yes", "on"}
 
 
 def notify(event: str, **fields: Any) -> str | None:

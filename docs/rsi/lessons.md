@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Successful-tick webhooks are opt-in
+- Context: Halt/fail/gap always POST when `HEDGE_FUND_NOTIFY_WEBHOOK` is set. Tick digests need `HEDGE_FUND_NOTIFY_ON_TICK=1` too (daily funds would otherwise spam).
+- Lesson: Control-plane alerts ≠ routine digests. Keep the second env gate; soft-fail still applies.
+- Apply when: wiring Slack/Discord monitoring for paper funds.
+
 ### 2026-12-29 — Distinct grid champion key follows RSI flip
 - Context: `DEFAULT_CHAMPION` → `residual_momentum_tilt0.5`; abs-mom trials load `sim-1m-abs-mom.yaml`. Re-run PBO **50%**, OOS beat **10/10**, median excess **+23.2%**.
 - Lesson: After a champion flip, update the research-gate default name and keep absolute momentum as an explicit trial arm — not the mandate the injector mutates from.
