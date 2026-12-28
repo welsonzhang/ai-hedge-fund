@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.5**. Prefer near-SPY OHLC arms (not streak/SMA losers).
-2. Freeze resid scale/hl/lb/weights/maxpos; freeze relvol ±0.05 around 0.4.
+1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.5**. min_avg_clv trails — freeze that too.
+2. Freeze resid scale/hl/lb/weights/maxpos/relvol; freeze min_avg_clv (trails).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted

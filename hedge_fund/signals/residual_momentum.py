@@ -20,6 +20,10 @@ Optional ``min_efficiency_ratio`` applies a Kaufman ER floor on the same
 formation window (net move / path length). Residuals in choppy paths below
 the floor get zero hard conviction. Default None disables the gate.
 
+Optional ``min_avg_clv`` requires the average close-location value over the
+last ``clv_lookback`` formation bars to be at least the floor (buying-pressure
+confirm). Soft floors near 0.0 may clear the gate after volume freeze.
+
 Optional ``min_rel_volume`` requires the latest bar's volume to be at least
 this multiple of the formation-window average volume before hard conviction
 fires (volume confirmation). Default None disables the gate.
@@ -59,6 +63,8 @@ class ResidualMomentumModel(QuantModel):
         require_abs_positive: bool = False,
         min_efficiency_ratio: float | None = None,
         min_rel_volume: float | None = None,
+        min_avg_clv: float | None = None,
+        clv_lookback: int = 10,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
@@ -76,6 +82,10 @@ class ResidualMomentumModel(QuantModel):
             raise ValueError("min_efficiency_ratio must be in [0, 1]")
         if min_rel_volume is not None and min_rel_volume <= 0:
             raise ValueError("min_rel_volume must be positive")
+        if min_avg_clv is not None and not -1.0 <= min_avg_clv <= 1.0:
+            raise ValueError("min_avg_clv must be in [-1, 1]")
+        if clv_lookback < 1:
+            raise ValueError("clv_lookback must be >= 1")
         self._benchmark = benchmark
         self._lookback_days = lookback_days
         self._min_bars = min_bars
@@ -88,6 +98,8 @@ class ResidualMomentumModel(QuantModel):
         self._require_abs_positive = require_abs_positive
         self._min_efficiency_ratio = min_efficiency_ratio
         self._min_rel_volume = min_rel_volume
+        self._min_avg_clv = min_avg_clv
+        self._clv_lookback = clv_lookback
         self._bench_cache: dict[str, float | None] = {}
 
     @staticmethod
@@ -182,6 +194,14 @@ class ResidualMomentumModel(QuantModel):
         # Align on common dates (Futu bars are session-dated).
         by_date_t = {b.time[:10]: b.close for b in bars}
         by_vol_t = {b.time[:10]: getattr(b, "volume", 0) or 0 for b in bars}
+        by_hlc_t = {
+            b.time[:10]: (
+                float(getattr(b, "high", b.close) or b.close),
+                float(getattr(b, "low", b.close) or b.close),
+                float(b.close),
+            )
+            for b in bars
+        }
         by_date_b = {b.time[:10]: b.close for b in bench_bars}
         dates = sorted(set(by_date_t) & set(by_date_b))
         if len(dates) < max(self._min_bars, min_needed):
@@ -194,6 +214,7 @@ class ResidualMomentumModel(QuantModel):
             )
         ticker_closes = [by_date_t[d] for d in dates]
         ticker_vols = [int(by_vol_t.get(d, 0) or 0) for d in dates]
+        ticker_hlc = [by_hlc_t[d] for d in dates]
         bench_closes = [by_date_b[d] for d in dates]
         # Formation window ends skip_days before as-of (12–1 style when skip≈21).
         end_idx = len(dates) - 1 - self._skip_days
@@ -237,9 +258,26 @@ class ResidualMomentumModel(QuantModel):
             last_vol = float(ticker_vols[end_idx]) if 0 <= end_idx < len(ticker_vols) else 0.0
             rel_vol = (last_vol / avg_vol) if avg_vol > 0 else 0.0
             vol_ok = rel_vol >= self._min_rel_volume
+        avg_clv = None
+        clv_ok = True
+        if self._min_avg_clv is not None:
+            clv_start = max(0, end_idx - self._clv_lookback + 1)
+            clvs: list[float] = []
+            for high, low, close in ticker_hlc[clv_start : end_idx + 1]:
+                span = high - low
+                if high <= 0 or low <= 0 or close <= 0:
+                    continue
+                clvs.append(0.0 if span <= 1e-12 else ((close - low) - (high - close)) / span)
+            avg_clv = (sum(clvs) / len(clvs)) if clvs else None
+            clv_ok = avg_clv is not None and avg_clv >= self._min_avg_clv
         hard = (
             0.0
-            if residual <= 0.0 or not confirmed or not abs_ok or not er_ok or not vol_ok
+            if residual <= 0.0
+            or not confirmed
+            or not abs_ok
+            or not er_ok
+            or not vol_ok
+            or not clv_ok
             else min(1.0, residual / self._scale)
         )
         vol = None
@@ -279,6 +317,10 @@ class ResidualMomentumModel(QuantModel):
                 "rel_volume": rel_vol,
                 "min_rel_volume": self._min_rel_volume,
                 "vol_ok": vol_ok,
+                "avg_clv": avg_clv,
+                "min_avg_clv": self._min_avg_clv,
+                "clv_lookback": self._clv_lookback,
+                "clv_ok": clv_ok,
                 "confirmed": confirmed,
                 "realized_vol": vol,
                 "vol_factor": vol_factor,

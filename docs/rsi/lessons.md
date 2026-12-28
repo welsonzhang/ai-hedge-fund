@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — resid min_avg_clv capability trails
+- Context: Soft CLV floors on the dual book (−0.1 / 0.0 / 0.1, lb10/5) all trail **+1150.7%** (best **+984%** at −0.1).
+- Lesson: Buying-pressure CLV confirms are too aggressive even soft — unlike light relvol. Keep as research knob only.
+- Apply when: tempted to stack OHLC confirms on resid after volume freeze.
+
 ### 2026-12-29 — up_streak ships; omit from default PBO grid
 - Context: ``up_streak`` (consecutive up closes) solo **−13.0%**; grid arm **−12.7%**. PBO held **0.5** but hygiene unchanged.
 - Lesson: Short-horizon streak continuation loses hard on us20 — research-only, not a PBO diversifier.
