@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Full-sample lookback winner ≠ flip; WF years gate champion
+- Context: `mom_lb60_tilt0.5` **+232%** vs incumbent lb120 **+207%**; both CPCV OOS beat-SPY **10/10**. lb60 walk-forward **4/5** (2022 miss −19.4% vs SPY −18.6%); lb120 **5/5**.
+- Lesson: Do **not** flip the RSI champion on full-sample return alone. Require challenger OOS beat-rate ≥ incumbent **and** calendar WF beat-years ≥ incumbent (`should_flip_champion`).
+- Apply when: any lookback/param challenger posts a hotter 5y number.
+
 ### 2026-12-29 — Distinct PBO grid: 90% → 50%; never `tilt or 0.5`
 - Context: Collinear us20 micro-tilts reported PBO **90%**. Structurally distinct grid (lookbacks 60/120/252, EW/hybrid/hard poles, quality quarterly) → PBO **50%**; champion `mom_lb120_tilt0.5` still **10/10** OOS beat-SPY (median excess **+23.3%**). Full-sample lb60 **+232%** tops the champion but is not promoted without its own CPCV story. Runner bug: `float(trial.tilt or 0.5)` coerced **tilt=0** → 0.5 (identical NAV).
 - Lesson: Trust PBO only on **structurally distinct** trials (`assert_structurally_distinct`). Use `is None` checks for zero-valued params. Full-sample lookback winners ≠ gate champions.

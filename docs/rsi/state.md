@@ -4,7 +4,7 @@
 
 ## current
 
-_None — distinct PBO grid recorded; 24h RSI campaign continues on next slice._
+_None — lb60 challenger rejected; 24h RSI continues._
 
 ## status
 
@@ -16,13 +16,24 @@ _None._
 
 ## next
 
-1. Walk-forward / CPCV on `mom_lb60_tilt0.5` (full-sample +232% vs champion +207%) — promote only if OOS gate holds.
-2. Research-lab wiring, or a true alternate alpha (mean-reversion / multi-factor).
+1. Alternate alpha (mean-reversion) as a distinct trial — must beat SPY and clear champion flip gate to replace tilt=0.5.
+2. Research-lab wiring.
 3. Paper promote remains human-gated (VISION). Quality long-hold beats SPY but not the momentum champion or us20 buy-hold — do not promote.
 
 ## last_pr
 
 Branch `rsi/skill-scaffold` — push via SSH URL; `gh` may still need login for PR. Do not merge.
+
+## last_lb60_challenger
+
+| Field | Value |
+|-------|-------|
+| Challenger | `mom_lb60_tilt0.5` full-sample **+232.2%** (Sharpe 1.34, Max DD 26.2%) |
+| Incumbent | `mom_lb120_tilt0.5` **+207.4%** (Sharpe 1.26, Max DD 24.8%) |
+| CPCV OOS beat-SPY | Both **10/10**; lb60 median excess **+31.1%** vs +23.3% |
+| Walk-forward | lb60 **4/5** (miss 2022 **−19.4%** vs SPY **−18.6%**); lb120 **5/5** |
+| Decision | **Do not flip** — `should_flip_champion` requires no WF-year regression |
+| Artifact | `~/.hedge-fund/research/validation-lb60-gate-20261228-171920.json` |
 
 ## last_distinct_pbo
 
