@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Hard monthly champ dilutes on us50 but still beats SPY
+- Context: Same tilt=1.0 monthly residmom on us50 → **+150.9%** / WF **4/5** vs us20 **+238.2%** / **5/5**; still clears SPY **+98.1%**.
+- Lesson: Broadening the universe softens concentration edge and can lose a hairline year. Do not promote a universe change without its own flip gate; keep us20 as the RSI primary book.
+- Apply when: expanding beyond us20 or comparing quality/us50 sleeves.
+
 ### 2026-12-29 — top_k=5 concentrates return and loses 2025
 - Context: `blend.top_k=5` on monthly hard residmom → **+244.0%** / Sharpe 1.06 / DD 27.6% vs champ **+238.2%** / 1.16 / 25.4%; WF **4/5** (2025 miss).
 - Lesson: Explicit name-count concentration is another hotter-full-sample / worse-WF lever — same family as lb60/lb90. Ship the dial; require full flip gate before promoting a top_k book.

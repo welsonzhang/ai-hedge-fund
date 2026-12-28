@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. us50 universe smoke on monthly hard champ.
-2. blend top_k=8 / top_k=3 concentration sweeps.
+1. blend top_k=8 concentration sweep on monthly hard champ.
+2. Impact-cost stress re-check on tilt=1.0 monthly champ.
 3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_us50_smoke
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly hard champ on **us50** |
+| Fund return | **+150.9%** vs SPY **+98.1%** (us20 champ **+238.2%**) |
+| Sharpe / Max DD | **1.07** / **22.9%** |
+| Walk-forward | **4/5** (miss 2025) |
+| Decision | **Robustness only** — still beats SPY; keep us20 as primary universe |
+| Artifact | `~/.hedge-fund/research/champ-us50-5y-20261228-180507.json` |
 
 ## last_topk5
 
