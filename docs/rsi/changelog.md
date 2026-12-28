@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | us30 universe + champ smoke | _pending_ | `done` — us30 YAML; champ **+496.8%** / WF **5/5** |
+| 2026-12-29 | resid inv_vol20 on hl126 | _pending_ | `blocked` — **+598%** trails |
 | 2026-12-29 | pair_distance EWM halflife | _pending_ | `done` — capability ships; tiny sleeve trails dual |
 | 2026-12-29 | pead5 sleeve | _pending_ | `blocked` — **+1015%** trails champ |
 | 2026-12-29 | max_adv_pct=0.10 on champion | _pending_ | `done` — matched **+1143.3%**; free volume-cap realism |

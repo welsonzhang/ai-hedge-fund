@@ -56,6 +56,14 @@ _None._
 | sa tilt no-op @ top_k=1; sa scale±; abs scale35/tk8; weekly | weekly **-26%**; others trail or matched |
 | sa QQQ / resid invvol / sa lb14 | trail |
 
+## last_us30_smoke
+
+| Field | Value |
+|-------|-------|
+| Universe | `docs/rsi/universes/us30.yaml` (us20 + 10 names) |
+| Fund return | **+496.8%** / WF **5/5** vs SPY **+98.1%** |
+| Decision | **Ship universe file** — keep us20 primary |
+
 ## last_research_gate_hl126
 
 | Field | Value |

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — us30 smoke: dual still beats SPY WF 5/5
+- Context: Champion on us30 → **+496.8%** / WF **5/5** vs SPY **+98.1%** (us20 **+1143.3%**). inv_vol_ref=0.20 on resid trails (**+598%**).
+- Lesson: Keep us20 primary; us30 is a useful mid-universe stress between us20 and us50.
+- Apply when: universe robustness checks after a champion flip.
+
 ### 2026-12-29 — pair_distance optional EWM ships
 - Context: ``halflife_days`` on pair_distance mirrors momentum/sa. Tiny EWM pair sleeve trails the dual (**~ pead5**).
 - Lesson: Ship pair EWM as capability; do not expect it to beat concentrated resid+sa on us20 monthly.
