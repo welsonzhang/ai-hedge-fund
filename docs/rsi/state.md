@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 107 — lookback=150 on ewm100 scale30 top_k=10
+Cycle 108 — soft tilt=0.8 on ewm100 scale30 top_k=10
 
 ## status
 
@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify` for challenger gates; stop hl/scale/topk/short-lb sweeps.
+1. Prefer `aihf research verify`; stop lookback/hl/scale/topk micro-sweeps (lb=120 local max).
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_lb150
+
+| Field | Value |
+|-------|-------|
+| Slice | ewm100 scale30 top_k=10 **lookback=150** |
+| Fund return | **+260.5%** vs champ lb120 **+281.6%** |
+| Walk-forward | **5/5** (2025 barely **+18.3%** vs SPY **+18.0%**) |
+| Decision | **Ship trial; do not flip** — longer lb softens edge |
+| Artifact | `~/.hedge-fund/research/ewm100s30-lb150-5y-*.json` |
 
 ## last_verify_cli
 

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Longer lookback under EWM100 softens without helping WF
+- Context: lookback=150 on ewm100 scale30 top_k=10 → **+260.5%** / WF **5/5** vs champ lb120 **+281.6%**. 2025 barely clears SPY.
+- Lesson: lb=120 remains the lookback local max under EWM100. Stop ±30d lookback sweeps on this book.
+- Apply when: retuning `lookback_days` on the EWM100 scale30 top_k=10 champ.
+
 ### 2026-12-29 — `aihf research verify` is the RSI challenger gate
 - Context: Cycle 106 shipped `aihf research verify <mandate>` — 5y + calendar WF + CPCV OOS + `should_flip_champion` + artifact JSON.
 - Lesson: Prefer the CLI over one-off Python snippets so flip gates stay consistent. Still never auto-deploys.
