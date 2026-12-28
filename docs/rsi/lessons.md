@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — 42/58 resid lb=130 survives impact and us50
+- Context: 2× impact → **+341.5%** / WF **5/5**; us50 → **+272.5%** / WF **5/5** vs us20 **+343.8%**.
+- Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
+- Apply when: stress-testing the 42/58 lb=130 dual.
+
 ### 2026-12-29 — Eighteenth champion flip: 42/58 after lb=130 reopened weights
 - Context: After lb=130, weight peak moved to **42/58 → +343.8%** / WF **5/5** (2022 **−1.8%**) vs 35/65 **+340.0%**. 40/60 nearly tied (**+343.6%**); 50/50 no flip.
 - Lesson: Confirm weight×lookback interaction again — re-sweep ±10pp after any resid lookback flip before stopping.

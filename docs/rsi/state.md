@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress 42/58 resid lb=130 (impact/us50); then new alpha vs this peak.
+1. New alpha/process vs 42/58 resid lb=130 peak (impact/us50 robust).
 2. Stop weight micro-sweeps around 42/58 on lb=130 (30–50 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -113,6 +113,13 @@ _None._
 | Slice | Dual 35/65 resid lb=130 (superseded by 42/58) |
 | Fund return | **+340.0%** / Sharpe **1.33** / Max DD **28.5%** |
 | Mandate | `docs/rsi/mandates/sim-1m-dual-3565-resid-lb130.yaml` |
+
+## last_4258_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+341.5%** / WF **5/5** vs base **+343.8%** — robust |
+| us50 | **+272.5%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_resid_lb_frontier
 
