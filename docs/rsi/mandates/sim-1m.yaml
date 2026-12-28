@@ -1,7 +1,7 @@
-# RSI champion: residual momentum vs SPY (120d, tilt=1.0, EWM hl=80), monthly.
+# RSI champion: residual momentum vs SPY (120d, tilt=1.0, EWM hl=80, scale=0.25), monthly.
 # Universe: docs/rsi/universes/us20.yaml (pass via --universe).
-# Flipped 2026-12-29 from EWM hl=60 (+258.7%) after hl=80 posted
-# +261.2%, WF 5/5 (2022 −13.7%), CPCV OOS 10/10 (median excess +35.2%).
+# Flipped 2026-12-29 from EWM hl=80 scale=0.20 (+261.2%) after scale=0.25 posted
+# +267.3%, WF 5/5 (2022 −13.8%), CPCV OOS 10/10 (median excess +37.0%).
 schema_version: 2
 name: sim-1m
 strategies:
@@ -10,7 +10,7 @@ strategies:
     weight: 1.0
     models:
       - name: residual_momentum
-        params: {lookback_days: 120, tilt: 1.0, scale: 0.20, halflife_days: 80}
+        params: {lookback_days: 120, tilt: 1.0, scale: 0.25, halflife_days: 80}
 risk:
   max_position_pct: 0.25
   max_gross_exposure: 1.0

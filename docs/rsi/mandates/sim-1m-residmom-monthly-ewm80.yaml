@@ -1,4 +1,4 @@
-# Monthly hard residual momentum EWM half-life 80d · challenger vs hl=60 champ.
+# Prior champ: monthly hard residual momentum EWM hl=80 scale=0.20 · $1M · Futu.
 schema_version: 2
 name: sim-1m-residmom-monthly-ewm80
 strategies:

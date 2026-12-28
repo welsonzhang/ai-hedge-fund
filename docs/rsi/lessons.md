@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Seventh champion flip: EWM80 scale=0.25
+- Context: On EWM hl=80, scale=0.25 → **+267.3%** / WF **5/5** / OOS **10/10** vs scale=0.20 **+261.2%**; scale=0.15 trails at **+253.1%**.
+- Lesson: With EWM residuals, a slightly looser residual→hard scale (0.25) lifts return without WF regression — opposite of the old simple-return lesson where scale=0.30 lost a year. Stop ±0.05 scale micro-sweeps next; re-stress impact/duals on the new champ.
+- Apply when: retuning `scale` after changing the residual estimator (EWM vs simple).
+
 ### 2026-12-29 — EWM80 champ stays SPY-beating under 2× impact stress
 - Context: Same EWM80 monthly hard book with spread 10bps / commission $0.01 / impact 2.0 → **+253.9%** / WF **5/5** vs base **+261.2%** / SPY **+98.1%**.
 - Lesson: Monthly cadence keeps turnover low enough that cost doubling only costs ~7pp. Champ remains educationally robust; do not loosen costs to invent edge.

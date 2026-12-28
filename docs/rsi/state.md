@@ -16,9 +16,42 @@ _None._
 
 ## next
 
-1. New alpha/process vs EWM80 — impact-robust; duals trail return.
+1. Stop micro-tuning scale near 0.25 — stress duals/impact/top_k next.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** EWM80 monthly residmom **scale=0.25** |
+| Fund return | **+267.3%** vs prior scale0.20 **+261.2%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.22** / **26.7%** |
+| Walk-forward | **5/5** (2022 **−13.8%** vs SPY **−18.6%**) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+37.0%** |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/ewm80-scale-stress-5y-20261228-182330.json` |
+| Mandate | `sim-1m.yaml` (prior scale0.20 → `sim-1m-residmom-monthly-ewm80.yaml`) |
+
+## last_ewm80_scale_stress
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM80 scale stress **0.15** / **0.25** vs then-champ **0.20** |
+| scale15 | **+253.1%** / WF **5/5** — no flip |
+| scale25 | **+267.3%** / WF **5/5** — **flip** |
+| Decision | **Promote scale=0.25; stop near-field scale micro-sweeps** |
+| Artifact | `~/.hedge-fund/research/ewm80-scale-stress-5y-20261228-182330.json` |
+
+## prior_monthly_ewm80_scale20_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM80 monthly tilt=1.0 scale=0.20 (superseded by scale=0.25) |
+| Fund return | **+261.2%** vs prior EWM60 **+258.7%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.23** / **25.7%** |
+| Walk-forward | **5/5** · CPCV OOS **10/10** · median excess **+35.2%** |
+| Mandate | `docs/rsi/mandates/sim-1m-residmom-monthly-ewm80.yaml` |
 
 ## last_ewm80_impact_hi
 
@@ -41,19 +74,6 @@ _None._
 | Walk-forward | **5/5** (2022 **−8.7%** vs champ **−13.7%**) |
 | Decision | **Ship trial; do not flip** — best dual risk vs EWM80; return gap ~10pp |
 | Artifact | `~/.hedge-fund/research/dual-ewm80-absmom-static-5y-20261228-182235.json` |
-
-## last_accepted
-
-| Field | Value |
-|-------|-------|
-| Slice | **Champion flip:** residual_momentum monthly **EWM hl=80** tilt=1.0 |
-| Fund return | **+261.2%** vs prior EWM60 **+258.7%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.23** / **25.7%** |
-| Walk-forward | **5/5** (2022 **−13.7%** vs SPY **−18.6%**) |
-| CPCV OOS beat-SPY | **10/10** · median excess **+35.2%** |
-| Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/ewm-hl-stress-5y-20261228-182153.json` |
-| Mandate | `sim-1m.yaml` (prior EWM60 → `sim-1m-residmom-monthly-ewm60.yaml`) |
 
 ## last_ewm_hl_stress
 
