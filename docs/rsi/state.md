@@ -16,10 +16,19 @@ _None._
 
 ## next
 
-1. blend top_k=8 concentration sweep on monthly hard champ.
-2. Impact-cost stress re-check on tilt=1.0 monthly champ.
+1. Paper promote dry-run checklist / promote CLI guard.
+2. Monthly hard residmom lookback=150 challenger.
 3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_topk8_impact
+
+| Field | Value |
+|-------|-------|
+| Slice | `top_k=8` + 2× impact stress on tilt=1.0 champ |
+| top_k=8 | **+249.2%** · WF **4/5** (2025 miss) → **no flip** |
+| Champ stress | **+231.5%** vs SPY **+98.1%** → **still robust** |
+| Artifact | `~/.hedge-fund/research/monthly-topk8-impact-20261228-180532.json` |
 
 ## last_us50_smoke
 
