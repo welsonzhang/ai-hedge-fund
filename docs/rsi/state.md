@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
-2. HMM / richer regime model (ROADMAP) when bandwidth allows.
+1. Close the ~1.2pp gap on residmom+abs-mom llm_cio dual (allocator / weight sweep).
+2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_dual_absmom_llm_cio
