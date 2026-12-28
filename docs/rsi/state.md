@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress sa@35% + maxpos0.35 (impact/us50); then new alpha.
+1. New alpha/process vs sa@35% + maxpos0.35 peak (impact/us50 robust).
 2. Stop sa-weight micro-sweeps around 35% on maxpos0.35 (28–42 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -101,6 +101,13 @@ _None._
 | Decision | **Flip champion** |
 | Artifact | `~/.hedge-fund/research/sa-mp35-w35-5y-*.json` |
 | Mandate | `sim-1m.yaml` (prior sa30% archived) |
+
+## last_sa_w35_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+676.0%** / WF **5/5** vs base **+689.1%** — robust |
+| us50 | **+406.5%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_maxpos35_stress
 
