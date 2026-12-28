@@ -23,7 +23,9 @@ Each blocked entry:
 
 ## next
 
-1. _(fill after first cycle or from ROADMAP scan)_
+1. Paper observability: notifications + heartbeat — ROADMAP: Autonomy / Observability (🚧; `events.jsonl` ships; notifications and a heartbeat are next)
+2. Ollama LLM provider (free local path) — ROADMAP: The engine / LLM provider layer (✅ with Ollama next; last v1-over-v2 blocker)
+3. Cathie Wood investor persona as `AlphaModel` — ROADMAP: Analysts / LLM investor agents (⬜; no documented blockers)
 
 ## last_pr
 
