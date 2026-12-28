@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Mean-reversion alpha (5d tilt=0.5) | _pending_ | `done` — **+200.6%** vs SPY; WF 4/5; ship-only, no champion flip |
 | 2026-12-29 | lb60 challenger CPCV + WF gate | _pending_ | `done` — **no flip**; lb60 WF 4/5 vs lb120 5/5 despite hotter full-sample |
 | 2026-12-29 | Distinct PBO trial grid (lookbacks + poles + quality) | _pending_ | `done` — PBO **50%** (was 90% collinear); champion OOS beat-SPY **10/10**; lb60 full-sample +232% not promoted |
 | 2026-12-29 | Quality long-hold 5y verify (us50, LLM off) | _local_ | `done` — fund **+171.2%** vs SPY **+98.1%**; trails momentum **+207.4%** and us20 BH **~+235%**; not promoted |

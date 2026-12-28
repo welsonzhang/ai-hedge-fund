@@ -4,7 +4,7 @@
 
 ## current
 
-_None — lb60 challenger rejected; 24h RSI continues._
+_None — mean-reversion ships as alternate alpha; champion unchanged._
 
 ## status
 
@@ -16,9 +16,21 @@ _None._
 
 ## next
 
-1. Alternate alpha (mean-reversion) as a distinct trial — must beat SPY and clear champion flip gate to replace tilt=0.5.
-2. Research-lab wiring.
-3. Paper promote remains human-gated (VISION). Quality long-hold beats SPY but not the momentum champion or us20 buy-hold — do not promote.
+1. Research-lab wiring (run candidate grids alongside paper fund).
+2. Try mean-reversion lookback/tilt grid only as a *distinct* trial in PBO — do not promote over momentum without flip gate.
+3. Paper promote remains human-gated (VISION).
+
+## last_mean_reversion
+
+| Field | Value |
+|-------|-------|
+| Slice | `MeanReversionModel` (5d, tilt=0.5) on us20 weekly |
+| Window | 2021-01-01 → 2025-12-31 |
+| Fund return | **+200.6%** vs SPY **+98.1%** (beats SPY; trails momentum **+207.4%**) |
+| Sharpe / Max DD | **1.20** / **26.1%** |
+| Walk-forward | **4/5** (miss 2022 **−20.7%** vs SPY **−18.6%**) |
+| Decision | **Ship as alpha; do not flip champion** |
+| Artifact | `~/.hedge-fund/research/meanrev-5y-20261228-172057.json` |
 
 ## last_pr
 

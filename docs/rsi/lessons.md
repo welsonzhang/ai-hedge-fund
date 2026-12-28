@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Mean-reversion beats SPY, still loses champion flip
+- Context: `MeanReversionModel` 5d tilt=0.5 us20 → **+200.6%** vs SPY **+98.1%** (Sharpe 1.20, Max DD 26.1%); WF **4/5** (2022 miss). Momentum incumbent WF **5/5** at **+207.4%**.
+- Lesson: A new alpha that beats SPY is still a **trial**, not a champion, until `should_flip_champion` passes. Short-horizon MR is a useful distinct PBO arm (anti-momentum), not a drop-in replacement in this bull window.
+- Apply when: adding ROADMAP quant models and deciding promote vs ship-only.
+
 ### 2026-12-29 — Full-sample lookback winner ≠ flip; WF years gate champion
 - Context: `mom_lb60_tilt0.5` **+232%** vs incumbent lb120 **+207%**; both CPCV OOS beat-SPY **10/10**. lb60 walk-forward **4/5** (2022 miss −19.4% vs SPY −18.6%); lb120 **5/5**.
 - Lesson: Do **not** flip the RSI champion on full-sample return alone. Require challenger OOS beat-rate ≥ incumbent **and** calendar WF beat-years ≥ incumbent (`should_flip_champion`).

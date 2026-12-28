@@ -51,7 +51,7 @@ the engine. Two flavors:
 | Post-Earnings Announcement Drift (PEAD) | ✅ |
 | Market-regime detection (HMM / regime-switching) | ⬜ |
 | Momentum | ⬜ |
-| Mean reversion | ⬜ |
+| Mean reversion | ✅ |
 | Value / quality factors | ⬜ |
 | Statistical arbitrage | ⬜ |
 | *Your model here* | ⬜ |
