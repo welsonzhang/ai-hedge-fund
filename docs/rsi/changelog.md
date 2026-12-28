@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | resid scale 0.29/0.31/0.32 | _pending_ | `blocked` — scale=0.30 remains local max |
 | 2026-12-29 | resid+abs in-sleeve blends | _pending_ | `blocked` — 70/30–95/5 all trail pure resid (**best +1140.8%**) |
 | 2026-12-29 | maxdd± / gross1.1 | _pending_ | `blocked` — matched **+1143.3%** (limits non-binding); no flip |
 | 2026-12-29 | hl126 dynamic allocators | _pending_ | `blocked` — scorecard/invvol/feed trail static 57/43 |

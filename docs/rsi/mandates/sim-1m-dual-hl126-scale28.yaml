@@ -11,6 +11,7 @@ risk:
   max_drawdown_pct: 0.35
   max_gross_exposure: 1.0
   max_position_pct: 0.43
+  max_adv_pct: 0.1
 schema_version: 2
 strategies:
 - blend:
@@ -21,7 +22,7 @@ strategies:
     params:
       halflife_days: 126
       lookback_days: 137
-      scale: 0.28
+      scale: 0.29
       tilt: 1.0
   name: residmom-sleeve
   weight: 0.57
