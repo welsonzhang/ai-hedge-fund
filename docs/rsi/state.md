@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress abs top_k=9 on sa@43% peak (impact/us50); then new alpha.
+1. New alpha/process vs abs-topk9 + sa43 peak (impact/us50 robust).
 2. Freeze weight↔maxpos; abs top_k micro-sweeps around 9 mapped.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -101,6 +101,13 @@ _None._
 | Decision | **Flip champion** |
 | Artifact | `~/.hedge-fund/research/sa-w43-abs-topk9-5y-*.json` |
 | Mandate | `sim-1m.yaml` (prior abs top_k=10 archived) |
+
+## last_abs_topk9_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+738.9%** / WF **5/5** vs base **+756.8%** — robust |
+| us50 | **+438.6%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_sa_w43_stress
 
