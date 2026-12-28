@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — IWM residual still trails SPY residual under EWM100
+- Context: ewm100 scale30 top_k=10 residual vs IWM → **+260.2%** / WF **5/5** vs SPY-residual **+281.6%**.
+- Lesson: Same as QQQ — mega-cap us20 prefers SPY residual. Stop alternate-ETF residual swaps on this universe.
+- Apply when: swapping residual `benchmark` on the EWM100 us20 book.
+
 ### 2026-12-29 — Scoreboard must read verify-CLI artifact keys
 - Context: `aihf research verify` wrote `challenger_return`/`promote` without legacy `fund`/`flip`, so scoreboard skipped those artifacts.
 - Lesson: Keep dual keys (legacy aliases + rich verify fields) so process tools stay compatible across RSI eras.

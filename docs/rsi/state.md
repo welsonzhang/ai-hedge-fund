@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 114 — ewm100 residual vs IWM
+Cycle 115 — 2× spread stress on ewm100 champ
 
 ## status
 
@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify` + scoreboard (reads verify schema).
+1. Prefer `aihf research verify`; stop QQQ/IWM residual benchmark swaps on us20.
 2. New alpha / process remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_iwm_ewm100
+
+| Field | Value |
+|-------|-------|
+| Slice | ewm100 scale30 top_k=10 residual vs **IWM** |
+| Fund return | **+260.2%** vs SPY-residual champ **+281.6%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — SPY residual still wins |
+| Artifact | `~/.hedge-fund/research/ewm100s30-iwm-5y-*.json` |
 
 ## last_scoreboard_schema
 
