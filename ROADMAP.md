@@ -64,7 +64,7 @@ can be backtested and combined — is a great first contribution:
 |-------|--------|
 | Warren Buffett | ✅ |
 | Charlie Munger · Benjamin Graham · Peter Lynch · Stanley Druckenmiller | ✅ |
-| Cathie Wood · Michael Burry · Bill Ackman · Aswath Damodaran | ⬜ |
+| Cathie Wood · Michael Burry · Bill Ackman · Aswath Damodaran | 🚧 (`cathie_wood`, `michael_burry` ship; Ackman · Damodaran next) |
 | Phil Fisher · Mohnish Pabrai · Nassim Taleb · Rakesh Jhunjhunwala | ⬜ |
 | *Your agent here* | ⬜ |
 

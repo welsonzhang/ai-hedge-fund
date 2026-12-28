@@ -6,10 +6,12 @@ from typing import cast
 
 from hedge_fund.signals.base import AlphaModel, InvestmentApproach, QuantModel
 from hedge_fund.signals.buffett import BuffettAgent
+from hedge_fund.signals.cathie_wood import CathieWoodAgent
 from hedge_fund.signals.druckenmiller import DruckenmillerAgent
 from hedge_fund.signals.graham import GrahamAgent
 from hedge_fund.signals.llm_agent import LLMAgent
 from hedge_fund.signals.lynch import LynchAgent
+from hedge_fund.signals.michael_burry import MichaelBurryAgent
 from hedge_fund.signals.munger import MungerAgent
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -28,6 +30,8 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "graham": GrahamAgent,
     "lynch": LynchAgent,
     "druckenmiller": DruckenmillerAgent,
+    "cathie_wood": CathieWoodAgent,
+    "michael_burry": MichaelBurryAgent,
 }
 
 
@@ -69,6 +73,8 @@ __all__ = [
     "GrahamAgent",
     "LynchAgent",
     "DruckenmillerAgent",
+    "CathieWoodAgent",
+    "MichaelBurryAgent",
     "PEADModel",
     "MomentumModel",
     "MeanReversionModel",

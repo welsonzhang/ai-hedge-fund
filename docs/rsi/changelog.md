@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Cathie Wood + Michael Burry LLM agents | _pending_ | `done` — registry + PIT prompts; process slice (no alpha gate) |
 | 2026-12-29 | Ollama local LLM provider | _pending_ | `done` — `llama3.2` via `http://127.0.0.1:11434/v1`; no cloud key |
 | 2026-12-29 | Feed-winners DD-cut tier | _pending_ | `done` — `cut_drawdown_pct`; same 5y as plain feed here; no flip |
 | 2026-12-29 | Feed-winners dynamic allocator | _pending_ | `done` — mode ships; dual-sleeve **+200.8%** vs SPY; WF 4/5; no flip |

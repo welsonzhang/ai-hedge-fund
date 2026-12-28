@@ -4,7 +4,7 @@
 
 ## current
 
-_None — Ollama LLM path shipped; 24h RSI continues on timer._
+_None — Cathie Wood + Michael Burry agents shipped; 24h RSI continues._
 
 ## status
 
@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Remaining investor personas (Cathie Wood / Burry / …) or strategy generator.
+1. Bill Ackman · Aswath Damodaran personas, or strategy generator.
 2. Mean-reversion / quality / invvol / feed remain trials — do not flip champion without gate.
 3. Paper promote remains human-gated (VISION).
 
