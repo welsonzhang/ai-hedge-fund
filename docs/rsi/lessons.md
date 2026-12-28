@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — range_momentum ships; PBO holds 0.4
+- Context: Expanding high−low halves solo top_k5 **−5.5%**; PBO arm **+127.1%** vs SPY. PBO stays **0.4**.
+- Lesson: Range-expansion momentum is a usable diversifier at broad allocation even when concentrated solos fail — keep in default PBO.
+- Apply when: staffing vol-path pods alongside atr_ratio (single-bar) and return_accel (price halves).
+
 ### 2026-12-29 — typical_momentum ships; SPY-beater; PBO holds 0.4
 - Context: Typical-price (H+L+C)/3 momentum solo **+272%**; PBO arm **+239.9%**; soft triple typ3 **+1114%** dilutes dual. PBO stays **0.4**.
 - Lesson: OHLC-typical momentum can crush SPY without inflating PBO (unlike body/wick) — keep in default grid, not dual book.

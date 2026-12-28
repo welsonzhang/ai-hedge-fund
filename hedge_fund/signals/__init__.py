@@ -45,6 +45,7 @@ from hedge_fund.signals.stat_arb import StatArbModel
 from hedge_fund.signals.up_streak import UpStreakModel
 from hedge_fund.signals.vol_contraction import VolContractionModel
 from hedge_fund.signals.typical_momentum import TypicalMomentumModel
+from hedge_fund.signals.range_momentum import RangeMomentumModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -74,6 +75,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "lower_wick": LowerWickModel,
     "vol_contraction": VolContractionModel,
     "typical_momentum": TypicalMomentumModel,
+    "range_momentum": RangeMomentumModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
