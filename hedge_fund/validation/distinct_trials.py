@@ -41,6 +41,7 @@ TrialKind = Literal[
     "high_momentum",
     "low_momentum",
     "open_momentum",
+    "down_streak",
 ]
 
 
@@ -232,8 +233,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=0.20,
     ),
-    # low_momentum / open_momentum wired but omitted from default grid —
-    # both beat SPY yet raised PBO 0.4→0.5 (collinear with mid/high/typical poles).
+    # low/open_momentum / down_streak wired but omitted from default grid —
+    # each beat SPY yet raised PBO above the gap_fade hygiene floor of 0.4.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

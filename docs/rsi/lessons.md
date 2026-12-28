@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — down_streak ships; omit from default PBO (inflates)
+- Context: Down-streak fade solo **+138.2%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
+- Lesson: Even anti-trend streak fades can inflate PBO once gap_fade already anchors hygiene — keep research-only.
+- Apply when: tempted to stack more short-horizon mean-reversion arms next to gap_fade.
+
 ### 2026-12-29 — open_momentum ships; omit from default PBO (inflates)
 - Context: Open-path solo **+261.2%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
 - Lesson: Open/low OHLC-path variants are collinear with mid/high/typical poles for PBO — research-only after high/mid already in grid.

@@ -51,6 +51,7 @@ from hedge_fund.signals.mid_momentum import MidMomentumModel
 from hedge_fund.signals.high_momentum import HighMomentumModel
 from hedge_fund.signals.low_momentum import LowMomentumModel
 from hedge_fund.signals.open_momentum import OpenMomentumModel
+from hedge_fund.signals.down_streak import DownStreakModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -86,6 +87,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "high_momentum": HighMomentumModel,
     "low_momentum": LowMomentumModel,
     "open_momentum": OpenMomentumModel,
+    "down_streak": DownStreakModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

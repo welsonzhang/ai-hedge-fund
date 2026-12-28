@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | down_streak alpha | _pending_ | `done` — solo **+138.2%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | open_momentum alpha | _pending_ | `done` — solo **+261.2%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | low_momentum alpha | _pending_ | `done` — solo **+245.7%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | high_momentum alpha + PBO | _pending_ | `done` — solo **+253.5%**; PBO arm **+253.5%**; PBO holds **0.4** |
