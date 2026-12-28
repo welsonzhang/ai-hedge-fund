@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Quality on us20 dilutes residmom without helping 2022
+- Context: feed_winners residmom + quality_hold on us20 → **+205.9%**, WF **4/5**. Quality alone needs us50/quarterly to shine; here it softens the champ.
+- Lesson: Do not mix quality into the us20 weekly residmom book expecting a flip. Keep quality as its own quarterly us50 sleeve.
+- Apply when: multi-pod books mix fundamentals screens with residual momentum.
+
 ### 2026-12-29 — Early-close hints are messaging, not execution clocks
 - Context: `nyse_early_closes` covers Jul-3 / day-after-Thanksgiving / Christmas Eve; `paper schedule` exposes `next_close_early` + `suggested_cron_et`.
 - Lesson: Half-day awareness helps cron authors; `due`/`tick` still key off completed benchmark bars. Do not invent intraday closes without a print.

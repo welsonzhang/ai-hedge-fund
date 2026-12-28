@@ -17,9 +17,19 @@ _None._
 ## next
 
 1. Cost-aware trade size clamp (min_trade / impact feedback).
-2. Residual momentum + quality dual sleeve trial.
-3. Dual-lb / pair / inv-vol / meanrev remain trials — do not flip without gate.
+2. LLM CIO stub allocator (mandate-level reasoning over sleeve scorecards).
+3. Dual / pair / inv-vol / meanrev remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_residmom_quality
+
+| Field | Value |
+|-------|-------|
+| Slice | feed_winners residmom + quality_hold on us20 |
+| Fund return | **+205.9%** vs champ **+208.6%** |
+| Walk-forward | **4/5** (2022 miss) |
+| Decision | **Ship trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/residmom-quality-5y-20261228-174831.json` |
 
 ## last_early_close
 
