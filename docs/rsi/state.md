@@ -4,11 +4,11 @@
 
 ## current
 
-Cycle 124 — momentum `scale` param + dual trial scale=0.30 abs sleeve
+_None — pick `next[0]`._
 
 ## status
 
-`in_progress`
+`idle`
 
 ## blocked
 
@@ -16,9 +16,31 @@ _None._
 
 ## next
 
-1. New levers vs dual EWM champ; inv_vol on resid sleeve sells return.
-2. Dual weight micro-sweeps plateaued historically — do not re-sweep ±5%.
+1. Stress/impact/us50 on new abs-scale30 dual champ; prefer `aihf research verify`.
+2. Stop abs-mom scale micro-sweeps until after robustness; do not re-sweep dual weights.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** dual EWM + abs-mom **scale=0.30** |
+| Fund return | **+290.3%** vs prior abs-scale0.20 **+282.4%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.27** / **26.5%** |
+| Walk-forward | **5/5** (2022 **−10.9%**, 2025 **+23.4%**) |
+| CPCV OOS beat-SPY | **10/10** |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/dual-ewm-absmom-s30-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior → `sim-1m-dual-ewm100s30-absmom-ewm100.yaml`) |
+
+## prior_dual_ewm_absmom_scale20_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM resid+abs with abs scale=0.20 (superseded) |
+| Fund return | **+282.4%** / Sharpe **1.27** / Max DD **26.1%** |
+| Walk-forward | **5/5** · CPCV OOS **10/10** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-ewm100s30-absmom-ewm100.yaml` |
 
 ## last_dual_invvol
 
@@ -96,7 +118,7 @@ _None._
 | Decision | **Ship stress; robust** |
 | Artifact | `~/.hedge-fund/research/dual-ewm-impact2x-5y-*.json` |
 
-## last_accepted
+## archived_last_accepted
 
 | Field | Value |
 |-------|-------|

@@ -1,8 +1,8 @@
 # RSI champion: dual EWM100 residual momentum (60%, scale=0.30, top_k=10)
-# + absolute momentum with EWM hl=100 (40%), monthly.
+# + absolute momentum with EWM hl=100 and scale=0.30 (40%), monthly.
 # Universe: docs/rsi/universes/us20.yaml (pass via --universe).
-# Flipped 2026-12-29 from single-sleeve ewm100s30 top_k=10 (+281.6%) after
-# dual posted +282.4%, WF 5/5 (2022 −10.7%), CPCV OOS 10/10, PROMOTE True.
+# Flipped 2026-12-29 from dual with abs-mom scale=0.20 (+282.4%) after
+# abs scale=0.30 posted +290.3%, WF 5/5, CPCV OOS 10/10, PROMOTE True.
 schema_version: 2
 name: sim-1m
 strategies:
@@ -17,7 +17,7 @@ strategies:
     weight: 0.40
     models:
       - name: momentum
-        params: {lookback_days: 120, tilt: 1.0, halflife_days: 100}
+        params: {lookback_days: 120, tilt: 1.0, halflife_days: 100, scale: 0.30}
 risk:
   max_position_pct: 0.25
   max_gross_exposure: 1.0

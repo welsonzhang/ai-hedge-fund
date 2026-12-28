@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Twelfth champion flip: dual EWM + abs-mom scale=0.30
+- Context: Matching abs-mom hard `scale=0.30` to the resid sleeve → **+290.3%** / WF **5/5** vs prior abs-scale0.20 dual **+282.4%**.
+- Lesson: Symmetric hard-map scales across sleeves matter. Default momentum scale 0.20 was the bottleneck after EWM half-lives matched. Stress the new champ before further scale sweeps.
+- Apply when: retuning absolute-momentum `scale` inside the dual EWM book.
+
 ### 2026-12-29 — inv_vol on dual resid sleeve sells more return than it buys
 - Context: inv_vol_ref=0.20 on dual residmom → **+258.4%** / Sharpe **1.29** / 2022 **−8.8%** vs champ **+282.4%**.
 - Lesson: Same inv_vol pattern under the dual — risk overlay, not a flip. Leave the resid sleeve un-vol-scaled.

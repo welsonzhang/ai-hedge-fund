@@ -37,15 +37,19 @@ class MomentumModel(QuantModel):
         min_bars: int = 40,
         tilt: float = _MOMENTUM_TILT,
         halflife_days: float | None = None,
+        scale: float = 0.20,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
         if halflife_days is not None and halflife_days <= 0:
             raise ValueError("halflife_days must be positive")
+        if scale <= 0:
+            raise ValueError("scale must be positive")
         self._lookback_days = lookback_days
         self._min_bars = min_bars
         self._tilt = tilt
         self._halflife_days = halflife_days
+        self._scale = scale
 
     @property
     def name(self) -> str:
@@ -75,7 +79,7 @@ class MomentumModel(QuantModel):
                 metadata={"abstained": True, "reason": "bad_price"},
             )
         # Hard winner in [0, 1]; blend with EW floor (1 - tilt).
-        hard = 0.0 if ret <= 0 else min(1.0, ret / 0.20)
+        hard = 0.0 if ret <= 0 else min(1.0, ret / self._scale)
         conviction = (1.0 - self._tilt) + self._tilt * hard
         return Signal(
             model_name=self.name,
@@ -88,5 +92,6 @@ class MomentumModel(QuantModel):
                 "hard": hard,
                 "tilt": self._tilt,
                 "halflife_days": self._halflife_days,
+                "scale": self._scale,
             },
         )
