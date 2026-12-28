@@ -1,7 +1,7 @@
-# RSI champion: residual momentum vs SPY (120d, tilt=0.5) · $1M · Futu OpenD.
+# RSI champion: residual momentum vs SPY (120d, tilt=0.5), monthly rebalance.
 # Universe: docs/rsi/universes/us20.yaml (pass via --universe).
-# Prior champion was absolute momentum tilt=0.5 (+207.4%, WF 5/5); flipped
-# 2026-12-29 after residual_momentum posted +208.6%, WF 5/5, CPCV OOS 10/10.
+# Flipped 2026-12-29 from weekly residmom (+208.6%) after monthly posted
+# +213.6%, WF 5/5, CPCV OOS 10/10 (median excess +25.1% vs +23.2%).
 schema_version: 2
 name: sim-1m
 strategies:
@@ -21,5 +21,5 @@ costs:
   impact_coefficient: 1.0
   min_trade_pct: 0.005
 capital: 1000000
-rebalance: weekly
+rebalance: monthly
 benchmark: SPY

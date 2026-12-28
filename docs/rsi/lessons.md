@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Second champion flip: monthly residmom
+- Context: Same residual_momentum 120d tilt=0.5 with **monthly** rebalance → **+213.6%**, WF **5/5**, CPCV OOS **10/10** (median excess **+25.1%** vs weekly **+23.2%**), ~half the orders/costs.
+- Lesson: Cadence is a first-class lever. Weekly churned without adding edge; monthly kept the 2022 hairline win and improved full-sample + OOS median excess. Keep weekly as regression mandate.
+- Apply when: next challenger changes rebalance frequency — require the full flip gate including total return.
+
 ### 2026-12-29 — Scorecard CIO ≈ feed on residmom+statarb; still no 2022
 - Context: `mode=scorecard` dual → **+209.6%** vs feed **+208.4%** / champ **+208.6%**; WF **4/5**.
 - Lesson: t-stat sleeve scaling is already a non-LLM CIO. It can edge feed_winners on full-sample without fixing the bear-year miss. LLM CIO should beat this bar, not replace it blindly.

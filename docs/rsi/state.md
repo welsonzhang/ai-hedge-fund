@@ -16,10 +16,23 @@ _None._
 
 ## next
 
-1. Residual momentum monthly rebalance challenger.
-2. LLM CIO over scorecard (optional Ollama) — after more dual trials.
-3. Dual / pair / inv-vol / meanrev / mintrade remain trials — do not flip without gate.
+1. Re-run distinct PBO grid with monthly champion cadence.
+2. LLM CIO over scorecard (optional Ollama).
+3. Dual / pair / inv-vol / meanrev / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** residual_momentum **monthly** rebalance |
+| Fund return | **+213.6%** vs prior weekly **+208.6%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.26** / (orders 799 vs 2505; costs ~$8k vs ~$15k) |
+| Walk-forward | **5/5** (2022 **−18.2%** vs SPY **−18.6%**) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+25.1%** (weekly **+23.2%**) |
+| Decision | **Flip champion** |
+| Artifacts | `residmom-monthly-5y-20261228-175048.json`, `residmom-monthly-gate-20261228-175114.json` |
+| Mandate | `docs/rsi/mandates/sim-1m.yaml` (weekly → `sim-1m-residmom-weekly.yaml`) |
 
 ## last_scorecard_dual
 
@@ -175,18 +188,16 @@ _None._
 | Note | lb60 still hottest full-sample (**+232%**) — not promoted (prior WF lesson) |
 | Artifact | `~/.hedge-fund/research/validation-gate-distinct-20261228-173908.json` |
 
-## last_accepted
+## prior_weekly_residmom_champion
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** `residual_momentum` 120d tilt=0.5 |
+| Slice | residual_momentum 120d tilt=0.5 **weekly** (superseded by monthly) |
 | Fund return | **+208.6%** vs SPY **+98.1%** (prior abs-mom **+207.4%**) |
 | Sharpe / Max DD | **1.26** / **24.6%** |
 | Walk-forward | **5/5** (2022 **−18.4%** vs SPY **−18.6%**) |
-| CPCV OOS beat-SPY | **10/10** · median excess **+23.2%** (prior **+23.3%**) |
-| Decision | **Flip champion** — `should_flip_champion` True |
-| Artifacts | `~/.hedge-fund/research/residmom-5y-20261228-173718.json`, `residmom-gate-20261228-173752.json` |
-| Mandate | `docs/rsi/mandates/sim-1m.yaml` (prior abs-mom → `sim-1m-abs-mom.yaml`) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+23.2%** |
+| Mandate | `docs/rsi/mandates/sim-1m-residmom-weekly.yaml` |
 
 ## last_mom_statarb
 
