@@ -16,24 +16,25 @@ _None._
 
 ## next
 
-1. New alpha vs dual resid scale0.29 / hl126 / lb137 peak (+1148.2%).
-2. Freeze micros; PBO improved to 0.6 — prefer structurally distinct OHLC arms.
+1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%).
+2. Freeze resid scale/hl/lb/weights/maxpos; freeze relvol ±0.05 around 0.4.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual resid EWM hl=126 lb=137 **scale=0.29** top_k=2 @ 57% + sa lb17 tk1 43% |
-| Fund return | **+1148.2%** vs prior scale=0.30 **+1143.3%** / SPY **+98.1%** |
+| Slice | **Champion flip:** dual resid EWM hl=126 lb=137 scale=0.29 **min_rel_volume=0.4** top_k=2 @ 57% + sa lb17 tk1 43% |
+| Fund return | **+1150.7%** vs prior **+1148.2%** / SPY **+98.1%** |
 | Walk-forward | **5/5** |
 | CPCV OOS beat-SPY | **10/10** |
-| Impact 2× | **+1115.1%** / WF **5/5** — robust |
-| us50 | **+693.6%** / WF **5/5** |
-| Risk note | max_adv_pct=0.10 (non-binding on us20) |
+| Impact 2× | **+1117.3%** / WF **5/5** — robust |
+| us50 | **+691.8%** / WF **5/5** |
 | Decision | **Flip champion** |
 | Mandate | `docs/rsi/mandates/sim-1m.yaml` |
-| Artifact | `~/.hedge-fund/research/dual-hl126-scale29-5y-*.json` |
+| Artifact | `~/.hedge-fund/research/dual-relvol04-5y-*.json` |
+
+
 
 
 

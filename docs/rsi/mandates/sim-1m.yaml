@@ -1,8 +1,8 @@
 # RSI champion: dual — resid EWM hl=126 lb=137 scale=0.29 top_k=2 (57%)
-# + stat_arb lb=17 top_k=1 (43%), monthly. Risk: max_position_pct=0.43,
-# max_adv_pct=0.10. Universe: docs/rsi/universes/us20.yaml.
-# Flipped 2026-12-29 from scale=0.30 (+1143.3%) after scale=0.29 posted
-# +1148.2%, WF 5/5, CPCV OOS 10/10, PROMOTE True.
+# + min_rel_volume=0.4 + stat_arb lb=17 top_k=1 (43%), monthly.
+# Risk: max_position_pct=0.43, max_adv_pct=0.10. Universe: docs/rsi/universes/us20.yaml.
+# Flipped 2026-12-29 from no-relvol (+1148.2%) after min_rel_volume=0.4 posted
+# +1150.7%, WF 5/5, CPCV OOS 10/10, PROMOTE True.
 benchmark: SPY
 capital: 1000000
 costs:
@@ -29,6 +29,7 @@ strategies:
       lookback_days: 137
       scale: 0.29
       tilt: 1.0
+      min_rel_volume: 0.4
   name: residmom-sleeve
   weight: 0.57
 - blend:

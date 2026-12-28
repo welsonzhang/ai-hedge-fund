@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Forty-third champion flip: resid min_rel_volume=0.4
+- Context: Soft volume confirmation **0.4** → **+1150.7%** vs plain **+1148.2%**. relvol0.3 matched (non-binding). Impact2× **+1117.3%**; us50 **+691.8%** WF **5/5**.
+- Lesson: A light relative-volume floor can still clear the gate after scale/hl/lb freeze — then freeze ±0.05 around 0.4.
+- Apply when: microstructure knobs look dead at aggressive thresholds (0.5+) but soft floors remain untested.
+
 ### 2026-12-29 — atr_breakout PBO arm cuts PBO to 0.6
 - Context: Added ``atr_breakout_monthly_55`` to distinct grid (17 trials). PBO **0.6** (was **0.7**), OOS **100%**. promote-check checklist still complete but ``ready: false`` (human gate).
 - Lesson: Mild SPY-beating breakout arms that are structurally off the resid/mom path can improve PBO without hurting OOS.
