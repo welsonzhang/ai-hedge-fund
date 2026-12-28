@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Dual r57 local max: neighbors trail
+- Context: tiny abs5, resid hl±, sa lb16/18, maxpos40/45/48 all trail **+954.4%**. maxpos0.43 remains best.
+- Lesson: Freeze dual resid57/sa43 micro-sweeps; next slice needs new alpha code or process, not weight/hl.
+- Apply when: probing after the abs-drop flip.
+
 ### 2026-12-29 — Thirty-ninth champion flip: drop abs, resid 57% / sa 43%
 - Context: Resid weight climb on the quad kept flipping until abs→0; dual **resid 57% + sa 43%** → **+954.4%** / WF **5/5** vs quad dual-abs **+916.5%**. Impact **+924.3%**. us50 **+535.5%** but WF **4/5**.
 - Lesson: After dual-abs saturates, **reallocate abs weight into resid** (then drop abs) beats keeping a tiny abs sleeve. Confirm us20 WF before trusting us50.
