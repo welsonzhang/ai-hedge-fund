@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | PBO grid +overnight_gap control | _pending_ | `done` — 16 trials; PBO holds **0.7** OOS **100%** |
 | 2026-12-29 | overnight_gap alpha | _pending_ | `done` — solo **−12.2%**; triple dilutes dual |
 | 2026-12-29 | blend min_conviction AND-gate | _pending_ | `done` — capability; resid∧CLV/ER trail (**+619%** / **+605%**) |
 | 2026-12-29 | skip_days Spec field; skip21 grid trial | _pending_ | `done` — field ships; skip21 arm omitted (PBO **0.9**); CLV blend blocked |

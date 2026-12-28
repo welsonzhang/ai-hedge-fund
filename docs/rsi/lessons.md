@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — overnight_gap PBO control arm; PBO holds 0.7
+- Context: Added ``overnight_gap_weekly`` losing arm to distinct grid (16 trials). PBO **0.7**, OOS **100%**.
+- Lesson: Explicit losing/control curves enrich the catalog without moving PBO once mid-tilt mom is already pruned.
+- Apply when: adding anti-correlated or failing short-horizon arms.
+
 ### 2026-12-29 — overnight_gap ships; loses on us20 weekly
 - Context: New ``overnight_gap`` alpha. Solo weekly **−12.2%**; triple gap5 **+1026%** dilutes dual.
 - Lesson: Overnight gap continuation is a useful negative/control arm for PBO, not a dual diversifier on mega-cap us20.
