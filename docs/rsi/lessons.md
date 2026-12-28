@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Champion survives 2× impact / wider spreads
+- Context: residual_momentum under spread 10bps, commission $0.01, impact 2.0 → **+205.8%** vs base **+208.6%** (costs ~$30k vs ~$15k); still beats SPY **+98.1%**.
+- Lesson: Weekly rebalance + us20 liquidity leave a large SPY margin even when costs double. Keep the stress mandate for regression; do not retune alpha for costs yet.
+- Apply when: questioning whether turnover kills the RSI excess.
+
 ### 2026-12-29 — Wider distinct grid nudges PBO 50%→60%
 - Context: Adding `residual_momentum_lb60` + `pair_distance_20d` → PBO **60%**; champion residmom 120d still OOS beat-SPY **10/10**.
 - Lesson: More structurally different losers raise PBO without killing the champion. Track PBO as a grid health metric, not a single kill switch.

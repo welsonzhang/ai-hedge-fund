@@ -16,10 +16,20 @@ _None._
 
 ## next
 
-1. Cost-aware sizing / impact coefficient trial.
-2. Early-close calendar awareness.
+1. Early-close calendar awareness (half-days).
+2. Cost-aware trade size clamp (min_trade / impact feedback).
 3. Dual-lb / pair / inv-vol / meanrev remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_impact_stress
+
+| Field | Value |
+|-------|-------|
+| Slice | Champ under spread 10bps / commission 0.01 / impact 2.0 |
+| Base | **+208.6%** · cost ~$15k |
+| Stressed | **+205.8%** · cost ~$30k · still beats SPY **+98.1%** |
+| Decision | **Robustness check passed** — no code change required |
+| Artifact | `~/.hedge-fund/research/impact-hi-5y-20261228-174655.json` |
 
 ## last_distinct_pbo_expanded
 
