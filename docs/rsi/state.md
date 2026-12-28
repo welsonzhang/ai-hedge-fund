@@ -16,10 +16,20 @@ _None._
 
 ## next
 
-1. Dual residmom 120 + residmom 60 feed trial.
-2. Add pair_distance to distinct PBO grid.
-3. Pair / inv-vol / lb60 / meanrev remain trials — do not flip without gate.
+1. Add pair_distance + residmom_lb60 to distinct PBO grid.
+2. Cost-aware sizing / impact coefficient trial.
+3. Dual-lb / pair / inv-vol / meanrev remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_residmom_dual_lb
+
+| Field | Value |
+|-------|-------|
+| Slice | feed_winners residmom 120d + 60d |
+| Fund return | **+215.2%** vs champ **+208.6%** |
+| Walk-forward | **4/5** (2022 miss −19.1%) |
+| Decision | **Ship trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/residmom-dual-lb-5y-20261228-174515.json` |
 
 ## last_pair_dense
 

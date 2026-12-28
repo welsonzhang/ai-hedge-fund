@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Feeding lb60 into residmom still fails 2022
+- Context: feed_winners 120d+60d residual momentum → **+215.2%** (above champ) but WF **4/5** (2022 −19.1%).
+- Lesson: Blending a hotter short lookback cannot repair its bear-year miss when the allocator still funds it. Keep lb60 as a research arm, not a co-champion.
+- Apply when: multi-horizon residual books look hotter on 5y totals.
+
 ### 2026-12-29 — In-universe peers densify pair books without a flip
 - Context: Expanding `pair_distance` peers to cover us20 → **+202.3%** (from **+196.8%**), still WF **4/5** vs champ **+208.6%** / **5/5**.
 - Lesson: Coverage helps, but soft peers (XOM↔JPM, TSLA↔AMD) are not free alpha. Prefer economic pairs; densify before cointegration work.
