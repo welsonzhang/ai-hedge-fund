@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Forty-second champion flip: resid scale=0.29
+- Context: On hl126/lb137 dual, scale **0.29** → **+1148.2%** vs 0.30 **+1143.3%**. Neighbors 0.285/0.295 trail. Impact **+1115.1%**; us50 **+693.6%** WF **5/5**.
+- Lesson: After hl/lb settle, a tiny scale soften can still clear the gate — then freeze ±0.01.
+- Apply when: resid params look saturated except scale.
+
 ### 2026-12-29 — Static 57/43 beats dynamic allocators on hl126
 - Context: scorecard **+1086%**, inv_vol alloc **+993%**, feed_winners **+852%** vs static **+1143%**.
 - Lesson: Keep static sleeve weights on this dual; dynamic allocators still sell the flip gate.

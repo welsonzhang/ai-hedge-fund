@@ -16,25 +16,25 @@ _None._
 
 ## next
 
-1. New alpha code vs dual resid hl126/lb137 / sa43 peak (+1143.3% local max).
-2. Freeze resid hl/lb, 57/43 weights, maxpos0.43 — mandate micro-sweeps exhausted.
+1. New alpha vs dual resid scale0.29 / hl126 / lb137 peak (+1148.2%).
+2. Freeze resid scale ±0.01 around 0.29; freeze hl/lb/weights/maxpos.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual resid **EWM hl=126** **lb=137** top_k=2 @ **57%** + sa lb17 tk1 **43%** |
-| Fund return | **+1143.3%** vs prior hl=125 **+1142.5%** / SPY **+98.1%** |
-| Path | lb137 + hl climb 100→110→120→125→**126** |
+| Slice | **Champion flip:** dual resid EWM hl=126 lb=137 **scale=0.29** top_k=2 @ 57% + sa lb17 tk1 43% |
+| Fund return | **+1148.2%** vs prior scale=0.30 **+1143.3%** / SPY **+98.1%** |
 | Walk-forward | **5/5** |
 | CPCV OOS beat-SPY | **10/10** |
-| Impact 2× | **+1110.8%** / WF **5/5** — robust |
-| us50 | **+691.7%** / WF **5/5** |
-| Risk note | **max_adv_pct=0.10** added — matched return on us20 (non-binding) |
+| Impact 2× | **+1115.1%** / WF **5/5** — robust |
+| us50 | **+693.6%** / WF **5/5** |
+| Risk note | max_adv_pct=0.10 (non-binding on us20) |
 | Decision | **Flip champion** |
 | Mandate | `docs/rsi/mandates/sim-1m.yaml` |
-| Artifact | `~/.hedge-fund/research/dual-lb137-residhl126-5y-*.json` |
+| Artifact | `~/.hedge-fund/research/dual-hl126-scale29-5y-*.json` |
+
 
 
 

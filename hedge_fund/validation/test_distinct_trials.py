@@ -38,13 +38,13 @@ def test_poles_alone_pass_distinctness():
 
 def test_specs_to_dicts_roundtrip_keys():
     rows = specs_to_dicts(DEFAULT_DISTINCT_TRIALS[:2])
-    assert rows[0]["name"] == "residual_momentum_monthly_ewm126_scale30_lb137"
+    assert rows[0]["name"] == "residual_momentum_monthly_ewm126_scale29_lb137"
     assert rows[0]["rebalance"] == "monthly"
     assert rows[0]["tilt"] == 1.0
     assert rows[0]["halflife_days"] == 126
-    assert rows[0]["scale"] == 0.30
+    assert rows[0]["scale"] == 0.29
     assert rows[0]["lookback_days"] == 137
-    assert DEFAULT_CHAMPION == "residual_momentum_monthly_ewm126_scale30_lb137"
+    assert DEFAULT_CHAMPION == "residual_momentum_monthly_ewm126_scale29_lb137"
 
 
 def test_fund_for_preserves_zero_tilt():
