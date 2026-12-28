@@ -16,10 +16,20 @@ _None._
 
 ## next
 
-1. Dual residual_momentum + stat_arb feed trial vs new champion.
+1. Volatility-scaled residual momentum (risk parity sizing on signal).
 2. Richer notify channels / early-close calendar.
-3. Meanrev / quality / regime / abs-mom remain trials — do not flip without gate.
+3. Dual books / meanrev / quality / regime remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_residmom_statarb
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual residual_momentum + stat_arb, feed_winners |
+| Fund return | **+208.4%** vs champ **+208.6%** / SPY **+98.1%** |
+| Walk-forward | **4/5** (miss 2022) vs champ **5/5** |
+| Decision | **Ship trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/residmom-statarb-5y-20261228-174026.json` |
 
 ## last_tick_digest
 

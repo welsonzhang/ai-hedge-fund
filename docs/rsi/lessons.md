@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Pairing residmom with residual MR dilutes the 2022 edge
+- Context: feed_winners residmom + stat_arb → **+208.4%**, WF **4/5** (2022 −19.9%); single residmom champ **+208.6%** / **5/5**.
+- Lesson: The champion's 2022 hairline win vs SPY is fragile — blending residual mean-reversion re-opens that miss. Keep dual books as research; do not dilute the champ for a flat full-sample.
+- Apply when: staffing anti-momentum sleeves beside residual momentum.
+
 ### 2026-12-29 — Successful-tick webhooks are opt-in
 - Context: Halt/fail/gap always POST when `HEDGE_FUND_NOTIFY_WEBHOOK` is set. Tick digests need `HEDGE_FUND_NOTIFY_ON_TICK=1` too (daily funds would otherwise spam).
 - Lesson: Control-plane alerts ≠ routine digests. Keep the second env gate; soft-fail still applies.
