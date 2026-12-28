@@ -16,24 +16,25 @@ _None._
 
 ## next
 
-1. New alpha vs dual resid57/sa43 peak (+954.4%; impact robust; us50 WF 4/5).
-2. Freeze resid/sa weight micro-sweeps around 57/43; abs dropped on purpose.
+1. New alpha vs dual resid lb137 / sa43 peak (+1123.5%; impact/us50 robust).
+2. Freeze resid lookback ±1d around 137 (peaky surface); freeze 57/43 weights.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual resid EWM100 lb130 **top_k=2 @ 57%** + sa lb17 tk1 **43%** (abs dropped) |
-| Fund return | **+954.4%** vs prior quad dual-abs path **+916.5%** / SPY **+98.1%** |
-| Path | dual-abs peak → resid weight climb → drop abs at 57/43 |
+| Slice | **Champion flip:** dual resid EWM100 **lb=137** top_k=2 @ **57%** + sa lb17 tk1 **43%** |
+| Fund return | **+1123.5%** vs prior lb=138 **+1061.4%** / SPY **+98.1%** |
+| Path | drop abs → r57/sa43 → resid lb 130→140→138→**137** |
 | Walk-forward | **5/5** |
 | CPCV OOS beat-SPY | **10/10** |
-| Impact 2× | **+924.3%** / WF **5/5** — robust |
-| us50 | **+535.5%** / WF **4/5** — us20 primary; us50 not fully robust |
+| Impact 2× | **+1091.4%** / WF **5/5** — robust |
+| us50 | **+670.3%** / WF **5/5** (2025 fixed vs lb130 miss) |
 | Decision | **Flip champion** |
 | Mandate | `docs/rsi/mandates/sim-1m.yaml` |
-| Artifact | `~/.hedge-fund/research/dual-r57-sa43-5y-*.json` |
+| Artifact | `~/.hedge-fund/research/dual-r57-residlb137-5y-*.json` |
+
 
 
 ## last_stat_arb_ewm

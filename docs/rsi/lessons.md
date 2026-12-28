@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Fortieth champion flip: resid lookback 137
+- Context: On dual r57/sa43, resid lb **137** → **+1123.5%** / WF **5/5** vs lb130 **+954.4%** / lb138 **+1061.4%**. Impact **+1091.4%**; us50 **+670.3%** WF **5/5** (repairs 2025 miss).
+- Lesson: Resid lookback surface is **peaky** (±1–2d swings hundreds of pct). Prefer the local max then freeze; do not keep hunting ±1 forever.
+- Apply when: resid lb retunes after a major sleeve-weight change.
+
 ### 2026-12-29 — resid confirm_days ships; no-op on monthly top_k=2
 - Context: Optional `confirm_days` on `residual_momentum` (sustained positive residual). On dual r57, confirm 2/3/5 **matched +954.4%** exactly — monthly top_k=2 ranking unchanged.
 - Lesson: Ship hysteresis as capability; do not flip for matched returns. Re-test on higher-turnover books.
