@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Short lookback under EWM100 heats 5y, loses 2025
+- Context: lookback=90 on ewm100 scale30 top_k=10 → **+297.0%** / WF **4/5** (2025 miss) vs champ lb120 **+281.6%** / **5/5**.
+- Lesson: Same pattern as pre-EWM lb90 — hotter full-sample is not enough when a calendar year flips to miss. Keep lb=120 on the EWM champ.
+- Apply when: retuning `lookback_days` under the EWM100 scale30 top_k=10 book.
+
 ### 2026-12-29 — EWM hl=100 local max vs hl=120
 - Context: hl=120 scale30 top_k=10 → **+280.0%** / WF **5/5** vs champ hl=100 **+281.6%**. Same 2022 (−13.1%).
 - Lesson: Longer residual EWM half-lives plateau; 100→120 softens without helping WF. Stop further hl micro-sweeps on this book.

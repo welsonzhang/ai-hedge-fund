@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | ewm100 lookback=90 | _pending_ | `done` — **+297.0%** / WF **4/5**; no flip |
 | 2026-12-29 | EWM hl=120 scale30 | _pending_ | `done` — **+280.0%** / WF **5/5**; no flip |
 | 2026-12-29 | ewm100 scale=0.35 | _pending_ | `done` — **+276.5%** / WF **5/5**; no flip |
 | 2026-12-29 | ewm100 us50 smoke | _pending_ | `done` — **+184.8%** / WF **5/5**; still ≫ SPY |

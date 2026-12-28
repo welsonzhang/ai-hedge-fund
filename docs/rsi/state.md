@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 105 — lookback=90 on ewm100 scale30 top_k=10
+Cycle 106 — research verify CLI (mandate challenger vs champ)
 
 ## status
 
@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Stop EWM hl / scale / top_k micro-sweeps — hl=100 / scale=0.30 / top_k=10 local max.
+1. Stop EWM hl / scale / top_k / short-lb micro-sweeps — lb90 hotter but loses 2025.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_lb90
+
+| Field | Value |
+|-------|-------|
+| Slice | ewm100 scale30 top_k=10 **lookback=90** |
+| Fund return | **+297.0%** vs champ lb120 **+281.6%** |
+| Walk-forward | **4/5** (2025 **+16.9%** vs SPY **+18.0%**) |
+| Decision | **Ship trial; do not flip** — hotter 5y, loses calendar year |
+| Artifact | `~/.hedge-fund/research/ewm100s30-lb90-5y-20261228-183305.json` |
 
 ## last_ewm120
 
