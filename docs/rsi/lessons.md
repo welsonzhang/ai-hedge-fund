@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — QQQ residual underperforms SPY residual on us20
+- Context: Monthly hard residmom with `benchmark=QQQ` → **+227.7%** / WF **4/5** (2025 miss) vs SPY-residual champ **+238.2%** / **5/5**.
+- Lesson: Tech-heavy residualization against QQQ on a mega-cap us20 book removes the wrong common factor. Keep SPY as the residual benchmark unless the universe is explicitly tech-tilted.
+- Apply when: sweeping residual benchmarks (SPY/QQQ/IWM).
+
 ### 2026-12-29 — LLM CIO rules path diversifies but trails hard champ
 - Context: `allocation.mode=llm_cio` on dual monthly hard residmom + pair → **+224.2%** / Sharpe 1.23 / DD 22.8% / WF **5/5** vs single-sleeve champ **+238.2%**. Opt-in Ollama overlay stays behind `HEDGE_FUND_LLM_CIO`.
 - Lesson: A rules CIO that renormalizes scorecard×DD-cut is a real multi-pod control plane and improves risk vs concentrated hard-winner, but it will not beat a single dominant sleeve on full-sample return. Require the LLM overlay to clear the same flip gate — do not promote for “AI” alone.

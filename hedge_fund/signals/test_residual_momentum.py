@@ -98,3 +98,8 @@ def test_residual_momentum_inv_vol_scales_hard():
     assert calm.metadata["vol_factor"] >= noisy.metadata["vol_factor"]
     assert calm.value >= noisy.value
 
+
+
+def test_residual_momentum_accepts_qqq_benchmark():
+    model = ResidualMomentumModel(lookback_days=120, min_bars=40, tilt=1.0, benchmark="QQQ")
+    assert model._benchmark == "QQQ"

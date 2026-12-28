@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. Monthly hard residmom residual vs QQQ (alt benchmark residual).
-2. Dual monthly hard residmom + stat_arb feed_winners.
+1. Dual monthly hard residmom + stat_arb feed_winners.
+2. Scale / top-k concentration dials on hard champ.
 3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_residmom_qqq
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly hard residmom residual vs **QQQ** |
+| Fund return | **+227.7%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.08** / **25.9%** |
+| Walk-forward | **4/5** (miss 2025) |
+| Decision | **Ship trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/residmom-qqq-5y-20261228-180049.json` |
 
 ## last_llm_cio
 
