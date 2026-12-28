@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | soft tilt=0.9 on s30topk10 | _pending_ | `done` — **+257.4%** / WF **5/5**; no flip |
 | 2026-12-29 | dual s30topk10+absmom | _pending_ | `done` — **+264.0%** / WF **5/5**; no flip |
 | 2026-12-29 | scale30 top_k=10 impact stress | _pending_ | `done` — **+270.4%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | EWM80 scale=0.30 top_k=10 — **CHAMPION FLIP** | _pending_ | `done` — **+278.6%** / WF **5/5** / OOS **10/10** |
