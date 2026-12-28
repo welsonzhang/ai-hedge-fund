@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Risk overlays trail the unconstrained dual
+- Context: `halve_drawdown` 15/20 trail; 25 matched (no-op). `max_volatility` 25–35 and `max_beta` 1.0–1.5 all sell return.
+- Lesson: On this concentrated dual, hard vol/beta/halve overlays do not improve the flip gate — keep risk as position+drawdown stop only.
+- Apply when: tempted to “risk-improve” the hl126/lb137 peak.
+
 ### 2026-12-29 — momentum confirm_days ships (symmetry with resid)
 - Context: Absolute ``momentum`` now accepts ``confirm_days`` hysteresis. Live dual has no abs sleeve — capability only.
 - Lesson: Keep abs/resid signal APIs aligned so dual-abs can reuse hysteresis later.
