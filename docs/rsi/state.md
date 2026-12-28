@@ -16,10 +16,17 @@ _None._
 
 ## next
 
-1. Paper promote dry-run checklist / promote CLI guard.
-2. Monthly hard residmom lookback=150 challenger.
-3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
-4. Paper promote remains human-gated (VISION).
+1. Monthly hard residmom lookback=150 challenger.
+2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
+3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_promote_check
+
+| Field | Value |
+|-------|-------|
+| Slice | `aihf research promote-check` dry-run checklist |
+| Gate | Process — `ready` always false; human must approve |
+| Decision | **Ship** |
 
 ## last_topk8_impact
 

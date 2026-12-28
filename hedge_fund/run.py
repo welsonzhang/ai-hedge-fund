@@ -254,6 +254,23 @@ def _parser() -> argparse.ArgumentParser:
         default=None,
         help="trial name to score as champion (default: mom_lb120_tilt0.5)",
     )
+    promote = research_actions.add_parser(
+        "promote-check",
+        help="dry-run paper-promote checklist (never deploys)",
+        description="Print a human-gated go/no-go checklist from docs/rsi "
+        "memory and the champion mandate. Educational only; never deploys "
+        "or places trades.",
+    )
+    promote.add_argument(
+        "--state",
+        default=None,
+        help="path to docs/rsi/state.md (default: repo docs/rsi/state.md)",
+    )
+    promote.add_argument(
+        "--mandate",
+        default=None,
+        help="champion mandate path (default: docs/rsi/mandates/sim-1m.yaml)",
+    )
     generate = research_actions.add_parser(
         "generate",
         help="compose candidate mandates from analysts × params",
@@ -337,6 +354,30 @@ def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
             written.append(str(path))
         console.print(f"[dim]research generate[/] {len(written)} candidate(s) → {out_dir}")
         print(json.dumps({"n": len(written), "paths": written}, indent=2))
+        return
+
+    if args.action == "promote-check":
+        from hedge_fund.research.promote_check import format_promote_check, run_promote_check
+
+        repo = Path(__file__).resolve().parents[1]
+        state = Path(args.state) if args.state else repo / "docs" / "rsi" / "state.md"
+        mandate = (
+            Path(args.mandate)
+            if args.mandate
+            else repo / "docs" / "rsi" / "mandates" / "sim-1m.yaml"
+        )
+        report = run_promote_check(state_path=state, mandate_path=mandate)
+        text = format_promote_check(report)
+        console.print(text)
+        print(
+            json.dumps(
+                {
+                    "ready": report.ready,
+                    "items": [{"key": i.key, "ok": i.ok, "detail": i.detail} for i in report.items],
+                },
+                indent=2,
+            )
+        )
         return
 
     if args.action != "gate":
