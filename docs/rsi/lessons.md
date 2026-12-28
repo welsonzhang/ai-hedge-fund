@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — PBO grid +relative_volume; still 0.9
+- Context: Added ``relative_volume_monthly_20`` arm (15 trials). PBO **0.9**, OOS **100%**.
+- Lesson: Weak anti-correlated arms enrich the catalog but do not move PBO while resid/mom still dominate.
+- Apply when: next PBO pass — consider dropping mid-tilt mom arms.
+
 ### 2026-12-29 — relative_volume ships; weak on us20 monthly
 - Context: Standalone ``relative_volume`` **+18.5%** (<< SPY); triple rv5 **+1040%** dilutes dual.
 - Lesson: Volume thrust alone is not an edge on mega-cap monthly books; keep as microstructure research arm, not a dual diversifier.

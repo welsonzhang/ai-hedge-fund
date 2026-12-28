@@ -19,6 +19,7 @@ TrialKind = Literal[
     "stat_arb",
     "donchian",
     "efficiency_ratio",
+    "relative_volume",
 ]
 
 
@@ -94,6 +95,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec(
         "efficiency_ratio_monthly_20",
         "efficiency_ratio",
+        lookback_days=20,
+        tilt=1.0,
+        rebalance="monthly",
+    ),
+    DistinctTrialSpec(
+        "relative_volume_monthly_20",
+        "relative_volume",
         lookback_days=20,
         tilt=1.0,
         rebalance="monthly",

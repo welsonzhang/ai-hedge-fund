@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | PBO grid +relative_volume arm | _pending_ | `done` — 15 trials; PBO **0.9** OOS **100%** |
 | 2026-12-29 | relative_volume thrust alpha | _pending_ | `done` — solo **+18.5%**; triple dilutes dual |
 | 2026-12-29 | resid min_rel_volume + topk recheck | _pending_ | `done` — capability; relvol0.5 **+1129.6%** trails; tk local max |
 | 2026-12-29 | resid min_efficiency_ratio gate | _pending_ | `done` — capability; miner10 **+646%** trails |
