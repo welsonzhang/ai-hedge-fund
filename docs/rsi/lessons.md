@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Triple pair20 survives impact and us50
+- Context: 2× impact → **+350.7%** / WF **5/5**; us50 → **+279.4%** / WF **5/5** vs us20 **+352.8%**.
+- Lesson: Pair sleeve does not break cost or universe robustness.
+- Apply when: stress-testing the resid+abs+pair triple.
+
 ### 2026-12-29 — Abs lb/hl and resid top_k±1 trail on 42/58 lb130
 - Context: abs lb=130 **+341.6%**, abs hl=120 **+341.9%**, resid top_k=2 **+313.0%**, top_k=4 **+305.7%** — all trail **+343.8%**.
 - Lesson: Keep abs lb=120 / hl=100 and resid top_k=3 at the 42/58 peak. Matching abs lookback to resid does not help.

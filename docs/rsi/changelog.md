@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | triple pair20 impact+us50 | _pending_ | `done` — **+350.7%** / us50 **+279.4%**; robust |
 | 2026-12-29 | triple pair_distance 20% | _pending_ | `done` — **CHAMPION FLIP** **+352.8%** / WF **5/5** |
 | 2026-12-29 | pair weight frontier 5–25% | _pending_ | `done` — peak ~18–20% |
 | 2026-12-29 | PBO champ arm → resid lb130 | _pending_ | `done` — DEFAULT_CHAMPION lb=130; process |

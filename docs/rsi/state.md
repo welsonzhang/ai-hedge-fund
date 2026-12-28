@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress triple pair20 (impact/us50); then new alpha vs this peak.
+1. New alpha/process vs triple pair20 peak (impact/us50 robust).
 2. Stop pair-weight micro-sweeps around 20% (5–25% mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -101,6 +101,13 @@ _None._
 | Decision | **Flip champion** |
 | Artifact | `~/.hedge-fund/research/triple-pair20-5y-*.json` |
 | Mandate | `sim-1m.yaml` (prior dual → `sim-1m-dual-4258-lb130.yaml`) |
+
+## last_triple_pair20_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+350.7%** / WF **5/5** vs base **+352.8%** — robust |
+| us50 | **+279.4%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_pair_weight_frontier
 
