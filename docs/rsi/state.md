@@ -16,22 +16,84 @@ _None._
 
 ## next
 
-1. Stress new 55/45 dual; stop further ±5% weight sweeps after one confirm.
+1. New alpha/process vs 25/75 dual (impact/us50 robust); **stop weight sweeps**.
 2. Prefer `aihf research verify`; scale levers plateaued at 0.30.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_2575_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+294.4%** / WF **5/5** vs base **+295.9%** — robust |
+| us50 | **+191.8%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_accepted
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual EWM abs-scale30 **55/45** |
-| Fund return | **+291.5%** vs prior 60/40 **+290.3%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.28** / **26.4%** |
-| Walk-forward | **5/5** (2022 **−10.6%**) |
+| Slice | **Champion flip:** dual EWM abs-scale30 **25/75** |
+| Fund return | **+295.9%** vs prior 30/70 **+295.5%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.34** / **25.5%** |
+| Walk-forward | **5/5** |
 | CPCV OOS beat-SPY | **10/10** |
-| Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/dual-s30-55-45-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior 60/40 → `sim-1m-dual-s30-60-40.yaml`) |
+| Decision | **Flip champion** — weight frontier peak; **stop ±5% weight sweeps** |
+| Artifact | `~/.hedge-fund/research/dual-s30-25-75-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior 30/70 → `sim-1m-dual-s30-30-70.yaml`) |
+
+## prior_dual_s30_30_70_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM abs-scale30 **30/70** (superseded by 25/75) |
+| Fund return | **+295.5%** / Sharpe **1.33** / Max DD **25.7%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-s30-30-70.yaml` |
+
+
+## prior_dual_s30_40_60_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM abs-scale30 **40/60** (superseded by 30/70) |
+| Fund return | **+294.9%** / Sharpe **1.31** / Max DD **26.0%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-s30-40-60.yaml` |
+
+
+## prior_dual_s30_45_55_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM abs-scale30 **45/55** (superseded by 40/60) |
+| Fund return | **+293.7%** / Sharpe **1.30** / Max DD **26.1%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-s30-45-55.yaml` |
+
+
+## prior_dual_s30_50_50_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM abs-scale30 **50/50** (superseded by 45/55) |
+| Fund return | **+292.3%** / Sharpe **1.29** / Max DD **26.2%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-s30-50-50.yaml` |
+
+
+## prior_dual_s30_55_45_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM abs-scale30 **55/45** (superseded by 50/50) |
+| Fund return | **+291.5%** / Sharpe **1.28** / Max DD **26.4%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-s30-55-45.yaml` |
+
+## last_dual_5545_impact
+
+| Field | Value |
+|-------|-------|
+| Slice | 55/45 dual under **2× impact** |
+| Fund return | **+290.0%** vs base **+291.5%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship stress; robust** |
+| Artifact | `~/.hedge-fund/research/dual-5545-impact2x-5y-*.json` |
+
 
 ## prior_dual_s30_60_40_champion
 

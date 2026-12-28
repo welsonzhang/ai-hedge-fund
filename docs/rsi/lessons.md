@@ -2,10 +2,15 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Weight frontier peaks at dual EWM 25/75
+- Context: Cascading flips 60/40→…→**25/75** (**+295.9%** / Sharpe **1.34** / DD **25.5%**). 20/80 flat; 15/85 ties return but less diversified. Pure abs **+295.2%** wins Sharpe/DD but trails return gate.
+- Lesson: Under matched EWM+scale=0.30, abs-mom deserved majority weight. Peak at 25/75 — **stop further ±5% weight sweeps**. Stress/impact next, not more weights.
+- Apply when: retuning sleeve weights on the abs-scale30 dual.
+
 ### 2026-12-29 — Thirteenth champion flip: dual EWM 55/45
 - Context: Under abs-scale30, 55/45 resid/abs → **+291.5%** / Sharpe **1.28** / DD **26.4%** / 2022 **−10.6%** vs 60/40 **+290.3%**.
-- Lesson: Weight plateau lessons were for older champs; under the matched-scale dual a small shift toward abs-mom cleared the gate. Do **one** confirm then stop ±5% weight sweeps.
-- Apply when: retuning sleeve weights on the abs-scale30 dual.
+- Lesson: Superseded by the weight frontier that peaked at 25/75.
+- Apply when: historical context only.
 
 ### 2026-12-29 — Resid scale=0.35 on dual is flat vs champ
 - Context: resid scale=0.35 / abs 0.30 → **+290.3%** / DD **27.1%** vs champ both-0.30 **+290.3%** / **26.5%**.

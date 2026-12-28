@@ -4,6 +4,9 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual s30 25/75 peak | _pending_ | `done` — **CHAMPION FLIP** **+295.9%** / WF **5/5** |
+| 2026-12-29 | weight frontier 55→25/75 | _pending_ | `done` — cascade flips; stop weight sweeps |
+| 2026-12-29 | dual 25/75 impact+us50 | _pending_ | `done` — **+294.4%** / us50 **+191.8%**; robust |
 | 2026-12-29 | dual s30 55/45 weights | _pending_ | `done` — **CHAMPION FLIP** **+291.5%** / WF **5/5** |
 | 2026-12-29 | dual s30 2× spread | _pending_ | `done` — **+284.6%** / WF **5/5**; robust |
 | 2026-12-29 | dual resid scale=0.35 | _pending_ | `done` — **+290.3%** ≈ champ; no flip |
