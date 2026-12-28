@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Ninth champion flip: EWM80 scale=0.30 top_k=10
+- Context: On top_k=10 EWM80, scale=0.30 → **+278.6%** / WF **5/5** / OOS **10/10** (median **+39.4%**) vs scale=0.25 **+275.4%**. Earlier simple-return scale=0.30 lost a WF year.
+- Lesson: With EWM+mild concentration, a looser residual→hard scale clears the flip gate. Stop ±0.05 scale sweeps next; re-stress impact before chasing 0.35.
+- Apply when: retuning `scale` on the EWM80 top_k=10 book.
+
 ### 2026-12-29 — EWM80s25 top_k=10 keeps WF 5/5 on us50
 - Context: Same champ on us50 → **+187.3%** / WF **5/5** vs us20 **+275.4%** / SPY **+98.1%**. Prior simple-return hard book lost a year on us50.
 - Lesson: EWM+scale25+mild top_k improves cross-universe robustness vs the old simple champ. Still keep us20 as the RSI primary book; do not promote universe without its own flip gate.

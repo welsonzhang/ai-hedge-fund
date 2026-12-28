@@ -16,9 +16,32 @@ _None._
 
 ## next
 
-1. New alpha levers vs top_k=10 — champ CLI now surfaces mandate params.
+1. Stop scale micro-sweeps near 0.30 — stress impact/duals on new champ.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** EWM80 **scale=0.30** top_k=10 |
+| Fund return | **+278.6%** vs prior scale0.25 **+275.4%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.21** / **27.7%** |
+| Walk-forward | **5/5** (2022 **−13.4%** vs SPY **−18.6%**) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+39.4%** |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/ewm80s30-topk10-5y-20261228-182754.json` |
+| Mandate | `sim-1m.yaml` (prior scale0.25 → `sim-1m-residmom-monthly-ewm80s25-topk10.yaml`) |
+
+## prior_monthly_ewm80s25_topk10_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM80 scale=0.25 top_k=10 (superseded by scale=0.30) |
+| Fund return | **+275.4%** vs prior full-book **+267.3%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.23** / **26.5%** |
+| Walk-forward | **5/5** · CPCV OOS **10/10** · median excess **+38.4%** |
+| Mandate | `docs/rsi/mandates/sim-1m-residmom-monthly-ewm80s25-topk10.yaml` |
 
 ## last_champ_params_cli
 

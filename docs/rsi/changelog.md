@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | EWM80 scale=0.30 top_k=10 — **CHAMPION FLIP** | _pending_ | `done` — **+278.6%** / WF **5/5** / OOS **10/10** |
 | 2026-12-29 | champ CLI mandate params | _pending_ | `done` — surfaces EWM/scale/top_k; process |
 | 2026-12-29 | top_k=10 us50 smoke | _pending_ | `done` — **+187.3%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | top_k=12 vs champ 10 | _pending_ | `done` — **+270.3%** / WF **5/5**; no flip |
