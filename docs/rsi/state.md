@@ -48,6 +48,18 @@ _None._
 
 
 
+
+
+## last_research_gate_don_er
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** distinct grid + ``donchian`` + ``efficiency_ratio`` arms |
+| Trials | **17** |
+| PBO | **0.9** · OOS beat-SPY **100%** · median excess **~+41.2%** |
+| Decision | **Ship** — catalog diversity; PBO unchanged |
+
+
 ## last_efficiency_ratio
 
 | Field | Value |

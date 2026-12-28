@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | PBO grid +donchian +ER arms | _pending_ | `done` — 17 trials; PBO **0.9** OOS **100%** |
 | 2026-12-29 | efficiency_ratio (Kaufman ER) | _pending_ | `done` — solo **+161.8%**; dilutes dual (triple/blend) |
 | 2026-12-29 | donchian breakout alpha | _pending_ | `done` — new model; solo **+99.2%**; triple dilutes dual |
 | 2026-12-29 | blend equal_weight top_k | _pending_ | `done` — capability; resid EW **+1116.4%** trails conviction |

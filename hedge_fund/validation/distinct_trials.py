@@ -17,6 +17,8 @@ TrialKind = Literal[
     "residual_momentum",
     "pair_distance",
     "stat_arb",
+    "donchian",
+    "efficiency_ratio",
 ]
 
 
@@ -88,6 +90,21 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=0.5,
         rebalance="monthly",
         scale=0.10,
+    ),
+    # Non-momentum price arms — diversify PBO away from resid collinearity.
+    DistinctTrialSpec(
+        "donchian_monthly_55",
+        "donchian",
+        lookback_days=55,
+        tilt=1.0,
+        rebalance="monthly",
+    ),
+    DistinctTrialSpec(
+        "efficiency_ratio_monthly_20",
+        "efficiency_ratio",
+        lookback_days=20,
+        tilt=1.0,
+        rebalance="monthly",
     ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )

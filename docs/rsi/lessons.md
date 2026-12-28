@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — PBO grid +donchian +ER; PBO still 0.9
+- Context: Added ``donchian`` / ``efficiency_ratio`` arms to DEFAULT_DISTINCT_TRIALS (17 trials). Gate: PBO **0.9**, champ OOS **100%**, median excess **~+41.2%**.
+- Lesson: Non-momentum price arms diversify the catalog but do not by themselves collapse PBO when resid/mom arms still dominate collinear paths.
+- Apply when: pruning further resid micro-arms or adding truly anti-correlated families.
+
 ### 2026-12-29 — Kaufman ER ships; beats SPY solo, dilutes dual
 - Context: ``efficiency_ratio`` solo **+161.8%** vs SPY **+98.1%**; triple er5 **+1073%** and resid+ER blend **+853%** trail dual **+1148%**.
 - Lesson: Smooth-trend ER is a useful alternate arm; do not mix into the concentrated resid sleeve on us20.
