@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Residmom lb60 repeats the abs-mom lb60 trap
+- Context: residual_momentum 60d → **+223%** vs champ 120d **+208.6%**, but WF **4/5** (2022 −20.0% vs SPY −18.6%).
+- Lesson: Shorter residual lookbacks heat the bull sample and lose the bear year — same as absolute `mom_lb60`. Keep 120d as the RSI default.
+- Apply when: sweeping residual lookbacks or reading a hotter 5y that fails calendar WF.
+
 ### 2026-12-29 — Slack/Discord want text/content, not raw event JSON
 - Context: Incoming Slack/Discord webhooks ignore `{event:…}` unless wrapped as `{text}` / `{content}`. `HEDGE_FUND_NOTIFY_FORMAT` selects the shape; default stays `raw` for generic sinks.
 - Lesson: Keep one formatter; do not special-case URLs. NAV is comma-formatted in the human line.

@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. Residual-momentum lookback-60 challenger (WF/OOS/return gate).
-2. Expand pair_distance peer map inside us20.
-3. Pair / inv-vol / dual / meanrev remain trials — do not flip without gate.
+1. Expand pair_distance peer map inside us20.
+2. Dual residmom 120 + residmom 60 feed trial.
+3. Pair / inv-vol / lb60 / meanrev remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_residmom_lb60
+
+| Field | Value |
+|-------|-------|
+| Slice | `residual_momentum` lookback **60d** tilt=0.5 |
+| Fund return | **+223.0%** vs champ **+208.6%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.32** / **26.7%** |
+| Walk-forward | **4/5** (miss 2022 **−20.0%**) vs champ **5/5** |
+| Decision | **Do not flip** — hotter full-sample, WF regression (same lesson as abs-mom lb60) |
+| Artifact | `~/.hedge-fund/research/residmom-lb60-5y-20261228-174345.json` |
 
 ## last_notify_format
 
