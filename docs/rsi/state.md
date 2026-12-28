@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress sa lb17tk1 @25% weight (impact/us50); then new alpha.
+1. New alpha/process vs sa lb17tk1@25% peak (impact/us50 robust).
 2. Stop diversifier-weight micro-sweeps around 25% (15–30 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -101,6 +101,13 @@ _None._
 | Decision | **Flip champion** |
 | Artifact | `~/.hedge-fund/research/sa-lb17tk1-w25-5y-*.json` |
 | Mandate | `sim-1m.yaml` (prior 20% → `sim-1m-triple-statarb-lb17-topk1.yaml`) |
+
+## last_sa_w25_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+537.2%** / WF **5/5** vs base **+543.6%** — robust |
+| us50 | **+360.0%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_sa_lb17tk1_weight_frontier
 

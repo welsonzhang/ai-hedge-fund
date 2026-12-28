@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — sa lb17tk1 @25% survives impact and us50
+- Context: 2× impact → **+537.2%** / WF **5/5**; us50 → **+360.0%** / WF **5/5** vs us20 **+543.6%**.
+- Lesson: Higher diversifier weight still cost-robust; us50 softens 2022 but stays ≫ SPY.
+- Apply when: stress-testing the 25% concentrated stat_arb triple.
+
 ### 2026-12-29 — Concentrated statarb lb17/topk1 survives impact and us50
 - Context: 2× impact → **+508.5%** / WF **5/5**; us50 → **+343.5%** / WF **5/5** vs us20 **+513.9%**.
 - Lesson: Even top_k=1 diversifier remains cost-robust; us50 softens 2022 but still ≫ SPY.
