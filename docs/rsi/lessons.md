@@ -2,10 +2,10 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
-### 2026-12-29 — Paper notify is opt-in webhook, never blocks kill switch
-- Context: `HEDGE_FUND_NOTIFY_WEBHOOK` POSTs JSON on halt/resume. Failures log `notify_error` and do not raise.
-- Lesson: Observability must not break control-plane actions. Keep notify soft-fail; unset env = no-op.
-- Apply when: extending notifications to tick failures or runner gaps.
+### 2026-12-29 — Paper notify covers halt/resume, tick_failed, and gaps
+- Context: `HEDGE_FUND_NOTIFY_WEBHOOK` via `notify_logged`. Halt/resume, tick failures, and runner `gap` events all soft-post. Failures log `notify_error` and never raise.
+- Lesson: Observability must not break control-plane or the runner loop. Unset env = no-op. Tick failure still also fires halt (specific then control).
+- Apply when: adding more notify kinds (e.g. successful tick digests).
 
 ### 2026-12-29 — Cron paper ticks: `due && tick`
 - Context: Schedulers need a no-op-safe probe; `tick` already raises NothingDue.

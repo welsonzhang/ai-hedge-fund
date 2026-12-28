@@ -4,7 +4,7 @@
 
 ## current
 
-_None — webhook notify shipped; 24h RSI continues on 45m timer._
+_None — tick/gap notify shipped; 24h RSI continues._
 
 ## status
 
@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Notify on tick failure / runner gap (extend webhook beyond halt/resume).
+1. Inverse-vol / risk-parity allocator as a distinct trial (ROADMAP Strategies).
 2. Mean-reversion + quality remain distinct PBO arms — do not flip champion without gate.
 3. Paper promote remains human-gated (VISION).
 

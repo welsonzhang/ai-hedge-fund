@@ -50,3 +50,10 @@ def notify(event: str, **fields: Any) -> str | None:
     except OSError as exc:
         return f"webhook error: {exc}"
     return None
+
+
+def notify_logged(ledger: Any, event: str, **fields: Any) -> None:
+    """Notify and, on failure, append a ``notify_error`` ledger event (never raises)."""
+    err = notify(event, fund=getattr(ledger, "directory", None) and ledger.directory.name, **fields)
+    if err:
+        ledger.log_event("notify_error", event=event, error=err)

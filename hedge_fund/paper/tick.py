@@ -271,7 +271,11 @@ def _run(
         raise
     except Exception as exc:
         reason = f"tick {session} failed: {type(exc).__name__}: {exc}"
-        ledger.log_event("tick_failed", session=session, error=f"{type(exc).__name__}: {exc}")
+        error = f"{type(exc).__name__}: {exc}"
+        ledger.log_event("tick_failed", session=session, error=error)
+        from hedge_fund.paper.notify import notify_logged
+
+        notify_logged(ledger, "tick_failed", session=session, error=error)
         ledger.halt(reason)
         raise
     ledger.log_event(
