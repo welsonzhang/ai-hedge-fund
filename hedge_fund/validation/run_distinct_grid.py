@@ -33,6 +33,7 @@ from hedge_fund.signals.up_streak import UpStreakModel
 from hedge_fund.signals.ema_spread import EmaSpreadModel
 from hedge_fund.signals.gap_fade import GapFadeModel
 from hedge_fund.signals.body_ratio import BodyRatioModel
+from hedge_fund.signals.lower_wick import LowerWickModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -71,6 +72,7 @@ _ATRR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-atr-ratio.yaml"
 _CPCT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-close-percentile.yaml"
 _FADE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-gap-fade.yaml"
 _BODY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-body-ratio.yaml"
+_WICK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-lower-wick.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -194,6 +196,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         lookback = 5 if trial.lookback_days is None else int(trial.lookback_days)
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         models[0] = BodyRatioModel(lookback_days=lookback, tilt=tilt, min_body=0.3)
+    elif trial.kind == "lower_wick":
+        lookback = 5 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = LowerWickModel(lookback_days=lookback, tilt=tilt, min_wick=0.2)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -273,6 +279,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "body_ratio":
         mandate = _with_rebalance(_BODY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "lower_wick":
+        mandate = _with_rebalance(_WICK_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

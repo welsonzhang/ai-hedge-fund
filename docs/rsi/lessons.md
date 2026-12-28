@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — lower_wick ships; omit from default PBO (inflates)
+- Context: Avg lower-wick pressure solo **+126.6%**; PBO arm **+161.0%**. Adding it raised PBO **0.4→0.5**.
+- Lesson: Hammer-style wick arms beat SPY but still inflate PBO vs gap_fade hygiene — keep research-only.
+- Apply when: staffing candle-microstructure pods; do not add to default distinct grid.
+
 ### 2026-12-29 — soft body / min_ER still trail dual peak
 - Context: body3 triple **+1097%**; min_ER 0.02/0.05 → **+1102%** / **+998%** vs dual **+1150.7%**.
 - Lesson: Even soft ER floors and tiny body sleeves dilute the relvol dual — freeze ER gates with other micros.

@@ -32,6 +32,7 @@ TrialKind = Literal[
     "close_percentile",
     "gap_fade",
     "body_ratio",
+    "lower_wick",
 ]
 
 
@@ -187,8 +188,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=0.02,
     ),
-    # body_ratio wired but omitted from default grid — strong SPY-beater
-    # (+286%) raised PBO 0.4→0.5 (likely mom-collinear).
+    # body_ratio / lower_wick wired but omitted from default grid — both
+    # SPY-beaters raised PBO 0.4→0.5 (likely path-collinear with mom).
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

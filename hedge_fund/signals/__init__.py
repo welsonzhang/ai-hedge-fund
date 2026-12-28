@@ -23,6 +23,7 @@ from hedge_fund.signals.ema_spread import EmaSpreadModel
 from hedge_fund.signals.gap_fade import GapFadeModel
 from hedge_fund.signals.graham import GrahamAgent
 from hedge_fund.signals.llm_agent import LLMAgent
+from hedge_fund.signals.lower_wick import LowerWickModel
 from hedge_fund.signals.lynch import LynchAgent
 from hedge_fund.signals.market_regime import MarketRegimeModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
@@ -68,6 +69,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "close_percentile": ClosePercentileModel,
     "gap_fade": GapFadeModel,
     "body_ratio": BodyRatioModel,
+    "lower_wick": LowerWickModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
