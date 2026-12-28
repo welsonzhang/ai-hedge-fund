@@ -4,11 +4,11 @@
 
 ## current
 
-Cycle 137 — abs EWM hl=80 inside 25/75 dual
+_None — pick `next[0]`._
 
 ## status
 
-`in_progress`
+`idle`
 
 ## blocked
 
@@ -19,6 +19,16 @@ _None._
 1. New alpha/process vs 25/75 dual; stop weight/top_k/short-lb sweeps.
 2. Prefer `aihf research verify`; champ is spread/impact robust.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_absmom_ewm80
+
+| Field | Value |
+|-------|-------|
+| Slice | 25/75 dual with abs **EWM hl=80** |
+| Fund return | **+287.7%** vs champ hl=100 **+295.9%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — matched hl=100 still wins |
+| Artifact | `~/.hedge-fund/research/dual-2575-absmom-ewm80-5y-*.json` |
 
 ## last_2575_spread_lb90
 

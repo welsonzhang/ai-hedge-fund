@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Mismatched abs EWM hl=80 trails matched hl=100
+- Context: abs hl=80 on 25/75 → **+287.7%** / WF **5/5** vs matched hl=100 **+295.9%**.
+- Lesson: Keep half-lives matched across sleeves. Shorter abs EWM sells return.
+- Apply when: retuning abs `halflife_days` on the 25/75 dual.
+
 ### 2026-12-29 — Short abs lookback under 25/75 loses 2025
 - Context: abs lookback=90 on 25/75 → **+272.6%** / WF **4/5** (2025 miss). 2× spread still **+290.2%** / **5/5**.
 - Lesson: Keep abs lookback=120. Cost stress remains fine; short-lb is the failure mode.
