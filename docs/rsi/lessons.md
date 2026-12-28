@@ -22,6 +22,11 @@
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
 - Apply when: stress-testing the 42/58 lb=130 dual.
 
+### 2026-12-29 — Twentieth champion flip: replace pair with stat_arb 20%
+- Context: `stat_arb` third sleeve at 20% → **+362.8%** / WF **5/5** / Sharpe **1.39** vs pair20 **+352.8%**. Weight peak at 20%; 30% weakens 2025 margin vs SPY.
+- Lesson: Among diversifying third sleeves, SPY-residual stat_arb beats pair_distance and mean_reversion at matched 20% weight. Always re-sweep third-sleeve weight.
+- Apply when: choosing/retuning the diversifier sleeve on the resid+abs book.
+
 ### 2026-12-29 — Nineteenth champion flip: triple + pair_distance 20%
 - Context: Adding a 20% `pair_distance` sleeve (resid/abs scaled to ~33.6/46.4) → **+352.8%** / WF **5/5** / Sharpe **1.37** vs dual **+343.8%**. Pair weight peak ~18–20%; 25% trails.
 - Lesson: A small structurally distinct third sleeve can clear the dual peak when WF/OOS hold. Sweep pair weight 5–25% before locking.

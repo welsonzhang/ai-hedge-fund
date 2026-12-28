@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs triple pair20 peak (impact/us50 robust).
-2. Stop pair-weight micro-sweeps around 20% (5–25% mapped).
+1. Stress triple statarb20 (impact/us50); then new alpha vs this peak.
+2. Stop third-sleeve weight micro-sweeps around 20% (10–30% mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_research_gate_lb130
@@ -93,14 +93,34 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** triple resid+abs+**pair_distance 20%** |
-| Fund return | **+352.8%** vs prior dual 42/58 **+343.8%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.37** / **27.6%** |
-| Walk-forward | **5/5** (2022 **−3.5%**, 2025 **+25.0%**) |
+| Slice | **Champion flip:** triple resid+abs+**stat_arb 20%** |
+| Fund return | **+362.8%** vs prior pair20 **+352.8%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.39** / **28.4%** |
+| Walk-forward | **5/5** (2022 **−3.2%**, 2025 **+20.3%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/triple-pair20-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior dual → `sim-1m-dual-4258-lb130.yaml`) |
+| Artifact | `~/.hedge-fund/research/triple-statarb20-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior pair20 → `sim-1m-triple-4258-pair20.yaml`) |
+
+## last_statarb_weight_frontier
+
+| Field | Value |
+|-------|-------|
+| 10% | **+355.8%** — flip |
+| 15% | **+359.5%** — flip |
+| 18% | **+361.2%** — flip |
+| 20% | **+362.8%** — **champion** |
+| 22% | **+362.4%** — trails |
+| 25% | **+361.9%** — trails |
+| 30% | **+360.8%** — trails (2025 barely beats SPY) |
+
+## prior_triple_pair20_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Triple resid+abs+pair_distance 20% (superseded by stat_arb) |
+| Fund return | **+352.8%** / Sharpe **1.37** / Max DD **27.6%** |
+| Mandate | `docs/rsi/mandates/sim-1m-triple-4258-pair20.yaml` |
 
 ## last_triple_pair20_stress
 
