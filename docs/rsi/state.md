@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. New levers vs EWM80s25 — impact-robust; dual trails ~12pp.
+1. Concentration / other levers vs EWM80s25 — inv_vol sells return.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_ewm80s25_invvol
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM80 scale25 + `inv_vol_ref=0.25` |
+| Fund return | **+233.6%** vs champ **+267.3%** |
+| Sharpe / Max DD | **1.27** / **22.7%** |
+| Walk-forward | **5/5** (2022 **−9.0%**) |
+| Decision | **Ship trial; do not flip** — classic risk dial sells ~34pp |
+| Artifact | `~/.hedge-fund/research/ewm80s25-invvol-5y-20261228-182451.json` |
 
 ## last_ewm80s25_impact_dual
 
