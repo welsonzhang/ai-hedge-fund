@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Static dual weight sweep | _pending_ | `done` — 60/40 tops sweep at **+237.6%**; still ~0.6pp under champ |
 | 2026-12-29 | Dual residmom+abs-mom static 60/40 | _pending_ | `done` — **+237.6%**; WF 5/5; closest multi-pod (~0.6pp); no flip |
 | 2026-12-29 | Dual residmom+abs-mom scorecard | _pending_ | `done` — **+236.8%**; WF 5/5; trails llm_cio slightly; no flip |
 | 2026-12-29 | Dual residmom/abs-mom 70/30 | _pending_ | `done` — **+236.4%**; WF 4/5; trails 60/40+cio; no flip |

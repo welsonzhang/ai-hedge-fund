@@ -20,6 +20,15 @@ _None._
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_dual_static_sweep
+
+| Field | Value |
+|-------|-------|
+| Slice | Static dual weight sweep 55/45 … 75/25 |
+| Best | **60/40** **+237.6%** (65/35 tied); all WF **5/5**; none beat champ **+238.2%** |
+| Decision | **Ship sweep; do not flip** — 60/40 remains leading dual |
+| Artifact | `~/.hedge-fund/research/dual-static-sweep-5y-20261228-181435.json` |
+
 ## last_dual_absmom_static
 
 | Field | Value |
