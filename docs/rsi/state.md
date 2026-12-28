@@ -4,7 +4,7 @@
 
 ## current
 
-_None — Ackman + Damodaran shipped; 24h RSI continues._
+_None — strategy generator shipped; 24h RSI continues on timer._
 
 ## status
 
@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Strategy generator (analysts × policies × params) or Fisher/Pabrai/Taleb personas.
+1. Multi-pod strategy generator / Fisher·Pabrai·Taleb personas.
 2. Mean-reversion / quality / invvol / feed remain trials — do not flip champion without gate.
 3. Paper promote remains human-gated (VISION).
 

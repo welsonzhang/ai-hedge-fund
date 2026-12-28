@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Strategy generator emits one-sleeve candidates, not a champion
+- Context: `aihf research generate --analysts …` writes `~/.hedge-fund/research/gen/*.yaml` from registry keys × optional param JSON.
+- Lesson: Generation is research plumbing. Candidates still need the distinct PBO / WF flip gate before replacing `mom_lb120_tilt0.5`.
+- Apply when: sweeping lookbacks/tilts or staffing new personas into trial mandates.
+
 ### 2026-12-29 — Ollama is OpenAI-wire local; no key required
 - Context: Provider `Ollama` in `api_models.json` (`llama3.2`). `make_llm` uses ChatOpenAI against `OLLAMA_BASE_URL` (default `http://127.0.0.1:11434/v1`); missing `OLLAMA_API_KEY` → sentinel `"ollama"`.
 - Lesson: Free local path unblocks v1→v2 without cloud keys. Pull models with `ollama pull`; override host via env. Still not a trading edge by itself.

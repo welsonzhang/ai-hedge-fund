@@ -3,6 +3,7 @@
 import json
 import sys
 from datetime import datetime
+from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -308,3 +309,14 @@ def test_research_gate_prints_json_summary(monkeypatch, capsys, offline):
     assert summary["gate"]["pbo"] == 0.5
     assert "research gate" in out.err
     assert "PBO=50.0%" in out.err
+
+
+def test_research_generate_writes_candidate_yaml(tmp_path, monkeypatch, capsys, offline):
+    monkeypatch.setattr(paths, "RESEARCH_DIR", tmp_path / "research")
+    _main(monkeypatch, "research", "generate", "--analysts", "momentum,mean_reversion")
+    out = capsys.readouterr()
+    summary = json.loads(out.out)
+    assert summary["n"] == 2
+    for p in summary["paths"]:
+        assert Path(p).is_file()
+    assert "research generate" in out.err

@@ -59,6 +59,10 @@ Usage::
         EW/hard poles, mean-reversion, quality) against Futu OpenD. Writes a
         research artifact and prints the gate summary. Educational only.
 
+    aihf research generate --analysts momentum,mean_reversion
+        Compose candidate one-sleeve mandates from the alpha registry
+        (optional --params JSON). Writes YAML under ~/.hedge-fund/research/gen/.
+
 A mandate is the desk — strategies, staff, risk, capital, cadence — and
 never names tickers; the universe is fixed when a fund is deployed (paper)
 or given per study (backtest).
@@ -237,6 +241,23 @@ def _parser() -> argparse.ArgumentParser:
         default=None,
         help="trial name to score as champion (default: mom_lb120_tilt0.5)",
     )
+    generate = research_actions.add_parser(
+        "generate",
+        help="compose candidate mandates from analysts × params",
+        description="Write one-sleeve FundSpec YAML candidates under "
+        "~/.hedge-fund/research/gen/ for later backtests / gates.",
+    )
+    generate.add_argument(
+        "--analysts",
+        required=True,
+        help="comma-separated registry keys, e.g. momentum,mean_reversion,buffett",
+    )
+    generate.add_argument(
+        "--params",
+        default=None,
+        help='optional JSON object mapping analyst → list of param dicts, '
+        'e.g. \'{"momentum":[{"lookback_days":60},{"lookback_days":120}]}\'',
+    )
     return parser
 
 
@@ -266,6 +287,38 @@ def _fund_dir(name: str, parser: argparse.ArgumentParser) -> Path:
 # ---------------------------------------------------------------------------
 
 def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
+    import json
+
+    if args.action == "generate":
+        from hedge_fund.paths import RESEARCH_DIR
+        from hedge_fund.research.generator import generate_fund_specs
+
+        analysts = [a.strip() for a in args.analysts.replace(",", " ").split() if a.strip()]
+        param_grid = None
+        if args.params:
+            try:
+                param_grid = json.loads(args.params)
+            except json.JSONDecodeError as exc:
+                parser.error(f"--params must be JSON: {exc}")
+            if not isinstance(param_grid, dict):
+                parser.error("--params must be a JSON object mapping analyst → list of dicts")
+        try:
+            specs = generate_fund_specs(analysts, param_grid=param_grid)
+        except ValueError as exc:
+            parser.error(str(exc))
+        out_dir = RESEARCH_DIR / "gen"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        import yaml
+
+        written = []
+        for spec in specs:
+            path = out_dir / f"{spec.name}.yaml"
+            path.write_text(yaml.safe_dump(spec.model_dump(exclude_none=True), sort_keys=False))
+            written.append(str(path))
+        console.print(f"[dim]research generate[/] {len(written)} candidate(s) → {out_dir}")
+        print(json.dumps({"n": len(written), "paths": written}, indent=2))
+        return
+
     if args.action != "gate":
         parser.error(f"unknown research action {args.action!r}")
     os.environ.setdefault("HEDGE_FUND_DATA_PROVIDER", "futu")
@@ -290,8 +343,6 @@ def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
     )
     console.print(f"[dim]artifact[/] {payload['artifact']}")
     # Machine-readable summary on stdout for RSI / cron.
-    import json
-
     print(json.dumps({"artifact": payload["artifact"], "gate": gate}, indent=2))
 
 

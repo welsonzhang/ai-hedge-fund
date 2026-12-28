@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Strategy generator (`aihf research generate`) | _pending_ | `done` — analysts × param grids → candidate YAML |
 | 2026-12-29 | Bill Ackman + Aswath Damodaran LLM agents | _pending_ | `done` — ROADMAP row complete for Wood/Burry/Ackman/Damodaran |
 | 2026-12-29 | Cathie Wood + Michael Burry LLM agents | _pending_ | `done` — registry + PIT prompts; process slice (no alpha gate) |
 | 2026-12-29 | Ollama local LLM provider | _pending_ | `done` — `llama3.2` via `http://127.0.0.1:11434/v1`; no cloud key |
