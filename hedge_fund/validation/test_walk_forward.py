@@ -1,5 +1,7 @@
 """Calendar walk-forward gate helpers."""
 
+import pytest
+
 from hedge_fund.validation.walk_forward import (
     WalkForwardReport,
     YearResult,
@@ -31,7 +33,7 @@ def test_walk_forward_calendar_counts_beats():
     assert report.n_years == 3
     assert report.n_beat == 2
     assert report.beat_rate == 2 / 3
-    assert report.years[1].excess == -0.02
+    assert report.years[1].excess == pytest.approx(-0.02)
 
 
 def test_should_flip_requires_no_wf_regression():
