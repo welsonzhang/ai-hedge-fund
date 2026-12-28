@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Denser us20 pair peer map | _pending_ | `done` — pair **+202.3%** (was +196.8%); still no flip |
 | 2026-12-29 | Residmom lookback-60 challenger | _pending_ | `done` — **+223%** hotter; WF 4/5; **no flip** |
 | 2026-12-29 | Slack/Discord notify payload formats | _pending_ | `done` — `HEDGE_FUND_NOTIFY_FORMAT`; process |
 | 2026-12-29 | Pair-distance fixed-peer alpha | _pending_ | `done` — **+196.8%** vs SPY; WF 4/5; ship-only |

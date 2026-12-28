@@ -47,7 +47,7 @@ def test_pair_distance_overweights_laggard_vs_peer():
 
 
 def test_pair_distance_no_peer_abstains():
-    model = PairDistanceModel(lookback_days=20, min_bars=15)
+    model = PairDistanceModel(lookback_days=20, min_bars=15, peers={"V": "MA", "MA": "V"})
     sig = model.predict("AAPL", _Prices().as_of, _Prices())
     assert sig.value == 0.0
     assert sig.metadata["reason"] == "no_peer"

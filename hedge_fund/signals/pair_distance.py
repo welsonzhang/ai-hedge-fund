@@ -15,7 +15,8 @@ from hedge_fund.data.protocol import DataClient
 from hedge_fund.models import Signal
 from hedge_fund.signals.base import QuantModel
 
-# Liquid us20-friendly peers (symmetric). Not cointegration — just distance.
+# Liquid us20-friendly peers (symmetric where possible). Not cointegration.
+# Prefer both legs inside docs/rsi/universes/us20.yaml so books stay dense.
 _DEFAULT_PEERS: dict[str, str] = {
     "V": "MA",
     "MA": "V",
@@ -25,8 +26,18 @@ _DEFAULT_PEERS: dict[str, str] = {
     "META": "GOOGL",
     "JNJ": "UNH",
     "UNH": "JNJ",
-    "JPM": "V",  # bank ↔ payments as a soft relative
-    "XOM": "CVX",  # CVX may be outside universe → abstain when missing
+    "AAPL": "MSFT",
+    "MSFT": "AAPL",
+    "AMZN": "COST",
+    "COST": "AMZN",
+    "HD": "COST",
+    "AVGO": "ORCL",
+    "ORCL": "AVGO",
+    "LLY": "JNJ",
+    "PG": "JNJ",
+    "TSLA": "AMD",
+    "JPM": "V",
+    "XOM": "JPM",  # energy ↔ financials soft relative (both in us20)
 }
 
 

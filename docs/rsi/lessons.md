@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — In-universe peers densify pair books without a flip
+- Context: Expanding `pair_distance` peers to cover us20 → **+202.3%** (from **+196.8%**), still WF **4/5** vs champ **+208.6%** / **5/5**.
+- Lesson: Coverage helps, but soft peers (XOM↔JPM, TSLA↔AMD) are not free alpha. Prefer economic pairs; densify before cointegration work.
+- Apply when: editing `_DEFAULT_PEERS` or comparing pair artifacts across map revisions.
+
 ### 2026-12-29 — Residmom lb60 repeats the abs-mom lb60 trap
 - Context: residual_momentum 60d → **+223%** vs champ 120d **+208.6%**, but WF **4/5** (2022 −20.0% vs SPY −18.6%).
 - Lesson: Shorter residual lookbacks heat the bull sample and lose the bear year — same as absolute `mom_lb60`. Keep 120d as the RSI default.

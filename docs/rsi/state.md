@@ -16,10 +16,20 @@ _None._
 
 ## next
 
-1. Expand pair_distance peer map inside us20.
-2. Dual residmom 120 + residmom 60 feed trial.
+1. Dual residmom 120 + residmom 60 feed trial.
+2. Add pair_distance to distinct PBO grid.
 3. Pair / inv-vol / lb60 / meanrev remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_pair_dense
+
+| Field | Value |
+|-------|-------|
+| Slice | Denser us20 peer map for `pair_distance` |
+| Fund return | **+202.3%** (was **+196.8%**) vs champ **+208.6%** |
+| Walk-forward | **4/5** still |
+| Decision | **Ship denser map; do not flip** |
+| Artifact | `~/.hedge-fund/research/pair-dense-5y-20261228-174425.json` |
 
 ## last_residmom_lb60
 
