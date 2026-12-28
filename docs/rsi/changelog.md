@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual 25/75 abs top_k=8 | _pending_ | `done` — **+290.6%** / WF **5/5**; no flip |
+| 2026-12-29 | distinct mom EWM scale30 | _pending_ | `done` — process; PBO arm + `_fund_for` scale |
 | 2026-12-29 | dual s30 25/75 peak | _pending_ | `done` — **CHAMPION FLIP** **+295.9%** / WF **5/5** |
 | 2026-12-29 | weight frontier 55→25/75 | _pending_ | `done` — cascade flips; stop weight sweeps |
 | 2026-12-29 | dual 25/75 impact+us50 | _pending_ | `done` — **+294.4%** / us50 **+191.8%**; robust |

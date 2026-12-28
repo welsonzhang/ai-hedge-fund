@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Abs top_k=8 on 25/75 dual concentrates and trails
+- Context: abs sleeve top_k=8 → **+290.6%** / WF **5/5** vs champ top_k=10 **+295.9%**.
+- Lesson: Keep abs top_k=10 on the 25/75 dual. Concentration sells return.
+- Apply when: retuning `top_k` on the absolute-momentum sleeve.
+
 ### 2026-12-29 — Weight frontier peaks at dual EWM 25/75
 - Context: Cascading flips 60/40→…→**25/75** (**+295.9%** / Sharpe **1.34** / DD **25.5%**). 20/80 flat; 15/85 ties return but less diversified. Pure abs **+295.2%** wins Sharpe/DD but trails return gate.
 - Lesson: Under matched EWM+scale=0.30, abs-mom deserved majority weight. Peak at 25/75 — **stop further ±5% weight sweeps**. Stress/impact next, not more weights.

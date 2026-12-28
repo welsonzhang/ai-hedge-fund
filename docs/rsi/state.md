@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. New alpha/process vs 25/75 dual (impact/us50 robust); **stop weight sweeps**.
+1. New alpha/process vs 25/75 dual; stop weight/top_k micro-sweeps on abs sleeve.
 2. Prefer `aihf research verify`; scale levers plateaued at 0.30.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_absmom_topk8
+
+| Field | Value |
+|-------|-------|
+| Slice | 25/75 dual with abs **top_k=8** |
+| Fund return | **+290.6%** vs champ top_k=10 **+295.9%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/dual-2575-absmom-topk8-5y-*.json` |
 
 ## last_dual_2575_stress
 

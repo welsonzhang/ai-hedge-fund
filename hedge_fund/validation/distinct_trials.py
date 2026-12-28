@@ -46,12 +46,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         scale=0.30,
     ),
     DistinctTrialSpec(
-        "momentum_monthly_ewm100_tilt1.0",
+        "momentum_monthly_ewm100_scale30",
         "momentum",
         lookback_days=120,
         tilt=1.0,
         rebalance="monthly",
         halflife_days=100,
+        scale=0.30,
     ),
     DistinctTrialSpec(
         "residual_momentum_monthly_ewm80_scale30",
