@@ -72,6 +72,11 @@
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
 - Apply when: stress-testing the 42/58 lb=130 dual.
 
+### 2026-12-29 — Thirty-second champion flip: abs top_k=9 on sa@43% book
+- Context: After freezing weight/maxpos, abs top_k=9 → **+756.8%** / WF **5/5** vs top_k=10 **+745.1%**. Neighbors 6/8 flip but trail; 7/12 no flip.
+- Lesson: Abs concentration still has room after sa/maxpos stabilize — map ±1–2 top_k before declaring done.
+- Apply when: retuning abs sleeve after diversifier weight locks.
+
 ### 2026-12-29 — Thirty-first champion flip: sa weight 43% on maxpos0.43
 - Context: After maxpos→0.43, sa weight peak moves to **43% → +745.1%** / WF **5/5** vs 39% **+726.6%**. 44% trails; 45%+ no flip.
 - Lesson: **Freeze weight↔maxpos co-tuning** after this local max — switch to new alpha/process; further ±1pp sweeps are diminishing.
