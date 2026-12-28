@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — bollinger_z ships; dilutes dual; PBO holds 0.6
+- Context: ``bollinger_z`` (positive close z vs lookback mean/std) solo **+95.3%**; triple bz5 **+1053.5%** dilutes dual **+1150.7%**. Distinct grid +bz arm → PBO still **0.6**, OOS **100%**.
+- Lesson: Upper-band z stretch is a mild alternate OHLC arm; do not mix into concentrated resid+sa.
+- Apply when: staffing band-stretch pods alongside ATR/Donchian; keep out of the live dual book.
+
 ### 2026-12-29 — Forty-third champion flip: resid min_rel_volume=0.4
 - Context: Soft volume confirmation **0.4** → **+1150.7%** vs plain **+1148.2%**. relvol0.3 matched (non-binding). Impact2× **+1117.3%**; us50 **+691.8%** WF **5/5**.
 - Lesson: A light relative-volume floor can still clear the gate after scale/hl/lb freeze — then freeze ±0.05 around 0.4.

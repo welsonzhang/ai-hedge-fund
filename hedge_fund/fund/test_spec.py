@@ -255,6 +255,7 @@ def test_all_profiles_are_explicit(name):
         ("close_location", "long_only"),
         ("overnight_gap", "long_only"),
         ("atr_breakout", "long_only"),
+        ("bollinger_z", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -287,6 +288,7 @@ def test_initial_analyst_horizons():
         "close_location": 10,
         "overnight_gap": 5,
         "atr_breakout": 20,
+        "bollinger_z": 20,
     }
 
 

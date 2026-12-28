@@ -8,6 +8,7 @@ from hedge_fund.signals.base import AlphaModel, InvestmentApproach, QuantModel
 from hedge_fund.signals.atr_breakout import AtrBreakoutModel
 from hedge_fund.signals.aswath_damodaran import AswathDamodaranAgent
 from hedge_fund.signals.bill_ackman import BillAckmanAgent
+from hedge_fund.signals.bollinger_z import BollingerZModel
 from hedge_fund.signals.buffett import BuffettAgent
 from hedge_fund.signals.cathie_wood import CathieWoodAgent
 from hedge_fund.signals.close_location import CloseLocationModel
@@ -50,6 +51,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "close_location": CloseLocationModel,
     "overnight_gap": OvernightGapModel,
     "atr_breakout": AtrBreakoutModel,
+    "bollinger_z": BollingerZModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
