@@ -105,3 +105,38 @@ def test_momentum_ewm_differs_from_simple_on_late_rally():
     assert ewm.metadata["lookback_return"] > simple.metadata["lookback_return"]
     assert ewm.metadata["halflife_days"] == 3
     assert ewm.value >= simple.value
+
+
+def test_momentum_skip_days_excludes_recent_crash():
+    import pytest
+    from datetime import date, timedelta
+
+    with pytest.raises(ValueError, match="skip_days"):
+        MomentumModel(skip_days=-1)
+
+    class _Bar:
+        def __init__(self, time, close):
+            self.time = time
+            self.close = close
+
+    start = date(2024, 1, 1)
+    n = 45
+    # Steady climb then crash in last 5 days.
+    px = 100.0
+    closes = []
+    for i in range(n):
+        px *= 1.005 if i < n - 5 else 0.92
+        closes.append(px)
+    bars = [_Bar((start + timedelta(days=i)).isoformat(), c) for i, c in enumerate(closes)]
+
+    class Data:
+        def get_prices(self, ticker, start, end, **kwargs):
+            return [b for b in bars if start <= b.time[:10] <= end]
+
+    as_of = (start + timedelta(days=n - 1)).isoformat()
+    noskip = MomentumModel(lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, skip_days=0)
+    skipped = MomentumModel(lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, skip_days=5)
+    assert skipped.predict("AAPL", as_of, Data()).metadata["lookback_return"] > noskip.predict(
+        "AAPL", as_of, Data()
+    ).metadata["lookback_return"]
+    assert skipped.predict("AAPL", as_of, Data()).metadata["skip_days"] == 5

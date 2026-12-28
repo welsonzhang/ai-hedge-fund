@@ -62,6 +62,17 @@ _None._
 
 
 
+
+
+## last_momentum_skip
+
+| Field | Value |
+|-------|-------|
+| Slice | **Capability:** ``momentum.skip_days`` |
+| Solo skip0 / skip21 | **+326.7%** / **+316.5%** — trail dual |
+| Decision | **Ship code; do not flip** |
+
+
 ## last_clv_lb10
 
 | Field | Value |

@@ -29,6 +29,9 @@ class MomentumModel(QuantModel):
     Optional ``confirm_days`` requires a positive lookback return on each of
     the last N as-of windows before hard conviction (same hysteresis idea as
     residual_momentum).
+
+    Optional ``skip_days`` drops the most recent N sessions from formation
+    (Jegadeesh–Titman 12–1 style), matching residual_momentum.
     """
 
     investment_approach = "long_only"
@@ -43,6 +46,7 @@ class MomentumModel(QuantModel):
         halflife_days: float | None = None,
         scale: float = 0.20,
         confirm_days: int = 1,
+        skip_days: int = 0,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
@@ -52,12 +56,15 @@ class MomentumModel(QuantModel):
             raise ValueError("scale must be positive")
         if confirm_days < 1:
             raise ValueError("confirm_days must be >= 1")
+        if skip_days < 0:
+            raise ValueError("skip_days must be >= 0")
         self._lookback_days = lookback_days
         self._min_bars = min_bars
         self._tilt = tilt
         self._halflife_days = halflife_days
         self._scale = scale
         self._confirm_days = confirm_days
+        self._skip_days = skip_days
 
     @property
     def name(self) -> str:
@@ -72,10 +79,10 @@ class MomentumModel(QuantModel):
         )
 
     def predict(self, ticker: str, date: str, data_client: DataClient) -> Signal:
-        need = self._lookback_days + self._confirm_days + 5
+        need = self._lookback_days + self._confirm_days + self._skip_days + 5
         start = (date_cls.fromisoformat(date) - timedelta(days=need * 3)).isoformat()
         bars = [b for b in data_client.get_prices(ticker, start, date) if b.time[:10] <= date]
-        min_needed = self._lookback_days + self._confirm_days - 1
+        min_needed = self._lookback_days + self._confirm_days + self._skip_days - 1
         if len(bars) < max(self._min_bars, min_needed):
             return Signal(
                 model_name=self.name,
@@ -85,7 +92,7 @@ class MomentumModel(QuantModel):
                 metadata={"abstained": True, "reason": "insufficient_bars"},
             )
         closes = [b.close for b in bars]
-        end_idx = len(closes) - 1
+        end_idx = len(closes) - 1 - self._skip_days
         ret = self._return_ending_at(closes, end_idx)
         if ret is None:
             return Signal(
@@ -118,6 +125,7 @@ class MomentumModel(QuantModel):
                 "halflife_days": self._halflife_days,
                 "scale": self._scale,
                 "confirm_days": self._confirm_days,
+                "skip_days": self._skip_days,
                 "confirmed": confirmed,
             },
         )

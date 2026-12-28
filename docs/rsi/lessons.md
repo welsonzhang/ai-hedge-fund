@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — momentum skip_days ships; JT 12–1 soft on us20
+- Context: Absolute ``momentum.skip_days`` API parity with resid. Solo ewm100 skip0 **+326.7%** vs skip21 **+316.5%** — both trail dual. Stale sa lb17–25 sweep (vs old champ) already confirmed lb17.
+- Lesson: Ship skip as capability; formation lag does not help abs mom on this book either.
+- Apply when: building JT-style PBO arms for absolute momentum.
+
 ### 2026-12-29 — CLV lookback 10 best solo; keep mom_lb60 in PBO
 - Context: CLV lb10/20/40/60 solos → **+204.7% / +191% / +160% / +116%**. Triple sa38+clv5 trails. Dropping mom_lb60 raised PBO to **0.8**; restoring it returns **0.7** with CLV10 arm.
 - Lesson: Shorter CLV lookbacks beat longer on us20; do not prune mom_lb60 — it helps PBO diversity. CLV still dilutes the dual as a sleeve.
