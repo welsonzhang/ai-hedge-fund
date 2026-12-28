@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual 25/75 abs top_k=12 | _pending_ | `done` — **+289.9%** / WF **5/5**; no flip |
+| 2026-12-29 | dual 25/75 2× commission | _pending_ | `done` — **+295.3%** / WF **5/5**; robust |
 | 2026-12-29 | dual 25/75 abs EWM80 | _pending_ | `done` — **+287.7%** / WF **5/5**; no flip |
 | 2026-12-29 | dual 25/75 abs lb90 | _pending_ | `done` — **+272.6%** / WF **4/5**; no flip |
 | 2026-12-29 | dual 25/75 2× spread | _pending_ | `done` — **+290.2%** / WF **5/5**; robust |

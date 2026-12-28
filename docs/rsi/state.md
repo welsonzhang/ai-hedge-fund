@@ -20,6 +20,14 @@ _None._
 2. Prefer `aihf research verify`; champ is spread/impact robust.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_2575_topk12_comm
+
+| Field | Value |
+|-------|-------|
+| abs top_k=12 | **+289.9%** / WF **5/5** — no flip (top_k=10 local max) |
+| 2× commission | **+295.3%** / WF **5/5** — robust |
+| Artifacts | `dual-2575-absmom-topk12-5y-*.json`, `dual-2575-comm2x-5y-*.json` |
+
 ## last_absmom_ewm80
 
 | Field | Value |

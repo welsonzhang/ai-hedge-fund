@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Abs top_k=12 dilutes the 25/75 dual
+- Context: abs top_k=12 → **+289.9%** / WF **5/5** vs top_k=10 **+295.9%**. 2× commission still **+295.3%**.
+- Lesson: top_k=10 remains the abs blend max. Commission stress is fine.
+- Apply when: retuning abs `top_k` or cost assumptions on the 25/75 dual.
+
 ### 2026-12-29 — Mismatched abs EWM hl=80 trails matched hl=100
 - Context: abs hl=80 on 25/75 → **+287.7%** / WF **5/5** vs matched hl=100 **+295.9%**.
 - Lesson: Keep half-lives matched across sleeves. Shorter abs EWM sells return.
