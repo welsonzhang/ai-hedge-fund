@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Research lab entrypoint is `aihf research gate`
+- Context: Distinct PBO runner lived as `python -m hedge_fund.validation.run_distinct_grid`. Wired to `aihf research gate` (JSON on stdout, artifact path on stderr).
+- Lesson: RSI / cron should call the CLI, not the module. Keep `HEDGE_FUND_QUALITY_LLM=off` for gate runs. Mean-reversion is now a default distinct arm alongside quality.
+- Apply when: automating validation or teaching the research-lab path.
+
 ### 2026-12-29 — Mean-reversion beats SPY, still loses champion flip
 - Context: `MeanReversionModel` 5d tilt=0.5 us20 → **+200.6%** vs SPY **+98.1%** (Sharpe 1.20, Max DD 26.1%); WF **4/5** (2022 miss). Momentum incumbent WF **5/5** at **+207.4%**.
 - Lesson: A new alpha that beats SPY is still a **trial**, not a champion, until `should_flip_champion` passes. Short-horizon MR is a useful distinct PBO arm (anti-momentum), not a drop-in replacement in this bull window.

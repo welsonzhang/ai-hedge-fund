@@ -266,3 +266,27 @@ def test_paper_minute_fund_ticks_and_runs_like_a_daily_one(tmp_path, monkeypatch
     monkeypatch.setattr(run, "stop_runner", lambda directory: True)
     _main(monkeypatch, "paper", "stop", "fast")
     assert "asked to stop" in capsys.readouterr().err
+
+
+def test_research_gate_prints_json_summary(monkeypatch, capsys, offline):
+    """CLI research gate delegates to the distinct PBO runner (no OpenD in unit test)."""
+    import hedge_fund.validation.run_distinct_grid as grid
+
+    payload = {
+        "artifact": "/tmp/fake-gate.json",
+        "gate": {
+            "champion": "mom_lb120_tilt0.5",
+            "pbo": 0.5,
+            "champion_oos_beat_rate": 1.0,
+            "champion_oos_excess_median": 0.23,
+            "n_paths": 10,
+        },
+    }
+    monkeypatch.setattr(grid, "run_distinct_pbo_grid", lambda **kwargs: payload)
+    _main(monkeypatch, "research", "gate", "--start", "2021-01-01", "--end", "2025-12-31")
+    out = capsys.readouterr()
+    summary = json.loads(out.out)
+    assert summary["artifact"] == payload["artifact"]
+    assert summary["gate"]["pbo"] == 0.5
+    assert "research gate" in out.err
+    assert "PBO=50.0%" in out.err

@@ -37,7 +37,7 @@ through one session in backtest or paper mode, live later (see [VISION.md](./VIS
 | Transaction cost model — half-spread and commission charged on every fill, in backtest and paper; the mandate's `costs:` block | ✅ (market impact from daily volume, and cost-aware sizing, next) |
 | LLM provider layer — one client factory (`make_llm`) routed by the model registry: Anthropic · OpenAI · DeepSeek · Google · xAI · Kimi | ✅ (Ollama next — the free local path, and the last blocker v1 holds over v2) |
 | Point-in-time data correctness — as-of / filing-date queries, no lookahead | 🚧 |
-| Validation gate — CPCV, probability of backtest overfitting (PBO) | 🚧 |
+| Validation gate — CPCV, probability of backtest overfitting (PBO) | ✅ (`aihf research gate`; distinct-trial PBO) |
 
 ## Analysts (alpha models) — the main contribution surface
 
@@ -50,7 +50,7 @@ the engine. Two flavors:
 |-------|--------|
 | Post-Earnings Announcement Drift (PEAD) | ✅ |
 | Market-regime detection (HMM / regime-switching) | ⬜ |
-| Momentum | ⬜ |
+| Momentum | ✅ |
 | Mean reversion | ✅ |
 | Value / quality factors | ⬜ |
 | Statistical arbitrage | ⬜ |
@@ -97,7 +97,7 @@ can be backtested and combined — is a great first contribution:
 |------|--------|
 | Scheduler / daemon — market-calendar cron, idempotent ticks, kill-switch | 🚧 (`aihf paper tick` is idempotent, never skips a session, and honours the kill switch — point any cron at it; the built-in calendar-aware daemon is next) |
 | Observability — per-cycle events, notifications, heartbeat | 🚧 (`events.jsonl` records every tick, failure, halt and resume; notifications and a heartbeat are next) |
-| Research lab — backtest candidate strategies/allocators alongside the live fund | ⬜ |
+| Research lab — backtest candidate strategies/allocators alongside the live fund | 🚧 (`aihf research gate` ships distinct CPCV/PBO grid; allocator lab next) |
 | Strategy generator — composes candidate strategies from the building blocks (analysts × policies × parameters), driven by the fund's mandate | ⬜ |
 | Auto-promotion — winners graduate into the live fund through the validation gate (CPCV/PBO), human-approved by default (depends: research lab, validation gate) | ⬜ |
 

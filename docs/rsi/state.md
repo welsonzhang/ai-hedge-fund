@@ -4,7 +4,7 @@
 
 ## current
 
-_None — mean-reversion ships as alternate alpha; champion unchanged._
+_None — research CLI gate shipped; 24h RSI continues._
 
 ## status
 
@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. Research-lab wiring (run candidate grids alongside paper fund).
-2. Try mean-reversion lookback/tilt grid only as a *distinct* trial in PBO — do not promote over momentum without flip gate.
+1. Paper scheduler / calendar daemon (ROADMAP Autonomy), or notifications heartbeat.
+2. Mean-reversion + quality remain distinct PBO arms — do not flip champion without gate.
 3. Paper promote remains human-gated (VISION).
 
 ## last_mean_reversion

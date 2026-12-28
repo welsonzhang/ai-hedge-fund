@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any, Iterable, Literal
 
-TrialKind = Literal["momentum", "quality_hold"]
+TrialKind = Literal["momentum", "quality_hold", "mean_reversion"]
 
 
 @dataclass(frozen=True)
@@ -24,7 +24,7 @@ class DistinctTrialSpec:
     rebalance: str = "weekly"
 
 
-# Default grid: champion + lookback extremes + EW/hard poles + quality sleeve.
+# Default grid: champion + lookback extremes + EW/hard poles + alternate alphas.
 # Deliberately avoids {0.3, 0.5, 0.7} micro-tilts that share one equity curve.
 DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec("mom_lb60_tilt0.5", "momentum", lookback_days=60, tilt=0.5),
@@ -32,6 +32,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec("mom_lb252_tilt0.5", "momentum", lookback_days=252, tilt=0.5),
     DistinctTrialSpec("mom_lb120_tilt0.0", "momentum", lookback_days=120, tilt=0.0),
     DistinctTrialSpec("mom_lb120_tilt1.0", "momentum", lookback_days=120, tilt=1.0),
+    DistinctTrialSpec("mean_reversion_5d", "mean_reversion", lookback_days=5, tilt=0.5),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

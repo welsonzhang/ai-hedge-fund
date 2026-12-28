@@ -44,6 +44,11 @@ Usage::
         Grade every analyst (hit rate, slugging, IC) and every strategy
         (P&L between executions) on the fund's ledger. JSON on stdout.
 
+    aihf research gate
+        Run the structurally-distinct CPCV/PBO validation grid (lookbacks,
+        EW/hard poles, mean-reversion, quality) against Futu OpenD. Writes a
+        research artifact and prints the gate summary. Educational only.
+
 A mandate is the desk — strategies, staff, risk, capital, cadence — and
 never names tickers; the universe is fixed when a fund is deployed (paper)
 or given per study (backtest).
@@ -109,6 +114,8 @@ def main() -> None:
     try:
         if args.command == "backtest":
             _backtest(args, parser, console)
+        elif args.command == "research":
+            _research(args, parser, console)
         else:
             _paper(args, parser, console)
     except (FundHalted, NothingDue, LedgerError) as exc:
@@ -182,6 +189,27 @@ def _parser() -> argparse.ArgumentParser:
 
     resume = actions.add_parser("resume", help="clear the kill switch")
     resume.add_argument("name")
+
+    research = commands.add_parser(
+        "research",
+        help="validation / candidate grids (research lab)",
+        description="Run research-lab jobs: distinct CPCV/PBO gates alongside "
+        "the paper fund. Educational only; never places live trades.",
+    )
+    research_actions = research.add_subparsers(dest="action", required=True)
+    gate = research_actions.add_parser(
+        "gate",
+        help="structurally-distinct PBO/CPCV grid vs SPY",
+        description="Backtest the default distinct trial set and report PBO + "
+        "champion OOS beat-SPY rate. Requires Futu OpenD for live prices.",
+    )
+    gate.add_argument("--start", default="2021-01-01", help="first session YYYY-MM-DD")
+    gate.add_argument("--end", default="2025-12-31", help="last session YYYY-MM-DD")
+    gate.add_argument(
+        "--champion",
+        default=None,
+        help="trial name to score as champion (default: mom_lb120_tilt0.5)",
+    )
     return parser
 
 
@@ -204,6 +232,40 @@ def _fund_dir(name: str, parser: argparse.ArgumentParser) -> Path:
     if not directory.is_dir():
         parser.error(f"no paper fund named {name!r} under {PAPER_DIR} (see `aihf paper list`)")
     return directory
+
+
+# ---------------------------------------------------------------------------
+# research lab
+# ---------------------------------------------------------------------------
+
+def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
+    if args.action != "gate":
+        parser.error(f"unknown research action {args.action!r}")
+    os.environ.setdefault("HEDGE_FUND_DATA_PROVIDER", "futu")
+    os.environ.setdefault("HEDGE_FUND_QUALITY_LLM", "off")
+    from hedge_fund.validation.distinct_trials import DEFAULT_CHAMPION
+    from hedge_fund.validation.run_distinct_grid import run_distinct_pbo_grid
+
+    champion = args.champion or DEFAULT_CHAMPION
+    console.print(
+        f"[dim]research gate[/] {args.start} → {args.end}  ·  champion={champion}  ·  OpenD required"
+    )
+    try:
+        payload = run_distinct_pbo_grid(start=args.start, end=args.end, champion=champion)
+    except Exception as exc:  # OpenD down / empty universe — fail loud for RSI
+        console.print(f"[red]research gate failed:[/] {exc}")
+        sys.exit(1)
+    gate = payload["gate"]
+    console.print(
+        f"PBO={gate['pbo']:.1%}  OOS beat-SPY={gate['champion_oos_beat_rate']:.0%}  "
+        f"median excess={gate['champion_oos_excess_median']:+.1%}  "
+        f"paths={gate['n_paths']}"
+    )
+    console.print(f"[dim]artifact[/] {payload['artifact']}")
+    # Machine-readable summary on stdout for RSI / cron.
+    import json
+
+    print(json.dumps({"artifact": payload["artifact"], "gate": gate}, indent=2))
 
 
 # ---------------------------------------------------------------------------
