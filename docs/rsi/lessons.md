@@ -37,6 +37,11 @@
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
 - Apply when: stress-testing the 42/58 lb=130 dual.
 
+### 2026-12-29 — Twenty-third champion flip: resid top_k=2 on sa@25% book
+- Context: After sa weight→25%, resid top_k=2 → **+589.7%** / WF **5/5** / DD **24.1%** vs top_k=3 **+543.6%**. top_k=1 and 4 trail.
+- Lesson: Sleeve interaction continues — re-sweep resid concentration after diversifier weight changes.
+- Apply when: any third-sleeve weight change on the resid+abs+sa triple.
+
 ### 2026-12-29 — Twenty-second champion flip: raise concentrated sa sleeve to 25%
 - Context: After lb17/topk1, weight peak moves to **25% → +543.6%** / WF **5/5** vs 20% **+513.9%**. 26%+ trails; 30% fails return gate.
 - Lesson: Concentration × sleeve weight interact — re-sweep diversifier weight after any top_k=1 / lookback flip.

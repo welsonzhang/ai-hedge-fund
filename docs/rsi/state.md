@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs sa lb17tk1@25% peak (impact/us50 robust).
-2. Stop diversifier-weight micro-sweeps around 25% (15–30 mapped).
+1. Stress resid top_k=2 on sa@25% (impact/us50); re-check diversifier weight.
+2. Stop resid top_k micro-sweeps around 2 on this book (1/3/4 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_research_gate_lb130
@@ -93,14 +93,14 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** triple resid+abs+**stat_arb lb17/topk1 @25%** |
-| Fund return | **+543.6%** vs prior 20% **+513.9%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.58** / **26.1%** |
-| Walk-forward | **5/5** (2022 **+0.7%**, 2025 **+37.6%**) |
+| Slice | **Champion flip:** resid **top_k=2** on sa lb17/topk1 @25% |
+| Fund return | **+589.7%** vs prior resid top_k=3 **+543.6%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.61** / **24.1%** |
+| Walk-forward | **5/5** (2022 **+1.0%**, 2025 **+38.3%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/sa-lb17tk1-w25-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior 20% → `sim-1m-triple-statarb-lb17-topk1.yaml`) |
+| Artifact | `~/.hedge-fund/research/sa-w25-resid-topk2-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior top_k=3 → `sim-1m-triple-sa-lb17tk1-w25.yaml`) |
 
 ## last_sa_w25_stress
 

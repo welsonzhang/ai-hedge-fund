@@ -1,8 +1,8 @@
-# RSI champion: triple — resid EWM100 lb=130 top_k=3 (31.5%)
+# RSI champion: triple — resid EWM100 lb=130 top_k=2 (31.5%)
 # + abs-mom EWM100 scale=0.30 top_k=10 (43.5%) + stat_arb lb=17 top_k=1 (25%), monthly.
 # Universe: docs/rsi/universes/us20.yaml.
-# Flipped 2026-12-29 from 20% diversifier (+513.9%) after 25% posted +543.6%,
-# WF 5/5 (2022 +0.7%), CPCV OOS 10/10, PROMOTE True. Weight peak at 25%.
+# Flipped 2026-12-29 from resid top_k=3 (+543.6%) after top_k=2 posted +589.7%,
+# WF 5/5 (2022 +1.0%), CPCV OOS 10/10, PROMOTE True.
 benchmark: SPY
 capital: 1000000
 costs:
@@ -20,7 +20,7 @@ schema_version: 2
 strategies:
 - blend:
     mode: long_only
-    top_k: 3
+    top_k: 2
   models:
   - name: residual_momentum
     params:
