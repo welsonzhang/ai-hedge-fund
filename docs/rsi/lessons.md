@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Static 57/43 beats dynamic allocators on hl126
+- Context: scorecard **+1086%**, inv_vol alloc **+993%**, feed_winners **+852%** vs static **+1143%**.
+- Lesson: Keep static sleeve weights on this dual; dynamic allocators still sell the flip gate.
+- Apply when: revisiting CIO/allocator modes after the next alpha family lands.
+
 ### 2026-12-29 — mean_reversion optional EWM ships
 - Context: ``halflife_days`` on mean_reversion for API parity. Tiny EWM meanrev sleeve trails the dual.
 - Lesson: Keep price-only alphas EWM-capable; do not expect short-horizon MR to lift the concentrated dual.

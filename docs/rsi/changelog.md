@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | hl126 dynamic allocators | _pending_ | `blocked` — scorecard/invvol/feed trail static 57/43 |
 | 2026-12-29 | dual-abs reintro on hl126 | _pending_ | `blocked` — abs10/15 trail (**+1088%** / **+1060%**) |
 | 2026-12-29 | mean_reversion EWM halflife | _pending_ | `done` — capability ships; tiny sleeve trails |
 | 2026-12-29 | us30 universe + champ smoke | _pending_ | `done` — us30 YAML; champ **+496.8%** / WF **5/5** |
