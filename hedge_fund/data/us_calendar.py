@@ -102,6 +102,51 @@ def is_nyse_early_close(day: date) -> bool:
     return day in nyse_early_closes(day.year)
 
 
+# FOMC rate-decision / statement days (2pm ET announcements). Static table for
+# scheduler messaging only — not used to skip paper ticks or invent closes.
+# Sourced from published Fed calendars; extend yearly as needed.
+_FOMC_DECISION_DAYS: frozenset[date] = frozenset(
+    date.fromisoformat(s)
+    for s in (
+        # 2021
+        "2021-01-27", "2021-03-17", "2021-04-28", "2021-06-16",
+        "2021-07-28", "2021-09-22", "2021-11-03", "2021-12-15",
+        # 2022
+        "2022-01-26", "2022-03-16", "2022-05-04", "2022-06-15",
+        "2022-07-27", "2022-09-21", "2022-11-02", "2022-12-14",
+        # 2023
+        "2023-02-01", "2023-03-22", "2023-05-03", "2023-06-14",
+        "2023-07-26", "2023-09-20", "2023-11-01", "2023-12-13",
+        # 2024
+        "2024-01-31", "2024-03-20", "2024-05-01", "2024-06-12",
+        "2024-07-31", "2024-09-18", "2024-11-07", "2024-12-18",
+        # 2025
+        "2025-01-29", "2025-03-19", "2025-05-07", "2025-06-18",
+        "2025-07-30", "2025-09-17", "2025-10-29", "2025-12-10",
+        # 2026 (published schedule)
+        "2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17",
+        "2026-07-29", "2026-09-16", "2026-10-28", "2026-12-09",
+    )
+)
+
+
+def fomc_decision_days(year: int | None = None) -> frozenset[date]:
+    """FOMC statement days; optionally filter to *year*."""
+    if year is None:
+        return _FOMC_DECISION_DAYS
+    return frozenset(d for d in _FOMC_DECISION_DAYS if d.year == year)
+
+
+def is_fomc_decision_day(day: date) -> bool:
+    return day in _FOMC_DECISION_DAYS
+
+
+def next_fomc_decision_day(after: date) -> date | None:
+    """Next FOMC decision day strictly after *after*, or None if unknown."""
+    later = sorted(d for d in _FOMC_DECISION_DAYS if d > after)
+    return later[0] if later else None
+
+
 def is_nyse_trading_day(day: date) -> bool:
     return day.weekday() < 5 and not is_nyse_holiday(day)
 

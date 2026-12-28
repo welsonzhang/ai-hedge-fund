@@ -3,9 +3,12 @@
 from datetime import date
 
 from hedge_fund.data.us_calendar import (
+    fomc_decision_days,
+    is_fomc_decision_day,
     is_nyse_early_close,
     is_nyse_holiday,
     is_nyse_trading_day,
+    next_fomc_decision_day,
     next_nyse_trading_day,
     nyse_early_closes,
     nyse_holidays,
@@ -51,3 +54,12 @@ def test_2024_early_closes():
     assert date(2024, 12, 24) in early  # Christmas Eve
     assert is_nyse_early_close(date(2024, 11, 29))
     assert not is_nyse_early_close(date(2024, 11, 28))  # full holiday
+
+
+def test_fomc_decision_days_2024():
+    days = fomc_decision_days(2024)
+    assert date(2024, 9, 18) in days
+    assert date(2024, 12, 18) in days
+    assert is_fomc_decision_day(date(2024, 9, 18))
+    assert not is_fomc_decision_day(date(2024, 9, 17))
+    assert next_fomc_decision_day(date(2024, 9, 1)) == date(2024, 9, 18)

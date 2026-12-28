@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — FOMC hints are messaging, not execution gates
+- Context: Static FOMC decision-day table (2021–2026) surfaces on `aihf paper schedule` as `today_fomc_decision` / `next_fomc_decision`.
+- Lesson: Same as early-close — help cron authors notice event days; do not skip `due`/`tick` or invent intraday closes from the Fed calendar alone.
+- Apply when: scheduling paper ticks around FOMC weeks.
+
 ### 2026-12-29 — Regime overlay buys Sharpe, sells return and 2025
 - Context: Dual monthly hard residmom + market_regime feed → **+218.6%** / Sharpe **1.38** / DD **18.7%** vs champ **+238.2%** / 1.16 / 25.4%; WF **4/5** (2025 miss).
 - Lesson: Best risk profile yet still fails the flip gate on return + WF years. Keep as a risk-overlay mandate; do not confuse Sharpe/DD wins with champion flips.

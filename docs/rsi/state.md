@@ -16,9 +16,17 @@ _None._
 
 ## next
 
-1. HMM regime model stub (ROADMAP) or process improvements.
+1. HMM / richer regime model (ROADMAP).
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_fomc_calendar
+
+| Field | Value |
+|-------|-------|
+| Slice | FOMC decision-day hints on `paper schedule` |
+| Gate | Process — messaging only; ticks unchanged |
+| Decision | **Ship** |
 
 ## last_monthly_tilt09
 

@@ -570,9 +570,11 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
         from datetime import date as _date
 
         from hedge_fund.data.us_calendar import (
+            is_fomc_decision_day,
             is_nyse_early_close,
             is_nyse_holiday,
             is_nyse_trading_day,
+            next_fomc_decision_day,
             next_nyse_trading_day,
         )
         from hedge_fund.paper import following_session
@@ -599,12 +601,15 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
         else:
             close_day = next_nyse_trading_day(today)
             early = is_nyse_early_close(close_day)
+        next_fomc = next_fomc_decision_day(today)
         print(json.dumps({
             "name": deployed.name,
             "now_et": now.isoformat(),
             "today_trading_day": is_nyse_trading_day(today),
             "today_holiday": is_nyse_holiday(today),
             "today_early_close": is_nyse_early_close(today),
+            "today_fomc_decision": is_fomc_decision_day(today),
+            "next_fomc_decision": None if next_fomc is None else next_fomc.isoformat(),
             "next_close_hint": following_session(deployed.spec, last, now),
             "next_close_early": early,
             "suggested_cron_et": "13:30" if early else "16:30",
@@ -613,6 +618,7 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
             "due_session": due_session,
             "halted": halted or None,
             "cron_hint": "30 16 * * 1-5  aihf paper due NAME && aihf paper tick NAME",
+            "note": "FOMC hints are messaging only; ticks still key off benchmark bars",
         }))
         return
 
