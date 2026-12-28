@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — EWM hl=100 local max vs hl=120
+- Context: hl=120 scale30 top_k=10 → **+280.0%** / WF **5/5** vs champ hl=100 **+281.6%**. Same 2022 (−13.1%).
+- Lesson: Longer residual EWM half-lives plateau; 100→120 softens without helping WF. Stop further hl micro-sweeps on this book.
+- Apply when: retuning `halflife_days` on the EWM100 scale30 top_k=10 champ.
+
 ### 2026-12-29 — scale=0.30 local max under EWM100 top_k=10
 - Context: scale=0.35 on ewm100 top_k=10 → **+276.5%** / WF **5/5** vs champ scale=0.30 **+281.6%**.
 - Lesson: Looser residual→hard scale past 0.30 dilutes conviction without helping WF. Stop ±0.05 scale sweeps on this book.

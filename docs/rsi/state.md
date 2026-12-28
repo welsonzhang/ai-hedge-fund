@@ -4,11 +4,11 @@
 
 ## current
 
-_None — pick `next[0]`._
+Cycle 105 — lookback=90 on ewm100 scale30 top_k=10
 
 ## status
 
-`idle`
+`in_progress`
 
 ## blocked
 
@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Stop scale micro-sweeps — 0.30 beats 0.35; try non-param levers.
+1. Stop EWM hl / scale / top_k micro-sweeps — hl=100 / scale=0.30 / top_k=10 local max.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_ewm120
+
+| Field | Value |
+|-------|-------|
+| Slice | EWM **hl=120** scale=0.30 top_k=10 |
+| Fund return | **+280.0%** vs champ hl=100 **+281.6%** |
+| Walk-forward | **5/5** (2022 **−13.1%**) |
+| Decision | **Ship trial; do not flip** — hl=100 local max |
+| Artifact | `~/.hedge-fund/research/ewm120s30-topk10-5y-20261228-183241.json` |
 
 ## last_scale35
 
