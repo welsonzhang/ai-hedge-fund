@@ -4,6 +4,9 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | triple EWM+meanrev | _pending_ | `done` — **+274.3%** / WF **5/5**; no flip |
+| 2026-12-29 | ROADMAP research verify | _pending_ | `done` — process docs |
+| 2026-12-29 | champ dual-sleeve status | _pending_ | `done` — process; lists both sleeves |
 | 2026-12-29 | solo EWM abs-mom | _pending_ | `done` — **+274.5%** / WF **5/5**; no flip |
 | 2026-12-29 | dual EWM 2× spread | _pending_ | `done` — **+276.9%** / WF **5/5**; robust |
 | 2026-12-29 | dual EWM us50 smoke | _pending_ | `done` — **+179.5%** / WF **5/5**; still ≫ SPY |

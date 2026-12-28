@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Triple sleeve dilutes the dual EWM champ
+- Context: 50/30/20 resid+abs+meanrev → **+274.3%** / WF **5/5** vs dual **+282.4%**.
+- Lesson: Adding mean-rev as a third sleeve sells return without clearing the flip gate. Keep the two-sleeve EWM dual.
+- Apply when: expanding the dual EWM champion into multi-pod books.
+
 ### 2026-12-29 — Solo EWM abs-mom buys risk metrics, sells return vs dual
 - Context: solo abs-mom EWM hl=100 → **+274.5%** / Sharpe **1.36** / 2022 **−7.5%** / WF **5/5** vs dual champ **+282.4%**.
 - Lesson: The abs-mom EWM sleeve is valuable inside the dual, not as a standalone champ. Keep it as the diversifier sleeve.

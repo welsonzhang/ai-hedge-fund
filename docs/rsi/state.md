@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 121 — champ_status reports all dual sleeves
+Cycle 123 — dual with inv_vol on residmom sleeve
 
 ## status
 
@@ -16,9 +16,33 @@ _None._
 
 ## next
 
-1. New levers vs dual EWM champ; solo EWM abs-mom is a risk sleeve not a flip.
+1. New levers vs dual EWM champ; triples dilute — keep two sleeves.
 2. Dual weight micro-sweeps plateaued historically — do not re-sweep ±5%.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_triple
+
+| Field | Value |
+|-------|-------|
+| Slice | Triple EWM resid+abs + meanrev 50/30/20 |
+| Fund return | **+274.3%** vs dual champ **+282.4%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — third sleeve dilutes |
+| Artifact | `~/.hedge-fund/research/triple-ewm-meanrev-5y-*.json` |
+
+## last_roadmap_verify
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** ROADMAP research lab mentions `verify` |
+| Decision | **Ship** — process only |
+
+## last_champ_dual_sleeves
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** `aihf research champ` lists dual sleeves |
+| Decision | **Ship** — process only; no champion change |
 
 ## last_absmom_ewm100
 
