@@ -42,11 +42,19 @@ DEFAULT_PORT = 11111
 HISTORY_PAD_DAYS = 180
 # OpenD allows ~60 history-kline calls / 30s; keep headroom between pulls.
 MIN_HISTORY_GAP_SEC = 0.6
+# OpenD allows ~30 financials-statement calls / 30s.
+MIN_FINANCIALS_GAP_SEC = 1.1
+# Default OpenD page is 10 mixed reports (~2y). Annual num=50 covers decades.
+FINANCIALS_PAGE_SIZE = 50
 
 # Markets we accept as an already-qualified Futu code prefix.
 _KNOWN_PREFIXES = frozenset({
     "US", "HK", "SH", "SZ", "BJ", "SG", "JP", "KR", "AU", "CA", "BMS", "FX", "GI", "CC",
 })
+
+
+def _financials_page_done(next_key) -> bool:
+    return next_key in (None, -1, "-1", 0, "0")
 
 
 class FutuClientError(Exception):
@@ -112,6 +120,7 @@ class FutuClient:
         self._bars: dict[str, dict[str, Price]] = {}
         self._span: dict[str, tuple[str, str]] = {}
         self._last_history_call = 0.0
+        self._last_financials_call = 0.0
         self._financials: dict[str, dict] = {}
 
     def __enter__(self) -> FutuClient:
@@ -263,6 +272,11 @@ class FutuClient:
     # Unsupported on Futu quote plane — empty, not raised
     # ------------------------------------------------------------------
 
+    def _throttle_financials(self) -> None:
+        wait = MIN_FINANCIALS_GAP_SEC - (time.monotonic() - self._last_financials_call)
+        if wait > 0:
+            time.sleep(wait)
+
     def get_financial_metrics(self, ticker, end_date, period="ttm", limit=10) -> list[FinancialMetrics]:
         from futu import RET_OK
 
@@ -271,11 +285,7 @@ class FutuClient:
         code = to_futu_code(ticker)
         engine_ticker = from_futu_code(code)
         if engine_ticker not in self._financials:
-            ctx = self._quote()
-            ret, data = ctx.get_financials_statements(code)
-            if ret != RET_OK:
-                raise FutuClientError(f"get_financials_statements({code}): {data}", path=code)
-            self._financials[engine_ticker] = data if isinstance(data, dict) else {}
+            self._financials[engine_ticker] = self._fetch_financials_statements(code, RET_OK)
         payload = self._financials[engine_ticker]
         return reports_as_financial_metrics(
             engine_ticker,
@@ -284,6 +294,47 @@ class FutuClient:
             period=period,
             limit=limit,
         )
+
+    def _fetch_financials_statements(self, code: str, RET_OK) -> dict:
+        """Pull annual statements with paging; default OpenD page is too short for 5y PIT."""
+        ctx = self._quote()
+        merged: dict = {"structure_list": [], "report_list": []}
+        next_key = None
+        for _page in range(8):
+            data = self._financials_page(ctx, code, RET_OK, next_key)
+            if not isinstance(data, dict):
+                break
+            if not merged["structure_list"]:
+                merged["structure_list"] = data.get("structure_list") or []
+            merged["report_list"].extend(data.get("report_list") or [])
+            next_key = data.get("next_key")
+            if _financials_page_done(next_key):
+                break
+        return merged
+
+    def _financials_page(self, ctx, code: str, RET_OK, next_key) -> dict:
+        last_msg = ""
+        kwargs: dict = {"financial_type": "ANNUAL", "num": FINANCIALS_PAGE_SIZE}
+        if not _financials_page_done(next_key) and next_key is not None:
+            kwargs["next_key"] = next_key
+        for attempt in range(8):
+            self._throttle_financials()
+            ret, data = ctx.get_financials_statements(code, **kwargs)
+            self._last_financials_call = time.monotonic()
+            if self.meter is not None:
+                self.meter.record(f"futu://financials/{code}")
+            if ret == RET_OK:
+                return data if isinstance(data, dict) else {}
+            last_msg = str(data)
+            if "频率" in last_msg or "frequen" in last_msg.lower():
+                logger.warning(
+                    "OpenD financials rate limit on %s; sleeping 32s (attempt %d)",
+                    code, attempt + 1,
+                )
+                time.sleep(32)
+                continue
+            raise FutuClientError(f"get_financials_statements({code}): {data}", path=code)
+        raise FutuClientError(f"get_financials_statements({code}): {last_msg}", path=code)
 
     def get_news(self, ticker, end_date, start_date=None, limit=1000) -> list[CompanyNews]:
         return []

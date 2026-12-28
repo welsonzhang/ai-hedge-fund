@@ -32,8 +32,35 @@ def test_futu_get_financial_metrics_maps_statements(monkeypatch):
 
     def fake_statements(_ctx, code, **kwargs):
         assert code == "US.AAPL"
-        return 0, FIXTURE  # RET_OK
+        assert kwargs.get("num") == 50
+        assert kwargs.get("financial_type") == "ANNUAL"
+        return 0, {**FIXTURE, "next_key": -1}  # RET_OK
 
+    client._quote = lambda: type("Q", (), {"get_financials_statements": fake_statements})()
+    client._last_financials_call = 0.0
+    rows = FutuClient.get_financial_metrics(client, "AAPL", "2024-12-01", period="annual", limit=5)
+    assert rows and rows[0].ticker == "AAPL"
+
+
+def test_futu_financials_retries_on_opend_rate_limit(monkeypatch):
+    client = FutuClient.__new__(FutuClient)
+    client._ctx = object()
+    client._host, client._port = "127.0.0.1", 11111
+    client.meter = None
+    client._financials = {}
+    client._last_financials_call = 0.0
+    calls = {"n": 0}
+
+    def fake_statements(_ctx, code, **kwargs):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return -1, "获取财务报表频率太高，请求失败，每30秒最多30次。"
+        return 0, {**FIXTURE, "next_key": -1}
+
+    sleeps = []
+    monkeypatch.setattr("hedge_fund.data.futu_client.time.sleep", sleeps.append)
     client._quote = lambda: type("Q", (), {"get_financials_statements": fake_statements})()
     rows = FutuClient.get_financial_metrics(client, "AAPL", "2024-12-01", period="annual", limit=5)
     assert rows and rows[0].ticker == "AAPL"
+    assert calls["n"] == 2
+    assert 32 in sleeps
