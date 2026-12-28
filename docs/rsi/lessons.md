@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Quarterly residmom undershoots monthly hard champ
+- Context: Same hard residmom with quarterly rebalance → **+176.7%** / WF **4/5** vs monthly **+238.2%** / **5/5**.
+- Lesson: Cadence sweet spot is monthly on this window — weekly churned, biweekly lost 2022, quarterly is too slow. Do not jump past monthly without a full flip gate.
+- Apply when: sweeping rebalance cadence on residual books.
+
 ### 2026-12-29 — Regime confirm_days hysteresis over-smooths
 - Context: `confirm_days=5` on dual residmom+regime → **+190.2%** / WF **3/5** vs confirm=1 dual **+218.6%** / Sharpe 1.38. Champ still **+238.2%** / 5/5.
 - Lesson: Requiring multi-day risk-on confirmation delays re-entry and loses calendar years. Keep default confirm_days=1; treat higher values as experimental only.

@@ -20,6 +20,16 @@ _None._
 2. HMM / richer regime model (ROADMAP) when bandwidth allows.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_residmom_quarterly
+
+| Field | Value |
+|-------|-------|
+| Slice | Residual momentum quarterly tilt=1.0 |
+| Fund return | **+176.7%** vs monthly champ **+238.2%** |
+| Walk-forward | **4/5** (miss 2025) |
+| Decision | **Ship trial; do not flip** — monthly remains sweet spot |
+| Artifact | `~/.hedge-fund/research/residmom-quarterly-tilt10-5y-20261228-181051.json` |
+
 ## last_abs_mom_monthly
 
 | Field | Value |
