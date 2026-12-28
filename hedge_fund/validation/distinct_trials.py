@@ -16,6 +16,7 @@ TrialKind = Literal[
     "mean_reversion",
     "residual_momentum",
     "pair_distance",
+    "stat_arb",
 ]
 
 
@@ -79,6 +80,15 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec("mom_lb120_tilt1.0", "momentum", lookback_days=120, tilt=1.0),
     DistinctTrialSpec("mean_reversion_5d", "mean_reversion", lookback_days=5, tilt=0.5),
     DistinctTrialSpec("pair_distance_20d", "pair_distance", lookback_days=20, tilt=0.5),
+    # Live dual book carries concentrated sa lb=17; keep one PBO arm for it.
+    DistinctTrialSpec(
+        "stat_arb_monthly_lb17",
+        "stat_arb",
+        lookback_days=17,
+        tilt=0.5,
+        rebalance="monthly",
+        scale=0.10,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

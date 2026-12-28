@@ -25,6 +25,7 @@ from hedge_fund.signals.momentum import MomentumModel
 from hedge_fund.signals.pair_distance import PairDistanceModel
 from hedge_fund.signals.quality_hold import QualityHoldModel
 from hedge_fund.signals.residual_momentum import ResidualMomentumModel
+from hedge_fund.signals.stat_arb import StatArbModel
 from hedge_fund.validation.distinct_trials import (
     DEFAULT_CHAMPION,
     DEFAULT_DISTINCT_TRIALS,
@@ -39,6 +40,7 @@ _RESIDMOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-residmom.yaml"
 _PAIR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-pair.yaml"
 _QUALITY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-quality.yaml"
 _MEANREV_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-meanrev.yaml"
+_STATARB_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-statarb.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -78,6 +80,16 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         lookback = 5 if trial.lookback_days is None else int(trial.lookback_days)
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         models[0] = MeanReversionModel(lookback_days=lookback, tilt=tilt)
+    elif trial.kind == "stat_arb":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale_kw = {} if trial.scale is None else {"scale": float(trial.scale)}
+        models[0] = StatArbModel(
+            lookback_days=lookback,
+            tilt=tilt,
+            halflife_days=trial.halflife_days,
+            **scale_kw,
+        )
     elif trial.kind == "quality_hold":
         # Keep constructor defaults; env veto stays off for research grids.
         models[0] = QualityHoldModel()
@@ -112,6 +124,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "mean_reversion":
         mandate = _with_rebalance(_MEANREV_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "stat_arb":
+        mandate = _with_rebalance(_STATARB_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

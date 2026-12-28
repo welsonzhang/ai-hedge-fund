@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Distinct grid gains stat_arb_monthly_lb17
+- Context: Added `stat_arb` trial kind + monthly lb17 arm to the PBO grid. Gate still PBO **0.9** / OOS **100%**.
+- Lesson: When a sleeve becomes a large live weight, give it a distinct PBO arm — do not leave it only in the dual book.
+- Apply when: promoting a new alpha family into the champion.
+
 ### 2026-12-29 — PBO arm aligned to resid hl126/lb137
 - Context: DEFAULT_CHAMPION → `residual_momentum_monthly_ewm126_scale30_lb137`. Gate PBO **0.9**, OOS beat-SPY **100%**, median excess **~+41.4%**.
 - Lesson: Keep the single-sleeve PBO arm on the live resid params even when the paper book is dual.
