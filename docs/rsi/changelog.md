@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | sa rtk2 impact+us50+weights | _pending_ | `done` — **+582.4%** / us50 **+364.6%**; 25% still peak |
 | 2026-12-29 | sa w25 resid top_k=2 | _pending_ | `done` — **CHAMPION FLIP** **+589.7%** / WF **5/5** |
 | 2026-12-29 | sa w25 impact+us50 | _pending_ | `done` — **+537.2%** / us50 **+360.0%**; robust |
 | 2026-12-29 | sa lb17tk1 weight → 25% | _pending_ | `done` — **CHAMPION FLIP** **+543.6%** / WF **5/5** |

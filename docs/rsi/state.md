@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. Stress resid top_k=2 on sa@25% (impact/us50); re-check diversifier weight.
-2. Stop resid top_k micro-sweeps around 2 on this book (1/3/4 mapped).
+1. New alpha/process vs resid-topk2 + sa25% peak (impact/us50 robust; weight held).
+2. Stop resid top_k / sa-weight micro-sweeps on this peak.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_research_gate_lb130
@@ -101,6 +101,14 @@ _None._
 | Decision | **Flip champion** |
 | Artifact | `~/.hedge-fund/research/sa-w25-resid-topk2-5y-*.json` |
 | Mandate | `sim-1m.yaml` (prior top_k=3 → `sim-1m-triple-sa-lb17tk1-w25.yaml`) |
+
+## last_sa_rtk2_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+582.4%** / WF **5/5** vs base **+589.7%** — robust |
+| us50 | **+364.6%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
+| sa weight 20–30% | all trail; **25% still peak** |
 
 ## last_sa_w25_stress
 

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Resid top_k=2 @ sa25% survives stress; weight stays 25%
+- Context: 2× impact → **+582.4%**; us50 → **+364.6%**; sa weights 20/22/28/30 all trail **+589.7%**.
+- Lesson: After resid top_k flip, diversifier weight peak can hold — still verify ±5pp.
+- Apply when: stress-testing the resid-topk2 + sa25% triple.
+
 ### 2026-12-29 — sa lb17tk1 @25% survives impact and us50
 - Context: 2× impact → **+537.2%** / WF **5/5**; us50 → **+360.0%** / WF **5/5** vs us20 **+543.6%**.
 - Lesson: Higher diversifier weight still cost-robust; us50 softens 2022 but stays ≫ SPY.
