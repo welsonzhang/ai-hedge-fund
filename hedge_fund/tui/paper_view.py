@@ -18,7 +18,7 @@ from rich.table import Table
 from rich.text import Text
 
 from hedge_fund.backtesting import performance_metrics
-from hedge_fund.data import FDClient, FDClientError, has_data_credential, PriceSnapshot
+from hedge_fund.data import FDClientError, FutuClientError, has_data_credential, make_raw_client, PriceSnapshot
 from hedge_fund.data.bars import bar_time, bars_per_day, is_intraday
 from hedge_fund.data.sessions import NEW_YORK
 from hedge_fund.fund import FundSpec
@@ -305,11 +305,11 @@ def fetch_snapshots(tickers: list[str]) -> dict[str, PriceSnapshot]:
         return {}
     quotes: dict[str, PriceSnapshot] = {}
     try:
-        with FDClient() as fd, ThreadPoolExecutor(max_workers=min(8, len(tickers))) as pool:
+        with make_raw_client() as fd, ThreadPoolExecutor(max_workers=min(8, len(tickers))) as pool:
             for ticker, snapshot in zip(tickers, pool.map(fd.get_snapshot, tickers)):
                 if snapshot is not None:
                     quotes[ticker] = snapshot
-    except FDClientError:
+    except (FDClientError, FutuClientError):
         return {}
     return quotes
 

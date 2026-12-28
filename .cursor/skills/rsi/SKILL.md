@@ -1,105 +1,132 @@
 ---
 name: rsi
 description: >-
-  Runs one Recursive Self-Improvement (RSI) cycle for this repo: read
-  VISION/ROADMAP and docs/rsi memory, pick one small slice, implement, test,
-  update memory (and optionally this skill), commit, and open a PR without
-  merging. Use when the user asks for RSI, self-improvement, roadmap-driven
-  evolution, /rsi, or 跑一轮 RSI / 自进化.
+  Runs one automated Recursive Self-Improvement (RSI) cycle for ai-hedge-fund:
+  read docs/rsi memory + VISION/ROADMAP, pick one small slice (default goal:
+  beat SPY on a 5y Futu backtest), implement, pytest, optional 5y backtest
+  gate, update memory, commit, open a PR without merging. Use when the user
+  asks for RSI, self-improvement, 自迭代, 自进化, /rsi, 跑一轮 RSI, or beat SPY.
 ---
 
-# RSI — Recursive Self-Improvement
+# RSI — Recursive Self-Improvement (automated)
 
-Project skill for `ai-hedge-fund`. Spec: `docs/superpowers/specs/2026-12-28-rsi-skill-design.md`.
+Project skill. Spec: `docs/superpowers/specs/2026-12-28-rsi-skill-design.md`.
 
 Educational / research only. Not investment advice. Never enable live trading.
 
+## Default goal (from `docs/rsi/state.md`)
+
+Unless the user overrides: **beat `SPY` on a ~5y backtest** with `$1,000,000` sim capital and **Futu OpenD** (`HEDGE_FUND_DATA_PROVIDER=futu`). Compare every alpha/policy slice to:
+
+1. SPY total return over the same window
+2. The recorded **baseline** (and last accepted slice) in `docs/rsi/state.md`
+
+Keep a slice only if it beats **both** (or document why a process-only slice skips the gate).
+
 ## Hard gates
 
-- One invocation = **one small PR**, or a clean **blocked** stop (no broken PR).
+- One invocation = **one small PR**, or a clean **blocked** stop.
 - **Do not merge.** No force-push. No git config changes. No secrets / `.env` in commits.
-- Tests must pass before opening a PR (`poetry run pytest hedge_fund` or the tightest subset that covers the slice).
-- Honor `VISION.md`: point-in-time honesty; LLM never places trades; risk caps are hard; paper before live.
-- Edit this `SKILL.md` only when this cycle proves a **process** defect. PR body must include **Skill changes**.
-- YAGNI: no unrelated refactors. Fund Level-2 (lab / CPCV-PBO / auto-promotion) only if user focus or ROADMAP selection names it.
+- Unit tests must pass before claiming success.
+- Alpha/policy slices that change signals or portfolio rules must run the **5y verify** below when OpenD is up; if OpenD is down, mark `blocked` with evidence (do not fake metrics).
+- Honor `VISION.md`: PIT honesty; LLM never places trades; risk caps hard; paper before live.
+- Edit this `SKILL.md` only when a **process** defect is proven; PR needs **Skill changes**.
+- YAGNI. No live broker work.
 
 ## Bootstrap
 
-If `docs/rsi/` is missing, create `state.md`, `lessons.md`, and `changelog.md` using the structures already in the repo (or the design spec), then continue.
+If `docs/rsi/` is missing, create `state.md`, `lessons.md`, `changelog.md` from the design spec / existing templates.
+
+## Environment
+
+```bash
+source .venv/bin/activate   # or: uv run …
+export HEDGE_FUND_DATA_PROVIDER=futu
+# OpenD must listen on 127.0.0.1:11111 for Futu verifies
+```
+
+Tests (poetry may be absent — prefer venv):
+
+```bash
+python -m pytest hedge_fund/data/test_futu_client.py hedge_fund/signals/test_momentum.py hedge_fund/test_run.py -q
+# broaden if the slice touches more packages
+```
+
+### 5y verify (alpha/policy slices)
+
+```bash
+python - <<'PY'
+# use same window/universe as docs/rsi/state.md baseline unless state says otherwise
+PY
+# or:
+aihf backtest ~/.hedge-fund/mandates/sim-1m.yaml \
+  --universe AAPL,MSFT,NVDA,GOOGL,AMZN \
+  --start 2021-01-01 --end 2025-12-31
+```
+
+Record fund return, SPY return, excess, Sharpe, max DD, artifact path into `state.md`.
+
+After bad OpenD sessions: `rm -rf ~/.hedge-fund/cache/data` if cache may be poisoned (see lessons).
 
 ## Cycle (do in order)
 
 ### 1. Read context
 
-Read:
+`VISION.md`, `ROADMAP.md`, `docs/rsi/state.md`, `docs/rsi/lessons.md` (newest first), user focus.
 
-- `VISION.md` (principles)
-- `ROADMAP.md` (capability map)
-- `docs/rsi/state.md`
-- `docs/rsi/lessons.md` (skim newest entries)
-- Optional user focus from the triggering message
+### 2. Select one slice
 
-### 2. Select exactly one slice
+1. User focus override  
+2. Else `state.md` → `next[0]` if valid  
+3. Else ROADMAP `🚧` then `⬜`  
+4. Skip open-PR / unresolved blocked / live-trading / secrets  
 
-1. **User focus** — If the user named a goal, pick the smallest PR-sized slice inside it.
-2. **Resume** — Else use `state.md` → `next` if still valid and not blocked/open-PR-covered.
-3. **ROADMAP** — Else prefer `🚧`, then `⬜`, respecting documented dependencies.
-4. **Skip** — Open-PR-covered items; unresolved `blocked`; live-trading / secrets work.
-
-Write selection into `state.md`: set `current`, `status: in_progress`.
+Set `current`, `status: in_progress`.
 
 ### 3. Implement
 
-- Branch from an up-to-date base (`git checkout -b rsi/<short-slug>`).
-- Change only what the slice needs. Follow existing code patterns.
-- Apply relevant notes from `docs/rsi/lessons.md`.
+Branch `rsi/<short-slug>` if not already on a feature branch. Minimal diff. Apply lessons.
 
-### 4. Test
+### 4. Test + verify
 
-```bash
-poetry run pytest hedge_fund
-```
-
-If the slice is narrowly scoped and full suite is excessive, run the focused tests first, then at least the packages you touched. **Failing tests ⇒ fix or stop.**
-
-On hard stop: add a `blocked` entry with reason + evidence; set `status: blocked`; do **not** open a PR; commit memory updates only if useful; stop.
+- Focused pytest → pass  
+- If alpha/policy: 5y verify → compare to SPY + baseline  
+- Fail or underperform ⇒ fix once, or `blocked` with numbers; **no bad PR**
 
 ### 5. Update memory
 
-On success path:
+- Lesson if non-obvious  
+- Changelog row  
+- Refresh `baseline` / `last_accepted` when a slice beats SPY+prior  
+- `status: idle`, clear `current`, refresh `next`  
+- Optional skill edit (process only)
 
-- Append a lesson only if something non-obvious was learned (`docs/rsi/lessons.md`, newest on top).
-- Append a changelog row (`docs/rsi/changelog.md`, newest on top): date, slice title, PR (fill after open), outcome `open`.
-- Clear `current`; set `status: idle`; refresh `next` (1–3 candidates); set `last_pr` after the PR exists.
-- If editing this skill: keep the diff minimal and justified in the PR body.
+### 6. Commit / PR
 
-### 6. Commit and open PR
+Commit. `git push -u` + `gh pr create` when auth works; else commit locally and report the blocker + branch name. **Do not merge.**
 
-- Commit with a concise why-focused message (user rules / repo style).
-- Push with `-u` and open a PR via `gh pr create`. **Do not merge.**
-
-### PR body template
+### PR body
 
 ```markdown
 ## Summary
-- **Slice:** <title>
-- **ROADMAP / VISION anchor:** <item or principle>
+- **Slice:** …
+- **Goal gate:** beat SPY 5y — fund …% vs SPY …% (excess …); vs baseline …
 
 ## Changes
-- <bullets>
+- …
 
 ## Tests
-- Command(s) run: …
-- Result: pass
+- pytest: …
+- 5y backtest: … (artifact path)
 
 ## Memory / skill
-- docs/rsi updated: yes/no — <what>
-- SKILL.md updated: yes/no — <why, if yes>
+- docs/rsi: …
+- SKILL.md: yes/no
 
 ## Risks / out of scope
 - …
 ```
 
-## After the PR
+## After one cycle
 
-Stop. Tell the user the PR URL and the proposed `next` candidates. Wait for human review/merge.
+Report: slice, metrics, PR/branch, next candidates. If the user asked to **自迭代** / keep going and the gate passed or a clear next slice remains, continue with **one more** cycle in the same session unless blocked.

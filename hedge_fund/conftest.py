@@ -1,11 +1,17 @@
 """Load .env for v2 tests so FINANCIAL_DATASETS_API_KEY is available."""
 
+import os
+
 import pytest
 from dotenv import load_dotenv
 
 from hedge_fund.features import breakpoints
 
 load_dotenv()
+
+# Unit tests assume the Financial Datasets client + credential helpers unless
+# a test opts into Futu. Production default is Futu (see HEDGE_FUND_DATA_PROVIDER).
+os.environ.setdefault("HEDGE_FUND_DATA_PROVIDER", "fd")
 
 
 @pytest.fixture(autouse=True)

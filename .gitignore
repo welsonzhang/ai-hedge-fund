@@ -33,6 +33,7 @@ ENV/
 .cursor/*
 !.cursor/skills/
 !.cursor/skills/**
+!.cursor/mcp.json
 *.swp
 *.swo
 .cursorrules
