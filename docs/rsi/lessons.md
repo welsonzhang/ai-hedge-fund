@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Fourteenth champion flip: resid top_k=5 on 25/75 dual
+- Context: Concentrating the 25% resid sleeve to top_k=5 → **+296.5%** / WF **5/5** vs top_k=10 **+295.9%**. Abs soft-tilt=0.9 trails hard.
+- Lesson: Small resid sleeve can run hotter concentration; abs majority sleeve should stay hard+top_k=10.
+- Apply when: retuning resid `top_k` on the 25/75 dual.
+
 ### 2026-12-29 — Pruning stacked EWM arms cuts PBO 1.0→0.9
 - Context: Dropped ewm60/80/scale25 micro-arms → PBO **0.9** (from **1.0**), OOS beat-SPY still **100%**, 14 trials.
 - Lesson: Prefer one EWM resid + one EWM abs + true alternates over a ladder of half-lives/scales.

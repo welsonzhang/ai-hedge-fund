@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs 25/75 dual; stop weight/top_k/short-lb sweeps.
-2. Prefer `aihf research verify`; champ is spread/impact robust.
+1. Stress new resid top_k=5 dual; prefer `aihf research verify`.
+2. Stop weight sweeps; abs soft-tilt trails hard.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_grid_prune
@@ -85,14 +85,30 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual EWM abs-scale30 **25/75** |
-| Fund return | **+295.9%** vs prior 30/70 **+295.5%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.34** / **25.5%** |
-| Walk-forward | **5/5** |
+| Slice | **Champion flip:** dual 25/75 with resid **top_k=5** |
+| Fund return | **+296.5%** vs prior resid top_k=10 **+295.9%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.31** / **25.9%** |
+| Walk-forward | **5/5** (2022 **−9.7%**, 2025 **+24.8%**) |
 | CPCV OOS beat-SPY | **10/10** |
-| Decision | **Flip champion** — weight frontier peak; **stop ±5% weight sweeps** |
-| Artifact | `~/.hedge-fund/research/dual-s30-25-75-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior 30/70 → `sim-1m-dual-s30-30-70.yaml`) |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/dual-2575-resid-topk5b-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior → `sim-1m-dual-2575-resid-topk10.yaml`) |
+
+## prior_dual_2575_resid_topk10_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual 25/75 resid top_k=10 (superseded) |
+| Fund return | **+295.9%** / Sharpe **1.34** / Max DD **25.5%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-2575-resid-topk10.yaml` |
+
+## last_absmom_tilt09
+
+| Field | Value |
+|-------|-------|
+| Slice | 25/75 abs **tilt=0.9** |
+| Fund return | **+276.2%** / WF **5/5** — no flip |
+
 
 ## prior_dual_s30_30_70_champion
 

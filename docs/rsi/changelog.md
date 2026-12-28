@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual 25/75 resid top_k=5 | _pending_ | `done` — **CHAMPION FLIP** **+296.5%** / WF **5/5** |
+| 2026-12-29 | dual 25/75 abs tilt=0.9 | _pending_ | `done` — **+276.2%** / WF **5/5**; no flip |
 | 2026-12-29 | prune collinear EWM PBO arms | _pending_ | `done` — PBO **1.0→0.9**; OOS 100% |
 | 2026-12-29 | research gate PBO refresh | _pending_ | `done` — OOS 100%; PBO 1.0 inflated |
 | 2026-12-29 | dual 25/75 abs top_k=12 | _pending_ | `done` — **+289.9%** / WF **5/5**; no flip |
