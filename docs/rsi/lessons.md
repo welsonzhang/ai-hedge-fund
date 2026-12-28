@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — resid min_efficiency_ratio trails; sa irreplaceable
+- Context: ``min_efficiency_ratio`` 0.10/0.20/0.30 → **+646% / +335% / +247%** vs **+1148%**. Replacing sa with ER/donchian → **+388% / +362%**.
+- Lesson: Path-efficiency gates and alternate diversifiers hurt the dual; keep sa lb17 as the diversifier. Ship ER floor as optional capability only.
+- Apply when: tempted to “quality-filter” resid winners on us20.
+
 ### 2026-12-29 — Prune resid tilt0.5/weekly/lb60; PBO still 0.9
 - Context: Dropped three collinear resid arms (14 trials left, +don/ER). PBO **still 0.9**, OOS **100%**.
 - Lesson: Residual/mom family overlap still dominates PBO; further cuts need anti-correlated curves, not just fewer resid twins.

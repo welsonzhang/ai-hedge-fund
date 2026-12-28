@@ -281,3 +281,49 @@ def test_residual_momentum_require_abs_positive_gates_relative_only_winners():
     assert plain.predict("AAPL", data.as_of, data).value > 0.0
     assert gated.predict("AAPL", data.as_of, data).metadata["abs_ok"] is False
     assert gated.predict("AAPL", data.as_of, data).value == 0.0
+
+
+def test_residual_momentum_min_efficiency_ratio_filters_choppy_leaders():
+    """ER floor zeros a residual leader whose path is too noisy."""
+    import pytest
+
+    with pytest.raises(ValueError, match="min_efficiency_ratio"):
+        ResidualMomentumModel(min_efficiency_ratio=1.5)
+
+    start = date(2024, 1, 1)
+
+    def path(rets: list[float]) -> list[_Bar]:
+        bars: list[_Bar] = []
+        px = 100.0
+        for i, r in enumerate(rets):
+            px *= 1.0 + r
+            bars.append(_Bar((start + timedelta(days=i)).isoformat(), px))
+        return bars
+
+    n = 50
+    spy = path([0.0] * n)
+    # Choppy outperformance: big up/down but ends ahead of flat SPY.
+    chop = []
+    for i in range(n):
+        chop.append(0.04 if i % 2 == 0 else -0.03)
+    aapl = path(chop)
+
+    class Data:
+        def __init__(self):
+            self._series = {"SPY": spy, "AAPL": aapl}
+            self.as_of = (start + timedelta(days=n - 1)).isoformat()
+
+        def get_prices(self, ticker, start, end, interval="day", interval_multiplier=1):
+            return [b for b in self._series[ticker] if start <= b.time[:10] <= end]
+
+    data = Data()
+    plain = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20
+    )
+    gated = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, min_efficiency_ratio=0.50
+    )
+    assert plain.predict("AAPL", data.as_of, data).metadata["residual"] > 0.0
+    assert plain.predict("AAPL", data.as_of, data).value > 0.0
+    assert gated.predict("AAPL", data.as_of, data).metadata["er_ok"] is False
+    assert gated.predict("AAPL", data.as_of, data).value == 0.0

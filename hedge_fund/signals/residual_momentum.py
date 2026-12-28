@@ -15,6 +15,10 @@ before ``date``. Default 0 preserves prior behavior.
 Optional ``require_abs_positive`` (Asness-style dual momentum) zeros hard
 conviction unless the ticker's absolute lookback return is also positive,
 even when the residual vs the benchmark is positive. Default False.
+
+Optional ``min_efficiency_ratio`` applies a Kaufman ER floor on the same
+formation window (net move / path length). Residuals in choppy paths below
+the floor get zero hard conviction. Default None disables the gate.
 """
 
 from __future__ import annotations
@@ -49,6 +53,7 @@ class ResidualMomentumModel(QuantModel):
         confirm_days: int = 1,
         skip_days: int = 0,
         require_abs_positive: bool = False,
+        min_efficiency_ratio: float | None = None,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
@@ -62,6 +67,8 @@ class ResidualMomentumModel(QuantModel):
             raise ValueError("confirm_days must be >= 1")
         if skip_days < 0:
             raise ValueError("skip_days must be >= 0")
+        if min_efficiency_ratio is not None and not 0.0 <= min_efficiency_ratio <= 1.0:
+            raise ValueError("min_efficiency_ratio must be in [0, 1]")
         self._benchmark = benchmark
         self._lookback_days = lookback_days
         self._min_bars = min_bars
@@ -72,6 +79,7 @@ class ResidualMomentumModel(QuantModel):
         self._confirm_days = confirm_days
         self._skip_days = skip_days
         self._require_abs_positive = require_abs_positive
+        self._min_efficiency_ratio = min_efficiency_ratio
         self._bench_cache: dict[str, float | None] = {}
 
     @staticmethod
@@ -202,9 +210,18 @@ class ResidualMomentumModel(QuantModel):
                     confirmed = False
                     break
         abs_ok = (not self._require_abs_positive) or (abs_ret is not None and abs_ret > 0.0)
+        # Kaufman ER on the same formation closes (path efficiency of the trend).
+        er = None
+        if len(window := ticker_closes[form_start : end_idx + 1]) >= 2:
+            net = window[-1] - window[0]
+            path = sum(abs(window[i] - window[i - 1]) for i in range(1, len(window)))
+            er = 0.0 if path <= 1e-12 else abs(net) / path
+        er_ok = self._min_efficiency_ratio is None or (
+            er is not None and er >= self._min_efficiency_ratio
+        )
         hard = (
             0.0
-            if residual <= 0.0 or not confirmed or not abs_ok
+            if residual <= 0.0 or not confirmed or not abs_ok or not er_ok
             else min(1.0, residual / self._scale)
         )
         vol = None
@@ -238,6 +255,9 @@ class ResidualMomentumModel(QuantModel):
                 "skip_days": self._skip_days,
                 "require_abs_positive": self._require_abs_positive,
                 "abs_ok": abs_ok,
+                "efficiency_ratio": er,
+                "min_efficiency_ratio": self._min_efficiency_ratio,
+                "er_ok": er_ok,
                 "confirmed": confirmed,
                 "realized_vol": vol,
                 "vol_factor": vol_factor,

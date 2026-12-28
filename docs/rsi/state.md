@@ -52,6 +52,18 @@ _None._
 
 
 
+
+
+## last_resid_min_er
+
+| Field | Value |
+|-------|-------|
+| Slice | **Capability:** `residual_momentum.min_efficiency_ratio` |
+| Grid 0.10/0.20/0.30 | Best **+646.5%** — trails **+1148.2%** |
+| sa→ER/don | **+388%** / **+362%** — do not replace sa |
+| Decision | **Ship code; do not flip** |
+
+
 ## last_pbo_prune_resid
 
 | Field | Value |

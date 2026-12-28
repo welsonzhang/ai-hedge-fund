@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | resid min_efficiency_ratio gate | _pending_ | `done` — capability; miner10 **+646%** trails |
+| 2026-12-29 | replace sa with ER/donchian | _pending_ | `blocked` — **+388%** / **+362%** trail badly |
 | 2026-12-29 | prune resid collinear PBO arms | _pending_ | `done` — 14 trials; PBO still **0.9** OOS **100%** |
 | 2026-12-29 | PBO grid +donchian +ER arms | _pending_ | `done` — 17 trials; PBO **0.9** OOS **100%** |
 | 2026-12-29 | efficiency_ratio (Kaufman ER) | _pending_ | `done` — solo **+161.8%**; dilutes dual (triple/blend) |
