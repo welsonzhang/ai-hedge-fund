@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | research scoreboard CLI | _pending_ | `done` — `aihf research scoreboard`; process |
 | 2026-12-29 | dual residmom+quality 60/40 | _pending_ | `done` — **+225.5%** / WF **5/5**; no flip |
 | 2026-12-29 | dual residmom+meanrev 60/40 | _pending_ | `done` — **+233.5%** / WF **5/5**; no flip |
 | 2026-12-29 | monthly residmom lb252 hard | _pending_ | `done` — **+209.9%** / WF **4/5**; no flip |

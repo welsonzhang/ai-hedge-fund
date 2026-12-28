@@ -16,9 +16,17 @@ _None._
 
 ## next
 
-1. New alpha / process — diversifier duals plateau under champ; try code levers.
+1. New alpha levers — in-sleeve blends / EWM residual; duals plateaued.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_research_scoreboard
+
+| Field | Value |
+|-------|-------|
+| Slice | `aihf research scoreboard` trial ranking CLI |
+| Gate | Process |
+| Decision | **Ship** |
 
 ## last_dual_quality_static
 

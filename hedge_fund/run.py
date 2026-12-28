@@ -68,6 +68,10 @@ Usage::
         Compose candidate one-sleeve mandates from the alpha registry
         (optional --params JSON). Writes YAML under ~/.hedge-fund/research/gen/.
 
+    aihf research scoreboard
+        Rank recent ~/.hedge-fund/research/*-5y-*.json trials by fund return.
+        Educational only; never deploys.
+
 A mandate is the desk — strategies, staff, risk, capital, cadence — and
 never names tickers; the universe is fixed when a fund is deployed (paper)
 or given per study (backtest).
@@ -287,6 +291,23 @@ def _parser() -> argparse.ArgumentParser:
         default=None,
         help="champion mandate path (default: docs/rsi/mandates/sim-1m.yaml)",
     )
+    scoreboard = research_actions.add_parser(
+        "scoreboard",
+        help="rank recent RSI 5y trial artifacts by fund return",
+        description="Scan ~/.hedge-fund/research/*-5y-*.json and print a "
+        "ranked scoreboard. Educational only; never deploys or places trades.",
+    )
+    scoreboard.add_argument(
+        "--dir",
+        default=None,
+        help="research artifact directory (default: ~/.hedge-fund/research)",
+    )
+    scoreboard.add_argument(
+        "--limit",
+        type=int,
+        default=20,
+        help="max artifacts to load before ranking (default: 20)",
+    )
     generate = research_actions.add_parser(
         "generate",
         help="compose candidate mandates from analysts × params",
@@ -370,6 +391,25 @@ def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
             written.append(str(path))
         console.print(f"[dim]research generate[/] {len(written)} candidate(s) → {out_dir}")
         print(json.dumps({"n": len(written), "paths": written}, indent=2))
+        return
+
+    if args.action == "scoreboard":
+        from hedge_fund.paths import RESEARCH_DIR
+        from hedge_fund.research.scoreboard import (
+            format_scoreboard,
+            load_scoreboard,
+            scoreboard_dict,
+        )
+
+        research_dir = Path(args.dir) if args.dir else RESEARCH_DIR
+        rows = load_scoreboard(research_dir, limit=max(1, int(args.limit)))
+        champ_hint = None
+        for r in rows:
+            if r.champ is not None:
+                champ_hint = r.champ
+                break
+        console.print(format_scoreboard(rows, champ_hint=champ_hint))
+        print(json.dumps(scoreboard_dict(rows), indent=2))
         return
 
     if args.action == "champ":
