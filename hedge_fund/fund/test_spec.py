@@ -266,6 +266,7 @@ def test_all_profiles_are_explicit(name):
         ("body_ratio", "long_only"),
         ("lower_wick", "long_only"),
         ("vol_contraction", "long_only"),
+        ("typical_momentum", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -309,6 +310,7 @@ def test_initial_analyst_horizons():
         "body_ratio": 5,
         "lower_wick": 5,
         "vol_contraction": 10,
+        "typical_momentum": 20,
     }
 
 

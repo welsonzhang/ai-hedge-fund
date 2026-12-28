@@ -34,6 +34,7 @@ TrialKind = Literal[
     "body_ratio",
     "lower_wick",
     "vol_contraction",
+    "typical_momentum",
 ]
 
 
@@ -186,6 +187,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     ),
     # body_ratio / lower_wick / vol_contraction wired but omitted from default
     # grid — each raised PBO above the gap_fade hygiene floor of 0.4.
+    DistinctTrialSpec(
+        "typical_momentum_monthly_60",
+        "typical_momentum",
+        lookback_days=60,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.20,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

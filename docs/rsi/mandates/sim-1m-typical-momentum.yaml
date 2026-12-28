@@ -1,0 +1,22 @@
+# Typical-price momentum · $1M · Futu.
+schema_version: 2
+name: sim-1m-typical-momentum
+strategies:
+  - name: typ-sleeve
+    blend: {mode: long_only}
+    weight: 1.0
+    models:
+      - name: typical_momentum
+        params: {lookback_days: 60, tilt: 1.0, scale: 0.20}
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  max_drawdown_pct: 0.35
+costs:
+  spread_bps: 5
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: monthly
+benchmark: SPY

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — typical_momentum ships; SPY-beater; PBO holds 0.4
+- Context: Typical-price (H+L+C)/3 momentum solo **+272%**; PBO arm **+239.9%**; soft triple typ3 **+1114%** dilutes dual. PBO stays **0.4**.
+- Lesson: OHLC-typical momentum can crush SPY without inflating PBO (unlike body/wick) — keep in default grid, not dual book.
+- Apply when: staffing close-alternative momentum pods next to abs mom.
+
 ### 2026-12-29 — prune relative_volume from default PBO grid
 - Context: Dropped ``relative_volume_monthly_20`` (~**+10%** vs SPY). PBO holds **0.4**, OOS **100%**.
 - Lesson: Hard SPY-losers that do not cut PBO further can be omitted without hurting hygiene.
