@@ -60,18 +60,23 @@ def test_apply_veto_veto_drops_keeps_holdings():
     assert apply_veto(accepted, proposed, decision=decision) == ["A", "B", "C", "LEGACY"]
 
 
-def test_apply_veto_replace_among_pool():
+def test_apply_veto_replace_among_proposed():
     accepted = ["A", "B"]
     proposed = ["A", "B", "C"]
     decision = VetoDecision((), (), ("B", "C"))
     assert apply_veto(accepted, proposed, decision=decision) == ["A", "C"]
 
 
-def test_apply_veto_replace_ignored_when_in_not_rule_passer():
+def test_apply_veto_replace_ignored_when_in_not_in_proposed():
     accepted = ["A", "B"]
     proposed = ["A", "B", "C"]
     decision = VetoDecision((), (), ("B", "OUTSIDER"))
     assert apply_veto(accepted, proposed, decision=decision) == ["A", "B", "C"]
+    # Legacy holding is in accepted ∪ proposed but not this quarter's proposed.
+    accepted = ["A", "B", "LEGACY"]
+    proposed = ["A", "C"]
+    decision = VetoDecision((), (), ("A", "LEGACY"))
+    assert apply_veto(accepted, proposed, decision=decision) == ["A", "C"]
 
 
 def test_cursor_veto_decision_no_key_no_op(monkeypatch):
@@ -115,3 +120,14 @@ def test_cursor_veto_decision_skips_agent_without_quality_llm_flag(monkeypatch):
     monkeypatch.setenv("CURSOR_API_KEY", "test-key")
     monkeypatch.setenv("HEDGE_FUND_QUALITY_LLM", "off")
     assert cursor_veto_decision(["A"], ["B"]) == NO_OP_VETO
+
+
+def test_cursor_veto_decision_cursor_env_is_case_insensitive(monkeypatch):
+    monkeypatch.setenv("CURSOR_API_KEY", "test-key")
+    monkeypatch.setenv("HEDGE_FUND_QUALITY_LLM", "CuRsOr")
+    payload = json.dumps({"veto_adds": ["X"], "veto_drops": [], "replace": None})
+    monkeypatch.setattr(
+        "hedge_fund.llm.cursor_veto._default_agent_prompt",
+        lambda prompt, *, model: payload,
+    )
+    assert cursor_veto_decision(["A"], ["A", "X"]) == VetoDecision(("X",), (), None)

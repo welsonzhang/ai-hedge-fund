@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from hedge_fund.data.protocol import DataClient
-from hedge_fund.llm.cursor_veto import apply_veto, cursor_veto_decision
+from hedge_fund.llm.cursor_veto import apply_veto, cursor_veto_decision, quality_llm_is_cursor
 from hedge_fund.models import Signal
 from hedge_fund.signals.base import QuantModel
 from hedge_fund.signals.quality_screener import screen_quality
@@ -34,7 +34,7 @@ class QualityHoldModel(QuantModel):
     ) -> None:
         self._universe = list(universe or [])
         self._top_n = top_n
-        self._use_cursor_veto = use_cursor_veto
+        self._use_cursor_veto = use_cursor_veto or quality_llm_is_cursor()
         self._accepted_by_quarter: dict[str, list[str]] = {}
         self._last_accepted: list[str] = []
 

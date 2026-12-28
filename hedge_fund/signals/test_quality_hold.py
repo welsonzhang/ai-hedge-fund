@@ -82,6 +82,42 @@ def test_empty_universe_set_via_set_universe_screens_winners():
     assert model.predict("LOSE", "2024-04-01", data).metadata.get("abstained") is True
 
 
+def test_cursor_veto_off_by_default_without_env(monkeypatch):
+    monkeypatch.delenv("HEDGE_FUND_QUALITY_LLM", raising=False)
+    calls: list[tuple] = []
+
+    def fake_veto(accepted, proposed, **kwargs):
+        calls.append((tuple(accepted), tuple(proposed)))
+        return VetoDecision((), (), None)
+
+    monkeypatch.setattr(
+        "hedge_fund.signals.quality_hold.cursor_veto_decision", fake_veto
+    )
+    model = QualityHoldModel(universe=["WIN", "TIE", "LOSE"], top_n=2)
+    model.predict("WIN", "2024-04-01", _client())
+    assert calls == []
+
+
+def test_cursor_veto_env_enables_even_when_constructor_false(monkeypatch):
+    monkeypatch.setenv("HEDGE_FUND_QUALITY_LLM", "CURSOR")
+    calls: list[tuple] = []
+
+    def fake_veto(accepted, proposed, **kwargs):
+        calls.append((tuple(accepted), tuple(proposed)))
+        return VetoDecision(("TIE",), (), None)
+
+    monkeypatch.setattr(
+        "hedge_fund.signals.quality_hold.cursor_veto_decision", fake_veto
+    )
+    model = QualityHoldModel(
+        universe=["WIN", "TIE", "LOSE"], top_n=2, use_cursor_veto=False
+    )
+    data = _client()
+    assert model.predict("TIE", "2024-04-01", data).value == 0.0
+    assert model.predict("WIN", "2024-04-01", data).value == 1.0
+    assert len(calls) == 1
+
+
 def test_cursor_veto_applied_once_per_quarter(monkeypatch):
     calls: list[tuple] = []
 

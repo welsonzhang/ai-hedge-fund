@@ -17,6 +17,7 @@ from hedge_fund.tui.fixtures import (
     make_state,
     render,
 )
+from hedge_fund.fund import FundSpec
 from hedge_fund.tui.palette import MUTED
 
 
@@ -57,6 +58,17 @@ def test_run_plan_says_exactly_what_the_run_will_do():
     friday = datetime(2025, 1, 17, 18, 0, tzinfo=NEW_YORK)
     assert paper_view.run_plan("alpha", make_state(), None, spec, now=friday).plain == (
         "No completed SPY session to run yet.  Next: 2025-01-20 close.")
+
+
+def test_quarterly_run_plan_names_the_quarter():
+    spec = FundSpec(**{**make_spec(["pead"], "qhold").model_dump(), "rebalance": "quarterly"})
+    plan = paper_view.run_plan(
+        "qhold",
+        make_state(last_session="2025-01-02", pending=make_pending("2025-01-02")),
+        "2025-04-01",
+        spec,
+    ).plain
+    assert "first session of the quarter" in plan
 
 
 def test_run_plan_on_a_bar_names_the_print_and_how_late_it_is_taken():

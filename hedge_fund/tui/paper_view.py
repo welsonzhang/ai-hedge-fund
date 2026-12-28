@@ -33,7 +33,12 @@ from hedge_fund.tui.palette import BRIGHT, CYAN, GREEN, MUTED, RED, TEXT
 from hedge_fund.tui.report import session_row, weights_line
 from hedge_fund.tui.shared import cadence_identity, render_area_chart, session_label
 
-_PERIOD_WORD = {"daily": "day", "weekly": "week", "monthly": "month"}
+_PERIOD_WORD = {
+    "daily": "day",
+    "weekly": "week",
+    "monthly": "month",
+    "quarterly": "quarter",
+}
 
 
 # The reason the app's `h` writes to the kill switch. The ledger wants one for

@@ -82,6 +82,7 @@ class CachedDataClient:
             "get_financial_metrics", FinancialMetrics,
             {"ticker": ticker, "end_date": end_date, "period": period, "limit": limit},
             lambda: self._client.get_financial_metrics(ticker, end_date, period, limit),
+            persist_empty=False,
         )
 
     def get_news(self, ticker, end_date, start_date=None, limit=1000):
@@ -191,14 +192,18 @@ class CachedDataClient:
             return False
         return (datetime.now(NEW_YORK) - fetched).total_seconds() < SAME_DAY_TTL
 
-    def _cached_list(self, method: str, model_cls, params: dict, fetch: Callable) -> list:
+    def _cached_list(
+        self, method: str, model_cls, params: dict, fetch: Callable,
+        *, persist_empty: bool = True,
+    ) -> list:
         key = self._key(method, params)
         hit = self._read(key)
         if hit is not None and self._fresh(hit, method, params):
             return [model_cls(**row) for row in hit["data"]]
         fetched_at = datetime.now(NEW_YORK).isoformat()
         result = fetch()
-        self._write(key, {"data": [r.model_dump(mode="json") for r in result], "fetched_at": fetched_at})
+        if persist_empty or result:
+            self._write(key, {"data": [r.model_dump(mode="json") for r in result], "fetched_at": fetched_at})
         return result
 
     def _cached_item(self, method: str, model_cls, params: dict, fetch: Callable):

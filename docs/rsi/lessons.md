@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Quality screen is statement-only; PE/leverage skipped until PIT-safe
+- Context: Historical quality hold reads `get_financial_metrics` (OpenD annual statements). Snapshot PE/PB is as-of request time, not as-of session `T`. Leverage ratios are not mapped from statements.
+- Lesson: Use **statement-derived** fields only (margins, EPS, revenue growth, ROE when present). **PE cap** and **leverage** rules stay inactive until a PIT-safe source exists. Missing filing stamps: **period-end + 60 calendar days**. OpenD default short page (10 mixed reports) poisons disk cache with empty `data: []` — `CachedDataClient` must not persist empty financials; still drop poisoned files after a bad pull.
+- Apply when: tightening quality rules, interpreting empty books, or wiring valuation/leverage filters.
+
 ### 2026-12-29 — Quality us50 beats SPY, not momentum or buy-hold
 - Context: `sim-1m-quality`, us50, quarterly, LLM off, Futu 2021-01-04→2025-12-31. Isolated 2024 smoke **+35.9%** vs SPY **+25.6%** first; full 5y **+171.2%** vs SPY **+98.1%** (Sharpe 1.12, Max DD 31.0%). Calendar: 2021 +47.6 / 2022 **−23.4** / 2023 +41.0 / 2024 +33.3 / 2025 +27.6 vs SPY +30.5 / −18.2 / +26.2 / +24.9 / +17.7.
 - Lesson: Quality long-hold **beats SPY** but **trails** us20 momentum hybrid **+207.4%** and us20 buy-hold **~+235%**. 2022 is the miss (quality worse than SPY). Do not promote over tilt=0.5. OpenD default `get_financials_statements` page is **10 mixed reports (~2y)** — a 2024 run then **0 trades**; request **`financial_type=ANNUAL`, `num=50`**. Financials quota is **30 calls / 30s** (retry + ~1.1s gap), same class of bug as history-kline nibbling. Empty disk-cache rows from a short page poison later as_of keys — drop `data: []` cache files after a bad financials pull.

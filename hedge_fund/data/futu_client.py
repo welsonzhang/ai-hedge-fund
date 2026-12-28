@@ -1,15 +1,15 @@
-"""Futu OpenAPI data client — prices for the hedge-fund engine.
+"""Futu OpenAPI data client — prices and annual financials via OpenD.
 
 Cursor's official remote MCP (`https://mcp.futunn.com/mcp`) is for the AI
 client (OAuth tool calls). The backtest / paper loop needs a Python
 ``DataClient``. This module talks to the same Futu quote plane via OpenD
 (`futu-api` on ``127.0.0.1:11111`` by default).
 
-Coverage today: ``get_prices`` and ``get_snapshot``. Fundamentals, news,
-earnings, insider trades, and the PIT screener are not available here —
-those methods return empty / None (not silent infra failures). PEAD and
-LLM analysts will abstain until another source fills those gaps; use a
-price-based quant (e.g. ``momentum``) with this provider.
+Coverage today: ``get_prices``, ``get_snapshot``, and
+``get_financial_metrics`` (OpenD statements, 60d lag when no filing stamp).
+News, earnings, insider trades, and the PIT screener still return empty /
+None (not silent infra failures). PEAD and LLM analysts will abstain until
+another source fills those gaps; quality hold uses statement metrics.
 """
 
 from __future__ import annotations
@@ -268,10 +268,6 @@ class FutuClient:
             day_change_percent=float(change_pct) if change_pct is not None else None,
         )
 
-    # ------------------------------------------------------------------
-    # Unsupported on Futu quote plane — empty, not raised
-    # ------------------------------------------------------------------
-
     def _throttle_financials(self) -> None:
         wait = MIN_FINANCIALS_GAP_SEC - (time.monotonic() - self._last_financials_call)
         if wait > 0:
@@ -335,6 +331,10 @@ class FutuClient:
                 continue
             raise FutuClientError(f"get_financials_statements({code}): {data}", path=code)
         raise FutuClientError(f"get_financials_statements({code}): {last_msg}", path=code)
+
+    # ------------------------------------------------------------------
+    # Unsupported on Futu quote plane — empty, not raised
+    # ------------------------------------------------------------------
 
     def get_news(self, ticker, end_date, start_date=None, limit=1000) -> list[CompanyNews]:
         return []

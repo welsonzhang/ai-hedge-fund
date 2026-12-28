@@ -16,6 +16,11 @@ _CURSOR_KEY_ENV = "CURSOR_API_KEY"
 _JSON_FENCE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL | re.IGNORECASE)
 
 
+def quality_llm_is_cursor() -> bool:
+    """True when ``HEDGE_FUND_QUALITY_LLM=cursor`` (any case)."""
+    return os.environ.get(_QUALITY_LLM_ENV, "").strip().lower() == "cursor"
+
+
 @dataclass(frozen=True)
 class VetoDecision:
     veto_adds: tuple[str, ...]
@@ -93,10 +98,9 @@ def apply_veto(
     *,
     decision: VetoDecision,
 ) -> list[str]:
-    """Merge holdings with veto/replace; replace ``in`` must be a rule-passer."""
+    """Merge holdings with veto/replace; replace ``in`` must be in *proposed*."""
     accepted_set = set(accepted)
     proposed_set = set(proposed)
-    pool = accepted_set | proposed_set
 
     veto_adds = set(decision.veto_adds)
     veto_drops = set(decision.veto_drops)
@@ -114,7 +118,7 @@ def apply_veto(
 
     if decision.replace is not None:
         out, inn = decision.replace
-        if inn in pool:
+        if inn in proposed_set:
             if out in result:
                 result = [inn if x == out else x for x in result]
             seen: set[str] = set()
@@ -151,9 +155,9 @@ def _build_veto_prompt(
         f"Proposed adds: {json.dumps(adds)}\n"
         f"Proposed drops: {json.dumps(drops)}\n"
         f"Candidate metrics (JSON): {metrics_json}\n\n"
-        "You may only veto adds/drops or replace among names already passing "
-        "the quality screener (current holdings ∪ proposed list). "
-        "Do not admit tickers outside that set.\n"
+        "You may only veto adds/drops among current holdings and proposed names. "
+        "replace.in must be a name already in the proposed (this-quarter rule-passer) list. "
+        "Do not admit tickers the screener rejected.\n"
         f"Reply with JSON only matching: {schema}\n"
     )
 
@@ -179,7 +183,7 @@ def cursor_veto_decision(
 ) -> VetoDecision:
     """LLM veto step; missing key, import failure, or errors → rules-only no-op."""
     if prompt_fn is None:
-        if os.environ.get(_QUALITY_LLM_ENV) != "cursor":
+        if not quality_llm_is_cursor():
             return NO_OP_VETO
         if not os.environ.get(_CURSOR_KEY_ENV):
             return NO_OP_VETO

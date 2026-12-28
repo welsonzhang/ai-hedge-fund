@@ -1,7 +1,7 @@
 """CachedDataClient tests — counting fake, no network."""
 
 from hedge_fund.data.cached import CachedDataClient
-from hedge_fund.data.models import CompanyFacts, Price, PriceSnapshot
+from hedge_fund.data.models import CompanyFacts, FinancialMetrics, Price, PriceSnapshot
 
 
 class CountingClient:
@@ -93,6 +93,40 @@ def test_scalar_cached(tmp_path):
     assert fd.get_market_cap("AAPL", "2024-12-31") == 3.0e12
     assert fd.get_market_cap("AAPL", "2024-12-31") == 3.0e12
     assert inner.calls == 1
+
+
+def test_empty_financial_metrics_are_not_persisted(tmp_path):
+    class EmptyFinancials:
+        def __init__(self):
+            self.calls = 0
+
+        def get_financial_metrics(self, ticker, end_date, period="ttm", limit=10):
+            self.calls += 1
+            return []
+
+    inner = EmptyFinancials()
+    fd = CachedDataClient(inner, cache_dir=tmp_path)
+    assert fd.get_financial_metrics("AAPL", "2024-12-31", period="annual") == []
+    assert fd.get_financial_metrics("AAPL", "2024-12-31", period="annual") == []
+    assert inner.calls == 2
+    assert not list(tmp_path.glob("*.json"))
+
+
+def test_nonempty_financial_metrics_are_cached(tmp_path):
+    class OneRow:
+        def __init__(self):
+            self.calls = 0
+
+        def get_financial_metrics(self, ticker, end_date, period="ttm", limit=10):
+            self.calls += 1
+            return [FinancialMetrics(ticker=ticker, report_period="2023-12-31", period=period)]
+
+    inner = OneRow()
+    fd = CachedDataClient(inner, cache_dir=tmp_path)
+    first = fd.get_financial_metrics("AAPL", "2024-12-31", period="annual")
+    second = fd.get_financial_metrics("AAPL", "2024-12-31", period="annual")
+    assert inner.calls == 1
+    assert second[0].ticker == first[0].ticker
 
 
 def test_snapshot_is_never_cached(tmp_path):

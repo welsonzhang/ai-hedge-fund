@@ -97,12 +97,13 @@ class BuilderScreen(Screen):
     "Build your own" opens the agent picker under Strategies.
     """
 
-    CADENCES = ["minute", "daily", "weekly", "monthly"]
+    CADENCES = ["minute", "daily", "weekly", "monthly", "quarterly"]
     CADENCE_TAGLINES = {
         "minute": "intraday — set the interval and trading window",
         "daily": "one decision at each close",
         "weekly": "the fundamentals default",
         "monthly": "slow-turn — one decision a month",
+        "quarterly": "slow-turn — one decision a quarter",
     }
 
     BINDINGS = [
@@ -260,9 +261,11 @@ class BuilderScreen(Screen):
         self.query_one(focus).focus()
         if pane_id == "step-cadence":
             picked = self._state.get("rebalance", "weekly")
-            self.query_one("#cadence-list", OptionList).highlighted = (
-                self.CADENCES.index(picked)
-            )
+            try:
+                idx = self.CADENCES.index(picked)
+            except ValueError:
+                idx = self.CADENCES.index("weekly")
+            self.query_one("#cadence-list", OptionList).highlighted = idx
         if pane_id == "step-interval":
             self._refresh_interval_line()
         if pane_id == "step-window":
