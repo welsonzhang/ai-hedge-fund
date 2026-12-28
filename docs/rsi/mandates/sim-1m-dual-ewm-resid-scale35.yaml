@@ -1,0 +1,28 @@
+# Trial: dual with residmom scale=0.35 (abs stays 0.30).
+schema_version: 2
+name: sim-1m-dual-ewm-resid-scale35
+strategies:
+  - name: residmom-sleeve
+    blend: {mode: long_only, top_k: 10}
+    weight: 0.60
+    models:
+      - name: residual_momentum
+        params: {lookback_days: 120, tilt: 1.0, scale: 0.35, halflife_days: 100}
+  - name: absmom-sleeve
+    blend: {mode: long_only, top_k: 10}
+    weight: 0.40
+    models:
+      - name: momentum
+        params: {lookback_days: 120, tilt: 1.0, halflife_days: 100, scale: 0.30}
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  max_drawdown_pct: 0.35
+costs:
+  spread_bps: 5
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: monthly
+benchmark: SPY

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Resid scale=0.35 on dual is flat vs champ
+- Context: resid scale=0.35 / abs 0.30 → **+290.3%** / DD **27.1%** vs champ both-0.30 **+290.3%** / **26.5%**.
+- Lesson: Loosening only the resid hard map adds no return and worsens DD. Keep both sleeves at scale=0.30.
+- Apply when: retuning residual `scale` inside the dual EWM champ.
+
 ### 2026-12-29 — Abs-mom scale=0.30 local max under dual EWM
 - Context: abs-mom scale=0.35 → **+288.0%** / WF **5/5** vs champ scale=0.30 **+290.3%**.
 - Lesson: Looser abs hard map past 0.30 dilutes. Stop ±0.05 abs-scale sweeps on this dual.

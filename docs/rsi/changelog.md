@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual resid scale=0.35 | _pending_ | `done` — **+290.3%** ≈ champ; no flip |
 | 2026-12-29 | dual abs-mom scale=0.35 | _pending_ | `done` — **+288.0%** / WF **5/5**; no flip |
 | 2026-12-29 | dual s30 us50 smoke | _pending_ | `done` — **+191.2%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | dual s30 2× impact | _pending_ | `done` — **+288.9%** / WF **5/5**; robust |

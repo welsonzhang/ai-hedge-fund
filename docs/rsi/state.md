@@ -4,11 +4,11 @@
 
 ## current
 
-Cycle 127 — resid scale=0.35 + abs scale=0.30 dual
+_None — pick `next[0]`._
 
 ## status
 
-`in_progress`
+`idle`
 
 ## blocked
 
@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify`; abs-mom scale=0.30 local max vs 0.35.
-2. Stop abs-scale micro-sweeps; do not re-sweep dual weights.
+1. Prefer `aihf research verify`; both sleeve scales plateaued at 0.30.
+2. Stop scale micro-sweeps; try new alpha/process levers.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_resid_scale35
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual with residmom **scale=0.35** (abs 0.30) |
+| Fund return | **+290.3%** ≈ champ **+290.3%** (worse DD **27.1%**) |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — no return lift |
+| Artifact | `~/.hedge-fund/research/dual-ewm-resid-s35-5y-*.json` |
 
 ## last_abs_scale35
 
