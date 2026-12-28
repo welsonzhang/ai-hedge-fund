@@ -291,6 +291,35 @@ def _parser() -> argparse.ArgumentParser:
         default=None,
         help="champion mandate path (default: docs/rsi/mandates/sim-1m.yaml)",
     )
+    verify = research_actions.add_parser(
+        "verify",
+        help="5y challenger vs champion gate (WF + CPCV + flip)",
+        description="Backtest a challenger mandate against the RSI champion, "
+        "report calendar WF, CPCV OOS beat-rate, and should_flip_champion. "
+        "Educational only; never deploys or places trades. Requires Futu OpenD.",
+    )
+    verify.add_argument(
+        "challenger",
+        help="path to challenger mandate YAML",
+    )
+    verify.add_argument(
+        "--champion",
+        default=None,
+        help="incumbent mandate (default: docs/rsi/mandates/sim-1m.yaml)",
+    )
+    verify.add_argument(
+        "--universe",
+        default=None,
+        help="tickers or path to universe YAML with a tickers: list "
+        "(default: docs/rsi/universes/us20.yaml)",
+    )
+    verify.add_argument("--start", default="2021-01-01", help="first session YYYY-MM-DD")
+    verify.add_argument("--end", default="2025-12-31", help="last session YYYY-MM-DD")
+    verify.add_argument(
+        "--slug",
+        default=None,
+        help="artifact filename slug (default: challenger stem)",
+    )
     scoreboard = research_actions.add_parser(
         "scoreboard",
         help="rank recent RSI 5y trial artifacts by fund return",
@@ -410,6 +439,55 @@ def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
                 break
         console.print(format_scoreboard(rows, champ_hint=champ_hint))
         print(json.dumps(scoreboard_dict(rows), indent=2))
+        return
+
+    if args.action == "verify":
+        import yaml
+        from hedge_fund.data import CachedDataClient, FutuClient
+        from hedge_fund.paths import RESEARCH_DIR
+        from hedge_fund.research.verify import (
+            format_verify_report,
+            run_verify,
+            verify_report_dict,
+        )
+
+        os.environ.setdefault("HEDGE_FUND_DATA_PROVIDER", "futu")
+        repo = Path(__file__).resolve().parents[1]
+        chal = Path(args.challenger)
+        if not chal.is_file():
+            parser.error(f"challenger mandate not found: {chal}")
+        champ = (
+            Path(args.champion)
+            if args.champion
+            else repo / "docs" / "rsi" / "mandates" / "sim-1m.yaml"
+        )
+        if not champ.is_file():
+            parser.error(f"champion mandate not found: {champ}")
+        uni_arg = args.universe
+        if uni_arg is None:
+            uni_path = repo / "docs" / "rsi" / "universes" / "us20.yaml"
+            uni = yaml.safe_load(uni_path.read_text())["tickers"]
+        else:
+            uni_path = Path(uni_arg)
+            if uni_path.is_file():
+                loaded = yaml.safe_load(uni_path.read_text())
+                uni = loaded["tickers"] if isinstance(loaded, dict) else loaded
+            else:
+                uni = _universe(uni_arg, parser)
+        with FutuClient() as raw:
+            data = CachedDataClient(raw)
+            report = run_verify(
+                challenger_mandate=chal,
+                incumbent_mandate=champ,
+                universe=uni,
+                data=data,
+                start=args.start,
+                end=args.end,
+                artifact_dir=RESEARCH_DIR,
+                artifact_slug=args.slug,
+            )
+        console.print(format_verify_report(report))
+        print(json.dumps(verify_report_dict(report), indent=2))
         return
 
     if args.action == "champ":

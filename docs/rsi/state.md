@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 106 — research verify CLI (mandate challenger vs champ)
+Cycle 107 — lookback=150 on ewm100 scale30 top_k=10
 
 ## status
 
@@ -16,9 +16,17 @@ _None._
 
 ## next
 
-1. Stop EWM hl / scale / top_k / short-lb micro-sweeps — lb90 hotter but loses 2025.
+1. Prefer `aihf research verify` for challenger gates; stop hl/scale/topk/short-lb sweeps.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_verify_cli
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** `aihf research verify` (WF + CPCV + flip + artifact) |
+| Decision | **Ship** — process only; no champion change |
+| Smoke | ewm100s35 → PROMOTE False (matches prior trial) |
 
 ## last_lb90
 

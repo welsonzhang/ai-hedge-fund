@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — `aihf research verify` is the RSI challenger gate
+- Context: Cycle 106 shipped `aihf research verify <mandate>` — 5y + calendar WF + CPCV OOS + `should_flip_champion` + artifact JSON.
+- Lesson: Prefer the CLI over one-off Python snippets so flip gates stay consistent. Still never auto-deploys.
+- Apply when: starting any alpha/policy RSI challenger cycle.
+
 ### 2026-12-29 — Short lookback under EWM100 heats 5y, loses 2025
 - Context: lookback=90 on ewm100 scale30 top_k=10 → **+297.0%** / WF **4/5** (2025 miss) vs champ lb120 **+281.6%** / **5/5**.
 - Lesson: Same pattern as pre-EWM lb90 — hotter full-sample is not enough when a calendar year flips to miss. Keep lb=120 on the EWM champ.
