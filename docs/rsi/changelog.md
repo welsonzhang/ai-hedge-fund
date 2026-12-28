@@ -4,7 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
-| 2026-12-28 | Widen us20 + lookback 120d + DD 35% | _pending_ | `done` — fund **+193.9%** vs SPY +98.1%; Sharpe 1.27, Max DD 22.1% |
+| 2026-12-28 | Hard-winner momentum on us20 | _pending_ | `done` — fund **+207.4%** vs SPY +98.1%; WF 4/5 years (miss 2025) |
+| 2026-12-28 | Widen us20 + lookback 120d + DD 35% | _pushed_ | `done` — fund **+193.9%** vs SPY +98.1%; Sharpe 1.27, Max DD 22.1% |
 | 2026-12-28 | Raise DD cap to 50%, drop halve (risk diagnostic) | _pushed_ | `done` — fund **+236.1%** vs SPY +98.1% (excess +138%); beat SPY |
 | 2026-12-28 | Long-only soft momentum (no shorts) | _blocked push_ | `open` — fund +25.5% vs SPY +98.1% (beats L/S +4.6%; not SPY) |
 | 2026-12-28 | 5y baseline: momentum L/S vs SPY (Futu) | _local_ | `open` — fund +4.6% vs SPY +98.1%; did not beat |

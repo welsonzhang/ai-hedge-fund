@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-28 — Hard-winner > soft logistic on us20; 2025 still weak
+- Context: us20 + 120d + 35% DD; switch logistic → zero weight when lookback ret ≤ 0.
+- Lesson: Full-sample **+207.4%** vs soft **+193.9%** vs SPY **+98.1%** (Sharpe 1.26, Max DD 25.5%). Walk-forward beats SPY in 2021–24; **2025 trails** (+8.3% vs +18.0%). Sharper logistic (scale 0.05) did not help. Next edge is year-2025 / regime handling, not more temperature tuning.
+- Apply when: choosing the next alpha tweak after us20 hard-winner.
+
 ### 2026-12-28 — Wider book: trade absolute return for Sharpe/DD
 - Context: soft long-only momentum; universe 5→20 (`us20.yaml`); lookback 60→120; DD cap 50%→35%.
 - Lesson: us20+120d → fund **+193.9%** vs SPY **+98.1%** (excess **+95.8%**, Sharpe **1.27**, Max DD **22.1%**). Trails 5-name absolute **+236%** but cuts DD ~20pp and lifts Sharpe. Monthly rebalance did not help. Same 120d on 5 names still **+232%** if DD cap stays 50%; **35% DD flatlines the 5-name path** (path DD ~40%). Prefer us20+35% as robustness champion; keep 5-name@50% as absolute-return reference.

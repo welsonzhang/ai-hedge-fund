@@ -1,5 +1,5 @@
 # Copy to ~/.hedge-fund/mandates/sim-1m.yaml for RSI beat-SPY runs.
-# Long-only soft momentum (120d) · $1M · Futu OpenD. Educational only.
+# Long-only hard-winner momentum (120d, ret≤0 → flat) · $1M · Futu OpenD.
 # Universe: docs/rsi/universes/us20.yaml (pass via --universe).
 schema_version: 2
 name: sim-1m

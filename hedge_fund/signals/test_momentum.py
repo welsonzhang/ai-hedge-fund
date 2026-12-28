@@ -23,10 +23,10 @@ def test_momentum_long_after_rally():
     assert not signal.metadata.get("abstained")
 
 
-def test_momentum_soft_long_after_selloff():
+def test_momentum_flat_after_selloff():
     days = [(f"2024-01-{i:02d}", 130 - i) for i in range(1, 31)]
     signal = MomentumModel(lookback_days=10, min_bars=5).predict("AAPL", "2024-01-30", _Prices(days))
-    assert 0.0 < signal.value < 0.5
+    assert signal.value == 0.0
     assert signal.metadata["lookback_return"] < 0
     assert MomentumModel.investment_approach == "long_only"
 
