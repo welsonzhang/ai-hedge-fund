@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | maxpos30 impact+us50 | _pending_ | `done` — **+608.4%** / us50 **+371.5%**; robust |
 | 2026-12-29 | max_position 0.30 | _pending_ | `done` — **CHAMPION FLIP** **+617.0%** / WF **5/5** |
 | 2026-12-29 | sa rtk2 hl/invvol/maxpos | _pending_ | `done` — hl/invvol trail; maxpos30 flips |
 | 2026-12-29 | sa rtk2 scale/quad quality | _pending_ | `done` — scale± and quality5 all trail; no flip |

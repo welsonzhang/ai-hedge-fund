@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — max_position 0.30 survives impact and us50
+- Context: 2× impact → **+608.4%** / WF **5/5**; us50 → **+371.5%** / WF **5/5** vs us20 **+617.0%**.
+- Lesson: Looser position cap remains cost- and universe-robust.
+- Apply when: stress-testing the maxpos=0.30 concentrated triple.
+
 ### 2026-12-29 — Scale and quality-quad trail the resid-topk2 peak
 - Context: resid/abs scale 0.25/0.35 and a 5% quality fourth sleeve all trail **+589.7%**.
 - Lesson: Matched scale=0.30 remains best; do not dilute with a fourth quality sleeve at this peak.
