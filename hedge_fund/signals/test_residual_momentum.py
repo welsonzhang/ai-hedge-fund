@@ -103,3 +103,53 @@ def test_residual_momentum_inv_vol_scales_hard():
 def test_residual_momentum_accepts_qqq_benchmark():
     model = ResidualMomentumModel(lookback_days=120, min_bars=40, tilt=1.0, benchmark="QQQ")
     assert model._benchmark == "QQQ"
+
+
+def test_residual_momentum_ewm_weights_recent_outperformance():
+    """A late surge beats an early surge under short half-life EWM."""
+    start = date(2024, 1, 1)
+
+    def path(early_ret: float, late_ret: float) -> list[_Bar]:
+        bars: list[_Bar] = []
+        px = 100.0
+        for i in range(130):
+            d = (start + timedelta(days=i)).isoformat()
+            if i == 40:
+                px *= 1.0 + early_ret
+            elif i == 120:
+                px *= 1.0 + late_ret
+            bars.append(_Bar(d, px))
+        return bars
+
+    class Data:
+        def __init__(self):
+            self._series = {
+                "SPY": path(0.0, 0.0),
+                "EARLY": path(+0.40, 0.0),
+                "LATE": path(0.0, +0.40),
+            }
+            self.as_of = (start + timedelta(days=129)).isoformat()
+
+        def get_prices(self, ticker, start, end, interval="day", interval_multiplier=1):
+            return [b for b in self._series[ticker] if start <= b.time[:10] <= end]
+
+    simple = ResidualMomentumModel(lookback_days=120, min_bars=40, tilt=1.0, scale=0.20)
+    ewm = ResidualMomentumModel(
+        lookback_days=120, min_bars=40, tilt=1.0, scale=0.20, halflife_days=20
+    )
+    data = Data()
+    # Simple total return treats early/late the same; EWM prefers LATE.
+    assert abs(simple.predict("EARLY", data.as_of, data).metadata["residual"]
+               - simple.predict("LATE", data.as_of, data).metadata["residual"]) < 1e-9
+    late = ewm.predict("LATE", data.as_of, data)
+    early = ewm.predict("EARLY", data.as_of, data)
+    assert late.metadata["residual"] > early.metadata["residual"]
+    assert late.metadata["halflife_days"] == 20
+    assert late.value >= early.value
+
+
+def test_residual_momentum_rejects_nonpositive_halflife():
+    import pytest
+
+    with pytest.raises(ValueError, match="halflife"):
+        ResidualMomentumModel(halflife_days=0)

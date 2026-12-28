@@ -3,6 +3,10 @@
 Overweight names whose lookback return exceeded the benchmark (positive
 residual). Distinct from absolute ``momentum`` and from residual
 mean-reversion (``stat_arb``).
+
+Optional ``halflife_days`` switches the lookback return to an exponentially
+weighted sum of daily returns (recent days weigh more) while keeping the
+same residual → hard → tilt path.
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ class ResidualMomentumModel(QuantModel):
         tilt: float = _RESIDUAL_MOM_TILT,
         scale: float = 0.20,
         inv_vol_ref: float | None = None,
+        halflife_days: float | None = None,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
@@ -40,12 +45,15 @@ class ResidualMomentumModel(QuantModel):
             raise ValueError("scale must be positive")
         if inv_vol_ref is not None and inv_vol_ref <= 0:
             raise ValueError("inv_vol_ref must be positive")
+        if halflife_days is not None and halflife_days <= 0:
+            raise ValueError("halflife_days must be positive")
         self._benchmark = benchmark
         self._lookback_days = lookback_days
         self._min_bars = min_bars
         self._tilt = tilt
         self._scale = scale
         self._inv_vol_ref = inv_vol_ref
+        self._halflife_days = halflife_days
         self._bench_cache: dict[str, float | None] = {}
 
     @staticmethod
@@ -56,6 +64,31 @@ class ResidualMomentumModel(QuantModel):
         mean = sum(rets) / len(rets)
         var = sum((r - mean) ** 2 for r in rets) / (len(rets) - 1)
         return sqrt(var) * sqrt(252.0)
+
+    @staticmethod
+    def _window_return(closes: list[float], *, halflife_days: float | None) -> float | None:
+        """Simple total return, or EWM-weighted daily-return × n when half-life set."""
+        if len(closes) < 2:
+            return None
+        first, last = closes[0], closes[-1]
+        if first <= 0 or last <= 0:
+            return None
+        if halflife_days is None:
+            return last / first - 1.0
+        rets = [
+            closes[i] / closes[i - 1] - 1.0
+            for i in range(1, len(closes))
+            if closes[i - 1] > 0 and closes[i] > 0
+        ]
+        if not rets:
+            return None
+        n = len(rets)
+        weights = [0.5 ** ((n - 1 - i) / halflife_days) for i in range(n)]
+        wsum = sum(weights)
+        if wsum <= 0:
+            return None
+        avg = sum(w * r for w, r in zip(weights, rets)) / wsum
+        return avg * n
 
     @property
     def name(self) -> str:
@@ -70,11 +103,7 @@ class ResidualMomentumModel(QuantModel):
             self._bench_cache[date] = None
             return None
         window = bars[-self._lookback_days :]
-        first, last = window[0].close, window[-1].close
-        if first <= 0 or last <= 0:
-            self._bench_cache[date] = None
-            return None
-        ret = last / first - 1.0
+        ret = self._window_return([b.close for b in window], halflife_days=self._halflife_days)
         self._bench_cache[date] = ret
         return ret
 
@@ -99,8 +128,8 @@ class ResidualMomentumModel(QuantModel):
                 metadata={"abstained": True, "reason": "insufficient_bars"},
             )
         window = bars[-self._lookback_days :]
-        first, last = window[0].close, window[-1].close
-        if first <= 0 or last <= 0:
+        ticker_ret = self._window_return([b.close for b in window], halflife_days=self._halflife_days)
+        if ticker_ret is None:
             return Signal(
                 model_name=self.name,
                 ticker=ticker,
@@ -108,7 +137,6 @@ class ResidualMomentumModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "bad_price"},
             )
-        ticker_ret = last / first - 1.0
         residual = ticker_ret - bench_ret
         hard = 0.0 if residual <= 0.0 else min(1.0, residual / self._scale)
         vol = None
@@ -131,6 +159,7 @@ class ResidualMomentumModel(QuantModel):
                 "residual": residual,
                 "hard": hard,
                 "tilt": self._tilt,
+                "halflife_days": self._halflife_days,
                 "realized_vol": vol,
                 "vol_factor": vol_factor,
                 "bars": len(window),

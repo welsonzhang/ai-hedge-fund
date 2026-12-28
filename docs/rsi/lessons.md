@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Short EWM residual half-life overfits and blows 2022
+- Context: Monthly hard residmom `halflife_days=20` → **+183.5%** / DD **34.9%** / WF **4/5** (2022 **−25.8%**) vs simple-return champ **+238.2%** / **5/5**.
+- Lesson: Emphasizing recent daily residuals is another hotter-recent / worse-bear lever. Keep `halflife_days` opt-in; default remains simple total return. Try longer half-lives before abandoning the dial.
+- Apply when: tuning residual return estimators (EWM vs simple).
+
 ### 2026-12-29 — In-sleeve conviction blend loses to capital duals
 - Context: Equal-weight residmom+momentum *models* in one sleeve → **+226.9%** / WF **4/5** vs static capital dual **+237.6%** / **5/5** / champ **+238.2%**.
 - Lesson: Blending absolute and residual views before sizing dilutes the hard residual edge and can lose a calendar year. Prefer separate capital sleeves (static weights) over multi-model conviction blends for this book.

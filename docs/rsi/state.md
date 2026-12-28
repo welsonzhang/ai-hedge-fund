@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. EWM residual / other code levers — in-sleeve blend lost 2025.
+1. Longer EWM half-life / other levers — ewm20 lost 2022 hard.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_monthly_ewm20
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly hard residmom **halflife_days=20** |
+| Fund return | **+183.5%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.08** / **34.9%** |
+| Walk-forward | **4/5** (2022 **−25.8%** vs SPY **−18.6%**) |
+| Decision | **Ship dial; do not flip** — short EWM over-weights recent noise |
+| Artifact | `~/.hedge-fund/research/monthly-ewm20-tilt10-5y-20261228-182025.json` |
 
 ## last_blend_residmom_mom
 
