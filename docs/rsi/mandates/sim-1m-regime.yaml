@@ -1,0 +1,22 @@
+# Long-only SPY-trend regime gate over the universe · $1M · Futu OpenD.
+schema_version: 2
+name: sim-1m-regime
+strategies:
+  - name: regime-sleeve
+    blend: {mode: long_only}
+    weight: 1.0
+    models:
+      - name: market_regime
+        params: {lookback_days: 60, risk_off_conviction: 0.0}
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  max_drawdown_pct: 0.35
+costs:
+  spread_bps: 5
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: weekly
+benchmark: SPY

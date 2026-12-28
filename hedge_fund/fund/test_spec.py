@@ -245,6 +245,7 @@ def test_all_profiles_are_explicit(name):
         ("momentum", "long_only"),
         ("mean_reversion", "long_only"),
         ("quality_hold", "long_only"),
+        ("market_regime", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -270,6 +271,7 @@ def test_initial_analyst_horizons():
         "phil_fisher": 252, "mohnish_pabrai": 252, "rakesh_jhunjhunwala": 252,
         "druckenmiller": 126, "nassim_taleb": 126,
         "pead": 60, "momentum": 20, "mean_reversion": 5, "quality_hold": 63,
+        "market_regime": 20,
     }
 
 

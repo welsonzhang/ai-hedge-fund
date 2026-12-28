@@ -4,7 +4,7 @@
 
 ## current
 
-_None — multi-pod generator shipped; 24h RSI continues on timer._
+_None — pick `next[0]`._
 
 ## status
 
@@ -16,9 +16,22 @@ _None._
 
 ## next
 
-1. Market-regime detection or statistical arbitrage quant model.
-2. Mean-reversion / quality / invvol / feed remain trials — do not flip champion without gate.
-3. Paper promote remains human-gated (VISION).
+1. Statistical arbitrage quant model (residual vs SPY).
+2. HMM / richer regime-switching on top of the SPY-trend gate.
+3. Mean-reversion / quality / invvol / feed / regime remain trials — do not flip champion without gate.
+4. Paper promote remains human-gated (VISION).
+
+## last_market_regime
+
+| Field | Value |
+|-------|-------|
+| Slice | `MarketRegimeModel` SPY 60d; `risk_off_conviction=0.0` (cash in risk-off) |
+| Window | 2021-01-01 → 2025-12-31 us20 |
+| Fund return | **+113.3%** vs SPY **+98.1%** (beats SPY; trails momentum **+207.4%**) |
+| Sharpe / Max DD | **1.20** / **33.1%** |
+| Walk-forward | **4/5** (miss 2022 **−31.6%** vs SPY **−18.6%**) |
+| Decision | **Ship as alpha; do not flip champion** |
+| Artifact | `~/.hedge-fund/research/regime-5y-20261228-173213.json` |
 
 ## last_feed_dd_cut
 

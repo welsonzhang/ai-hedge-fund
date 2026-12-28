@@ -13,6 +13,7 @@ from hedge_fund.signals.druckenmiller import DruckenmillerAgent
 from hedge_fund.signals.graham import GrahamAgent
 from hedge_fund.signals.llm_agent import LLMAgent
 from hedge_fund.signals.lynch import LynchAgent
+from hedge_fund.signals.market_regime import MarketRegimeModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.michael_burry import MichaelBurryAgent
 from hedge_fund.signals.mohnish_pabrai import MohnishPabraiAgent
@@ -30,6 +31,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "momentum": MomentumModel,
     "mean_reversion": MeanReversionModel,
     "quality_hold": QualityHoldModel,
+    "market_regime": MarketRegimeModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
@@ -97,6 +99,7 @@ __all__ = [
     "MomentumModel",
     "MeanReversionModel",
     "QualityHoldModel",
+    "MarketRegimeModel",
     "ALPHA_MODEL_REGISTRY",
     "get_investment_approach",
     "get_horizon_days",

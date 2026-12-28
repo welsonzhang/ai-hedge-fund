@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Regime gate needs cash (0 conviction), not a floor
+- Context: First `market_regime` draft used `risk_off_conviction=0.25` for every name → long_only blend still normalized to a full EW book (**+205%**, identical to EW). With `0.0`, risk-off abstains → cash; 5y **+113.3%** vs SPY **+98.1%**, WF **4/5** (2022 −31.6%).
+- Lesson: Equal positive convictions never reduce gross. A regime filter that should de-risk must emit **0** (or shrink `gross_target` at the portfolio layer). Ship the SPY-trend gate; do not flip over `mom_lb120_tilt0.5` (**5/5** / **+207.4%**).
+- Apply when: building market-timing / HMM sleeves or reading regime artifacts that look like buy-and-hold.
+
 ### 2026-12-29 — Strategy generator emits one-sleeve candidates, not a champion
 - Context: `aihf research generate --analysts …` writes `~/.hedge-fund/research/gen/*.yaml` from registry keys × optional param JSON.
 - Lesson: Generation is research plumbing. Candidates still need the distinct PBO / WF flip gate before replacing `mom_lb120_tilt0.5`.
