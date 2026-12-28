@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | maxdd± / gross1.1 | _pending_ | `blocked` — matched **+1143.3%** (limits non-binding); no flip |
 | 2026-12-29 | hl126 dynamic allocators | _pending_ | `blocked` — scorecard/invvol/feed trail static 57/43 |
 | 2026-12-29 | dual-abs reintro on hl126 | _pending_ | `blocked` — abs10/15 trail (**+1088%** / **+1060%**) |
 | 2026-12-29 | mean_reversion EWM halflife | _pending_ | `done` — capability ships; tiny sleeve trails |
