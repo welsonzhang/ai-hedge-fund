@@ -16,10 +16,18 @@ _None._
 
 ## next
 
-1. Calendar-aware paper scheduler (ROADMAP autonomy).
-2. Dual-sleeve momentum + stat_arb feed trial.
+1. Dual-sleeve momentum + stat_arb feed trial.
+2. Exchange early-close awareness / richer notify channels.
 3. Mean-reversion / quality / invvol / feed / regime / stat_arb remain trials — do not flip champion without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_paper_schedule
+
+| Field | Value |
+|-------|-------|
+| Slice | `us_calendar` + holiday-aware `following_session` + `aihf paper schedule` |
+| Gate | Process — no alpha flip |
+| Decision | **Ship** |
 
 ## last_regime_vol
 

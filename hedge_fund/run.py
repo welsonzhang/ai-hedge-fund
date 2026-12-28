@@ -46,6 +46,11 @@ Usage::
 
             aihf paper due alpha && aihf paper tick alpha
 
+    aihf paper schedule alpha
+        Print the next expected NYSE close (holiday-aware) and whether a
+        tick is due now. For humans / cron planning; still use `due`+`tick`
+        to advance.
+
     aihf paper heartbeat alpha
         Append a heartbeat line to events.jsonl and print a JSON pulse
         (NAV, last session, halt, due). Safe for monitoring cron.
@@ -200,6 +205,14 @@ def _parser() -> argparse.ArgumentParser:
         "when the next unrecorded session is available; exit 1 with due=false otherwise.",
     )
     due.add_argument("name")
+
+    schedule = actions.add_parser(
+        "schedule",
+        help="next expected NYSE close + due status (JSON)",
+        description="Holiday-aware next-close hint for cron/humans. Does not "
+        "advance the fund; pair with `due`/`tick` when a session is available.",
+    )
+    schedule.add_argument("name")
 
     heartbeat = actions.add_parser(
         "heartbeat",
@@ -507,6 +520,41 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
         payload = {"due": due_session is not None, "session": due_session, "halted": None}
         print(json.dumps(payload))
         sys.exit(0 if due_session is not None else 1)
+
+    if args.action == "schedule":
+        import json
+        from datetime import datetime
+
+        from hedge_fund.data.sessions import NEW_YORK
+        from hedge_fund.data.us_calendar import is_nyse_holiday, is_nyse_trading_day
+        from hedge_fund.paper import following_session
+
+        deployed = load_deployed(directory)
+        ledger = Ledger(directory)
+        latest = ledger.latest()
+        last = None if latest is None else latest.session
+        halted = ledger.halted()
+        now = datetime.now(NEW_YORK)
+        today = now.date()
+        due_session = None
+        if not halted:
+            with make_raw_client() as raw:
+                due_session = next_session(
+                    CachedDataClient(raw, live=deployed.spec.is_intraday), deployed.spec, last
+                )
+        print(json.dumps({
+            "name": deployed.name,
+            "now_et": now.isoformat(),
+            "today_trading_day": is_nyse_trading_day(today),
+            "today_holiday": is_nyse_holiday(today),
+            "next_close_hint": following_session(deployed.spec, last, now),
+            "last_session": last,
+            "due": due_session is not None,
+            "due_session": due_session,
+            "halted": halted or None,
+            "cron_hint": "30 16 * * 1-5  aihf paper due NAME && aihf paper tick NAME",
+        }))
+        return
 
     if args.action == "heartbeat":
         import json

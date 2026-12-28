@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Next-close hints need holidays, not just weekends
+- Context: `following_session` used to skip only Sat/Sun; Jul 4 / Thanksgiving lied to cron. Added `hedge_fund.data.us_calendar` (observed NYSE full-day set) + `aihf paper schedule`.
+- Lesson: Scheduler messaging is independent of bar discovery (benchmark prints still gate `due`/`tick`). Keep the calendar minimal; early closes stay out of scope until needed.
+- Apply when: writing cron windows or reading `next_close_hint` around holiday weeks.
+
 ### 2026-12-29 — 25% SPY vol cap barely binds on 5y us20
 - Context: `market_regime` with `max_realized_vol=0.25` (20d) → **+114.9%** vs plain trend gate **+113.3%**; same WF **4/5**.
 - Lesson: A mild vol dial is a control, not free alpha in this window. Keep the optional params; tighten only with an explicit stress hypothesis (and expect more cash / lower return).

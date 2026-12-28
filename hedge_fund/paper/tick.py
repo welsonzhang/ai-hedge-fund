@@ -30,6 +30,7 @@ from hedge_fund.brokers.paper import PaperBroker
 from hedge_fund.data.bars import current_bar, is_intraday, is_last_bar, next_bar, previous_bar, session_date
 from hedge_fund.data.protocol import DataClient
 from hedge_fund.data.sessions import completed_through, NEW_YORK, previous_day, session_closes
+from hedge_fund.data.us_calendar import next_nyse_trading_day
 from hedge_fund.fund import Fund, FundSpec, TradingWindow
 from hedge_fund.paper.deployed import BROKER_FILE, load_deployed
 from hedge_fund.paper.ledger import Ledger
@@ -114,16 +115,14 @@ def next_session(
 
 def following_session(spec: FundSpec, after: str | None, now: datetime) -> str:
     """When the session after the current one arrives, as a short phrase
-    for a human: the next bar boundary, or the next weekday's close."""
+    for a human: the next bar boundary, or the next NYSE trading day's close
+    (skips weekends and common full-day exchange holidays)."""
     if spec.is_intraday:
         upcoming = next_bar(now, spec.interval_seconds, spec.window)
         same_day = upcoming.date() == now.astimezone(NEW_YORK).date()
         return upcoming.strftime("%H:%M:%S ET" if same_day else "%a %H:%M:%S ET")
     day = _date.fromisoformat(session_date(after)) if after else now.astimezone(NEW_YORK).date()
-    day += timedelta(days=1)
-    while day.weekday() >= 5:
-        day += timedelta(days=1)
-    return f"{day.isoformat()} close"
+    return f"{next_nyse_trading_day(day).isoformat()} close"
 
 
 def previous_session(session: str, spec: FundSpec) -> str:

@@ -95,7 +95,7 @@ can be backtested and combined — is a great first contribution:
 
 | Item | Status |
 |------|--------|
-| Scheduler / daemon — market-calendar cron, idempotent ticks, kill-switch | 🚧 (`aihf paper due` + `tick` are cron-safe; `paper run` daemon ships; calendar-aware built-in next) |
+| Scheduler / daemon — market-calendar cron, idempotent ticks, kill-switch | 🚧 (`due`/`tick`/`run` + holiday-aware `schedule` / next-close; exchange early-close next) |
 | Observability — per-cycle events, notifications, heartbeat | 🚧 (`heartbeat` + optional `HEDGE_FUND_NOTIFY_WEBHOOK` on halt/resume; richer channels next) |
 | Research lab — backtest candidate strategies/allocators alongside the live fund | 🚧 (`aihf research gate` ships distinct CPCV/PBO grid; allocator lab next) |
 | Strategy generator — composes candidate strategies from the building blocks (analysts × policies × parameters), driven by the fund's mandate | ✅ (`aihf research generate` + `--multi-pod`) |
