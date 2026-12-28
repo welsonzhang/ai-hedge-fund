@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Thirty-eighth champion flip: abs slow hl=100 with hl=80
+- Context: On topk2 dual-abs, slow hl **100** + fast hl **80** → **+916.5%** vs hl120/80 **+890.3%**. Impact **+891.1%**; us50 **+498.9%**. Neighbors 95/105 trail.
+- Lesson: Dual-horizon abs prefers **closer** half-lives (100/80) over wide 120/60 once concentrated at top_k=2.
+- Apply when: retuning abs EWM pairs after top_k concentration.
+
+### 2026-12-29 — Dual-abs concentration path: tk5→tk3→tk2 then fasthl80
+- Context: top_k=3 **+855.8%** → top_k=2 **+856.0%** → hl80 fast **+890.3%**. top_k=1 **+785.8%** overshoots. Unequal weights mostly trail equal 16.53/16.53.
+- Lesson: Concentrate dual abs to **top_k=2** (not 1); then retune half-lives. Equal abs weights remain the default.
+- Apply when: dual-abs book looks saturated on top_k=5.
+
 ### 2026-12-29 — Thirty-fourth champion flip: dual-horizon abs sleeves
 - Context: Split abs 33.06% into **hl=120 top_k=5** + **hl=60 top_k=5** → **+776.4%** / WF **5/5** vs single hl120 topk9 **+763.2%**. Impact **+757.3%**; us50 **+462%**.
 - Lesson: Multi-horizon abs diversification beats concentrating one abs EWM into more names. Prefer dual abs sleeves next.
