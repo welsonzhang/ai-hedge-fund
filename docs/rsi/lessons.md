@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Dual mom+statarb can beat full-sample and still fail flip
+- Context: feed_winners mom + residual stat-arb → **+208.1%** (above single mom **+207.4%**) but WF **4/5** (2022 −19.9% vs SPY −18.6%); incumbent **5/5**.
+- Lesson: A hotter 5y total return is not enough. `should_flip_champion` blocks on any calendar-year regression vs the incumbent's beat count. Keep dual books as research sleeves.
+- Apply when: multi-pod books post a thin full-sample edge over tilt=0.5.
+
 ### 2026-12-29 — Next-close hints need holidays, not just weekends
 - Context: `following_session` used to skip only Sat/Sun; Jul 4 / Thanksgiving lied to cron. Added `hedge_fund.data.us_calendar` (observed NYSE full-day set) + `aihf paper schedule`.
 - Lesson: Scheduler messaging is independent of bar discovery (benchmark prints still gate `due`/`tick`). Keep the calendar minimal; early closes stay out of scope until needed.

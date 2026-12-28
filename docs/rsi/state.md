@@ -16,10 +16,22 @@ _None._
 
 ## next
 
-1. Dual-sleeve momentum + stat_arb feed trial.
+1. Residual-momentum (opposite of residual MR) distinct arm.
 2. Exchange early-close awareness / richer notify channels.
-3. Mean-reversion / quality / invvol / feed / regime / stat_arb remain trials — do not flip champion without gate.
+3. Dual mom+statarb / meanrev / quality / regime remain trials — do not flip without WF gate (even if full-sample hotter).
 4. Paper promote remains human-gated (VISION).
+
+## last_mom_statarb
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual mom + `stat_arb`, `feed_winners` |
+| Window | 2021-01-01 → 2025-12-31 us20 |
+| Fund return | **+208.1%** vs SPY **+98.1%** (slightly above single mom **+207.4%**) |
+| Sharpe / Max DD | **1.25** / **25.3%** |
+| Walk-forward | **4/5** (miss 2022 **−19.9%** vs SPY **−18.6%**) |
+| Decision | **Ship trial; do not flip** — WF year regression vs incumbent **5/5** |
+| Artifact | `~/.hedge-fund/research/mom-statarb-5y-20261228-173619.json` |
 
 ## last_paper_schedule
 

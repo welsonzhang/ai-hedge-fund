@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Dual mom + stat_arb feed_winners | _pending_ | `done` — **+208.1%** vs SPY (hotter full-sample); WF 4/5; **no flip** |
 | 2026-12-29 | NYSE holiday calendar + `paper schedule` | _pending_ | `done` — next-close skips holidays; process slice |
 | 2026-12-29 | Regime + realized-vol cap | _pending_ | `done` — **+114.9%** vs SPY; ≈ plain regime; vol dial ships |
 | 2026-12-29 | Stat-arb residual vs SPY | _pending_ | `done` — **+205.5%** vs SPY; WF 4/5; ship-only, no flip |
