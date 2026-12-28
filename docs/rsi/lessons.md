@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — resid max_avg_upper_wick soft ceiling trails/matches
+- Context: Soft dual probes uw60 matched +1150.7% (no-op); uw50/40/35 → +1068%/+952%/+927% trail.
+- Lesson: Upper-wick rejection ceilings cut the same winners relvol already filters; too-loose ceilings are no-ops. Freeze with other micros.
+- Apply when: tempted to stack candle rejection gates on top of min_rel_volume=0.4.
+
 ### 2026-12-29 — short_upper_wick ships; mild SPY-beater; PBO holds 0.4
 - Context: Small upper-wick acceptance solo **+100.1%**; PBO arm **+106.6%** vs SPY. PBO stays **0.4**.
 - Lesson: Acceptance-at-highs is a mild candle diversifier that does not inflate PBO (unlike lower_wick) — keep in default grid.

@@ -24,6 +24,10 @@ Optional ``min_avg_clv`` requires the average close-location value over the
 last ``clv_lookback`` formation bars to be at least the floor (buying-pressure
 confirm). Soft floors near 0.0 may clear the gate after volume freeze.
 
+Optional ``max_avg_upper_wick`` requires the average upper-wick share of the
+bar range over ``clv_lookback`` bars to be at most the ceiling (acceptance at
+highs). Soft ceilings near 0.5 may clear after volume freeze.
+
 Optional ``min_rel_volume`` requires the latest bar's volume to be at least
 this multiple of the formation-window average volume before hard conviction
 fires (volume confirmation). Default None disables the gate.
@@ -65,6 +69,7 @@ class ResidualMomentumModel(QuantModel):
         min_rel_volume: float | None = None,
         min_avg_clv: float | None = None,
         clv_lookback: int = 10,
+        max_avg_upper_wick: float | None = None,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
@@ -86,6 +91,8 @@ class ResidualMomentumModel(QuantModel):
             raise ValueError("min_avg_clv must be in [-1, 1]")
         if clv_lookback < 1:
             raise ValueError("clv_lookback must be >= 1")
+        if max_avg_upper_wick is not None and not 0.0 < max_avg_upper_wick <= 1.0:
+            raise ValueError("max_avg_upper_wick must be in (0, 1]")
         self._benchmark = benchmark
         self._lookback_days = lookback_days
         self._min_bars = min_bars
@@ -100,6 +107,7 @@ class ResidualMomentumModel(QuantModel):
         self._min_rel_volume = min_rel_volume
         self._min_avg_clv = min_avg_clv
         self._clv_lookback = clv_lookback
+        self._max_avg_upper_wick = max_avg_upper_wick
         self._bench_cache: dict[str, float | None] = {}
 
     @staticmethod
@@ -196,6 +204,7 @@ class ResidualMomentumModel(QuantModel):
         by_vol_t = {b.time[:10]: getattr(b, "volume", 0) or 0 for b in bars}
         by_hlc_t = {
             b.time[:10]: (
+                float(getattr(b, "open", b.close) or b.close),
                 float(getattr(b, "high", b.close) or b.close),
                 float(getattr(b, "low", b.close) or b.close),
                 float(b.close),
@@ -263,13 +272,26 @@ class ResidualMomentumModel(QuantModel):
         if self._min_avg_clv is not None:
             clv_start = max(0, end_idx - self._clv_lookback + 1)
             clvs: list[float] = []
-            for high, low, close in ticker_hlc[clv_start : end_idx + 1]:
+            for _o, high, low, close in ticker_hlc[clv_start : end_idx + 1]:
                 span = high - low
                 if high <= 0 or low <= 0 or close <= 0:
                     continue
                 clvs.append(0.0 if span <= 1e-12 else ((close - low) - (high - close)) / span)
             avg_clv = (sum(clvs) / len(clvs)) if clvs else None
             clv_ok = avg_clv is not None and avg_clv >= self._min_avg_clv
+        avg_upper = None
+        upper_ok = True
+        if self._max_avg_upper_wick is not None:
+            uw_start = max(0, end_idx - self._clv_lookback + 1)
+            uppers: list[float] = []
+            for open_px, high, low, close in ticker_hlc[uw_start : end_idx + 1]:
+                span = high - low
+                if high <= 0 or low <= 0 or close <= 0 or open_px <= 0 or high < low:
+                    continue
+                body_hi = max(open_px, close)
+                uppers.append(0.0 if span <= 1e-12 else max(0.0, (high - body_hi) / span))
+            avg_upper = (sum(uppers) / len(uppers)) if uppers else None
+            upper_ok = avg_upper is not None and avg_upper <= self._max_avg_upper_wick
         hard = (
             0.0
             if residual <= 0.0
@@ -278,6 +300,7 @@ class ResidualMomentumModel(QuantModel):
             or not er_ok
             or not vol_ok
             or not clv_ok
+            or not upper_ok
             else min(1.0, residual / self._scale)
         )
         vol = None
@@ -321,6 +344,9 @@ class ResidualMomentumModel(QuantModel):
                 "min_avg_clv": self._min_avg_clv,
                 "clv_lookback": self._clv_lookback,
                 "clv_ok": clv_ok,
+                "avg_upper_wick": avg_upper,
+                "max_avg_upper_wick": self._max_avg_upper_wick,
+                "upper_ok": upper_ok,
                 "confirmed": confirmed,
                 "realized_vol": vol,
                 "vol_factor": vol_factor,

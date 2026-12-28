@@ -416,3 +416,53 @@ def test_residual_momentum_min_avg_clv_requires_buying_pressure():
     assert plain.predict("AAPL", data.as_of, data).value > 0.0
     assert gated.predict("AAPL", data.as_of, data).metadata["clv_ok"] is False
     assert gated.predict("AAPL", data.as_of, data).value == 0.0
+
+
+def test_residual_momentum_max_avg_upper_wick_requires_acceptance():
+    """Upper-wick ceiling zeros a leader with long rejection wicks."""
+    import pytest
+
+    with pytest.raises(ValueError, match="max_avg_upper_wick"):
+        ResidualMomentumModel(max_avg_upper_wick=0)
+
+    start = date(2024, 1, 1)
+
+    class OHLCBar:
+        def __init__(self, time: str, close: float, *, high: float, low: float, open: float) -> None:
+            self.time = time
+            self.close = close
+            self.high = high
+            self.low = low
+            self.open = open
+            self.volume = 1_000_000
+
+    def path(end_ret: float, *, reject: bool) -> list:
+        bars = []
+        for i in range(50):
+            d = (start + timedelta(days=i)).isoformat()
+            px = 100.0 if i < 49 else 100.0 * (1.0 + end_ret)
+            if reject:
+                bars.append(OHLCBar(d, px, open=px, high=px + 5.0, low=px - 0.5))
+            else:
+                bars.append(OHLCBar(d, px, open=px - 0.5, high=px + 0.2, low=px - 1.0))
+        return bars
+
+    class Data:
+        def __init__(self):
+            self._series = {
+                "SPY": path(+0.05, reject=False),
+                "AAPL": path(+0.30, reject=True),
+            }
+            self.as_of = (start + timedelta(days=49)).isoformat()
+
+        def get_prices(self, ticker, start, end, interval="day", interval_multiplier=1):
+            return [b for b in self._series[ticker] if start <= b.time[:10] <= end]
+
+    data = Data()
+    plain = ResidualMomentumModel(lookback_days=40, min_bars=20, tilt=1.0, scale=0.20)
+    gated = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, max_avg_upper_wick=0.25, clv_lookback=5
+    )
+    assert plain.predict("AAPL", data.as_of, data).value > 0.0
+    assert gated.predict("AAPL", data.as_of, data).metadata["upper_ok"] is False
+    assert gated.predict("AAPL", data.as_of, data).value == 0.0
