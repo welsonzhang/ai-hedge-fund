@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Scale and quality-quad trail the resid-topk2 peak
+- Context: resid/abs scale 0.25/0.35 and a 5% quality fourth sleeve all trail **+589.7%**.
+- Lesson: Matched scale=0.30 remains best; do not dilute with a fourth quality sleeve at this peak.
+- Apply when: retuning scales or adding sleeves on the current triple.
+
 ### 2026-12-29 — Resid top_k=2 @ sa25% survives stress; weight stays 25%
 - Context: 2× impact → **+582.4%**; us50 → **+364.6%**; sa weights 20/22/28/30 all trail **+589.7%**.
 - Lesson: After resid top_k flip, diversifier weight peak can hold — still verify ±5pp.
