@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. New levers vs ewm100s30 top_k=10 — impact-robust; stop hl micro-sweeps.
+1. New alpha/process vs ewm100s30 — us50 WF 5/5; keep us20 primary.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_ewm100_us50_smoke
+
+| Field | Value |
+|-------|-------|
+| Slice | ewm100 scale30 top_k=10 on **us50** |
+| Fund return | **+184.8%** vs us20 **+281.6%** / SPY **+98.1%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship smoke; do not flip universe** |
+| Artifact | `~/.hedge-fund/research/ewm100s30-us50-5y-20261228-183126.json` |
 
 ## last_ewm100_impact
 
