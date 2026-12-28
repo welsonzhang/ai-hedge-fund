@@ -1,15 +1,15 @@
-# RSI champion: dual EWM100 residual momentum (25%, scale=0.30, top_k=5)
+# RSI champion: dual EWM100 residual momentum (25%, scale=0.30, top_k=3)
 # + absolute momentum with EWM hl=100 and scale=0.30 (75%, top_k=10), monthly.
 # Universe: docs/rsi/universes/us20.yaml (pass via --universe).
-# Flipped 2026-12-29 from resid top_k=10 (+295.9%) after top_k=5 posted +296.5%,
-# WF 5/5, CPCV OOS 10/10, PROMOTE True.
+# Flipped 2026-12-29 from resid top_k=5 (+296.5%) after top_k=3 posted +318.3%,
+# WF 5/5 (2022 −8.2%), CPCV OOS 10/10, PROMOTE True.
 schema_version: 2
 name: sim-1m
 strategies:
 - name: residmom-sleeve
   blend:
     mode: long_only
-    top_k: 5
+    top_k: 3
   weight: 0.25
   models:
   - name: residual_momentum

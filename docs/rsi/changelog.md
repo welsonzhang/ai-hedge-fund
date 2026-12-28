@@ -4,6 +4,9 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual topk3 impact+us50 | _pending_ | `done` — **+316.5%** / us50 **+234.9%**; robust |
+| 2026-12-29 | dual resid top_k=3 | _pending_ | `done` — **CHAMPION FLIP** **+318.3%** / WF **5/5** |
+| 2026-12-29 | resid top_k neighborhood | _pending_ | `done` — 2/4/7 trail; 3 local max |
 | 2026-12-29 | dual topk5 impact+us50 | _pending_ | `done` — **+295.0%** / us50 **+207.8%**; robust |
 | 2026-12-29 | dual topk5 impact+us50 | _pending_ | `done` — **+295.0%** / us50 **+207.8%**; robust |
 | 2026-12-29 | dual 25/75 resid top_k=5 | _pending_ | `done` — **CHAMPION FLIP** **+296.5%** / WF **5/5** |

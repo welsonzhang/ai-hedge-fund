@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Resid top_k=3 dual survives impact and us50
+- Context: 2× impact → **+316.5%** / WF **5/5**; us50 → **+234.9%** / WF **5/5** vs us20 **+318.3%**.
+- Lesson: Hotter concentration still cost- and universe-robust. Keep us20 primary.
+- Apply when: stress-testing the resid top_k=3 25/75 dual.
+
+### 2026-12-29 — Fifteenth champion flip: resid top_k=3 on 25/75 dual
+- Context: resid top_k=3 → **+318.3%** / WF **5/5** (2022 **−8.2%**) vs top_k=5 **+296.5%**. Neighbors top_k=2 (**+310.9%**) and top_k=4 (**+293.9%**) trail.
+- Lesson: Aggressive concentration on the 25% resid sleeve is the local max at 3 names. Stop ±1 top_k sweeps.
+- Apply when: retuning resid `top_k` on the 25/75 dual.
+
 ### 2026-12-29 — Resid top_k=5 dual survives impact and us50
 - Context: 2× impact → **+295.0%** / WF **5/5**; us50 → **+207.8%** / WF **5/5** vs us20 **+296.5%**.
 - Lesson: New champ remains cost- and universe-robust. Keep us20 primary.

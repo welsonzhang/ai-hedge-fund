@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. New alpha/process vs resid-topk5 dual (impact/us50 robust).
-2. Stop weight / abs soft-tilt / short-lb micro-sweeps.
+1. New alpha/process vs resid top_k=3 dual (impact/us50 robust).
+2. Stop resid top_k / weight / abs soft-tilt micro-sweeps.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_grid_prune
@@ -85,14 +85,40 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** dual 25/75 with resid **top_k=5** |
-| Fund return | **+296.5%** vs prior resid top_k=10 **+295.9%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.31** / **25.9%** |
-| Walk-forward | **5/5** (2022 **−9.7%**, 2025 **+24.8%**) |
+| Slice | **Champion flip:** dual 25/75 resid **top_k=3** |
+| Fund return | **+318.3%** vs prior top_k=5 **+296.5%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.31** / **27.9%** |
+| Walk-forward | **5/5** (2022 **−8.2%**, 2025 **+22.9%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/dual-2575-resid-topk5b-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior → `sim-1m-dual-2575-resid-topk10.yaml`) |
+| Artifact | `~/.hedge-fund/research/dual-2575-resid-topk3-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior top_k=5 → `sim-1m-dual-2575-resid-topk5.yaml`) |
+
+## last_topk3_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+316.5%** / WF **5/5** vs base **+318.3%** — robust |
+| us50 | **+234.9%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
+
+## last_resid_topk_neighborhood
+
+| Field | Value |
+|-------|-------|
+| top_k=2 | **+310.9%** / WF **5/5** — trails 3 |
+| top_k=3 | **+318.3%** — **champion** |
+| top_k=4 | **+293.9%** / WF **5/5** — trails |
+| top_k=7 | **+292.6%** — trails |
+| Decision | **top_k=3 local max** — stop resid top_k micro-sweeps |
+
+## prior_dual_2575_resid_topk5_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual 25/75 resid top_k=5 (superseded by top_k=3) |
+| Fund return | **+296.5%** / Sharpe **1.31** / Max DD **25.9%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-2575-resid-topk5.yaml` |
+
 
 ## prior_dual_2575_resid_topk10_champion
 
