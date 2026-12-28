@@ -108,9 +108,9 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
     ),
     DistinctTrialSpec(
-        "close_location_monthly_20",
+        "close_location_monthly_10",
         "close_location",
-        lookback_days=20,
+        lookback_days=10,
         tilt=1.0,
         rebalance="monthly",
     ),

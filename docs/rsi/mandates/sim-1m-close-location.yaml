@@ -7,7 +7,7 @@ strategies:
     weight: 1.0
     models:
       - name: close_location
-        params: {lookback_days: 20, tilt: 0.5}
+        params: {lookback_days: 10, tilt: 0.5}
 risk:
   max_position_pct: 0.25
   max_gross_exposure: 1.0

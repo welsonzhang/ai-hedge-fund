@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — CLV lookback 10 best solo; keep mom_lb60 in PBO
+- Context: CLV lb10/20/40/60 solos → **+204.7% / +191% / +160% / +116%**. Triple sa38+clv5 trails. Dropping mom_lb60 raised PBO to **0.8**; restoring it returns **0.7** with CLV10 arm.
+- Lesson: Shorter CLV lookbacks beat longer on us20; do not prune mom_lb60 — it helps PBO diversity. CLV still dilutes the dual as a sleeve.
+- Apply when: tuning CLV PBO arms or further mom grid hygiene.
+
 ### 2026-12-29 — close_location + PBO 0.7 after mom mid-tilt prune
 - Context: New ``close_location`` (avg CLV) solo **+191.0%** vs SPY **+98.1%**; triple dilutes. True-high Donchian solo **+94.2%**. Distinct grid: drop ``mom_lb120_tilt0.5``, add CLV → PBO **0.7** (was **0.9**), OOS **100%**.
 - Lesson: Mid-tilt mom arms inflate PBO; OHLC buying-pressure (CLV) is a useful anti-collinear arm that also beats SPY solo.

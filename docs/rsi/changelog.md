@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | CLV lb10 PBO arm + mom60 hold | _pending_ | `done` — solo **+204.7%**; PBO holds **0.7**; mom60 necessary |
 | 2026-12-29 | close_location + true-high donchian | _pending_ | `done` — CLV solo **+191%**; don high **+94%**; PBO **0.7** |
 | 2026-12-29 | prune mom_lb120_tilt0.5 from PBO | _pending_ | `done` — PBO **0.9→0.7**; OOS **100%** |
 | 2026-12-29 | PBO grid +relative_volume arm | _pending_ | `done` — 15 trials; PBO **0.9** OOS **100%** |

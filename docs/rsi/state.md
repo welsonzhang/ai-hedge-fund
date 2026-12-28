@@ -60,6 +60,18 @@ _None._
 
 
 
+
+
+## last_clv_lb10
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process/alpha:** CLV lookback=10 PBO arm; keep mom_lb60 |
+| Solo lb10 | **+204.7%** (best CLV) |
+| PBO | **0.7** · OOS **100%** (mom60 drop → 0.8, reverted) |
+| Decision | **Ship** — CLV10 arm; no champion flip |
+
+
 ## last_close_location_pbo07
 
 | Field | Value |
