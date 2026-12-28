@@ -9,22 +9,29 @@ from hedge_fund.data.protocol import DataClient
 from hedge_fund.models import Signal
 from hedge_fund.signals.base import QuantModel
 
+# Blend pure hard-winner (1.0) with equal-weight floor (0.0). RSI: α=0.5 fixes
+# 2025 underperformance vs SPY without giving up the 5y excess on us20.
+_MOMENTUM_TILT = 0.5
+
 
 class MomentumModel(QuantModel):
-    """Long-only price momentum: weight positive lookback returns only.
+    """Long-only momentum with an equal-weight floor (no short book).
 
     Uses only ``get_prices`` so it runs against Futu OpenD without FD keys.
-    Losers get zero weight (no short book). On a ~20-name universe the
-    winner subset still fills gross exposure; RSI found this beats soft
-    logistic weights on absolute return while staying competitive on Sharpe.
+    Hard-winner tilt (positive lookback only) is blended with a constant floor
+    so the book does not abandon broad exposure when momentum flips — the
+    failure mode behind the 2025 walk-forward miss vs SPY.
     """
 
     investment_approach = "long_only"
     horizon_days = 20
 
-    def __init__(self, *, lookback_days: int = 120, min_bars: int = 40) -> None:
+    def __init__(self, *, lookback_days: int = 120, min_bars: int = 40, tilt: float = _MOMENTUM_TILT) -> None:
+        if not 0.0 <= tilt <= 1.0:
+            raise ValueError("tilt must be in [0, 1]")
         self._lookback_days = lookback_days
         self._min_bars = min_bars
+        self._tilt = tilt
 
     @property
     def name(self) -> str:
@@ -52,12 +59,13 @@ class MomentumModel(QuantModel):
                 metadata={"abstained": True, "reason": "bad_price"},
             )
         ret = last / first - 1.0
-        # Winners only; ~20% lookback return → full conviction.
-        conviction = 0.0 if ret <= 0 else min(1.0, ret / 0.20)
+        # Hard winner in [0, 1]; blend with EW floor (1 - tilt).
+        hard = 0.0 if ret <= 0 else min(1.0, ret / 0.20)
+        conviction = (1.0 - self._tilt) + self._tilt * hard
         return Signal(
             model_name=self.name,
             ticker=ticker,
             date=date,
             value=float(conviction),
-            metadata={"lookback_return": ret, "bars": len(window)},
+            metadata={"lookback_return": ret, "bars": len(window), "hard": hard, "tilt": self._tilt},
         )

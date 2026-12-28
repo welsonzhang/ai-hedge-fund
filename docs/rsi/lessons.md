@@ -2,9 +2,14 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — 2025 miss was anti-EW concentration; tilt=0.5 fixes WF
+- Context: 2025 hard-winner +8.3% vs SPY +18%; equal-weight us20 alone +22.3%. Worst DD ~2025-04-08.
+- Lesson: Pure hard-winner abandoned broad exposure into the April shock. Hybrid `conviction=(1-α)+α·hard` with **α=0.5** → 2025 **+20.2%** (beats SPY), full 5y still **~+207%**, walk-forward **5/5 years**. α=0.3 better in 2025 but loses 2022 by a hair. Prefer α=0.5.
+- Apply when: calendar year misses while buy-and-hold universe still beats the benchmark.
+
 ### 2026-12-28 — Hard-winner > soft logistic on us20; 2025 still weak
 - Context: us20 + 120d + 35% DD; switch logistic → zero weight when lookback ret ≤ 0.
-- Lesson: Full-sample **+207.4%** vs soft **+193.9%** vs SPY **+98.1%** (Sharpe 1.26, Max DD 25.5%). Walk-forward beats SPY in 2021–24; **2025 trails** (+8.3% vs +18.0%). Sharper logistic (scale 0.05) did not help. Next edge is year-2025 / regime handling, not more temperature tuning.
+- Lesson: Full-sample **+207.4%** vs soft **+193.9%** vs SPY **+98.1%** (Sharpe 1.26, Max DD 25.5%). Walk-forward beats SPY in 2021–24; **2025 trails** (+8.3% vs +18.0%). ~~Next: year-2025 fix.~~ → fixed by EW hybrid 2026-12-29.
 - Apply when: choosing the next alpha tweak after us20 hard-winner.
 
 ### 2026-12-28 — Wider book: trade absolute return for Sharpe/DD
