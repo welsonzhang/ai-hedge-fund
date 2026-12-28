@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Dual abs-scale30 champ survives impact and us50
+- Context: 2× impact → **+288.9%** / WF **5/5**; us50 → **+191.2%** / WF **5/5** vs us20 **+290.3%**.
+- Lesson: New dual remains cost- and universe-robust. Keep us20 primary.
+- Apply when: stress-testing the abs-scale30 dual champion.
+
 ### 2026-12-29 — Twelfth champion flip: dual EWM + abs-mom scale=0.30
 - Context: Matching abs-mom hard `scale=0.30` to the resid sleeve → **+290.3%** / WF **5/5** vs prior abs-scale0.20 dual **+282.4%**.
 - Lesson: Symmetric hard-map scales across sleeves matter. Default momentum scale 0.20 was the bottleneck after EWM half-lives matched. Stress the new champ before further scale sweeps.

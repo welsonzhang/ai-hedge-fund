@@ -4,11 +4,11 @@
 
 ## current
 
-_None — pick `next[0]`._
+Cycle 126 — abs-mom scale=0.35 on dual (one step past 0.30)
 
 ## status
 
-`idle`
+`in_progress`
 
 ## blocked
 
@@ -16,9 +16,29 @@ _None._
 
 ## next
 
-1. Stress/impact/us50 on new abs-scale30 dual champ; prefer `aihf research verify`.
-2. Stop abs-mom scale micro-sweeps until after robustness; do not re-sweep dual weights.
+1. Prefer `aihf research verify`; new champ is impact/us50 robust.
+2. One abs-scale step then stop if trails; do not re-sweep dual weights.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_s30_us50
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual abs-scale30 on **us50** |
+| Fund return | **+191.2%** vs us20 **+290.3%** / SPY **+98.1%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship smoke; do not flip universe** |
+| Artifact | `~/.hedge-fund/research/dual-s30-us50-5y-*.json` |
+
+## last_dual_s30_impact
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual abs-scale30 under **2× impact** |
+| Fund return | **+288.9%** vs base **+290.3%** / SPY **+98.1%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship stress; robust** |
+| Artifact | `~/.hedge-fund/research/dual-s30-impact2x-5y-*.json` |
 
 ## last_accepted
 
