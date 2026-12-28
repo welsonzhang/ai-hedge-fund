@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. Top-k concentration on residual_momentum (cross-section).
-2. us50 universe smoke on monthly hard champ.
+1. us50 universe smoke on monthly hard champ.
+2. blend top_k=8 / top_k=3 concentration sweeps.
 3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_topk5
+
+| Field | Value |
+|-------|-------|
+| Slice | `blend.top_k=5` on monthly hard residmom |
+| Fund return | **+244.0%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.06** / **27.6%** |
+| Walk-forward | **4/5** (miss 2025) |
+| Decision | **Ship dial; do not flip** — hotter full-sample, WF regression |
+| Artifact | `~/.hedge-fund/research/monthly-topk5-5y-20261228-180352.json` |
 
 ## last_monthly_scale10
 

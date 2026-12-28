@@ -108,6 +108,11 @@ class BlendPolicy(BaseModel):
     method: Literal["conviction_weighted"] = "conviction_weighted"
     gross_target: float = Field(default=1.0, gt=0, description="desired sum of |weights| when views exist")
     mode: PortfolioMode
+    top_k: int | None = Field(
+        default=None,
+        ge=1,
+        description="optional: keep only the top-k names by eligible score before normalizing",
+    )
 
 
 class StrategySpec(BaseModel):

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — top_k=5 concentrates return and loses 2025
+- Context: `blend.top_k=5` on monthly hard residmom → **+244.0%** / Sharpe 1.06 / DD 27.6% vs champ **+238.2%** / 1.16 / 25.4%; WF **4/5** (2025 miss).
+- Lesson: Explicit name-count concentration is another hotter-full-sample / worse-WF lever — same family as lb60/lb90. Ship the dial; require full flip gate before promoting a top_k book.
+- Apply when: sweeping portfolio concentration on residual sleeves.
+
 ### 2026-12-29 — Residual scale=0.20 is the sweet spot on hard monthly
 - Context: scale=0.30 → **+229.8%** / WF 4/5; scale=0.10 → **+221.3%** / WF 5/5; champ scale=0.20 → **+238.2%** / 5/5.
 - Lesson: On tilt=1.0 monthly books, scale is a saturation dial — too soft dilutes winners and can lose a calendar year; too tight caps the full-sample without helping the flip gate. Leave 0.20 alone unless WF forces a rethink.

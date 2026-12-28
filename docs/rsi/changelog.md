@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Blend top_k concentration | _pending_ | `done` — `top_k` dial ships; top5 **+244%**; WF 4/5; no flip |
 | 2026-12-29 | Monthly hard residmom scale=0.10 | _pending_ | `done` — **+221.3%**; WF 5/5; trails return; no flip |
 | 2026-12-29 | Monthly hard residmom scale=0.30 | _pending_ | `done` — **+229.8%**; WF 4/5; softer scale dilutes; no flip |
 | 2026-12-29 | Dual monthly residmom+statarb | _pending_ | `done` — **+234.0%**; WF 4/5; better risk; no flip |

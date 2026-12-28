@@ -97,6 +97,7 @@ def assess_fund(
             signals, model_weights, strategy.blend.gross_target,
             mode=strategy.blend.mode,
             investment_approaches={m.name: get_investment_approach(m.name) for m in strategy.models},
+            top_k=strategy.blend.top_k,
         )
         slice_ = slices[strategy.name] / total_slice
         for ticker, weight in blend.weights.items():
