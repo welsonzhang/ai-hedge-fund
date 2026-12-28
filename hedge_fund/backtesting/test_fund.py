@@ -120,6 +120,16 @@ def test_grid_first_day_is_always_a_rebalance():
     assert rebalance_grid(WEEKDAYS[2:], "weekly") == ["2024-06-05", "2024-06-10", "2024-06-17"]
 
 
+def test_grid_quarterly_first_trading_day_of_quarter():
+    days = [
+        "2024-01-02", "2024-01-03", "2024-02-01", "2024-03-01",
+        "2024-04-01", "2024-04-02", "2024-07-01", "2024-10-01", "2024-10-02",
+    ]
+    assert rebalance_grid(days, "quarterly") == [
+        "2024-01-02", "2024-04-01", "2024-07-01", "2024-10-01",
+    ]
+
+
 def test_grid_unknown_cadence_raises():
     with pytest.raises(ValueError, match="cadence"):
         rebalance_grid(WEEKDAYS, "hourly")

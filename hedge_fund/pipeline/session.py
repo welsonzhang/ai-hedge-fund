@@ -248,9 +248,9 @@ def reconcile(state: FundState, broker: Broker, name: str) -> None:
 def is_rebalance_session(session: str, last_session: str | None, cadence: str) -> bool:
     """First session of each period: minute is every bar and daily every
     session; weekly is the first session of an ISO week; monthly the first
-    of a calendar month. The fund's first session is always a rebalance
-    session."""
-    if cadence not in ("minute", "daily", "weekly", "monthly"):
+    of a calendar month; quarterly the first of a calendar quarter. The fund's
+    first session is always a rebalance session."""
+    if cadence not in ("minute", "daily", "weekly", "monthly", "quarterly"):
         raise ValueError(f"unknown rebalance cadence {cadence!r}")
     if cadence in ("minute", "daily") or last_session is None:
         return True
@@ -262,6 +262,8 @@ def _period(day: str, cadence: str) -> tuple[int, int]:
     if cadence == "weekly":
         iso = d.isocalendar()
         return (iso[0], iso[1])
+    if cadence == "quarterly":
+        return (d.year, (d.month - 1) // 3)
     return (d.year, d.month)
 
 

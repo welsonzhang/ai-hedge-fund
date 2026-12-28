@@ -195,8 +195,9 @@ def rebalance_grid(days: list[str], cadence: str) -> list[str]:
     """Pick the rebalance dates out of sorted trading *days* (YYYY-MM-DD).
 
     daily: every day. weekly: the first trading day of each ISO week.
-    monthly: the first trading day of each calendar month. The first day is
-    always one. Same rule as `is_rebalance_session`, applied to a whole list.
+    monthly: the first trading day of each calendar month. quarterly: the
+    first trading day of each calendar quarter. The first day is always one.
+    Same rule as `is_rebalance_session`, applied to a whole list.
     """
     grid: list[str] = []
     last: str | None = None
