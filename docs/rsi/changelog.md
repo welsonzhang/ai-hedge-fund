@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Monthly residmom lb150 hard | _pending_ | `done` — **+216.5%**; WF 4/5; no flip (120d stays) |
 | 2026-12-29 | Paper promote-check dry-run CLI | _pending_ | `done` — `aihf research promote-check`; never auto-deploys |
 | 2026-12-29 | top_k=8 + champ impact stress | _pending_ | `done` — top8 **+249%** WF 4/5 no flip; stress **+231.5%** still beats SPY |
 | 2026-12-29 | Champ us50 universe smoke | _pending_ | `done` — us50 **+150.9%** beats SPY; WF 4/5; keep us20 primary |

@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Monthly hard residmom lookback=150 challenger.
+1. Residual momentum vs IWM (small-cap residual).
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_monthly_lb150
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly residmom lookback **150d** tilt=1.0 |
+| Fund return | **+216.5%** vs champ **+238.2%** |
+| Walk-forward | **4/5** (miss 2025) |
+| Decision | **Ship trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/monthly-lb150-tilt10-5y-20261228-180654.json` |
 
 ## last_promote_check
 
