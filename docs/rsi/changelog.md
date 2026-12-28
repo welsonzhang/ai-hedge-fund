@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | EWM80s25 impact+dual stress | _pending_ | `done` — impact **+259.9%**; dual **+254.8%** no flip |
 | 2026-12-29 | EWM80 scale=0.25 — **CHAMPION FLIP** | _pending_ | `done` — **+267.3%** / WF **5/5**; scale15 no flip |
 | 2026-12-29 | EWM80 impact-hi stress | _pending_ | `done` — **+253.9%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | dual EWM80+absmom 60/40 | _pending_ | `done` — **+251.1%** / WF **5/5**; no flip |

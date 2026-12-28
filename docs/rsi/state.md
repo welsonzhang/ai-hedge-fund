@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Stop micro-tuning scale near 0.25 — stress duals/impact/top_k next.
+1. New levers vs EWM80s25 — impact-robust; dual trails ~12pp.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_ewm80s25_impact_dual
+
+| Field | Value |
+|-------|-------|
+| Slice | Impact-hi + dual abs-mom vs **EWM80 scale25** champ |
+| Impact | **+259.9%** / WF **5/5** / still ≫ SPY (~7pp drag) |
+| Dual 60/40 | **+254.8%** / Sharpe **1.27** / 2022 **−8.7%** / WF **5/5** — no flip |
+| Decision | **Ship stress+trial; do not flip** |
+| Artifact | `~/.hedge-fund/research/ewm80s25-impact-dual-5y-20261228-182426.json` |
 
 ## last_accepted
 
