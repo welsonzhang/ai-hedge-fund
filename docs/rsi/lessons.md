@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Solo EWM abs-mom buys risk metrics, sells return vs dual
+- Context: solo abs-mom EWM hl=100 → **+274.5%** / Sharpe **1.36** / 2022 **−7.5%** / WF **5/5** vs dual champ **+282.4%**.
+- Lesson: The abs-mom EWM sleeve is valuable inside the dual, not as a standalone champ. Keep it as the diversifier sleeve.
+- Apply when: promoting absolute-momentum variants against the dual EWM champ.
+
 ### 2026-12-29 — Dual EWM champ dilutes on us50 but keeps WF 5/5
 - Context: dual EWM on us50 → **+179.5%** / WF **5/5** vs us20 **+282.4%** / SPY **+98.1%**.
 - Lesson: Same dilution pattern as single-sleeve — keep us20 primary; us50 is robustness only.

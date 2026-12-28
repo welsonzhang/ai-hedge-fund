@@ -4,11 +4,11 @@
 
 ## current
 
-_None — pick `next[0]`._
+Cycle 121 — champ_status reports all dual sleeves
 
 ## status
 
-`idle`
+`in_progress`
 
 ## blocked
 
@@ -16,9 +16,30 @@ _None._
 
 ## next
 
-1. New levers vs dual EWM champ (impact/us50 robust); prefer `aihf research verify`.
+1. New levers vs dual EWM champ; solo EWM abs-mom is a risk sleeve not a flip.
 2. Dual weight micro-sweeps plateaued historically — do not re-sweep ±5%.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_absmom_ewm100
+
+| Field | Value |
+|-------|-------|
+| Slice | Solo **EWM abs-mom** hl=100 top_k=10 |
+| Fund return | **+274.5%** vs dual champ **+282.4%** |
+| Sharpe / Max DD | **1.36** / **24.2%** (2022 **−7.5%**) |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — better risk, sells return |
+| Artifact | `~/.hedge-fund/research/absmom-ewm100-5y-*.json` |
+
+## last_dual_spread2x
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM champ under **2× spread** |
+| Fund return | **+276.9%** vs base **+282.4%** / SPY **+98.1%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship stress; robust** |
+| Artifact | `~/.hedge-fund/research/dual-ewm-spread2x-5y-*.json` |
 
 ## last_dual_us50
 

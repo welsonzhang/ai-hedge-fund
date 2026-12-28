@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | solo EWM abs-mom | _pending_ | `done` — **+274.5%** / WF **5/5**; no flip |
+| 2026-12-29 | dual EWM 2× spread | _pending_ | `done` — **+276.9%** / WF **5/5**; robust |
 | 2026-12-29 | dual EWM us50 smoke | _pending_ | `done` — **+179.5%** / WF **5/5**; still ≫ SPY |
 | 2026-12-29 | dual EWM 2× impact | _pending_ | `done` — **+281.0%** / WF **5/5**; robust |
 | 2026-12-29 | dual EWM abs-mom + residmom | _pending_ | `done` — **CHAMPION FLIP** **+282.4%** / WF **5/5** |

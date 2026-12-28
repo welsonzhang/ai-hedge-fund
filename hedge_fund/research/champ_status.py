@@ -45,20 +45,43 @@ def read_mandate_params(mandate_path: Path) -> dict[str, Any] | None:
         "benchmark": raw.get("benchmark"),
     }
     strategies = raw.get("strategies") or []
-    if strategies:
-        sleeve = strategies[0] or {}
+    sleeves: list[dict[str, Any]] = []
+    for sleeve in strategies:
+        sleeve = sleeve or {}
         blend = sleeve.get("blend") or {}
-        out["blend_mode"] = blend.get("mode")
-        if "top_k" in blend:
-            out["top_k"] = blend.get("top_k")
         models = sleeve.get("models") or []
-        if models:
-            model = models[0] or {}
-            out["model"] = model.get("name")
-            params = model.get("params") or {}
-            for key in ("lookback_days", "tilt", "scale", "halflife_days", "inv_vol_ref", "benchmark"):
-                if key in params:
-                    out[key] = params[key]
+        model = (models[0] or {}) if models else {}
+        params = model.get("params") or {}
+        entry: dict[str, Any] = {
+            "name": sleeve.get("name"),
+            "weight": sleeve.get("weight"),
+            "model": model.get("name"),
+            "blend_mode": blend.get("mode"),
+        }
+        if "top_k" in blend:
+            entry["top_k"] = blend.get("top_k")
+        for key in ("lookback_days", "tilt", "scale", "halflife_days", "inv_vol_ref", "benchmark"):
+            if key in params:
+                entry[key] = params[key]
+        sleeves.append(entry)
+    out["n_sleeves"] = len(sleeves)
+    if sleeves:
+        out["sleeves"] = sleeves
+        # Flat keys from sleeve 0 keep older CLI consumers working.
+        first = sleeves[0]
+        for key in (
+            "blend_mode",
+            "top_k",
+            "model",
+            "lookback_days",
+            "tilt",
+            "scale",
+            "halflife_days",
+            "inv_vol_ref",
+            "benchmark",
+        ):
+            if key in first and first[key] is not None:
+                out[key] = first[key]
     return out
 
 
@@ -95,6 +118,7 @@ def format_champ_status(status: ChampStatus, mandate_path: Path) -> str:
     if params:
         bits = []
         for key in (
+            "n_sleeves",
             "model",
             "lookback_days",
             "tilt",
@@ -108,6 +132,15 @@ def format_champ_status(status: ChampStatus, mandate_path: Path) -> str:
                 bits.append(f"{key}={params[key]}")
         if bits:
             lines.append(f"  params: {', '.join(bits)}")
+        sleeves = params.get("sleeves") or []
+        if len(sleeves) > 1:
+            for i, sleeve in enumerate(sleeves, 1):
+                sbits = []
+                for key in ("name", "weight", "model", "halflife_days", "scale", "top_k", "tilt"):
+                    if key in sleeve and sleeve[key] is not None:
+                        sbits.append(f"{key}={sleeve[key]}")
+                if sbits:
+                    lines.append(f"  sleeve[{i}]: {', '.join(sbits)}")
     return "\n".join(lines)
 
 
