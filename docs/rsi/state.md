@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. Stress new resid top_k=5 dual; prefer `aihf research verify`.
-2. Stop weight sweeps; abs soft-tilt trails hard.
+1. New alpha/process vs resid-topk5 dual (impact/us50 robust).
+2. Stop weight / abs soft-tilt / short-lb micro-sweeps.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_grid_prune
@@ -101,6 +101,13 @@ _None._
 | Slice | Dual 25/75 resid top_k=10 (superseded) |
 | Fund return | **+295.9%** / Sharpe **1.34** / Max DD **25.5%** |
 | Mandate | `docs/rsi/mandates/sim-1m-dual-2575-resid-topk10.yaml` |
+
+## last_topk5_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+295.0%** / WF **5/5** vs base **+296.5%** — robust |
+| us50 | **+207.8%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_absmom_tilt09
 
