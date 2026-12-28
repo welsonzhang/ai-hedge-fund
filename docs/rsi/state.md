@@ -64,6 +64,17 @@ _None._
 
 
 
+
+
+## last_skip21_pbo_probe
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** ``DistinctTrialSpec.skip_days`` + mom skip21 grid trial |
+| Result | skip21 arm → PBO **0.9**; omitted. CLV blend **+1047%** trails |
+| Decision | **Ship field wiring; keep default grid at PBO 0.7** |
+
+
 ## last_momentum_skip
 
 | Field | Value |

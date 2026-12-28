@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — mom skip21 PBO arm collinear; CLV blend dilutes
+- Context: Adding ``momentum_monthly_skip21`` raised PBO **0.7→0.9**. Resid+CLV in-sleeve blend **+1047%**; weekly CLV10 **+126.9%** (worse than monthly **+204.7%**).
+- Lesson: Keep skip_days as a wired Spec field but off the default grid. Prefer monthly CLV; do not blend CLV into resid.
+- Apply when: expanding the distinct grid with formation-lag variants.
+
 ### 2026-12-29 — momentum skip_days ships; JT 12–1 soft on us20
 - Context: Absolute ``momentum.skip_days`` API parity with resid. Solo ewm100 skip0 **+326.7%** vs skip21 **+316.5%** — both trail dual. Stale sa lb17–25 sweep (vs old champ) already confirmed lb17.
 - Lesson: Ship skip as capability; formation lag does not help abs mom on this book either.

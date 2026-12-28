@@ -35,6 +35,7 @@ class DistinctTrialSpec:
     rebalance: str = "weekly"
     halflife_days: float | None = None
     scale: float | None = None
+    skip_days: int | None = None
 
 
 # Default grid: champion + lookback extremes + EW/hard poles + alternate alphas.
@@ -74,6 +75,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec("mom_lb252_tilt0.5", "momentum", lookback_days=252, tilt=0.5),
     DistinctTrialSpec("mom_lb120_tilt0.0", "momentum", lookback_days=120, tilt=0.0),
     DistinctTrialSpec("mom_lb120_tilt1.0", "momentum", lookback_days=120, tilt=1.0),
+    # skip_days supported on DistinctTrialSpec / MomentumModel but JT skip21
+    # arm raised PBO 0.7→0.9 (collinear with mom poles) — omit from default grid.
     DistinctTrialSpec("mean_reversion_5d", "mean_reversion", lookback_days=5, tilt=0.5),
     DistinctTrialSpec("pair_distance_20d", "pair_distance", lookback_days=20, tilt=0.5),
     # Live dual book carries concentrated sa lb=17; keep one PBO arm for it.
