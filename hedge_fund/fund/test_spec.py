@@ -397,7 +397,9 @@ def test_allocation_is_absent_unless_the_mandate_names_it():
     assert "allocation" not in FundSpec(**MINIMAL).model_dump()
     on = FundSpec(**{**MINIMAL, "allocation": {}})
     assert on.allocation == AllocationPolicy()
-    assert on.model_dump()["allocation"] == {"min_evidence": 20, "slope": 0.25, "floor": 0.25, "cap": 2.0}
+    assert on.model_dump()["allocation"] == {
+        "mode": "scorecard", "min_evidence": 20, "slope": 0.25, "floor": 0.25, "cap": 2.0,
+    }
     assert FundSpec.model_validate_json(on.model_dump_json()) == on
 
 

@@ -87,6 +87,39 @@ def test_an_empty_ledger_is_the_mandate_as_written():
         allocate(SPEC.model_copy(update={"allocation": None}), [], "2024-06-03")
 
 
+def test_inverse_vol_freezes_until_every_sleeve_has_evidence():
+    from hedge_fund.fund import AllocationPolicy
+
+    spec = SPEC.model_copy(update={"allocation": AllocationPolicy(mode="inverse_vol", min_evidence=20)})
+    allocation = allocate(spec, _ledger(21), "2024-06-24")
+    # momo never executes → no vol → freeze at mandate
+    assert allocation.strategies["value"].weight == 1.0
+    assert allocation.strategies["momo"].weight == 2.0
+
+
+def test_inverse_vol_weights_sleeves_by_one_over_vol():
+    from hedge_fund.fund import AllocationPolicy
+    from hedge_fund.scorecard.models import StrategyScore
+    from hedge_fund.scorecard import allocation as alloc_mod
+
+    policy = AllocationPolicy(mode="inverse_vol", min_evidence=2)
+    policy_spec = SPEC.model_copy(update={"allocation": policy})
+    # Fake pods: value vol=0.02, momo vol=0.04 → inverse 50 vs 25 → weights 2:1 of mandate sum 3
+    fake_pods = {
+        "value": StrategyScore(
+            name="value", n_periods=10, pnl=1.0, return_pct=0.1, win_rate=0.5,
+            t_stat=1.0, vol=0.02, share_of_pnl=0.5, max_drawdown_pct=0.05,
+        ),
+        "momo": StrategyScore(
+            name="momo", n_periods=10, pnl=1.0, return_pct=0.05, win_rate=0.5,
+            t_stat=0.5, vol=0.04, share_of_pnl=0.5, max_drawdown_pct=0.05,
+        ),
+    }
+    out = alloc_mod._inverse_vol_strategies(policy, policy_spec, fake_pods)
+    assert out["value"].weight == pytest.approx(2.0)  # 3 * (50/75)
+    assert out["momo"].weight == pytest.approx(1.0)   # 3 * (25/75)
+
+
 def test_current_allocation_scores_once_a_day():
     untouched = Mock(side_effect=AssertionError("the ledger must not be read"))
     assert current_allocation(SPEC.model_copy(update={"allocation": None}), FundState(cash=1.0), "2024-06-04", untouched) is None

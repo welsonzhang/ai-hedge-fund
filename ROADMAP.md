@@ -75,9 +75,9 @@ can be backtested and combined — is a great first contribution:
 | Strategy — bundle models + a blend policy + capital slice (a "pod") | ✅ (`StrategySpec` + library: fundamental-ls, deep-value, inflections, earnings-drift) |
 | Portfolio construction — blend model views → target weights | ✅ (conviction-weighted; optional market-neutral sleeves) |
 | Multi-strategy fund — many pods running at once, netted into one book | ✅ (`assess_fund` nets every sleeve into one target book, then master risk clamps it) |
-| Allocator (CIO) — pluggable capital allocation across strategies | 🚧 (static slices ship; the pluggable interface is next) |
+| Allocator (CIO) — pluggable capital allocation across strategies | 🚧 (static + inverse-vol ship; dynamic/LLM CIO next) |
 | ↳ Static (human-set dial) | ✅ (capital slices in the mandate) |
-| ↳ Risk-parity / inverse-vol | ⬜ |
+| ↳ Risk-parity / inverse-vol | ✅ (`allocation.mode: inverse_vol`) |
 | ↳ Dynamic — feed winners, cut drawdowns (Millennium-style) | ⬜ |
 | ↳ LLM CIO — reasons over regime + each pod's track record | ⬜ |
 

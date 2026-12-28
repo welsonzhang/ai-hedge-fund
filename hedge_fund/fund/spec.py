@@ -139,21 +139,27 @@ class StrategySpec(BaseModel):
 
 
 class AllocationPolicy(BaseModel):
-    """How the scorecard moves the mandate's weights: a confidence multiplier
-    on each strategy's capital slice and each model's blend weight.
+    """How the scorecard moves the mandate's weights.
 
-    `weight = mandate * clip(1 + slope * t, floor, cap)`, where t is the
+    ``mode=scorecard`` (default): a confidence multiplier on each strategy's
+    capital slice and each model's blend weight —
+    ``weight = mandate * clip(1 + slope * t, floor, cap)``, where t is the
     analyst's IC t-stat or the sleeve's mean period return over its standard
-    deviation times sqrt(n). A t-stat pays for evidence of skill, not for one
-    lucky month; below `min_evidence` graded dates or periods the mandate
-    weight stands. The floor keeps a cut analyst producing graded views, so
-    it can earn its weight back. This is the multi-manager's rule for pods
-    and the quant desk's IC weighting for signals, shrunk to the mandate
-    while the record is short.
+    deviation times sqrt(n). Below ``min_evidence`` the mandate weight stands.
+
+    ``mode=inverse_vol``: sleeve capital slices are proportional to
+    ``1 / vol`` (sample stdev of period returns), renormalized to the sum of
+    mandate weights. Models keep scorecard multipliers (or mandate weights
+    when evidence is thin). While any sleeve lacks ``min_evidence`` periods
+    or a defined vol, every sleeve keeps its mandate weight.
     """
 
     model_config = ConfigDict(extra="forbid")
 
+    mode: Literal["scorecard", "inverse_vol"] = Field(
+        default="scorecard",
+        description="scorecard t-stat multipliers, or inverse-vol sleeve slices",
+    )
     min_evidence: int = Field(
         default=20, ge=2, description="graded dates (analyst) or periods (strategy) before a weight moves"
     )

@@ -4,7 +4,7 @@
 
 ## current
 
-_None — tick/gap notify shipped; 24h RSI continues._
+_None — inverse-vol allocator shipped; 24h RSI continues._
 
 ## status
 
@@ -16,9 +16,21 @@ _None._
 
 ## next
 
-1. Inverse-vol / risk-parity allocator as a distinct trial (ROADMAP Strategies).
-2. Mean-reversion + quality remain distinct PBO arms — do not flip champion without gate.
+1. Dynamic allocator (feed winners / cut drawdowns) or LLM CIO — distinct from inverse-vol.
+2. Mean-reversion + quality + invvol remain trials — do not flip champion without gate.
 3. Paper promote remains human-gated (VISION).
+
+## last_inverse_vol
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual sleeve mom+meanrev, `allocation.mode=inverse_vol` |
+| Window | 2021-01-01 → 2025-12-31 us20 |
+| Fund return | **+201.7%** vs SPY **+98.1%** (trails momentum **+207.4%**) |
+| Sharpe / Max DD | **1.23** / **25.7%** |
+| Walk-forward | **4/5** (miss 2022) |
+| Decision | **Ship allocator mode; do not flip champion** |
+| Artifact | `~/.hedge-fund/research/invvol-5y-20261228-172517.json` |
 
 ## last_mean_reversion
 

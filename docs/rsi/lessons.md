@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Inverse-vol allocator ships; still loses champion flip
+- Context: `allocation.mode=inverse_vol` on mom+meanrev dual sleeve → **+201.7%** vs SPY, WF **4/5**. Momentum single-sleeve still **+207.4%** / **5/5**.
+- Lesson: New allocator modes are capability slices. Freeze at mandate weights until every sleeve has `min_evidence` periods and a defined vol. Do not flip the RSI champion without the WF/OOS gate.
+- Apply when: adding risk-parity / dynamic CIO modes.
+
 ### 2026-12-29 — Paper notify covers halt/resume, tick_failed, and gaps
 - Context: `HEDGE_FUND_NOTIFY_WEBHOOK` via `notify_logged`. Halt/resume, tick failures, and runner `gap` events all soft-post. Failures log `notify_error` and never raise.
 - Lesson: Observability must not break control-plane or the runner loop. Unset env = no-op. Tick failure still also fires halt (specific then control).

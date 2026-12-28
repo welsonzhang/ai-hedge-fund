@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Inverse-vol sleeve allocator | _pending_ | `done` — mode ships; dual-sleeve **+201.7%** vs SPY; WF 4/5; no flip |
 | 2026-12-29 | Webhook on tick_failed + runner gap | _pending_ | `done` — `notify_logged`; gaps and tick failures pulse without blocking |
 | 2026-12-29 | Optional webhook notify on halt/resume | _pending_ | `done` — `HEDGE_FUND_NOTIFY_WEBHOOK`; soft-fail + notify_error event |
 | 2026-12-29 | `aihf paper heartbeat` observability pulse | _pending_ | `done` — events.jsonl + JSON NAV/due/halt |
