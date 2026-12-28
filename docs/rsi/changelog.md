@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | PBO champ arm → hl126/lb137 | _pending_ | `done` — DEFAULT_CHAMPION aligned; PBO **0.9** OOS **100%** |
+| 2026-12-29 | hl126 neighbor probes | _pending_ | `blocked` — sa lb/scale/maxpos45/meanrev5 trail |
 | 2026-12-29 | resid hl126 @ lb137 champion | _pending_ | `done` — **+1143.3%** / WF **5/5**; impact **+1110.8%**; us50 **+691.7%** |
 | 2026-12-29 | resid hl climb 100→126 | _pending_ | `done` — stepwise flips; freeze at 126 after hl127 trails |
 | 2026-12-29 | resid lb137 champion | _pending_ | `done` — **+1123.5%** / WF **5/5**; impact **+1091.4%**; us50 **+670.3%** WF **5/5** |

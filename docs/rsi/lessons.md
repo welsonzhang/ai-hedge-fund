@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — PBO arm aligned to resid hl126/lb137
+- Context: DEFAULT_CHAMPION → `residual_momentum_monthly_ewm126_scale30_lb137`. Gate PBO **0.9**, OOS beat-SPY **100%**, median excess **~+41.4%**.
+- Lesson: Keep the single-sleeve PBO arm on the live resid params even when the paper book is dual.
+- Apply when: resid lb/hl flips the RSI champion.
+
+### 2026-12-29 — hl126/lb137 local max holds
+- Context: sa lb±, resid scale±, maxpos45, meanrev5 all trail **+1143.3%**.
+- Lesson: Freeze sa/scale/maxpos micro-sweeps; prefer new alpha code next.
+- Apply when: choosing the next slice after the hl126 flip.
+
 ### 2026-12-29 — Forty-first champion flip: resid EWM hl=126 on lb137
 - Context: After lb=137 settled, resid hl climb **100→126** → **+1143.3%** / WF **5/5**. Impact **+1110.8%**; us50 **+691.7%** WF **5/5**. hl127 trails.
 - Lesson: Retune EWM half-life after a lookback jump; stop at the first local max with both ±1 neighbors trailing.

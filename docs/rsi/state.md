@@ -55,6 +55,14 @@ _None._
 | sa tilt no-op @ top_k=1; sa scale±; abs scale35/tk8; weekly | weekly **-26%**; others trail or matched |
 | sa QQQ / resid invvol / sa lb14 | trail |
 
+## last_research_gate_hl126
+
+| Field | Value |
+|-------|-------|
+| Slice | **Process:** DEFAULT_CHAMPION resid EWM126 scale30 **lb=137** |
+| PBO | **90.0%** · OOS beat-SPY **100%** · median excess **~+41.4%** |
+| Decision | **Ship** — PBO arm aligned to live resid params |
+
 ## last_research_gate_lb130
 
 | Field | Value |

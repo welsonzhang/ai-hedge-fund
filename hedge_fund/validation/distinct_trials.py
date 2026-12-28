@@ -39,12 +39,12 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     # Pruned stacked ewm60/80 micro-arms (PBO inflated to 1.0) — keep one EWM
     # resid + one EWM abs + structurally distinct alternates.
     DistinctTrialSpec(
-        "residual_momentum_monthly_ewm100_scale30_lb130",
+        "residual_momentum_monthly_ewm126_scale30_lb137",
         "residual_momentum",
-        lookback_days=130,
+        lookback_days=137,
         tilt=1.0,
         rebalance="monthly",
-        halflife_days=100,
+        halflife_days=126,
         scale=0.30,
     ),
     DistinctTrialSpec(
@@ -82,7 +82,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
-DEFAULT_CHAMPION = "residual_momentum_monthly_ewm100_scale30_lb130"
+DEFAULT_CHAMPION = "residual_momentum_monthly_ewm126_scale30_lb137"
 
 
 def specs_to_dicts(specs: Iterable[DistinctTrialSpec] = DEFAULT_DISTINCT_TRIALS) -> list[dict[str, Any]]:
