@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. Stress sa@43% + maxpos0.43 (impact/us50); freeze weight/maxpos co-tuning.
-2. Prefer new alpha/process over more weight↔maxpos ping-pong.
+1. New alpha/process vs sa@43% + maxpos0.43 peak (impact/us50 robust).
+2. Freeze weight↔maxpos co-tuning; prefer structurally new sleeves/params.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_research_gate_lb130
@@ -101,6 +101,13 @@ _None._
 | Decision | **Flip champion** |
 | Artifact | `~/.hedge-fund/research/sa-mp43-w43-5y-*.json` |
 | Mandate | `sim-1m.yaml` (prior sa39% archived) |
+
+## last_sa_w43_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+727.6%** / WF **5/5** vs base **+745.1%** — robust |
+| us50 | **+430.1%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_sa_w35_stress
 

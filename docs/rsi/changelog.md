@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | sa w43 impact+us50 | _pending_ | `done` — **+727.6%** / us50 **+430.1%**; robust |
 | 2026-12-29 | sa weight → 43% on maxpos43 | _pending_ | `done` — **CHAMPION FLIP** **+745.1%** / WF **5/5** |
 | 2026-12-29 | maxpos43 impact+us50 | _pending_ | `done` — **+711.1%** / us50 **+420.1%**; robust |
 | 2026-12-29 | max_position → 0.43 | _pending_ | `done` — **CHAMPION FLIP** **+726.6%** / WF **5/5** |

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — sa@43% + maxpos0.43 survives impact and us50
+- Context: 2× impact → **+727.6%** / WF **5/5**; us50 → **+430.1%** / WF **5/5** vs us20 **+745.1%**.
+- Lesson: Local weight/maxpos max remains cost- and universe-robust. Prefer new alpha next.
+- Apply when: stress-testing the sa43% / maxpos0.43 triple.
+
 ### 2026-12-29 — sa@35% + maxpos0.35 survives impact and us50
 - Context: 2× impact → **+676.0%** / WF **5/5**; us50 → **+406.5%** / WF **5/5** vs us20 **+689.1%**.
 - Lesson: Peak remains cost- and universe-robust at higher diversifier weight.
