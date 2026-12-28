@@ -16,8 +16,8 @@ _None._
 
 ## next
 
-1. Stress sa@39% + maxpos0.43 (impact/us50); freeze maxpos↔weight if neighbors trail.
-2. Stop max_position micro-sweeps around 0.43 (0.37–0.45 mapped).
+1. Stress sa@43% + maxpos0.43 (impact/us50); freeze weight/maxpos co-tuning.
+2. Prefer new alpha/process over more weight↔maxpos ping-pong.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_research_gate_lb130
@@ -93,14 +93,14 @@ _None._
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** **max_position_pct=0.43** on sa@39% + resid-topk2 |
-| Fund return | **+726.6%** vs prior maxpos0.39 **+717.4%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.61** / **24.5%** |
-| Walk-forward | **5/5** (2022 **+3.2%**, 2025 **+49.5%**) |
+| Slice | **Champion flip:** sa diversifier **43%** on maxpos0.43 + resid-topk2 |
+| Fund return | **+745.1%** vs prior sa39% **+726.6%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.61** / **24.4%** |
+| Walk-forward | **5/5** (2022 **+2.8%**, 2025 **+50.6%**) |
 | CPCV OOS beat-SPY | **10/10** |
 | Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/sa-w39-maxpos43-5y-*.json` |
-| Mandate | `sim-1m.yaml` (prior maxpos0.39 archived) |
+| Artifact | `~/.hedge-fund/research/sa-mp43-w43-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior sa39% archived) |
 
 ## last_sa_w35_stress
 
