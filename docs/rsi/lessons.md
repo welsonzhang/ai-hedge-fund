@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Tenth champion flip: EWM hl=100 scale30 top_k=10
+- Context: Softening EWM from hl=80→100 on scale30 top_k=10 → **+281.6%** / WF **5/5** / OOS **10/10** (median **+41.0%**) vs hl=80 **+278.6%**.
+- Lesson: Longer half-lives (approaching lookback) still edge the book without WF regression. Stop ±20d EWM micro-sweeps next; re-stress impact before chasing hl=120 (≈simple return).
+- Apply when: tempted to keep sweeping `halflife_days` around the current champ.
+
 ### 2026-12-29 — Ninth champion flip: EWM80 scale=0.30 top_k=10
 - Context: On top_k=10 EWM80, scale=0.30 → **+278.6%** / WF **5/5** / OOS **10/10** (median **+39.4%**) vs scale=0.25 **+275.4%**. Earlier simple-return scale=0.30 lost a WF year.
 - Lesson: With EWM+mild concentration, a looser residual→hard scale clears the flip gate. Stop ±0.05 scale sweeps next; re-stress impact before chasing 0.35.
