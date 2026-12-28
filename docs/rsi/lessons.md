@@ -67,6 +67,11 @@
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
 - Apply when: stress-testing the 42/58 lb=130 dual.
 
+### 2026-12-29 — Twenty-eighth champion flip: max_position 0.39 on sa@35%
+- Context: After sa→35%, maxpos peak moves to **0.39 → +698.8%** / WF **5/5** vs 0.35 **+689.1%**. 0.40 nearly tied (**+697.6%**).
+- Lesson: Alternating maxpos↔weight sweeps still producing small gains; stop when ±1pp neighbors trail.
+- Apply when: finishing risk-cap co-tuning on concentrated triples.
+
 ### 2026-12-29 — Twenty-seventh champion flip: sa weight 35% after maxpos0.35
 - Context: After maxpos→0.35, sa weight peak moves to **35% → +689.1%** / WF **5/5** vs 30% **+660.9%**. 36%+ trails.
 - Lesson: Keep alternating maxpos ↔ sa-weight sweeps until both frontiers stabilize.
