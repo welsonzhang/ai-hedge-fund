@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. Pair-distance / cointegration lite stat-arb (two-name residual).
-2. Richer notify channels / early-close calendar.
-3. Inv-vol residmom / dual books / meanrev remain trials — prefer risk dials without return regression.
+1. Slack/Discord notify formatter (richer channels).
+2. Cointegration / rolling-hedge ratio pairs (upgrade pair_distance).
+3. Pair / inv-vol / dual / meanrev remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_pair_distance
+
+| Field | Value |
+|-------|-------|
+| Slice | `PairDistanceModel` fixed peers, tilt=0.5 |
+| Fund return | **+196.8%** vs champ **+208.6%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.16** / **29.7%** |
+| Walk-forward | **4/5** (miss 2022) |
+| Decision | **Ship as alpha; do not flip** |
+| Artifact | `~/.hedge-fund/research/pair-5y-20261228-174242.json` |
 
 ## last_flip_gate
 

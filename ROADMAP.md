@@ -53,7 +53,7 @@ the engine. Two flavors:
 | Momentum | ✅ (absolute + `residual_momentum` vs SPY) |
 | Mean reversion | ✅ |
 | Value / quality factors | ✅ (`quality_hold` screener + quarterly sleeve) |
-| Statistical arbitrage | ✅ (`stat_arb` residual vs SPY; pairs/cointegration next) |
+| Statistical arbitrage | ✅ (`stat_arb` vs SPY + `pair_distance` fixed peers; cointegration next) |
 | *Your model here* | ⬜ |
 
 **LLM investor agents** (reason over fundamentals in a famous investor's voice, emit
