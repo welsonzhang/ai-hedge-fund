@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — llm_cio on residmom+abs-mom is the closest multi-pod yet
+- Context: Rules `llm_cio` on 60/40 residmom+abs-mom → **+237.0%** / Sharpe 1.24 / WF **5/5** vs feed **+236.7%** / champ **+238.2%**. Gap is ~1.2pp full-sample.
+- Lesson: Allocator polish can edge feed_winners without clearing the return flip gate. Next CIO work should target that thin gap explicitly (or accept ship-as-overlay).
+- Apply when: iterating LLM/rules CIO on the leading dual book.
+
 ### 2026-12-29 — Residmom+abs-mom dual nearly ties champ with better 2022
 - Context: Dual monthly hard residmom + abs-mom feed → **+236.7%** / Sharpe 1.23 / 2022 **−6.2%** / WF **5/5** vs champ **+238.2%** / 1.16 / −9.5% / 5/5.
 - Lesson: Closest multi-pod yet. Flip gate correctly blocks on a thin full-sample shortfall even when risk and the bear year improve. Keep as the leading dual book for LLM CIO / scorecard overlays to beat.

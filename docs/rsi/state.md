@@ -20,6 +20,17 @@ _None._
 2. HMM / richer regime model (ROADMAP) when bandwidth allows.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
+## last_dual_absmom_llm_cio
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual residmom+abs-mom **llm_cio** (rules) |
+| Fund return | **+237.0%** vs feed **+236.7%** / champ **+238.2%** |
+| Sharpe / Max DD | **1.24** / **24.3%** |
+| Walk-forward | **5/5** (2022 **−6.3%**) |
+| Decision | **Ship trial; do not flip** — closest multi-pod yet; thin return gap |
+| Artifact | `~/.hedge-fund/research/dual-absmom-llm-cio-5y-20261228-181211.json` |
+
 ## last_dual_8515
 
 | Field | Value |
