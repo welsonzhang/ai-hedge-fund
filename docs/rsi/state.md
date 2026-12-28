@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. New levers vs hard tilt=1.0 champ — soft tilt sells return; keep hard.
+1. New alpha/process vs scale30 top_k=10 — risk clamps sell return.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_maxpos20
+
+| Field | Value |
+|-------|-------|
+| Slice | Champ with **max_position_pct=0.20** |
+| Fund return | **+261.6%** vs champ **+278.6%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship trial; do not flip** — keep 0.25 position cap |
+| Artifact | `~/.hedge-fund/research/s30topk10-maxpos20-5y-20261228-182948.json` |
 
 ## last_tilt09
 
