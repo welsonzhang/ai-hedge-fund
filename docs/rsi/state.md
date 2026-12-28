@@ -70,6 +70,18 @@ _None._
 
 
 
+
+
+## last_atr_breakout
+
+| Field | Value |
+|-------|-------|
+| Slice | **New alpha:** ``atr_breakout`` |
+| Solo | **+119.7%** vs SPY **+98.1%** |
+| Triple atr5 | **+1061%** — dilutes dual |
+| Decision | **Ship code; do not flip** |
+
+
 ## last_overnight_gap
 
 | Field | Value |

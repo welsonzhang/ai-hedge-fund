@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — atr_breakout ships; beats SPY solo, dilutes dual
+- Context: ``atr_breakout`` (near high + ATR expansion) solo **+119.7%** vs SPY **+98.1%**; triple atr5 **+1061%** dilutes dual.
+- Lesson: Vol-expansion breakouts are a mild alternate arm; do not mix into the concentrated resid+sa book.
+- Apply when: staffing breakout pods alongside Donchian/CLV.
+
+### 2026-12-29 — sa lb17 local max reconfirmed on scale29 dual
+- Context: Fresh sa lb15/16/18/19 on live champ → **+921 / +1007 / +1075 / +995%** vs lb17 dual **+1148%**. Stale dual-r57 neighbor sweep (hl/maxpos/abs5) also all trailed the then-peak.
+- Lesson: Keep sa lb=17 frozen with the other micros; neighbor surface still peaky.
+- Apply when: tempted to retune sa lookback after resid flips.
+
 ### 2026-12-29 — overnight_gap PBO control arm; PBO holds 0.7
 - Context: Added ``overnight_gap_weekly`` losing arm to distinct grid (16 trials). PBO **0.7**, OOS **100%**.
 - Lesson: Explicit losing/control curves enrich the catalog without moving PBO once mid-tilt mom is already pruned.
