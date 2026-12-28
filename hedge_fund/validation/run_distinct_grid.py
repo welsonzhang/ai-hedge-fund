@@ -57,7 +57,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
     elif trial.kind == "residual_momentum":
         lookback = 120 if trial.lookback_days is None else int(trial.lookback_days)
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
-        models[0] = ResidualMomentumModel(lookback_days=lookback, tilt=tilt)
+        models[0] = ResidualMomentumModel(
+            lookback_days=lookback,
+            tilt=tilt,
+            halflife_days=trial.halflife_days,
+        )
     elif trial.kind == "pair_distance":
         lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)

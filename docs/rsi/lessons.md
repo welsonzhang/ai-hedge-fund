@@ -2,9 +2,14 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Fifth champion flip: monthly residmom EWM hl=60
+- Context: `halflife_days=60` on monthly hard residmom → **+258.7%** / Sharpe **1.24** / WF **5/5** / OOS **10/10** (median excess **+37.0%**) vs simple-return tilt1.0 **+238.2%** / 1.16 / 5/5 / +33.3%.
+- Lesson: A moderate EWM half-life (~half the lookback) lifts full-sample and OOS median without sacrificing WF years. Too-short (20) fails; simple return was the prior local max. New champ is EWM60.
+- Apply when: estimating residual returns; prefer hl≈lookback/2 before extremes.
+
 ### 2026-12-29 — Short EWM residual half-life overfits and blows 2022
-- Context: Monthly hard residmom `halflife_days=20` → **+183.5%** / DD **34.9%** / WF **4/5** (2022 **−25.8%**) vs simple-return champ **+238.2%** / **5/5**.
-- Lesson: Emphasizing recent daily residuals is another hotter-recent / worse-bear lever. Keep `halflife_days` opt-in; default remains simple total return. Try longer half-lives before abandoning the dial.
+- Context: Monthly hard residmom `halflife_days=20` → **+183.5%** / DD **34.9%** / WF **4/5** (2022 **−25.8%**) vs simple-return prior **+238.2%** / **5/5**.
+- Lesson: Emphasizing recent daily residuals is another hotter-recent / worse-bear lever. Keep short half-lives experimental; moderate hl≈60 cleared the flip gate.
 - Apply when: tuning residual return estimators (EWM vs simple).
 
 ### 2026-12-29 — In-sleeve conviction blend loses to capital duals

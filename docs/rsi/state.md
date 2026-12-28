@@ -16,9 +16,32 @@ _None._
 
 ## next
 
-1. Longer EWM half-life / other levers — ewm20 lost 2022 hard.
+1. Stress new EWM60 champ (impact, duals, ewm40/80) — do not micro-tune blindly.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** residual_momentum monthly **EWM hl=60** tilt=1.0 |
+| Fund return | **+258.7%** vs prior simple tilt1.0 **+238.2%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.24** / **25.1%** |
+| Walk-forward | **5/5** (2022 **−14.7%** vs SPY **−18.6%**) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+37.0%** |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/monthly-ewm60-tilt10-5y-20261228-182050.json` |
+| Mandate | `sim-1m.yaml` (prior simple → `sim-1m-residmom-monthly-tilt10.yaml`) |
+
+## prior_monthly_tilt10_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | residual_momentum monthly tilt=1.0 simple return (superseded by EWM hl=60) |
+| Fund return | **+238.2%** vs prior tilt0.7 **+219.4%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.16** / **25.4%** |
+| Walk-forward | **5/5** (2022 **−9.5%**) · CPCV OOS **10/10** · median excess **+33.3%** |
+| Mandate | `docs/rsi/mandates/sim-1m-residmom-monthly-tilt10.yaml` |
 
 ## last_monthly_ewm20
 
@@ -375,19 +398,6 @@ _None._
 | PBO | **70%** |
 | Champion OOS beat-SPY | **10/10** · median excess **+33.3%** |
 | Artifact | `~/.hedge-fund/research/validation-gate-distinct-20261228-175730.json` |
-
-## last_accepted
-
-| Field | Value |
-|-------|-------|
-| Slice | **Champion flip:** residual_momentum monthly **tilt=1.0** |
-| Fund return | **+238.2%** vs prior tilt0.7 **+219.4%** / SPY **+98.1%** |
-| Sharpe / Max DD | **1.16** / **25.4%** |
-| Walk-forward | **5/5** (2022 **−9.5%** vs SPY **−18.6%**) |
-| CPCV OOS beat-SPY | **10/10** · median excess **+33.3%** (tilt0.7 **+26.9%**) |
-| Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/monthly-tilt10-5y-20261228-175555.json` |
-| Mandate | `sim-1m.yaml` (prior tilt0.7 → `sim-1m-residmom-monthly-tilt07.yaml`) |
 
 ## last_distinct_pbo_tilt07
 
