@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | triple statarb20 impact+us50 | _pending_ | `done` — **+360.4%** / us50 **+297.9%**; robust |
 | 2026-12-29 | triple pair lb/topk/spread | _pending_ | `done` — lb20/topk5 local max; spread2x robust |
 | 2026-12-29 | triple pair20 impact+us50 | _pending_ | `done` — **+350.7%** / us50 **+279.4%**; robust |
 | 2026-12-29 | triple stat_arb 20% | _pending_ | `done` — **CHAMPION FLIP** **+362.8%** / WF **5/5** |

@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress triple statarb20 (impact/us50); then new alpha vs this peak.
+1. New alpha/process vs triple statarb20 peak (impact/us50 robust).
 2. Stop third-sleeve weight micro-sweeps around 20% (10–30% mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -101,6 +101,13 @@ _None._
 | Decision | **Flip champion** |
 | Artifact | `~/.hedge-fund/research/triple-statarb20-5y-*.json` |
 | Mandate | `sim-1m.yaml` (prior pair20 → `sim-1m-triple-4258-pair20.yaml`) |
+
+## last_statarb20_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+360.4%** / WF **5/5** vs base **+362.8%** — robust |
+| us50 | **+297.9%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_statarb_weight_frontier
 

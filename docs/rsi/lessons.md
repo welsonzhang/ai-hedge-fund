@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Triple statarb20 survives impact and us50
+- Context: 2× impact → **+360.4%** / WF **5/5**; us50 → **+297.9%** / WF **5/5** vs us20 **+362.8%**.
+- Lesson: stat_arb diversifier remains cost-robust and translates well to us50.
+- Apply when: stress-testing the resid+abs+stat_arb triple.
+
 ### 2026-12-29 — Pair lb=20 and top_k=5 are local max on the triple
 - Context: pair lb 10/15/30/40 and top_k 3/8 all trail **+352.8%**; 2× spread still **+344.7%** / WF **5/5**.
 - Lesson: Keep pair lookback=20 / top_k=5 at the triple peak. Stop pair micro-sweeps.
