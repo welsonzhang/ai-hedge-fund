@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. Stress abs EWM hl=120 on topk9/sa43 (impact/us50); then new alpha.
+1. New alpha/process vs abs-hl120 + topk9 + sa43 peak (impact/us50 robust).
 2. Freeze abs hl micro-sweeps around 120 (110–130 mapped).
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -101,6 +101,13 @@ _None._
 | Decision | **Flip champion** |
 | Artifact | `~/.hedge-fund/research/abstk9-abs-hl120-5y-*.json` |
 | Mandate | `sim-1m.yaml` (prior abs hl=100 archived) |
+
+## last_abs_hl120_stress
+
+| Field | Value |
+|-------|-------|
+| Impact 2× | **+745.1%** / WF **5/5** vs base **+763.2%** — robust |
+| us50 | **+433.7%** / WF **5/5** vs SPY **+98.1%** — keep us20 primary |
 
 ## last_abs_topk9_stress
 
