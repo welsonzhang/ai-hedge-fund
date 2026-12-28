@@ -9,6 +9,7 @@ from hedge_fund.signals.atr_breakout import AtrBreakoutModel
 from hedge_fund.signals.atr_ratio import AtrRatioModel
 from hedge_fund.signals.aswath_damodaran import AswathDamodaranAgent
 from hedge_fund.signals.bill_ackman import BillAckmanAgent
+from hedge_fund.signals.body_ratio import BodyRatioModel
 from hedge_fund.signals.bollinger_z import BollingerZModel
 from hedge_fund.signals.buffett import BuffettAgent
 from hedge_fund.signals.cathie_wood import CathieWoodAgent
@@ -66,6 +67,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "atr_ratio": AtrRatioModel,
     "close_percentile": ClosePercentileModel,
     "gap_fade": GapFadeModel,
+    "body_ratio": BodyRatioModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

@@ -263,6 +263,7 @@ def test_all_profiles_are_explicit(name):
         ("atr_ratio", "long_only"),
         ("close_percentile", "long_only"),
         ("gap_fade", "long_only"),
+        ("body_ratio", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -303,6 +304,7 @@ def test_initial_analyst_horizons():
         "atr_ratio": 10,
         "close_percentile": 20,
         "gap_fade": 5,
+        "body_ratio": 5,
     }
 
 

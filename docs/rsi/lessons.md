@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — body_ratio ships; omit from default PBO (inflates)
+- Context: Decisive up-candle body/range solo **+270.8%**; PBO arm **+286.6%**. Adding it raised PBO **0.4→0.5**.
+- Lesson: Strong trend-candle arms can be mom-collinear and inflate PBO — research-only, not default-grid.
+- Apply when: tempted to add more SPY-crushing trend filters to the distinct grid.
+
 ### 2026-12-29 — gap_fade ships; PBO 0.5→0.4 despite losing to SPY
 - Context: Down-gap fade solo **−21.5%**; PBO arm **+34.8%** vs SPY **+98.1%**. Distinct grid +fade → PBO **0.4** (was **0.5**), OOS **100%**.
 - Lesson: Structurally anti-correlated losers can still cut PBO when they are off the resid/mom path — keep fade as a hygiene arm, never dual-book.

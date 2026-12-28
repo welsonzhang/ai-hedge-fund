@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | body_ratio alpha | _pending_ | `done` — solo **+270.8%**; omit default PBO (inflates to 0.5) |
 | 2026-12-29 | gap_fade alpha + PBO arm | _pending_ | `done` — loses SPY; PBO **0.5→0.4** OOS **100%** |
 | 2026-12-29 | close_percentile alpha + PBO | _pending_ | `done` — PBO arm **+113.1%**; PBO holds **0.5** |
 | 2026-12-29 | soft ema3 / atrr3 triples | _pending_ | `blocked` — **+1105%** / **+1082%** dilute dual |
