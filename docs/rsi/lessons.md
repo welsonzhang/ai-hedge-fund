@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — maxpos0.35 + sa30% survives impact and us50
+- Context: 2× impact → **+650.4%** / WF **5/5**; us50 → **+392.4%** / WF **5/5** vs us20 **+660.9%**.
+- Lesson: Peak risk-cap setting remains cost- and universe-robust.
+- Apply when: stress-testing the maxpos0.35 / sa30% triple.
+
 ### 2026-12-29 — sa@30% + maxpos0.30 survives impact and us50
 - Context: 2× impact → **+634.3%** / WF **5/5**; us50 → **+388.2%** / WF **5/5** vs us20 **+644.7%**.
 - Lesson: Higher concentrated diversifier weight remains cost- and universe-robust.
