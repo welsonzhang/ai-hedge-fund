@@ -320,3 +320,19 @@ def test_research_generate_writes_candidate_yaml(tmp_path, monkeypatch, capsys, 
     for p in summary["paths"]:
         assert Path(p).is_file()
     assert "research generate" in out.err
+
+
+def test_research_generate_multi_pod(tmp_path, monkeypatch, capsys, offline):
+    monkeypatch.setattr(paths, "RESEARCH_DIR", tmp_path / "research")
+    _main(
+        monkeypatch,
+        "research",
+        "generate",
+        "--analysts",
+        "momentum,mean_reversion",
+        "--multi-pod",
+    )
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["n"] == 1
+    text = Path(summary["paths"][0]).read_text()
+    assert "momentum" in text and "mean_reversion" in text

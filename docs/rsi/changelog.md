@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Multi-pod strategy generator (`--multi-pod`) | _pending_ | `done` — one fund, many sleeves from analyst set |
 | 2026-12-29 | Fisher · Pabrai · Taleb · Jhunjhunwala agents | _pending_ | `done` — second ROADMAP persona row complete |
 | 2026-12-29 | Strategy generator (`aihf research generate`) | _pending_ | `done` — analysts × param grids → candidate YAML |
 | 2026-12-29 | Bill Ackman + Aswath Damodaran LLM agents | _pending_ | `done` — ROADMAP row complete for Wood/Burry/Ackman/Damodaran |

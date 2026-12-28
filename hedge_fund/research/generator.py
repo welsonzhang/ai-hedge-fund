@@ -67,9 +67,34 @@ def generate_fund_specs(
     param_grid: dict[str, list[dict[str, Any]]] | None = None,
     capital: float = 1_000_000.0,
     max_drawdown_pct: float = 0.35,
+    multi_pod: bool = False,
 ) -> list[FundSpec]:
-    """Wrap each generated strategy in a one-sleeve ``FundSpec`` candidate."""
+    """Wrap generated strategies in ``FundSpec`` candidates.
+
+    Default: one fund per strategy (one sleeve). With ``multi_pod=True``,
+    emit a single fund that holds every generated strategy as equal-weight
+    sleeves (useful for mom+meanrev / persona-pod books).
+    """
     strategies = generate_strategies(analysts, modes=modes, param_grid=param_grid)
+    if multi_pod:
+        if len(strategies) < 2:
+            raise ValueError("multi_pod requires at least two generated strategies")
+        name = "gen-multi-" + "-".join(s.models[0].name for s in strategies)
+        return [
+            FundSpec(
+                schema_version=2,
+                name=name[:64],
+                strategies=strategies,
+                risk={
+                    "max_position_pct": 0.25,
+                    "max_gross_exposure": 1.0,
+                    "max_drawdown_pct": max_drawdown_pct,
+                },
+                capital=capital,
+                rebalance="weekly",
+                benchmark="SPY",
+            )
+        ]
     specs: list[FundSpec] = []
     for strategy in strategies:
         specs.append(
@@ -77,7 +102,11 @@ def generate_fund_specs(
                 schema_version=2,
                 name=f"gen-{strategy.name}"[:64],
                 strategies=[strategy],
-                risk={"max_position_pct": 0.25, "max_gross_exposure": 1.0, "max_drawdown_pct": max_drawdown_pct},
+                risk={
+                    "max_position_pct": 0.25,
+                    "max_gross_exposure": 1.0,
+                    "max_drawdown_pct": max_drawdown_pct,
+                },
                 capital=capital,
                 rebalance="weekly",
                 benchmark="SPY",

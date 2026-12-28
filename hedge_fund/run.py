@@ -258,6 +258,11 @@ def _parser() -> argparse.ArgumentParser:
         help='optional JSON object mapping analyst → list of param dicts, '
         'e.g. \'{"momentum":[{"lookback_days":60},{"lookback_days":120}]}\'',
     )
+    generate.add_argument(
+        "--multi-pod",
+        action="store_true",
+        help="emit one fund with every generated strategy as a sleeve",
+    )
     return parser
 
 
@@ -303,7 +308,9 @@ def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
             if not isinstance(param_grid, dict):
                 parser.error("--params must be a JSON object mapping analyst → list of dicts")
         try:
-            specs = generate_fund_specs(analysts, param_grid=param_grid)
+            specs = generate_fund_specs(
+                analysts, param_grid=param_grid, multi_pod=bool(args.multi_pod)
+            )
         except ValueError as exc:
             parser.error(str(exc))
         out_dir = RESEARCH_DIR / "gen"

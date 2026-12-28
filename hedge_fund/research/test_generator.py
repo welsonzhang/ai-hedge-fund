@@ -37,3 +37,16 @@ def test_generate_fund_specs_wraps_one_sleeve():
 def test_unknown_analyst_raises():
     with pytest.raises(ValueError, match="unknown analyst"):
         generate_strategies(["not_a_real_model"])
+
+
+def test_multi_pod_packs_all_sleeves_in_one_fund():
+    funds = generate_fund_specs(["momentum", "mean_reversion"], multi_pod=True)
+    assert len(funds) == 1
+    assert len(funds[0].strategies) == 2
+    assert funds[0].name.startswith("gen-multi-")
+    assert {s.models[0].name for s in funds[0].strategies} == {"momentum", "mean_reversion"}
+
+
+def test_multi_pod_requires_two_strategies():
+    with pytest.raises(ValueError, match="multi_pod"):
+        generate_fund_specs(["momentum"], multi_pod=True)
