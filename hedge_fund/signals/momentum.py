@@ -25,6 +25,10 @@ class MomentumModel(QuantModel):
 
     Optional ``halflife_days`` switches the lookback return to an exponentially
     weighted sum of daily returns (same helper as residual_momentum).
+
+    Optional ``confirm_days`` requires a positive lookback return on each of
+    the last N as-of windows before hard conviction (same hysteresis idea as
+    residual_momentum).
     """
 
     investment_approach = "long_only"
@@ -38,6 +42,7 @@ class MomentumModel(QuantModel):
         tilt: float = _MOMENTUM_TILT,
         halflife_days: float | None = None,
         scale: float = 0.20,
+        confirm_days: int = 1,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
@@ -45,20 +50,33 @@ class MomentumModel(QuantModel):
             raise ValueError("halflife_days must be positive")
         if scale <= 0:
             raise ValueError("scale must be positive")
+        if confirm_days < 1:
+            raise ValueError("confirm_days must be >= 1")
         self._lookback_days = lookback_days
         self._min_bars = min_bars
         self._tilt = tilt
         self._halflife_days = halflife_days
         self._scale = scale
+        self._confirm_days = confirm_days
 
     @property
     def name(self) -> str:
         return "momentum"
 
+    def _return_ending_at(self, closes: list[float], end_idx: int) -> float | None:
+        start = end_idx - self._lookback_days + 1
+        if start < 0 or end_idx >= len(closes):
+            return None
+        return ResidualMomentumModel._window_return(
+            closes[start : end_idx + 1], halflife_days=self._halflife_days
+        )
+
     def predict(self, ticker: str, date: str, data_client: DataClient) -> Signal:
-        start = (date_cls.fromisoformat(date) - timedelta(days=self._lookback_days * 2)).isoformat()
+        need = self._lookback_days + self._confirm_days + 5
+        start = (date_cls.fromisoformat(date) - timedelta(days=need * 3)).isoformat()
         bars = [b for b in data_client.get_prices(ticker, start, date) if b.time[:10] <= date]
-        if len(bars) < self._min_bars:
+        min_needed = self._lookback_days + self._confirm_days - 1
+        if len(bars) < max(self._min_bars, min_needed):
             return Signal(
                 model_name=self.name,
                 ticker=ticker,
@@ -66,10 +84,9 @@ class MomentumModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "insufficient_bars"},
             )
-        window = bars[-self._lookback_days :]
-        ret = ResidualMomentumModel._window_return(
-            [b.close for b in window], halflife_days=self._halflife_days
-        )
+        closes = [b.close for b in bars]
+        end_idx = len(closes) - 1
+        ret = self._return_ending_at(closes, end_idx)
         if ret is None:
             return Signal(
                 model_name=self.name,
@@ -78,8 +95,15 @@ class MomentumModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "bad_price"},
             )
+        confirmed = True
+        if self._confirm_days > 1:
+            for back in range(self._confirm_days):
+                r = self._return_ending_at(closes, end_idx - back)
+                if r is None or r <= 0.0:
+                    confirmed = False
+                    break
         # Hard winner in [0, 1]; blend with EW floor (1 - tilt).
-        hard = 0.0 if ret <= 0 else min(1.0, ret / self._scale)
+        hard = 0.0 if ret <= 0 or not confirmed else min(1.0, ret / self._scale)
         conviction = (1.0 - self._tilt) + self._tilt * hard
         return Signal(
             model_name=self.name,
@@ -88,10 +112,12 @@ class MomentumModel(QuantModel):
             value=float(conviction),
             metadata={
                 "lookback_return": ret,
-                "bars": len(window),
+                "bars": self._lookback_days,
                 "hard": hard,
                 "tilt": self._tilt,
                 "halflife_days": self._halflife_days,
                 "scale": self._scale,
+                "confirm_days": self._confirm_days,
+                "confirmed": confirmed,
             },
         )

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — momentum confirm_days ships (symmetry with resid)
+- Context: Absolute ``momentum`` now accepts ``confirm_days`` hysteresis. Live dual has no abs sleeve — capability only.
+- Lesson: Keep abs/resid signal APIs aligned so dual-abs can reuse hysteresis later.
+- Apply when: reintroducing abs sleeves or building higher-turnover books.
+
 ### 2026-12-29 — Distinct grid gains stat_arb_monthly_lb17
 - Context: Added `stat_arb` trial kind + monthly lb17 arm to the PBO grid. Gate still PBO **0.9** / OOS **100%**.
 - Lesson: When a sleeve becomes a large live weight, give it a distinct PBO arm — do not leave it only in the dual book.

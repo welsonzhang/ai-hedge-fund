@@ -58,6 +58,38 @@ def test_momentum_scale_rejects_non_positive():
         MomentumModel(scale=0)
 
 
+def test_momentum_rejects_bad_confirm_days():
+    import pytest
+
+    with pytest.raises(ValueError, match="confirm_days"):
+        MomentumModel(confirm_days=0)
+
+
+def test_momentum_confirm_days_requires_sustained_rally():
+    from datetime import date, timedelta
+
+    class _Bar:
+        def __init__(self, time, close):
+            self.time = time
+            self.close = close
+
+    start = date(2024, 1, 1)
+    n = 50
+    # Flat then one-day spike — only the final as-of looks like a winner.
+    closes = [100.0] * (n - 1) + [115.0]
+    bars = [_Bar((start + timedelta(days=i)).isoformat(), c) for i, c in enumerate(closes)]
+
+    class Data:
+        def get_prices(self, ticker, start, end, **kwargs):
+            return [b for b in bars if start <= b.time[:10] <= end]
+
+    as_of = (start + timedelta(days=n - 1)).isoformat()
+    plain = MomentumModel(lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, confirm_days=1)
+    sticky = MomentumModel(lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, confirm_days=5)
+    assert plain.predict("AAPL", as_of, Data()).value > 0.0
+    assert sticky.predict("AAPL", as_of, Data()).value == 0.0
+
+
 def test_momentum_ewm_differs_from_simple_on_late_rally():
     """Recent-heavy EWM should overweight a late rally vs simple total return."""
     # Flat then spike: simple return matches EWM path length but EWM weights the spike more.
