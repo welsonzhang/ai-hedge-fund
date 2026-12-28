@@ -16,9 +16,40 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify`; both sleeve scales plateaued at 0.30.
-2. Stop scale micro-sweeps; try new alpha/process levers.
+1. Stress new 55/45 dual; stop further ±5% weight sweeps after one confirm.
+2. Prefer `aihf research verify`; scale levers plateaued at 0.30.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** dual EWM abs-scale30 **55/45** |
+| Fund return | **+291.5%** vs prior 60/40 **+290.3%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.28** / **26.4%** |
+| Walk-forward | **5/5** (2022 **−10.6%**) |
+| CPCV OOS beat-SPY | **10/10** |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/dual-s30-55-45-5y-*.json` |
+| Mandate | `sim-1m.yaml` (prior 60/40 → `sim-1m-dual-s30-60-40.yaml`) |
+
+## prior_dual_s30_60_40_champion
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual EWM abs-scale30 **60/40** (superseded by 55/45) |
+| Fund return | **+290.3%** / Sharpe **1.27** / Max DD **26.5%** |
+| Mandate | `docs/rsi/mandates/sim-1m-dual-s30-60-40.yaml` |
+
+## last_dual_s30_spread2x
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual s30 60/40 under **2× spread** |
+| Fund return | **+284.6%** vs base **+290.3%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship stress; robust** |
+| Artifact | `~/.hedge-fund/research/dual-s30-spread2x-5y-*.json` |
 
 ## last_resid_scale35
 
@@ -60,7 +91,7 @@ _None._
 | Decision | **Ship stress; robust** |
 | Artifact | `~/.hedge-fund/research/dual-s30-impact2x-5y-*.json` |
 
-## last_accepted
+## archived_last_accepted
 
 | Field | Value |
 |-------|-------|

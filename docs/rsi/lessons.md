@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Thirteenth champion flip: dual EWM 55/45
+- Context: Under abs-scale30, 55/45 resid/abs → **+291.5%** / Sharpe **1.28** / DD **26.4%** / 2022 **−10.6%** vs 60/40 **+290.3%**.
+- Lesson: Weight plateau lessons were for older champs; under the matched-scale dual a small shift toward abs-mom cleared the gate. Do **one** confirm then stop ±5% weight sweeps.
+- Apply when: retuning sleeve weights on the abs-scale30 dual.
+
 ### 2026-12-29 — Resid scale=0.35 on dual is flat vs champ
 - Context: resid scale=0.35 / abs 0.30 → **+290.3%** / DD **27.1%** vs champ both-0.30 **+290.3%** / **26.5%**.
 - Lesson: Loosening only the resid hard map adds no return and worsens DD. Keep both sleeves at scale=0.30.
