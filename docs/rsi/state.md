@@ -17,7 +17,7 @@ _None._
 ## next
 
 1. New alpha vs dual resid scale0.29 / hl126 / lb137 peak (+1148.2%).
-2. Freeze resid scale ±0.01 around 0.29; freeze hl/lb/weights/maxpos.
+2. Freeze resid scale ±0.01 / hl / lb / weights / maxpos; skip_days trails — keep as capability only.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted
@@ -37,6 +37,27 @@ _None._
 
 
 
+
+
+
+
+
+## last_resid_absgate
+
+| Field | Value |
+|-------|-------|
+| Slice | **Capability:** `residual_momentum.require_abs_positive` (Asness dual-momentum) |
+| Result | Matched champion **+1148.2%** — non-binding on us20 bull window |
+| Decision | **Ship code; do not flip** (equal return) |
+
+
+## last_resid_skip_days
+
+| Field | Value |
+|-------|-------|
+| Slice | **Capability:** `residual_momentum.skip_days` (JT 12–1 style formation lag) |
+| Grid skip=1/2/3/5/10/21 | Best **skip2 +1043.8%**; dual-horizon resid best **+1056%** — all trail **+1148.2%** |
+| Decision | **Ship code; do not flip** |
 
 
 ## last_stat_arb_ewm

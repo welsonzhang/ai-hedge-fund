@@ -7,6 +7,14 @@ mean-reversion (``stat_arb``).
 Optional ``halflife_days`` switches the lookback return to an exponentially
 weighted sum of daily returns (recent days weigh more) while keeping the
 same residual → hard → tilt path.
+
+Optional ``skip_days`` drops the most recent N sessions from the formation
+window (Jegadeesh–Titman 12–1 style), so the residual ends ``skip_days``
+before ``date``. Default 0 preserves prior behavior.
+
+Optional ``require_abs_positive`` (Asness-style dual momentum) zeros hard
+conviction unless the ticker's absolute lookback return is also positive,
+even when the residual vs the benchmark is positive. Default False.
 """
 
 from __future__ import annotations
@@ -39,6 +47,8 @@ class ResidualMomentumModel(QuantModel):
         inv_vol_ref: float | None = None,
         halflife_days: float | None = None,
         confirm_days: int = 1,
+        skip_days: int = 0,
+        require_abs_positive: bool = False,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
@@ -50,6 +60,8 @@ class ResidualMomentumModel(QuantModel):
             raise ValueError("halflife_days must be positive")
         if confirm_days < 1:
             raise ValueError("confirm_days must be >= 1")
+        if skip_days < 0:
+            raise ValueError("skip_days must be >= 0")
         self._benchmark = benchmark
         self._lookback_days = lookback_days
         self._min_bars = min_bars
@@ -58,6 +70,8 @@ class ResidualMomentumModel(QuantModel):
         self._inv_vol_ref = inv_vol_ref
         self._halflife_days = halflife_days
         self._confirm_days = confirm_days
+        self._skip_days = skip_days
+        self._require_abs_positive = require_abs_positive
         self._bench_cache: dict[str, float | None] = {}
 
     @staticmethod
@@ -132,13 +146,13 @@ class ResidualMomentumModel(QuantModel):
         return t_ret - b_ret
 
     def predict(self, ticker: str, date: str, data_client: DataClient) -> Signal:
-        need = self._lookback_days + self._confirm_days + 5
+        need = self._lookback_days + self._confirm_days + self._skip_days + 5
         start = (date_cls.fromisoformat(date) - timedelta(days=need * 3)).isoformat()
         bench_bars = [
             b for b in data_client.get_prices(self._benchmark, start, date) if b.time[:10] <= date
         ]
         bars = [b for b in data_client.get_prices(ticker, start, date) if b.time[:10] <= date]
-        min_needed = self._lookback_days + self._confirm_days - 1
+        min_needed = self._lookback_days + self._confirm_days + self._skip_days - 1
         if len(bars) < max(self._min_bars, min_needed) or len(bench_bars) < max(
             self._min_bars, min_needed
         ):
@@ -163,7 +177,8 @@ class ResidualMomentumModel(QuantModel):
             )
         ticker_closes = [by_date_t[d] for d in dates]
         bench_closes = [by_date_b[d] for d in dates]
-        end_idx = len(dates) - 1
+        # Formation window ends skip_days before as-of (12–1 style when skip≈21).
+        end_idx = len(dates) - 1 - self._skip_days
         residual = self._residual_ending_at(ticker_closes, bench_closes, end_idx)
         if residual is None:
             return Signal(
@@ -173,6 +188,10 @@ class ResidualMomentumModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "bad_price"},
             )
+        form_start = end_idx - self._lookback_days + 1
+        abs_ret = self._window_return(
+            ticker_closes[form_start : end_idx + 1], halflife_days=self._halflife_days
+        )
         confirmed = True
         if self._confirm_days > 1:
             for back in range(self._confirm_days):
@@ -182,10 +201,15 @@ class ResidualMomentumModel(QuantModel):
                 if r is None or r <= 0.0:
                     confirmed = False
                     break
-        hard = 0.0 if residual <= 0.0 or not confirmed else min(1.0, residual / self._scale)
+        abs_ok = (not self._require_abs_positive) or (abs_ret is not None and abs_ret > 0.0)
+        hard = (
+            0.0
+            if residual <= 0.0 or not confirmed or not abs_ok
+            else min(1.0, residual / self._scale)
+        )
         vol = None
         vol_factor = 1.0
-        window = ticker_closes[-self._lookback_days :]
+        window = ticker_closes[form_start : end_idx + 1]
         if self._inv_vol_ref is not None and hard > 0.0:
             vol = self._realized_vol(window)
             if vol > 1e-9:
@@ -195,7 +219,7 @@ class ResidualMomentumModel(QuantModel):
         conviction = (1.0 - self._tilt) + self._tilt * hard
         # Keep bench cache warm for callers / tests that inspect it.
         self._bench_cache[date] = self._window_return(
-            bench_closes[-self._lookback_days :], halflife_days=self._halflife_days
+            bench_closes[form_start : end_idx + 1], halflife_days=self._halflife_days
         )
         return Signal(
             model_name=self.name,
@@ -205,11 +229,15 @@ class ResidualMomentumModel(QuantModel):
             metadata={
                 "ticker_return": residual + (self._bench_cache[date] or 0.0),
                 "benchmark_return": self._bench_cache[date],
+                "absolute_return": abs_ret,
                 "residual": residual,
                 "hard": hard,
                 "tilt": self._tilt,
                 "halflife_days": self._halflife_days,
                 "confirm_days": self._confirm_days,
+                "skip_days": self._skip_days,
+                "require_abs_positive": self._require_abs_positive,
+                "abs_ok": abs_ok,
                 "confirmed": confirmed,
                 "realized_vol": vol,
                 "vol_factor": vol_factor,

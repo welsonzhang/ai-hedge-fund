@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — resid require_abs_positive matched (non-binding)
+- Context: Asness-style dual-momentum gate on resid → **exact match +1148.2%** / WF 5/5 / OOS 10/10 / PROMOTE True on equal return.
+- Lesson: On bullish us20, resid winners already have positive absolute returns — gate is free realism, not edge. Do not flip for matched returns.
+- Apply when: promoting dual-momentum knobs; keep off by default on the champ YAML.
+
+### 2026-12-29 — resid skip_days capability; JT 12–1 hurts dual
+- Context: ``skip_days`` on residual_momentum (formation ends N sessions before as-of). skip1/2/3/5/10/21 all trail champ (**best skip2 +1043.8%** vs **+1148.2%**). Dual-horizon resid+sa also trails (**best +1056%**).
+- Lesson: Ship skip as capability/PBO arm; mega-cap us20 monthly dual prefers no formation lag. Dual-horizon resid dilutes the concentrated slow sleeve.
+- Apply when: adding formation-lag arms to the distinct grid or testing higher-turnover books.
+
 ### 2026-12-29 — Forty-second champion flip: resid scale=0.29
 - Context: On hl126/lb137 dual, scale **0.29** → **+1148.2%** vs 0.30 **+1143.3%**. Neighbors 0.285/0.295 trail. Impact **+1115.1%**; us50 **+693.6%** WF **5/5**.
 - Lesson: After hl/lb settle, a tiny scale soften can still clear the gate — then freeze ±0.01.

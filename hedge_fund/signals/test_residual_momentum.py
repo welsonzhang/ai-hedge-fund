@@ -197,3 +197,87 @@ def test_residual_momentum_confirm_days_requires_sustained_lead():
     assert plain.predict("AAPL", data.as_of, data).value > 0.0
     assert sticky.predict("AAPL", data.as_of, data).value == 0.0
     assert sticky.predict("AAPL", data.as_of, data).metadata["confirmed"] is False
+
+
+def test_residual_momentum_skip_days_excludes_recent_reversal():
+    """skip_days>0 forms residual ending before the most recent sessions."""
+    import pytest
+
+    with pytest.raises(ValueError, match="skip_days"):
+        ResidualMomentumModel(skip_days=-1)
+
+    start = date(2024, 1, 1)
+
+    def path(rets: list[float]) -> list[_Bar]:
+        bars: list[_Bar] = []
+        px = 100.0
+        for i, r in enumerate(rets):
+            px *= 1.0 + r
+            bars.append(_Bar((start + timedelta(days=i)).isoformat(), px))
+        return bars
+
+    # 40 sessions: lead for most of the window, then crash in the last 5 days.
+    n = 45
+    spy = path([0.0] * n)
+    lead_then_crash = [0.005] * (n - 5) + [-0.08] * 5
+    aapl = path(lead_then_crash)
+
+    class Data:
+        def __init__(self):
+            self._series = {"SPY": spy, "AAPL": aapl}
+            self.as_of = (start + timedelta(days=n - 1)).isoformat()
+
+        def get_prices(self, ticker, start, end, interval="day", interval_multiplier=1):
+            return [b for b in self._series[ticker] if start <= b.time[:10] <= end]
+
+    data = Data()
+    noskip = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, skip_days=0
+    )
+    skipped = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, skip_days=5
+    )
+    # Recent crash pulls noskip residual down; skip restores the lead window.
+    assert skipped.predict("AAPL", data.as_of, data).metadata["residual"] > noskip.predict(
+        "AAPL", data.as_of, data
+    ).metadata["residual"]
+    assert skipped.predict("AAPL", data.as_of, data).metadata["skip_days"] == 5
+    assert skipped.predict("AAPL", data.as_of, data).value > 0.0
+
+
+def test_residual_momentum_require_abs_positive_gates_relative_only_winners():
+    """Dual-momentum gate zeros names that beat SPY while absolute return is negative."""
+    start = date(2024, 1, 1)
+
+    def path(rets: list[float]) -> list[_Bar]:
+        bars: list[_Bar] = []
+        px = 100.0
+        for i, r in enumerate(rets):
+            px *= 1.0 + r
+            bars.append(_Bar((start + timedelta(days=i)).isoformat(), px))
+        return bars
+
+    n = 50
+    # SPY crashes hard; AAPL falls less → positive residual, negative absolute.
+    spy = path([-0.01] * n)
+    aapl = path([-0.002] * n)
+
+    class Data:
+        def __init__(self):
+            self._series = {"SPY": spy, "AAPL": aapl}
+            self.as_of = (start + timedelta(days=n - 1)).isoformat()
+
+        def get_prices(self, ticker, start, end, interval="day", interval_multiplier=1):
+            return [b for b in self._series[ticker] if start <= b.time[:10] <= end]
+
+    data = Data()
+    plain = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, require_abs_positive=False
+    )
+    gated = ResidualMomentumModel(
+        lookback_days=40, min_bars=20, tilt=1.0, scale=0.20, require_abs_positive=True
+    )
+    assert plain.predict("AAPL", data.as_of, data).metadata["residual"] > 0.0
+    assert plain.predict("AAPL", data.as_of, data).value > 0.0
+    assert gated.predict("AAPL", data.as_of, data).metadata["abs_ok"] is False
+    assert gated.predict("AAPL", data.as_of, data).value == 0.0
