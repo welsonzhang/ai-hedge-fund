@@ -16,10 +16,23 @@ _None._
 
 ## next
 
-1. Monthly residmom tilt=1.0 hard-winner challenger.
+1. Distinct PBO grid with monthly tilt=1.0 champion.
 2. LLM CIO over scorecard (optional Ollama).
-3. Dual / pair / inv-vol / biweekly / weekly / tilt0.5 remain trials — do not flip without gate.
+3. Dual / pair / inv-vol / biweekly / weekly / softer tilts remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_accepted
+
+| Field | Value |
+|-------|-------|
+| Slice | **Champion flip:** residual_momentum monthly **tilt=1.0** |
+| Fund return | **+238.2%** vs prior tilt0.7 **+219.4%** / SPY **+98.1%** |
+| Sharpe / Max DD | **1.16** / **25.4%** |
+| Walk-forward | **5/5** (2022 **−9.5%** vs SPY **−18.6%**) |
+| CPCV OOS beat-SPY | **10/10** · median excess **+33.3%** (tilt0.7 **+26.9%**) |
+| Decision | **Flip champion** |
+| Artifact | `~/.hedge-fund/research/monthly-tilt10-5y-20261228-175555.json` |
+| Mandate | `sim-1m.yaml` (prior tilt0.7 → `sim-1m-residmom-monthly-tilt07.yaml`) |
 
 ## last_distinct_pbo_tilt07
 
@@ -30,18 +43,15 @@ _None._
 | Champion OOS beat-SPY | **10/10** · median excess **+26.9%** |
 | Artifact | `~/.hedge-fund/research/validation-gate-distinct-20261228-175528.json` |
 
-## last_accepted
+## prior_monthly_tilt07_champion
 
 | Field | Value |
 |-------|-------|
-| Slice | **Champion flip:** residual_momentum monthly **tilt=0.7** |
+| Slice | residual_momentum monthly tilt=0.7 (superseded by tilt=1.0) |
 | Fund return | **+219.4%** vs prior tilt0.5 **+213.6%** / SPY **+98.1%** |
 | Sharpe / Max DD | **1.25** / **23.6%** |
-| Walk-forward | **5/5** (2022 **−16.5%** vs SPY **−18.6%**) |
-| CPCV OOS beat-SPY | **10/10** · median excess **+26.9%** (tilt0.5 **+25.1%**) |
-| Decision | **Flip champion** |
-| Artifact | `~/.hedge-fund/research/monthly-tilt07-5y-20261228-175409.json` |
-| Mandate | `sim-1m.yaml` (prior tilt0.5 → `sim-1m-residmom-monthly-tilt05.yaml`) |
+| Walk-forward | **5/5** (2022 **−16.5%**) · CPCV OOS **10/10** · median excess **+26.9%** |
+| Mandate | `docs/rsi/mandates/sim-1m-residmom-monthly-tilt07.yaml` |
 
 ## last_biweekly
 

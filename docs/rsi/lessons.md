@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Fourth champion flip: monthly residmom hard tilt=1.0
+- Context: Monthly residual_momentum tilt **1.0** → **+238.2%**, WF **5/5** (2022 **−9.5%** vs SPY **−18.6%**), CPCV OOS **10/10** (median excess **+33.3%** vs tilt0.7 **+26.9%**). Sharpe drops 1.25→1.16 and DD rises 23.6%→25.4%, but return + WF + OOS all clear the flip gate.
+- Lesson: On monthly residual books, hard-winner concentration can still improve the 2022 hairline and OOS median excess. Accept a modest Sharpe/DD trade-off when the flip gate (WF years, OOS beat-rate, full-sample return) all pass; do not block solely on risk metrics.
+- Apply when: sweeping residual tilts toward the hard-winner pole on monthly cadence.
+
 ### 2026-12-29 — Third champion flip: monthly residmom tilt=0.7
 - Context: Monthly residual_momentum tilt **0.7** → **+219.4%**, WF **5/5** (2022 **−16.5%**), CPCV OOS **10/10** (median excess **+26.9%** vs tilt0.5 **+25.1%**).
 - Lesson: On monthly cadence a harder residual tilt improves both full-sample and the 2022 hairline without breaking OOS. Two-trial PBO hits 100% (near-collinear) — trust WF+OOS+return, not that PBO.

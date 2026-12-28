@@ -1,4 +1,5 @@
-# Monthly residual momentum with harder tilt=0.7 · $1M · Futu.
+# Prior champion: residual momentum vs SPY (120d, tilt=0.7), monthly.
+# Superseded 2026-12-29 by tilt=1.0 (+238.2%); kept for regression / grid.
 schema_version: 2
 name: sim-1m-residmom-monthly-tilt07
 strategies:

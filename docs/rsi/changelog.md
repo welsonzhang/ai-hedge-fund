@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Monthly residmom tilt=1.0 | _pending_ | `done` — **FLIP champion** **+238.2%**; WF 5/5 (2022 −9.5%); OOS 10/10 |
 | 2026-12-29 | Distinct grid monthly tilt=0.7 | _pending_ | `done` — PBO **60%**; OOS **10/10**; median excess **+26.9%** |
 | 2026-12-29 | Monthly residmom tilt=0.7 | _pending_ | `done` — **FLIP champion** **+219.4%**; WF 5/5; OOS 10/10 |
 | 2026-12-29 | Biweekly rebalance cadence | _pending_ | `done` — cadence ships; residmom **+212%**; WF 4/5; no flip |
