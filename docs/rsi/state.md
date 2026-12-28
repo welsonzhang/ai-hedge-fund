@@ -16,10 +16,21 @@ _None._
 
 ## next
 
-1. Scale dial scale=0.10 on monthly hard residmom.
-2. Top-k concentration on residual_momentum.
+1. Top-k concentration on residual_momentum (cross-section).
+2. us50 universe smoke on monthly hard champ.
 3. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 4. Paper promote remains human-gated (VISION).
+
+## last_monthly_scale10
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly hard residmom `scale=0.10` |
+| Fund return | **+221.3%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.17** / **24.8%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship dial; do not flip** — tighter scale keeps WF but trails return |
+| Artifact | `~/.hedge-fund/research/monthly-scale10-5y-20261228-180307.json` |
 
 ## last_monthly_scale30
 

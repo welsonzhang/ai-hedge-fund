@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Residual scale=0.20 is the sweet spot on hard monthly
+- Context: scale=0.30 → **+229.8%** / WF 4/5; scale=0.10 → **+221.3%** / WF 5/5; champ scale=0.20 → **+238.2%** / 5/5.
+- Lesson: On tilt=1.0 monthly books, scale is a saturation dial — too soft dilutes winners and can lose a calendar year; too tight caps the full-sample without helping the flip gate. Leave 0.20 alone unless WF forces a rethink.
+- Apply when: sweeping `scale` around the hard-winner monthly champ.
+
 ### 2026-12-29 — QQQ residual underperforms SPY residual on us20
 - Context: Monthly hard residmom with `benchmark=QQQ` → **+227.7%** / WF **4/5** (2025 miss) vs SPY-residual champ **+238.2%** / **5/5**.
 - Lesson: Tech-heavy residualization against QQQ on a mega-cap us20 book removes the wrong common factor. Keep SPY as the residual benchmark unless the universe is explicitly tech-tilted.
