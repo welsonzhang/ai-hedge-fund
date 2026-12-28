@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. Close the ~1.2pp gap on residmom+abs-mom llm_cio dual (allocator / weight sweep).
+1. Close the ~0.6pp gap on static 60/40 residmom+abs-mom dual.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_absmom_static
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual residmom+abs-mom **static 60/40** (no allocator) |
+| Fund return | **+237.6%** vs cio **+237.0%** / champ **+238.2%** |
+| Sharpe / Max DD | **1.22** / **24.6%** |
+| Walk-forward | **5/5** (2022 **−6.0%**) |
+| Decision | **Ship trial; do not flip** — closest multi-pod (~0.6pp gap) |
+| Artifact | `~/.hedge-fund/research/dual-absmom-static-5y-20261228-181353.json` |
 
 ## last_dual_absmom_scorecard
 
