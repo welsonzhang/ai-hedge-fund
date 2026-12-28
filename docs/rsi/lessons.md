@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Mean-reversion sleeve buys Sharpe, sells more return than abs-mom
+- Context: Static 60/40 residmom+meanrev → **+233.5%** / Sharpe **1.25** / DD **23.0%** / WF **5/5** vs abs-mom dual **+237.6%** / champ **+238.2%**.
+- Lesson: Short-horizon mean-rev diversifies risk but dilutes the hard residmom sleeve more than absolute momentum. Prefer abs-mom as the secondary sleeve when hunting return-near duals.
+- Apply when: staffing multi-pod books with a non-momentum diversifier.
+
 ### 2026-12-29 — Year-long residual lookback softens edge and loses 2025
 - Context: Monthly hard residmom `lookback_days=252` → **+209.9%** / WF **4/5** (2025 miss) vs champ 120d **+238.2%** / **5/5**.
 - Lesson: Longer residual windows lag regime turns the same way shorter ones overfit — 120d remains the sweet spot. Do not chase lb252 as a “safer” champion substitute.

@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dual residmom+meanrev 60/40 | _pending_ | `done` — **+233.5%** / WF **5/5**; no flip |
 | 2026-12-29 | monthly residmom lb252 hard | _pending_ | `done` — **+209.9%** / WF **4/5**; no flip |
 | 2026-12-29 | research champ status CLI | _pending_ | `done` — `aihf research champ`; process |
 | 2026-12-29 | Dual micro weight sweep | _pending_ | `done` — plateau **~+237.6%**; stop weight-tuning; no flip |

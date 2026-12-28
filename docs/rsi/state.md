@@ -16,9 +16,20 @@ _None._
 
 ## next
 
-1. New alpha / process slices — lb252 longer lookback blocked; dual weight plateaued.
+1. New alpha / process slices — meanrev dual trails abs-mom dual; need new lever.
 2. Soft tilts / biweekly / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_dual_meanrev_static
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual residmom+meanrev **static 60/40** |
+| Fund return | **+233.5%** vs champ **+238.2%** |
+| Sharpe / Max DD | **1.25** / **23.0%** |
+| Walk-forward | **5/5** (2022 **−12.8%**) |
+| Decision | **Ship trial; do not flip** — risk improves, return gap ~4.7pp (abs-mom dual closer) |
+| Artifact | `~/.hedge-fund/research/dual-meanrev-static-5y-20261228-181803.json` |
 
 ## last_monthly_lb252
 
