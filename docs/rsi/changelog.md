@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | ewm100 2× spread stress | _pending_ | `done` — **+275.6%** / WF **5/5**; robust |
 | 2026-12-29 | ewm100 residual vs IWM | _pending_ | `done` — **+260.2%** / WF **5/5**; no flip |
 | 2026-12-29 | scoreboard verify schema | _pending_ | `done` — process; legacy+verify keys |
 | 2026-12-29 | ewm100 biweekly | _pending_ | `done` — **+201.1%** / WF **3/5**; no flip |

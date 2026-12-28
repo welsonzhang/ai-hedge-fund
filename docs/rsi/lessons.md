@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — EWM100 champ survives 2× spread stress
+- Context: 2× `spread_bps` (10 vs 5) on ewm100 scale30 top_k=10 → **+275.6%** / WF **5/5** vs base **+281.6%**.
+- Lesson: Edge is not a thin cost mirage under wider spreads. Pair with prior 2× impact stress.
+- Apply when: stress-testing cost assumptions on the EWM100 champ.
+
 ### 2026-12-29 — IWM residual still trails SPY residual under EWM100
 - Context: ewm100 scale30 top_k=10 residual vs IWM → **+260.2%** / WF **5/5** vs SPY-residual **+281.6%**.
 - Lesson: Same as QQQ — mega-cap us20 prefers SPY residual. Stop alternate-ETF residual swaps on this universe.

@@ -4,7 +4,7 @@
 
 ## current
 
-Cycle 115 — 2× spread stress on ewm100 champ
+Cycle 116 — EWM half-life on absolute momentum (+ dual trial)
 
 ## status
 
@@ -16,9 +16,19 @@ _None._
 
 ## next
 
-1. Prefer `aihf research verify`; stop QQQ/IWM residual benchmark swaps on us20.
+1. Prefer `aihf research verify`; champ remains impact/spread robust.
 2. New alpha / process remain trials — do not flip without gate.
 3. Paper promote remains human-gated (`aihf research promote-check`).
+
+## last_spread2x
+
+| Field | Value |
+|-------|-------|
+| Slice | ewm100 scale30 top_k=10 under **2× spread** |
+| Fund return | **+275.6%** vs base **+281.6%** / SPY **+98.1%** |
+| Walk-forward | **5/5** |
+| Decision | **Ship stress; robust** |
+| Artifact | `~/.hedge-fund/research/ewm100s30-spread2x-5y-*.json` |
 
 ## last_iwm_ewm100
 
