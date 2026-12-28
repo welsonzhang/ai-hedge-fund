@@ -4,7 +4,7 @@
 
 ## current
 
-_None — feed_winners allocator shipped; 24h RSI continues on timer._
+_None — feed_winners DD-cut shipped; 24h RSI continues._
 
 ## status
 
@@ -16,9 +16,18 @@ _None._
 
 ## next
 
-1. DD-cut tier on feed_winners, or LLM CIO (ROADMAP).
+1. Value/quality ROADMAP sync, or Ollama LLM path (v1 retirement blocker).
 2. Mean-reversion / quality / invvol / feed remain trials — do not flip champion without gate.
 3. Paper promote remains human-gated (VISION).
+
+## last_feed_dd_cut
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual sleeve + `cut_drawdown_pct=0.15` |
+| Fund return | **+200.8%** vs SPY (same as plain feed in this window) |
+| Walk-forward | **4/5** — no champion flip |
+| Artifact | `~/.hedge-fund/research/feed-dd-5y-20261228-172724.json` |
 
 ## last_feed_winners
 

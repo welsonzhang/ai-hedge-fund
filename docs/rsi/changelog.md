@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | Feed-winners DD-cut tier | _pending_ | `done` — `cut_drawdown_pct`; same 5y as plain feed here; no flip |
 | 2026-12-29 | Feed-winners dynamic allocator | _pending_ | `done` — mode ships; dual-sleeve **+200.8%** vs SPY; WF 4/5; no flip |
 | 2026-12-29 | Inverse-vol sleeve allocator | _pending_ | `done` — mode ships; dual-sleeve **+201.7%** vs SPY; WF 4/5; no flip |
 | 2026-12-29 | Webhook on tick_failed + runner gap | _pending_ | `done` — `notify_logged`; gaps and tick failures pulse without blocking |

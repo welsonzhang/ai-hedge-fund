@@ -78,7 +78,7 @@ can be backtested and combined — is a great first contribution:
 | Allocator (CIO) — pluggable capital allocation across strategies | 🚧 (static + inverse-vol ship; dynamic/LLM CIO next) |
 | ↳ Static (human-set dial) | ✅ (capital slices in the mandate) |
 | ↳ Risk-parity / inverse-vol | ✅ (`allocation.mode: inverse_vol`) |
-| ↳ Dynamic — feed winners, cut drawdowns (Millennium-style) | 🚧 (`allocation.mode: feed_winners` ships; DD-cut tier next) |
+| ↳ Dynamic — feed winners, cut drawdowns (Millennium-style) | ✅ (`feed_winners` + optional `cut_drawdown_pct`) |
 | ↳ LLM CIO — reasons over regime + each pod's track record | ⬜ |
 
 ## Risk & execution

@@ -155,7 +155,9 @@ class AllocationPolicy(BaseModel):
 
     ``mode=feed_winners``: sleeve slices proportional to
     ``max(floor_eps, compounded period return)`` among sleeves with enough
-    evidence (losers keep a tiny floor share so they can recover). Thin
+    evidence (losers keep a tiny floor share so they can recover). When
+    ``cut_drawdown_pct`` is set, a sleeve whose ``max_drawdown_pct`` meets or
+    exceeds it is forced to the floor share (Millennium-style cut). Thin
     evidence freezes every sleeve at mandate weights.
     """
 
@@ -171,6 +173,12 @@ class AllocationPolicy(BaseModel):
     slope: float = Field(default=0.25, ge=0, description="multiplier change per unit of t-stat")
     floor: float = Field(default=0.25, gt=0, le=1, description="lowest multiplier")
     cap: float = Field(default=2.0, ge=1, description="highest multiplier")
+    cut_drawdown_pct: float | None = Field(
+        default=None,
+        gt=0,
+        le=1,
+        description="feed_winners only: force floor share when sleeve max DD ≥ this",
+    )
 
     def multiplier(self, t_stat: float | None, n: int) -> float:
         """What a mandate weight is multiplied by, given the evidence."""

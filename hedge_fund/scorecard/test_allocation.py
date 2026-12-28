@@ -120,6 +120,31 @@ def test_feed_winners_weights_by_compounded_return():
     assert out["momo"].weight == pytest.approx(3.0 * 0.25 / 0.55)
 
 
+def test_feed_winners_dd_cut_forces_floor_share():
+    from hedge_fund.fund import AllocationPolicy
+    from hedge_fund.scorecard.models import StrategyScore
+    from hedge_fund.scorecard import allocation as alloc_mod
+
+    policy = AllocationPolicy(
+        mode="feed_winners", min_evidence=2, floor=0.25, cut_drawdown_pct=0.15
+    )
+    spec = SPEC.model_copy(update={"allocation": policy})
+    fake_pods = {
+        "value": StrategyScore(
+            name="value", n_periods=10, pnl=1.0, return_pct=0.50, win_rate=0.5,
+            t_stat=2.0, vol=0.02, share_of_pnl=0.5, max_drawdown_pct=0.20,  # cut
+        ),
+        "momo": StrategyScore(
+            name="momo", n_periods=10, pnl=0.5, return_pct=0.40, win_rate=0.5,
+            t_stat=0.5, vol=0.04, share_of_pnl=0.5, max_drawdown_pct=0.05,
+        ),
+    }
+    out = alloc_mod._feed_winners_strategies(policy, spec, fake_pods)
+    # value cut to floor 0.25 despite 0.50 return; momo keeps 0.40
+    assert out["value"].weight == pytest.approx(3.0 * 0.25 / 0.65)
+    assert out["momo"].weight == pytest.approx(3.0 * 0.40 / 0.65)
+
+
 def test_inverse_vol_weights_sleeves_by_one_over_vol():
     from hedge_fund.fund import AllocationPolicy
     from hedge_fund.scorecard.models import StrategyScore

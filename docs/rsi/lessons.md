@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — DD-cut on feed_winners is a control, not free alpha
+- Context: `cut_drawdown_pct=0.15` on dual mom+meanrev matched plain feed (**+200.8%**) in the 5y window — sleeves rarely tripped the cut, or freeze-at-mandate dominated early.
+- Lesson: Ship DD-cut as a CIO safety dial. Prove it moves capital with unit tests (forced high DD); do not expect a hotter 5y vs SPY by default.
+- Apply when: tuning `cut_drawdown_pct` or reading identical feed vs feed-dd artifacts.
+
 ### 2026-12-29 — Feed-winners and inverse-vol both trail single-sleeve momentum
 - Context: Dual mom+meanrev with `feed_winners` **+200.8%** / invvol **+201.7%** vs SPY; both WF **4/5**. Champion single mom **+207.4%** / **5/5**.
 - Lesson: Blending a weaker sleeve (mean-reversion) under either dynamic allocator does not beat the pure momentum book in this window. Keep modes as CIO toolkit; champion stays single-sleeve tilt=0.5.

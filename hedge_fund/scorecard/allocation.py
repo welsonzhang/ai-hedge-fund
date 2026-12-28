@@ -129,6 +129,11 @@ def _feed_winners_strategies(
             return _freeze_mandates(spec, pods)
         # Positive compounded return feeds the sleeve; non-positive keeps floor_eps.
         score = pod.return_pct if pod.return_pct > 0 else floor_eps
+        if (
+            policy.cut_drawdown_pct is not None
+            and pod.max_drawdown_pct >= policy.cut_drawdown_pct
+        ):
+            score = floor_eps
         ready.append((strategy.name, strategy.weight, max(score, floor_eps), n, pod.t_stat))
     score_sum = sum(score for _, _, score, _, _ in ready)
     mandate_sum = sum(m for _, m, _, _, _ in ready)
