@@ -27,6 +27,7 @@ from hedge_fund.signals.pead import PEADModel
 from hedge_fund.signals.phil_fisher import PhilFisherAgent
 from hedge_fund.signals.quality_hold import QualityHoldModel
 from hedge_fund.signals.rakesh_jhunjhunwala import RakeshJhunjhunwalaAgent
+from hedge_fund.signals.relative_volume import RelativeVolumeModel
 from hedge_fund.signals.residual_momentum import ResidualMomentumModel
 from hedge_fund.signals.stat_arb import StatArbModel
 
@@ -42,6 +43,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "pair_distance": PairDistanceModel,
     "donchian": DonchianModel,
     "efficiency_ratio": EfficiencyRatioModel,
+    "relative_volume": RelativeVolumeModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
@@ -115,6 +117,7 @@ __all__ = [
     "PairDistanceModel",
     "DonchianModel",
     "EfficiencyRatioModel",
+    "RelativeVolumeModel",
     "ALPHA_MODEL_REGISTRY",
     "get_investment_approach",
     "get_horizon_days",

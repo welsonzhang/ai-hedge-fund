@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — relative_volume ships; weak on us20 monthly
+- Context: Standalone ``relative_volume`` **+18.5%** (<< SPY); triple rv5 **+1040%** dilutes dual.
+- Lesson: Volume thrust alone is not an edge on mega-cap monthly books; keep as microstructure research arm, not a dual diversifier.
+- Apply when: staffing short-horizon volume pods or intraday research later.
+
 ### 2026-12-29 — resid min_rel_volume trails; top_k local max holds
 - Context: Volume confirmation 0.5/0.8/1.0 → **+1129.6% / +714% / +447%**. Resid top_k 1/3 and sa top_k2 also trail on scale29.
 - Lesson: Soft volume gates nearly match but do not clear the flip; keep volume as optional research knob. Concentration (resid tk2 + sa tk1) remains the local max.

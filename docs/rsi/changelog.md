@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | relative_volume thrust alpha | _pending_ | `done` — solo **+18.5%**; triple dilutes dual |
 | 2026-12-29 | resid min_rel_volume + topk recheck | _pending_ | `done` — capability; relvol0.5 **+1129.6%** trails; tk local max |
 | 2026-12-29 | resid min_efficiency_ratio gate | _pending_ | `done` — capability; miner10 **+646%** trails |
 | 2026-12-29 | replace sa with ER/donchian | _pending_ | `blocked` — **+388%** / **+362%** trail badly |

@@ -251,6 +251,7 @@ def test_all_profiles_are_explicit(name):
         ("pair_distance", "long_only"),
         ("donchian", "long_only"),
         ("efficiency_ratio", "long_only"),
+        ("relative_volume", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -279,6 +280,7 @@ def test_initial_analyst_horizons():
         "market_regime": 20, "stat_arb": 5, "residual_momentum": 20, "pair_distance": 20,
         "donchian": 20,
         "efficiency_ratio": 20,
+        "relative_volume": 5,
     }
 
 
