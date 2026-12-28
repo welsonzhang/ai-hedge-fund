@@ -43,6 +43,7 @@ TrialKind = Literal[
     "open_momentum",
     "down_streak",
     "volume_trend",
+    "nr7",
 ]
 
 
@@ -226,8 +227,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=0.20,
     ),
-    # high_momentum / low/open / down_streak / volume_trend wired but omitted —
-    # path clones inflate PBO; volume_trend loses SPY without cutting PBO further.
+    # high/low/open / down_streak / volume_trend / nr7 wired but omitted —
+    # path clones inflate PBO; volume_trend/nr7 lose SPY without cutting PBO further.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

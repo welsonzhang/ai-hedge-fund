@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — nr7 ships; omit from default PBO (loses hard)
+- Context: NR7+upper-half solo **−26.2%** vs SPY; adding it held PBO **0.4** but is a hard loser.
+- Lesson: Pure compression-without-breakout is too sparse/noisy as a solo long book — research-only.
+- Apply when: tempted to add Toby-Crabel NR arms without an explicit breakout confirm.
+
 ### 2026-12-29 — volume_trend ships; omit from default PBO (loses SPY)
 - Context: Short/long volume-avg ratio solo **+53.9%** loses SPY; PBO stayed **0.4** with or without it.
 - Lesson: Pure volume-acceleration without price confirmation is a weak diversifier — research-only like relative_volume.
