@@ -1,9 +1,9 @@
-# RSI champion: triple — resid EWM100 lb=130 top_k=2 (31.5%)
-# + abs-mom EWM100 scale=0.30 top_k=10 (43.5%) + stat_arb lb=17 top_k=1 (25%), monthly.
-# Risk: max_position_pct=0.30 (raised from 0.25).
+# RSI champion: triple — resid EWM100 lb=130 top_k=2 (29.4%)
+# + abs-mom EWM100 scale=0.30 top_k=10 (40.6%) + stat_arb lb=17 top_k=1 (30%), monthly.
+# Risk: max_position_pct=0.30.
 # Universe: docs/rsi/universes/us20.yaml.
-# Flipped 2026-12-29 from maxpos=0.25 (+589.7%) after 0.30 posted +617.0%,
-# WF 5/5 (2022 +2.8%), CPCV OOS 10/10, PROMOTE True. Local max vs 0.28/0.32/0.35.
+# Flipped 2026-12-29 from sa@25% (+617.0%) after sa@30% posted +644.7%,
+# WF 5/5 (2022 +2.8%), CPCV OOS 10/10, PROMOTE True. Weight peak at 30%.
 benchmark: SPY
 capital: 1000000
 costs:
@@ -30,7 +30,7 @@ strategies:
       scale: 0.3
       tilt: 1.0
   name: residmom-sleeve
-  weight: 0.315
+  weight: 0.294
 - blend:
     mode: long_only
     top_k: 10
@@ -42,7 +42,7 @@ strategies:
       scale: 0.3
       tilt: 1.0
   name: absmom-sleeve
-  weight: 0.435
+  weight: 0.406
 - blend:
     mode: long_only
     top_k: 1
@@ -51,4 +51,4 @@ strategies:
     params:
       lookback_days: 17
   name: statarb-sleeve
-  weight: 0.25
+  weight: 0.3
