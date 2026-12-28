@@ -17,7 +17,7 @@ _None._
 ## next
 
 1. New alpha vs dual resid scale0.29 / hl126 / lb137 peak (+1148.2%).
-2. Freeze resid scale ±0.01 / hl / lb / weights / maxpos; skip_days trails — keep as capability only.
+2. Freeze micros; skip/abs-gate/EW/donchian ship as capability — prefer new families or process.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
 ## last_accepted
@@ -42,6 +42,18 @@ _None._
 
 
 
+
+
+
+
+## last_donchian
+
+| Field | Value |
+|-------|-------|
+| Slice | **New alpha:** `donchian` lookback-high proximity |
+| Solo | **+99.2%** vs SPY **+98.1%** (barely) |
+| Triple don5/10 | **+1061%** / **+980%** — dilute dual |
+| Decision | **Ship code; do not flip** |
 
 
 ## last_equal_weight_blend

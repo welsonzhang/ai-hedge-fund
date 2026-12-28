@@ -249,6 +249,7 @@ def test_all_profiles_are_explicit(name):
         ("stat_arb", "long_only"),
         ("residual_momentum", "long_only"),
         ("pair_distance", "long_only"),
+        ("donchian", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -275,6 +276,7 @@ def test_initial_analyst_horizons():
         "druckenmiller": 126, "nassim_taleb": 126,
         "pead": 60, "momentum": 20, "mean_reversion": 5, "quality_hold": 63,
         "market_regime": 20, "stat_arb": 5, "residual_momentum": 20, "pair_distance": 20,
+        "donchian": 20,
     }
 
 

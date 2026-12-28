@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — donchian breakout ships; dilutes dual
+- Context: New ``donchian`` proximity-to-high alpha. Solo **+99.2%** barely > SPY; triple don5/10 trail (**+1061%** / **+980%**) vs dual **+1148%**.
+- Lesson: Ship breakout as a distinct PBO/research arm; do not dilute the concentrated resid+sa dual on us20.
+- Apply when: staffing breakout pods or adding non-momentum price arms to the grid.
+
 ### 2026-12-29 — equal_weight top_k blend trails conviction
 - Context: ``blend.method=equal_weight`` on resid top_k=2 → **+1116.4%** vs conviction **+1148.2%**. Same when both sleeves equal-weight (sa top_k=1 is a no-op).
 - Lesson: Conviction-weighted top_k still wins on this dual; ship equal_weight as capability for diversified sleeves.
