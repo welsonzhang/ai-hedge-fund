@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — prune relative_volume from default PBO grid
+- Context: Dropped ``relative_volume_monthly_20`` (~**+10%** vs SPY). PBO holds **0.4**, OOS **100%**.
+- Lesson: Hard SPY-losers that do not cut PBO further can be omitted without hurting hygiene.
+- Apply when: next grid cleanup — prefer anti-corr controls (gap_fade) over volume-thrust losers.
+
 ### 2026-12-29 — vol_contraction ships; omit from default PBO (inflates hard)
 - Context: ATR squeeze solo **−20.3%**; weekly PBO arm **+149.1%**. Adding it raised PBO **0.4→0.6**.
 - Lesson: Squeeze arms are unstable across rebalance/topk and can sharply inflate PBO — research-only.

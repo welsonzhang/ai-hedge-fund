@@ -116,13 +116,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=1.0,
         rebalance="monthly",
     ),
-    DistinctTrialSpec(
-        "relative_volume_monthly_20",
-        "relative_volume",
-        lookback_days=20,
-        tilt=1.0,
-        rebalance="monthly",
-    ),
+    # relative_volume arm omitted from default grid — solo/grid ~+10% loses
+    # hard to SPY and does not improve hygiene vs gap_fade floor.
     DistinctTrialSpec(
         "close_location_monthly_10",
         "close_location",
