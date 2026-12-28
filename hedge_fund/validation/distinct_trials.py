@@ -38,6 +38,7 @@ TrialKind = Literal[
     "range_momentum",
     "short_upper_wick",
     "mid_momentum",
+    "high_momentum",
 ]
 
 
@@ -216,6 +217,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec(
         "mid_momentum_monthly_60",
         "mid_momentum",
+        lookback_days=60,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.20,
+    ),
+    DistinctTrialSpec(
+        "high_momentum_monthly_60",
+        "high_momentum",
         lookback_days=60,
         tilt=1.0,
         rebalance="monthly",

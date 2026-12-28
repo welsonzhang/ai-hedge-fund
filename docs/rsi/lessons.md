@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — high_momentum ships; SPY-beater; PBO holds 0.4
+- Context: High-path lookback solo **+253.5%**; PBO arm **+253.5%** vs SPY. PBO stays **0.4**.
+- Lesson: Session-high momentum diversifies close/mid/typical without inflating PBO — keep in default grid.
+- Apply when: staffing upside-excursion pods next to mid/typical.
+
 ### 2026-12-29 — mid_momentum ships; SPY-beater; PBO holds 0.4
 - Context: Mid-price (H+L)/2 momentum solo **+278%**; PBO arm **+278%** vs SPY. PBO stays **0.4**.
 - Lesson: Mid-price path is another close-alternative momentum diversifier that does not inflate PBO (like typical) — keep in default grid, not dual book.
