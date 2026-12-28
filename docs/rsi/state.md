@@ -20,6 +20,17 @@ _None._
 2. Dual / pair / inv-vol / meanrev / weekly remain trials — do not flip without gate.
 3. Paper promote remains human-gated (VISION).
 
+## last_monthly_invvol
+
+| Field | Value |
+|-------|-------|
+| Slice | Monthly residmom + `inv_vol_ref=0.25` |
+| Fund return | **+209.0%** vs champ **+213.6%** |
+| Sharpe / Max DD | **1.29** / **24.1%** (champ 1.26 / 24.8%) |
+| Walk-forward | **5/5** (2022 **−17.5%**) |
+| Decision | **Ship risk dial; do not flip** (return trails) |
+| Artifact | `~/.hedge-fund/research/monthly-invvol-5y-20261228-175300.json` |
+
 ## last_distinct_pbo_monthly
 
 | Field | Value |
