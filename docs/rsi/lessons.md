@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — Forty-first champion flip: resid EWM hl=126 on lb137
+- Context: After lb=137 settled, resid hl climb **100→126** → **+1143.3%** / WF **5/5**. Impact **+1110.8%**; us50 **+691.7%** WF **5/5**. hl127 trails.
+- Lesson: Retune EWM half-life after a lookback jump; stop at the first local max with both ±1 neighbors trailing.
+- Apply when: resid lb just moved by >5d on the dual book.
+
 ### 2026-12-29 — Fortieth champion flip: resid lookback 137
 - Context: On dual r57/sa43, resid lb **137** → **+1123.5%** / WF **5/5** vs lb130 **+954.4%** / lb138 **+1061.4%**. Impact **+1091.4%**; us50 **+670.3%** WF **5/5** (repairs 2025 miss).
 - Lesson: Resid lookback surface is **peaky** (±1–2d swings hundreds of pct). Prefer the local max then freeze; do not keep hunting ±1 forever.

@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | resid hl126 @ lb137 champion | _pending_ | `done` — **+1143.3%** / WF **5/5**; impact **+1110.8%**; us50 **+691.7%** |
+| 2026-12-29 | resid hl climb 100→126 | _pending_ | `done` — stepwise flips; freeze at 126 after hl127 trails |
 | 2026-12-29 | resid lb137 champion | _pending_ | `done` — **+1123.5%** / WF **5/5**; impact **+1091.4%**; us50 **+670.3%** WF **5/5** |
 | 2026-12-29 | resid lb140/138 path | _pending_ | `done` — stepwise lb climb 130→140→138→137 |
 | 2026-12-29 | resid confirm_days hysteresis | _pending_ | `done` — capability ships; matched champ on dual r57 (no flip) |

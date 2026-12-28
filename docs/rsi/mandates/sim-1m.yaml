@@ -1,8 +1,8 @@
-# RSI champion: dual — resid EWM100 lb=137 top_k=2 (57%)
+# RSI champion: dual — resid EWM hl=126 lb=137 top_k=2 (57%)
 # + stat_arb lb=17 top_k=1 (43%), monthly. Risk: max_position_pct=0.43.
 # Universe: docs/rsi/universes/us20.yaml.
-# Flipped 2026-12-29 from resid lb=138 (+1061.4%) after lb=137 posted
-# +1123.5%, WF 5/5, CPCV OOS 10/10, PROMOTE True. Lookback surface is peaky.
+# Flipped 2026-12-29 from resid hl=125 (+1142.5%) after hl=126 posted
+# +1143.3%, WF 5/5, CPCV OOS 10/10, PROMOTE True. Freeze hl micro after neighbors.
 benchmark: SPY
 capital: 1000000
 costs:
@@ -24,7 +24,7 @@ strategies:
   models:
   - name: residual_momentum
     params:
-      halflife_days: 100
+      halflife_days: 126
       lookback_days: 137
       scale: 0.3
       tilt: 1.0
