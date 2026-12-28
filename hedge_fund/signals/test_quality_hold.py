@@ -73,6 +73,15 @@ def test_accepted_set_cached_by_calendar_quarter():
     assert len(data.calls) == first_screens + 3
 
 
+def test_empty_universe_set_via_set_universe_screens_winners():
+    model = QualityHoldModel(top_n=2)
+    assert model._universe == []
+    model.set_universe(["WIN", "TIE", "LOSE"])
+    data = _client()
+    assert model.predict("WIN", "2024-04-01", data).value == 1.0
+    assert model.predict("LOSE", "2024-04-01", data).metadata.get("abstained") is True
+
+
 def test_cursor_veto_applied_once_per_quarter(monkeypatch):
     calls: list[tuple] = []
 

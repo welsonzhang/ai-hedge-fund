@@ -38,6 +38,10 @@ class QualityHoldModel(QuantModel):
         self._accepted_by_quarter: dict[str, list[str]] = {}
         self._last_accepted: list[str] = []
 
+    def set_universe(self, tickers: list[str]) -> None:
+        """Fix the investable list for screening (e.g. from a backtest or paper run)."""
+        self._universe = list(tickers)
+
     @property
     def name(self) -> str:
         return "quality_hold"

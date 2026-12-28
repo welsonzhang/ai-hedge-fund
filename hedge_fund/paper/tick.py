@@ -25,6 +25,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
+from hedge_fund.backtesting.fund import inject_quality_universes
 from hedge_fund.brokers.paper import PaperBroker
 from hedge_fund.data.bars import current_bar, is_intraday, is_last_bar, next_bar, previous_bar, session_date
 from hedge_fund.data.protocol import DataClient
@@ -260,6 +261,7 @@ def _run(
     replay starts from tonight."""
     broker = PaperBroker(directory / BROKER_FILE, deployed.spec.costs)
     fund = fund or (build_fund or Fund)(deployed.spec)
+    inject_quality_universes(fund, deployed.universe)
     try:
         allocation = (current_allocation(deployed.spec, state, session, ledger.records)
                       if is_rebalance_session(session, state.last_session, deployed.spec.rebalance) else None)
