@@ -47,6 +47,11 @@
 - Lesson: New weight peak remains cost- and universe-robust; us50 softens but stays ≫ SPY.
 - Apply when: stress-testing the 42/58 lb=130 dual.
 
+### 2026-12-29 — Twenty-fourth champion flip: max_position 0.30
+- Context: Raising `max_position_pct` 0.25→0.30 → **+617.0%** / WF **5/5** (2022 **+2.8%**) vs **+589.7%**. 0.32/0.35 nearly tied but trail.
+- Lesson: With concentrated sleeves (resid top_k=2 + sa top_k=1), a slightly looser position cap unlocks return without breaking WF/OOS. Map ±0.02–0.05.
+- Apply when: risk-cap tuning on concentrated triples.
+
 ### 2026-12-29 — Twenty-third champion flip: resid top_k=2 on sa@25% book
 - Context: After sa weight→25%, resid top_k=2 → **+589.7%** / WF **5/5** / DD **24.1%** vs top_k=3 **+543.6%**. top_k=1 and 4 trail.
 - Lesson: Sleeve interaction continues — re-sweep resid concentration after diversifier weight changes.

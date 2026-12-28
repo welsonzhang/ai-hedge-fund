@@ -1,8 +1,9 @@
 # RSI champion: triple — resid EWM100 lb=130 top_k=2 (31.5%)
 # + abs-mom EWM100 scale=0.30 top_k=10 (43.5%) + stat_arb lb=17 top_k=1 (25%), monthly.
+# Risk: max_position_pct=0.30 (raised from 0.25).
 # Universe: docs/rsi/universes/us20.yaml.
-# Flipped 2026-12-29 from resid top_k=3 (+543.6%) after top_k=2 posted +589.7%,
-# WF 5/5 (2022 +1.0%), CPCV OOS 10/10, PROMOTE True.
+# Flipped 2026-12-29 from maxpos=0.25 (+589.7%) after 0.30 posted +617.0%,
+# WF 5/5 (2022 +2.8%), CPCV OOS 10/10, PROMOTE True. Local max vs 0.28/0.32/0.35.
 benchmark: SPY
 capital: 1000000
 costs:
@@ -15,7 +16,7 @@ rebalance: monthly
 risk:
   max_drawdown_pct: 0.35
   max_gross_exposure: 1.0
-  max_position_pct: 0.25
+  max_position_pct: 0.3
 schema_version: 2
 strategies:
 - blend:
