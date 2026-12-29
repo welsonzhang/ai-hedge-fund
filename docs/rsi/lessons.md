@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — highpass ships; omit from default PBO (loses SPY)
+- Context: Standalone Ehlers high-pass solo **−21.4%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: HP alone is weaker than roofing (HP+SSF) / bandpass on us20 — research-only once those cover cycle-filter poles.
+- Apply when: staffing HighPass pods; prefer roofing or bandpass over raw HP for the default grid.
+
 ### 2026-12-29 — ttm_squeeze ships; SPY-beater; PBO holds 0.3
 - Context: TTM Squeeze (BB outside KC + linreg mom) solo **+127.4%** OOS80%; PBO arm keeps grid at **0.3**.
 - Lesson: Squeeze-release momentum diversifies beside nr7/vol_contraction/bb_pctb without inflating PBO — keep; skip soft triple onto dual.

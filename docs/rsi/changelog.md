@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | highpass alpha | _pending_ | `done` — solo **−21.4%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | ttm_squeeze alpha + PBO | _pending_ | `done` — solo **+127.4%**; PBO arm **+127.4%**; PBO holds **0.3** |
 | 2026-12-29 | kalman alpha | _pending_ | `done` — solo **−18.1%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | stiffness alpha + PBO | _pending_ | `done` — solo **+164.4%**; PBO arm **+164.4%**; PBO holds **0.3** |
