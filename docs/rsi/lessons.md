@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — jensen_alpha ships; omit from default PBO (loses SPY)
+- Context: OLS Jensen alpha solo **+8.2%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Raw Jensen alpha is weaker than residual_sharpe / residual_momentum on us20 — research-only; good calendar years can still fail full-sample.
+- Apply when: staffing alpha pods; prefer residual_sharpe or residual_momentum for the default grid.
+
 ### 2026-12-29 — volume_breakout ships; omit from default PBO (loses SPY)
 - Context: Rel-vol surge + upper CLV solo **+32.7%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: One-day volume breakout is weaker than volume_flow / relative_volume on us20 — research-only; sparse weekly signals.

@@ -190,6 +190,7 @@ from hedge_fund.signals.calmar import CalmarModel
 from hedge_fund.signals.tail_ratio import TailRatioModel
 from hedge_fund.signals.vol_ratio import VolRatioModel
 from hedge_fund.signals.volume_breakout import VolumeBreakoutModel
+from hedge_fund.signals.jensen_alpha import JensenAlphaModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -364,6 +365,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "tail_ratio": TailRatioModel,
     "vol_ratio": VolRatioModel,
     "volume_breakout": VolumeBreakoutModel,
+    "jensen_alpha": JensenAlphaModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
