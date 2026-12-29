@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle406 — tail_ratio omit (loses SPY) — 2026-12-29 06:44 UTC
+- Challenger fund=-0.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 0%.
+- 95th/|5th| tail ratio underperforms badly.
+
 ## cycle405 — calmar omit (loses SPY) — 2026-12-29 06:43 UTC
 - Challenger fund=+36.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 10%.
 - Return/maxDD Calmar underperforms buy-and-hold.
