@@ -2,9 +2,14 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft laguerre3 triple dilutes dual peak
+- Context: laguerre3 **+1094%** vs dual **+1150.7%**.
+- Lesson: Even a +151% Laguerre diversifier dilutes when carved from resid — freeze smooth-RSI sleeves off the dual with other non-resid grafts.
+- Apply when: tempted to graft Laguerre onto the live dual after PBO keep.
+
 ### 2026-12-29 — laguerre ships; SPY-beater; PBO holds 0.4
 - Context: Laguerre RSI washout solo **+151.1%**; PBO arm **+151.1%** vs SPY. PBO stays **0.4**.
-- Lesson: Four-pole Laguerre RSI diversifies without inflating PBO (unlike connors_rsi) — keep beside fisher/qstick; skip soft triple for now.
+- Lesson: Four-pole Laguerre RSI diversifies without inflating PBO (unlike connors_rsi) — keep beside fisher/qstick; skip soft triple.
 - Apply when: staffing smooth-RSI pods after rsi_osc/connors washouts.
 
 ### 2026-12-29 — asi ships; omit from default PBO (loses SPY)
