@@ -8,6 +8,7 @@ from hedge_fund.validation.walk_forward import (
     calendar_years,
     should_flip_champion,
     walk_forward_calendar,
+    year_windows,
 )
 
 
@@ -101,3 +102,27 @@ def test_should_flip_blocks_trailing_full_sample_return():
         challenger_total_return=2.086,
         incumbent_total_return=2.074,
     ) is True
+
+
+def test_year_windows_clips_partial_final_year():
+    rows = year_windows("2021-01-01", "2026-12-28")
+    assert rows[0] == (2021, "2021-01-01", "2021-12-31", False)
+    assert rows[-1] == (2026, "2026-01-01", "2026-12-28", True)
+    assert len(rows) == 6
+
+
+def test_year_windows_full_years_not_partial():
+    rows = year_windows("2021-01-01", "2025-12-31")
+    assert all(not p for *_, p in rows)
+    assert len(rows) == 5
+
+
+def test_walk_forward_calendar_iso_partial_marks_year_result():
+    def run(start: str, end: str) -> tuple[float, float]:
+        return (0.1, 0.05)
+
+    report = walk_forward_calendar(run, start="2025-01-01", end="2026-06-30")
+    assert report.n_years == 2
+    assert report.years[0].partial is False
+    assert report.years[1].partial is True
+    assert report.years[1].year == 2026

@@ -11,6 +11,7 @@ class YearResult:
     year: int
     fund_return: float
     benchmark_return: float
+    partial: bool = False
 
     @property
     def beat_benchmark(self) -> bool:
@@ -45,17 +46,53 @@ def calendar_years(start_year: int, end_year: int) -> list[tuple[int, str, str]]
     return [(y, f"{y}-01-01", f"{y}-12-31") for y in range(start_year, end_year + 1)]
 
 
+def year_windows(start: str, end: str) -> list[tuple[int, str, str, bool]]:
+    if end < start:
+        raise ValueError("end must be >= start")
+    start_year = int(start[:4])
+    end_year = int(end[:4])
+    rows: list[tuple[int, str, str, bool]] = []
+    for year in range(start_year, end_year + 1):
+        ws = start if year == start_year else f"{year}-01-01"
+        we_full = f"{year}-12-31"
+        we = end if year == end_year else we_full
+        if we < ws:
+            continue
+        partial = we != we_full
+        rows.append((year, ws, we, partial))
+    return rows
+
+
 def walk_forward_calendar(
     run_year: Callable[[str, str], tuple[float, float]],
     *,
-    start_year: int = 2021,
-    end_year: int = 2025,
+    start: str | None = None,
+    end: str | None = None,
+    start_year: int | None = None,
+    end_year: int | None = None,
 ) -> WalkForwardReport:
     """Run *run_year(start, end) → (fund_return, bench_return)* per calendar year."""
+    if start is not None or end is not None:
+        if start is None or end is None:
+            raise ValueError("start and end must both be provided")
+        windows = year_windows(start, end)
+    else:
+        sy = 2021 if start_year is None else start_year
+        ey = 2025 if end_year is None else end_year
+        windows = [
+            (y, s, e, False) for y, s, e in calendar_years(sy, ey)
+        ]
     rows: list[YearResult] = []
-    for year, start, end in calendar_years(start_year, end_year):
-        fund, bench = run_year(start, end)
-        rows.append(YearResult(year=year, fund_return=fund, benchmark_return=bench))
+    for year, ws, we, partial in windows:
+        fund, bench = run_year(ws, we)
+        rows.append(
+            YearResult(
+                year=year,
+                fund_return=fund,
+                benchmark_return=bench,
+                partial=partial,
+            )
+        )
     return WalkForwardReport(years=tuple(rows))
 
 
