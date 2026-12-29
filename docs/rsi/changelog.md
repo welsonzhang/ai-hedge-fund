@@ -4,6 +4,9 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | fractal alpha + PBO | _pending_ | `done` — solo **+185.9%**; PBO arm **+185.9%**; PBO holds **0.4** |
+| 2026-12-29 | bb_pctb alpha | _pending_ | `done` — solo **−6.1%** loses SPY; omit default PBO (holds **0.4**) |
+| 2026-12-29 | ssf alpha | _pending_ | `done` — solo **−16.1%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | dema alpha | _pending_ | `done` — solo **−9.7%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | soft tema3 triple | _pending_ | `blocked` — **+1056%** dilutes dual |
 | 2026-12-29 | tema alpha + PBO | _pending_ | `done` — solo **+261.1%**; PBO arm **+261.1%**; PBO holds **0.4** |

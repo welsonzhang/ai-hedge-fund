@@ -344,6 +344,9 @@ def test_all_profiles_are_explicit(name):
         ("hull", "long_only"),
         ("tema", "long_only"),
         ("dema", "long_only"),
+        ("ssf", "long_only"),
+        ("bb_pctb", "long_only"),
+        ("fractal", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -465,6 +468,9 @@ def test_initial_analyst_horizons():
         "hull": 16,
         "tema": 20,
         "dema": 20,
+        "ssf": 10,
+        "bb_pctb": 20,
+        "fractal": 5,
     }
 
 

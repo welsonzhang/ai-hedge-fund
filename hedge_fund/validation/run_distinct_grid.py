@@ -111,6 +111,7 @@ from hedge_fund.signals.vidya import VidyaModel
 from hedge_fund.signals.zlema import ZlemaModel
 from hedge_fund.signals.gator import GatorModel
 from hedge_fund.signals.tema import TemaModel
+from hedge_fund.signals.fractal import FractalModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -227,6 +228,7 @@ _VIDYA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vidya.yaml"
 _ZLEMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-zlema.yaml"
 _GATOR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-gator.yaml"
 _TEMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-tema.yaml"
+_FRACTAL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-fractal.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -727,6 +729,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.04 if trial.scale is None else float(trial.scale)
         models[0] = TemaModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "fractal":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.03 if trial.scale is None else float(trial.scale)
+        models[0] = FractalModel(tilt=tilt, scale=scale, min_break=0.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1040,6 +1046,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "tema":
         mandate = _with_rebalance(_TEMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "fractal":
+        mandate = _with_rebalance(_FRACTAL_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

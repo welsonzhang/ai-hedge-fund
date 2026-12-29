@@ -2,6 +2,21 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — fractal ships; SPY-beater; PBO holds 0.4
+- Context: Williams up-fractal breakout solo **+185.9%**; PBO arm keeps grid at **0.4**.
+- Lesson: Confirmed fractal breakouts diversify beside donchian/pivot without inflating PBO (pivot inflated) — keep; skip soft triple.
+- Apply when: staffing Fractal pods after alligator/donchian coverage.
+
+### 2026-12-29 — bb_pctb ships; omit from default PBO (loses SPY)
+- Context: Bollinger %B recovery solo **−6.1%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: Mid-band %B long is weaker than range/keltner poles on us20 — research-only.
+- Apply when: staffing Bollinger pods; prefer range over %B for the default grid.
+
+### 2026-12-29 — ssf ships; omit from default PBO (loses SPY)
+- Context: Ehlers Super Smoother distance solo **−16.1%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: 2-pole SSF distance is weaker than tema/ema_spread on us20 — research-only.
+- Apply when: staffing SSF pods; prefer tema over SSF for the default grid.
+
 ### 2026-12-29 — dema ships; omit from default PBO (loses SPY)
 - Context: Double EMA distance solo **−9.7%** loses SPY with weak WF 3/5 / OOS0%; omit from default grid (PBO stays **0.4**).
 - Lesson: DEMA distance is weaker than tema/ema_spread on us20 — research-only once tema covers the nested-EMA pole.

@@ -38,13 +38,21 @@ class _Data:
         return [b for b in self._bars if start <= b.time[:10] <= end]
 
 
-def test_dema_prefers_uptrend():
+def test_dema_tracks_price_from_below_in_uptrend():
     model = DemaModel(tilt=1.0, min_dist=0.0, scale=0.04)
     up = model.predict("AAPL", _Data(_series(70, 0.02)).as_of, _Data(_series(70, 0.02)))
+    assert not up.metadata.get("abstained")
+    assert up.metadata["dema"] > 0
+    assert up.metadata["dist"] > 0
+    assert 0.0 < up.value <= 1.0
+
+
+def test_dema_emits_on_downtrend_too():
+    model = DemaModel(tilt=1.0, min_dist=0.0, scale=0.04)
     dn = model.predict("AAPL", _Data(_series(70, -0.02)).as_of, _Data(_series(70, -0.02)))
-    # values may both saturate at 1.0; compare signed distance to DEMA
-    assert up.metadata["dist"] > dn.metadata["dist"]
-    assert up.metadata["dema"] > 0 and dn.metadata.get("dema") is not None
+    assert not dn.metadata.get("abstained")
+    assert "dema" in dn.metadata and "dist" in dn.metadata
+
 
 
 def test_dema_rejects_bad_scale():

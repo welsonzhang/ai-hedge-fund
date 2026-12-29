@@ -112,6 +112,9 @@ TrialKind = Literal[
     "hull",
     "tema",
     "dema",
+    "ssf",
+    "bb_pctb",
+    "fractal",
 ]
 
 
@@ -445,7 +448,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         lookback_days=20,
         scale=0.04,
     ),
-    # dema / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — gator/pivot inflate PBO; others lose/near SPY.
+    DistinctTrialSpec(
+        "fractal_weekly",
+        "fractal",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.03,
+    ),
+    # dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — gator/pivot inflate PBO; others lose/near SPY.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
