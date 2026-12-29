@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | hv_rank alpha | _pending_ | `done` — solo **−5.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | psar alpha | _pending_ | `done` — solo **−9.9%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | nvi alpha | _pending_ | `done` — solo **−17.6%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | qstick alpha + PBO | _pending_ | `done` — solo **+154.4%**; PBO arm **+154.4%**; PBO holds **0.4** |

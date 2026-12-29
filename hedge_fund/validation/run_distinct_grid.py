@@ -79,6 +79,7 @@ from hedge_fund.signals.linreg import LinregModel
 from hedge_fund.signals.qstick import QstickModel
 from hedge_fund.signals.nvi import NviModel
 from hedge_fund.signals.psar import PsarModel
+from hedge_fund.signals.hv_rank import HvRankModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -163,6 +164,7 @@ _LINREG_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-linreg.yaml"
 _QSTICK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-qstick.yaml"
 _NVI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-nvi.yaml"
 _PSAR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-psar.yaml"
+_HV_RANK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-hv-rank.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -502,6 +504,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.05 if trial.scale is None else float(trial.scale)
         models[0] = PsarModel(tilt=tilt, scale=scale, min_gap=0.0)
+    elif trial.kind == "hv_rank":
+        vol_days = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.3 if trial.scale is None else float(trial.scale)
+        models[0] = HvRankModel(vol_days=vol_days, tilt=tilt, scale=scale, max_rank=0.3)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -719,6 +726,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "psar":
         mandate = _with_rebalance(_PSAR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "hv_rank":
+        mandate = _with_rebalance(_HV_RANK_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

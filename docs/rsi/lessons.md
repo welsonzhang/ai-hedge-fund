@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — hv_rank ships; omit from default PBO (loses SPY)
+- Context: HV percentile-rank compression solo **−5.8%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Low realized-vol rank alone is weaker than vol_contraction/atr_ratio on us20 — research-only once those cover compression poles.
+- Apply when: staffing HV-rank pods; prefer vol_contraction over HV rank for the default grid.
+
 ### 2026-12-29 — psar ships; omit from default PBO (loses SPY)
 - Context: Parabolic SAR trail solo **−9.9%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Wilder PSAR gap is weaker than supertrend/donchian on us20 — research-only once those cover trail poles.

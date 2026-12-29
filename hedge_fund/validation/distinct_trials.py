@@ -78,6 +78,7 @@ TrialKind = Literal[
     "qstick",
     "nvi",
     "psar",
+    "hv_rank",
 ]
 
 
@@ -352,7 +353,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=2.0,
     ),
-    # nvi / psar wired but omitted — lose SPY (−17.6% / −9.9%) without cutting PBO.
+    # nvi / psar / hv_rank wired but omitted — lose SPY without cutting PBO.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
