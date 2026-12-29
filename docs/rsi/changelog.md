@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle402 — sortino omit (loses SPY) — 2026-12-29 06:40 UTC
+- Challenger fund=-3.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 0%.
+- Standalone Sortino underperforms badly (prefer residual_sharpe / downside_capture).
+
 ## cycle401 — downside_capture keep PBO 0.3 (+121.5%) — 2026-12-29 06:39 UTC
 - Solo weekly fund=+121.5% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 70%.
 - Distinct gate with downside_capture arm: PBO **0.3** (held). Keeper — leave in default grid.

@@ -158,6 +158,7 @@ from hedge_fund.signals.trend_r2 import TrendR2Model
 from hedge_fund.signals.adaptive_mom import AdaptiveMomModel
 from hedge_fund.signals.adv_trend import AdvTrendModel
 from hedge_fund.signals.downside_capture import DownsideCaptureModel
+from hedge_fund.signals.sortino import SortinoModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -321,6 +322,7 @@ _TREND_R2_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-trend-r2.yaml"
 _ADAPTIVE_MOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-adaptive-mom.yaml"
 _ADV_TREND_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-adv-trend.yaml"
 _DOWNSIDE_CAPTURE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-downside-capture.yaml"
+_SORTINO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-sortino.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1039,6 +1041,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.4 if trial.scale is None else float(trial.scale)
         models[0] = DownsideCaptureModel(lookback_days=lookback, tilt=tilt, scale=scale, max_capture=0.9)
+    elif trial.kind == "sortino":
+        lookback = 60 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.2 if trial.scale is None else float(trial.scale)
+        models[0] = SortinoModel(lookback_days=lookback, tilt=tilt, scale=scale, min_sortino=0.05)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1493,6 +1500,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "downside_capture":
         mandate = _with_rebalance(_DOWNSIDE_CAPTURE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "sortino":
+        mandate = _with_rebalance(_SORTINO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

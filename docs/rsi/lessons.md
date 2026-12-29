@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — sortino ships; omit from default PBO (loses SPY)
+- Context: Standalone Sortino solo **−3.4%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Raw Sortino is weaker than residual_sharpe / downside_capture on us20 — research-only once those cover risk-adjusted poles.
+- Apply when: staffing Sortino pods; prefer residual_sharpe or downside_capture for the default grid.
+
 ### 2026-12-29 — downside_capture ships; SPY-beater; PBO holds 0.3
 - Context: Low downside-capture + positive return solo **+121.5%** OOS70%; PBO arm keeps grid at **0.3**.
 - Lesson: Defensive capture (unlike upside_capture omit) diversifies beside residual_vol/residual_sharpe without inflating PBO — keep; skip soft triple onto dual.
