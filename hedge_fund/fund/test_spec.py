@@ -398,6 +398,7 @@ def test_all_profiles_are_explicit(name):
         ("fractal_dim", "long_only"),
         ("residual_vol", "long_only"),
         ("correlation_break", "long_only"),
+        ("residual_sharpe", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -573,6 +574,7 @@ def test_initial_analyst_horizons():
         "fractal_dim": 50,
         "residual_vol": 60,
         "correlation_break": 40,
+        "residual_sharpe": 60,
     }
 
 

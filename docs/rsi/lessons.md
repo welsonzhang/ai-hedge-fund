@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — residual_sharpe ships; SPY-beater; PBO holds 0.3
+- Context: Idio IR (resid_mean/resid_vol) solo **+144.1%** OOS70%; PBO arm keeps grid at **0.3**.
+- Lesson: Residual Sharpe diversifies beside residual_vol/residual_momentum without inflating PBO — keep; skip soft triple onto dual.
+- Apply when: staffing idio-IR pods after resid_vol/resid_mom coverage; do not soft-triple onto resid+sa peak.
+
 ### 2026-12-29 — choppiness ships; omit from default PBO (loses SPY)
 - Context: Inverse Choppiness Index solo **+5.5%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Trendiness-via-CI is weaker than efficiency_ratio/adx/stiffness on us20 — research-only once those cover regime poles.
