@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle416 — residual_kurtosis omit (PBO 0.3→0.4) — 2026-12-29 07:05 UTC
+- Challenger fund=+229.5% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 5/5; OOS 100%.
+- Distinct gate with resid-kurt arm: PBO **0.4** (was **0.3**). Omitting from default grid.
+
 ## cycle415 — coskew keep PBO 0.3 (+121.9%) — 2026-12-29 07:00 UTC
 - Challenger fund=+121.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 50%.
 - Distinct gate with coskew arm: PBO **0.3** (held). Keeper — leave in default grid.

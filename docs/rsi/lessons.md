@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — residual_kurtosis ships; omit from default PBO (0.3→0.4)
+- Context: Low resid kurtosis + positive resid solo **+229.5%** / WF **5/5** / OOS **100%**; distinct gate PBO **0.4** (was **0.3**).
+- Lesson: Strong solo still collinear with residual_vol / residual_sharpe family — omit from default grid (like vhf / zl-macd).
+- Apply when: staffing resid-kurt pods; research-only; do not add to default PBO grid.
+
 ### 2026-12-29 — coskew ships; keep in default PBO (held 0.3)
 - Context: Negative coskew + positive resid solo **+121.9%**; distinct gate PBO stays **0.3** (WF 3/5, OOS 50%).
 - Lesson: Crash-coskew hedge is a useful residual-adjacent keeper — distinct from residual_skew and downside_capture.

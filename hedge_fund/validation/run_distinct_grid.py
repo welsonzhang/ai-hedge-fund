@@ -172,6 +172,7 @@ from hedge_fund.signals.er_momentum import ErMomentumModel
 from hedge_fund.signals.downside_beta import DownsideBetaModel
 from hedge_fund.signals.treynor import TreynorModel
 from hedge_fund.signals.coskew import CoskewModel
+from hedge_fund.signals.residual_kurtosis import ResidualKurtosisModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -349,6 +350,7 @@ _ER_MOMENTUM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-er-momentum.yaml"
 _DOWNSIDE_BETA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-downside-beta.yaml"
 _TREYNOR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-treynor.yaml"
 _COSKEW_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-coskew.yaml"
+_RESIDUAL_KURTOSIS_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-residual-kurtosis.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1137,6 +1139,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.5 if trial.scale is None else float(trial.scale)
         models[0] = CoskewModel(lookback_days=lookback, tilt=tilt, scale=scale, max_coskew=0.0)
+    elif trial.kind == "residual_kurtosis":
+        lookback = 60 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 2.0 if trial.scale is None else float(trial.scale)
+        models[0] = ResidualKurtosisModel(lookback_days=lookback, tilt=tilt, scale=scale, max_kurt=1.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1633,6 +1640,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "coskew":
         mandate = _with_rebalance(_COSKEW_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "residual_kurtosis":
+        mandate = _with_rebalance(_RESIDUAL_KURTOSIS_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
