@@ -1,3 +1,4 @@
+- resid_sum15 (−5.0%): 15d residual sum path-collapses; keep sum10/21/30, skip 15/63.
 - resid_sum30 (+398.5%, PBO 0.2): 30d residual sum fills gap between sum10/sum21; strong keeper (sum63 failed).
 - ols_ir_mid (+224.5%, PBO 0.2): 42d residual IR fills gap between ols_ir_fast(21)/ols_ir(63); safe grid keeper.
 - resid_ewm21 (+390.3%, PBO 0.3): slow EWM hl=21 beats SPY hard but inflates PBO; keep resid_ewm hl=10 in grid.

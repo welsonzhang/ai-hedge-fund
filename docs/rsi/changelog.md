@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 12:18 UTC — cycle 488 omit resid_sum15 (−5.0% vs SPY +116.9%)
+
+- 15d residual sum collapses; sweet spot is sum10/sum21/sum30 (not 15 or 63).
+
 ## 2026-12-29 12:15 UTC — cycle 487 KEEP resid_sum30 PBO 0.2 (+398.5% vs SPY +116.9%)
 
 - Mid residual sum (30d); WF 5/6 OOS 100%; distinct PBO **0.2** (held).
