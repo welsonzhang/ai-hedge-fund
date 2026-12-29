@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vwap_dist ships; omit from default PBO (loses SPY)
+- Context: Below-rolling-VWAP solo **−18.5%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Close vs rolling VWAP is weaker than fisher/qstick/chande_fo on us20 — research-only once those cover fair-value washouts.
+- Apply when: staffing VWAP pods; prefer chande_fo or fisher over vwap_dist for the default grid.
+
 ### 2026-12-29 — soft chande_fo3 triple dilutes dual peak
 - Context: chande_fo3 **+1093%** vs dual **+1150.7%**.
 - Lesson: Even a +110% CFO diversifier dilutes when carved from resid — freeze regression-MR sleeves off the dual with other non-resid grafts.
