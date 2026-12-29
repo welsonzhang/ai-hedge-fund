@@ -279,6 +279,7 @@ def test_all_profiles_are_explicit(name):
         ("amihud", "long_only"),
         ("stochastic", "long_only"),
         ("cmf", "long_only"),
+        ("obv", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -335,6 +336,7 @@ def test_initial_analyst_horizons():
         "amihud": 10,
         "stochastic": 10,
         "cmf": 10,
+        "obv": 20,
     }
 
 

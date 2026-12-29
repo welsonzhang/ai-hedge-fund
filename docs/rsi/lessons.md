@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — obv ships; SPY-beater; PBO holds 0.4
+- Context: OBV lookback momentum solo **+186.9%**; PBO arm **+186.9%** vs SPY. PBO stays **0.4**.
+- Lesson: Cumulative signed-volume path diversifies price poles without inflating PBO (unlike CMF) — keep in default grid.
+- Apply when: staffing volume-confirm pods next to mid/typical price paths.
+
 ### 2026-12-29 — cmf ships; omit from default PBO (inflates)
 - Context: Chaikin Money Flow solo **+170.4%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
 - Lesson: Volume-weighted CLV accumulation can beat SPY yet still inflate PBO once stochastic/gap_fade already cover mean-reversion hygiene.

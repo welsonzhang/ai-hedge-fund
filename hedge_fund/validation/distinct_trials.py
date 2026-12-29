@@ -47,6 +47,7 @@ TrialKind = Literal[
     "amihud",
     "stochastic",
     "cmf",
+    "obv",
 ]
 
 
@@ -241,6 +242,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         scale=0.30,
     ),
     # cmf wired but omitted from default grid — beats SPY (+170%) yet raised PBO 0.4→0.5.
+    DistinctTrialSpec(
+        "obv_monthly_40",
+        "obv",
+        lookback_days=40,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.20,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
