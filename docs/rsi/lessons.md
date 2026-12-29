@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft demarker3 triple dilutes dual peak
+- Context: demarker3 **+1111%** vs dual **+1150.7%**.
+- Lesson: Even a +155% DeMarker diversifier dilutes when carved from resid — freeze DeM sleeves off the dual with other non-resid grafts.
+- Apply when: tempted to graft DeMarker onto the live dual after PBO keep.
+
 ### 2026-12-29 — demarker ships; SPY-beater; PBO holds 0.4
 - Context: DeMarker oversold solo **+155.5%**; PBO arm **+155.5%** vs SPY. PBO stays **0.4**.
 - Lesson: High/low incremental exhaustion diversifies without inflating PBO — keep beside stochastic/schaff; skip soft triple.

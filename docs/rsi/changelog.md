@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | soft demarker3 triple | _pending_ | `blocked` — **+1111%** dilutes dual |
 | 2026-12-29 | demarker alpha + PBO | _pending_ | `done` — solo **+155.5%**; PBO arm **+155.5%**; PBO holds **0.4** |
 | 2026-12-29 | rvi alpha | _pending_ | `done` — solo **+171.3%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | soft schaff3 triple | _pending_ | `blocked` — **+1086%** dilutes dual |
