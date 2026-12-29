@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — mom_atr ships; omit from default PBO (loses SPY)
+- Context: Momentum/ATR% solo **+1.1%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Raw mom/ATR is weaker than residual_sharpe / atr_ratio poles on us20 — research-only.
+- Apply when: staffing mom/ATR pods; prefer residual_sharpe over mom_atr for the default grid.
+
 ### 2026-12-29 — sortino ships; omit from default PBO (loses SPY)
 - Context: Standalone Sortino solo **−3.4%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Raw Sortino is weaker than residual_sharpe / downside_capture on us20 — research-only once those cover risk-adjusted poles.
