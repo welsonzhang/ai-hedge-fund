@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle417 — beta_stability omit (loses SPY) — 2026-12-29 07:06 UTC
+- Challenger fund=-3.8% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 4/5; OOS 0%.
+- Stable-beta + positive resid underperforms badly full-sample.
+
 ## cycle416 — residual_kurtosis omit (PBO 0.3→0.4) — 2026-12-29 07:05 UTC
 - Challenger fund=+229.5% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 5/5; OOS 100%.
 - Distinct gate with resid-kurt arm: PBO **0.4** (was **0.3**). Omitting from default grid.

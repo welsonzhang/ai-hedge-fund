@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — beta_stability ships; omit from default PBO (loses SPY)
+- Context: Half-window beta stability + positive resid solo **−3.8%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Beta *stability* alone is weaker than treynor / residual_sharpe on us20 — research-only.
+- Apply when: staffing beta-stability pods; prefer treynor for beta-scaled signals.
+
 ### 2026-12-29 — residual_kurtosis ships; omit from default PBO (0.3→0.4)
 - Context: Low resid kurtosis + positive resid solo **+229.5%** / WF **5/5** / OOS **100%**; distinct gate PBO **0.4** (was **0.3**).
 - Lesson: Strong solo still collinear with residual_vol / residual_sharpe family — omit from default grid (like vhf / zl-macd).
