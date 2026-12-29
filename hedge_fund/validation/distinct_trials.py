@@ -105,6 +105,7 @@ TrialKind = Literal[
     "klinger",
     "cog",
     "cyber_cycle",
+    "alligator",
 ]
 
 
@@ -422,6 +423,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=1.0,
         rebalance="weekly",
         scale=20.0,
+    ),
+    DistinctTrialSpec(
+        "alligator_weekly",
+        "alligator",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.02,
     ),
     # pivot / rwi / klinger / cog / cyber_cycle wired but omitted — pivot inflates PBO; others lose SPY.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),

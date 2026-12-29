@@ -106,6 +106,7 @@ from hedge_fund.signals.rwi import RwiModel
 from hedge_fund.signals.klinger import KlingerModel
 from hedge_fund.signals.cog import CogModel
 from hedge_fund.signals.cyber_cycle import CyberCycleModel
+from hedge_fund.signals.alligator import AlligatorModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -217,6 +218,7 @@ _RWI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-rwi.yaml"
 _KLINGER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-klinger.yaml"
 _COG_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-cog.yaml"
 _CYBER_CYCLE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-cyber-cycle.yaml"
+_ALLIGATOR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-alligator.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -694,6 +696,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.5 if trial.scale is None else float(trial.scale)
         models[0] = CyberCycleModel(tilt=tilt, scale=scale, max_cycle=0.0, alpha=0.07)
+    elif trial.kind == "alligator":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = AlligatorModel(tilt=tilt, scale=scale, min_spread=0.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -992,6 +998,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "cyber_cycle":
         mandate = _with_rebalance(_CYBER_CYCLE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "alligator":
+        mandate = _with_rebalance(_ALLIGATOR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

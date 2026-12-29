@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — alligator ships; SPY-beater; PBO holds 0.4
+- Context: Williams Alligator lips>teeth>jaw solo **+135.1%**; PBO arm **+135.1%** vs SPY. PBO stays **0.4**.
+- Lesson: SMMA stack alignment diversifies without inflating PBO (unlike ichimoku TK) — keep beside ema_spread/donchian; skip soft triple for now.
+- Apply when: staffing Alligator pods after ema_spread/ichimoku coverage.
+
 ### 2026-12-29 — cyber_cycle ships; omit from default PBO (loses SPY)
 - Context: Ehlers Cyber Cycle washout solo **−16.6%** loses SPY; omit from default grid (PBO stays **0.4**).
 - Lesson: High-pass cycle oscillator is weaker than fisher/laguerre/DPO on us20 — research-only once those cover cycle-MR poles.
