@@ -188,6 +188,7 @@ from hedge_fund.signals.mom_atr import MomAtrModel
 from hedge_fund.signals.omega import OmegaModel
 from hedge_fund.signals.calmar import CalmarModel
 from hedge_fund.signals.tail_ratio import TailRatioModel
+from hedge_fund.signals.vol_ratio import VolRatioModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -360,6 +361,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "omega": OmegaModel,
     "calmar": CalmarModel,
     "tail_ratio": TailRatioModel,
+    "vol_ratio": VolRatioModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

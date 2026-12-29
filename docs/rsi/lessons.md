@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vol_ratio ships; omit from default PBO (loses SPY)
+- Context: Low stock/SPY vol + positive excess solo **+10.8%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Relative vol is weaker than residual_vol / residual_sharpe on us20 — research-only; low DD alone does not beat SPY.
+- Apply when: staffing relative-vol pods; prefer residual_vol for the default grid.
+
 ### 2026-12-29 — tail_ratio ships; omit from default PBO (loses SPY)
 - Context: 95th/|5th| tail ratio solo **−0.4%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Tail-ratio is weaker than residual_sharpe / downside_capture / skew poles on us20 — research-only.
