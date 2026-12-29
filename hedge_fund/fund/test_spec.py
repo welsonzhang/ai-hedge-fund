@@ -371,6 +371,7 @@ def test_all_profiles_are_explicit(name):
         ("sinewave", "long_only"),
         ("itrend", "long_only"),
         ("stiffness", "long_only"),
+        ("kalman", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -519,6 +520,7 @@ def test_initial_analyst_horizons():
         "sinewave": 20,
         "itrend": 20,
         "stiffness": 60,
+        "kalman": 20,
     }
 
 

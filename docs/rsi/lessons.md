@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — kalman ships; omit from default PBO (loses SPY)
+- Context: 1D Kalman level distance solo **−18.1%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Constant-velocity Kalman tracks too tightly vs tema/mcginley on us20 — research-only once those cover adaptive-mean poles.
+- Apply when: staffing Kalman pods; prefer tema or mcginley over Kalman for the default grid.
+
 ### 2026-12-29 — stiffness ships; SPY-beater; PBO holds 0.3
 - Context: Close-above-SMA fraction solo **+164.4%** OOS90%; PBO arm keeps grid at **0.3**.
 - Lesson: Stiffness diversifies beside up_streak/sma_distance/ER without inflating PBO — keep; skip soft triple onto dual.
