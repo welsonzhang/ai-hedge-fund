@@ -439,6 +439,7 @@ def test_all_profiles_are_explicit(name):
         ("body_momentum", "long_only"),
         ("spy_excess_mom", "long_only"),
         ("residual_er", "long_only"),
+        ("vp_confirm", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -655,6 +656,7 @@ def test_initial_analyst_horizons():
         "body_momentum": 20,
         "spy_excess_mom": 60,
         "residual_er": 63,
+        "vp_confirm": 20,
     }
 
 

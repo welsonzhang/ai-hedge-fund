@@ -1,3 +1,4 @@
+- vp_confirm (+115.8%) soft SPY beat; CLV×relvol alone weaker than volume_thrust/closing_strength keepers.
 - residual_er (+120%) barely beats SPY; residual path-efficiency alone insufficient vs dual resid.
 - Simple spy_excess_mom (+266.6%) beats SPY but trails dual champ; freeze off dual; prefer residual-adj keepers.
 # RSI Lessons

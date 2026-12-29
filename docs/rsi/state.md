@@ -2063,3 +2063,5 @@ Last: cycle394 correlation_break omit (+59.3% vs SPY). Champ dual +1150.7% PBO 0
 Last: cycle434 omit spy_excess_mom (+266.6%); champ dual +1150.7% PBO 0.3; 2026-12-29 07:49 UTC
 
 Last: cycle435 omit residual_er (+120%); champ +1150.7% PBO 0.3; 2026-12-29 07:50 UTC
+
+Last: cycle436 omit vp_confirm (+115.8%); champ +1150.7% PBO 0.3; 2026-12-29 07:51 UTC

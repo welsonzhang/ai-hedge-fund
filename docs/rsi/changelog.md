@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 07:51 UTC — cycle436 vp_confirm OMIT (+115.8% vs SPY +98.1%, trails champ)
+
+- Rel-vol × CLV confirmation soft-beats SPY; WF 3/5 OOS 50%; freeze off dual.
+
 ## 2026-12-29 07:50 UTC — cycle435 residual_er OMIT (+120.0% vs SPY +98.1%, trails champ)
 
 - Residual Kaufman ER soft-beats SPY; WF 3/5; freeze off dual.
