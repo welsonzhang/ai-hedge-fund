@@ -319,6 +319,7 @@ def test_all_profiles_are_explicit(name):
         ("ichimoku", "long_only"),
         ("chande_fo", "long_only"),
         ("vwap_dist", "long_only"),
+        ("stoch_rsi", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -415,6 +416,7 @@ def test_initial_analyst_horizons():
         "ichimoku": 26,
         "chande_fo": 14,
         "vwap_dist": 20,
+        "stoch_rsi": 14,
     }
 
 

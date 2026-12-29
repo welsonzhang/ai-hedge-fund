@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — stoch_rsi ships; omit from default PBO (loses SPY)
+- Context: Stochastic RSI solo **+43.8%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Nested RSI %K is weaker than stochastic/rsi_osc on us20 — research-only once those cover oscillator washouts.
+- Apply when: staffing StochRSI pods; prefer stochastic over StochRSI for the default grid.
+
 ### 2026-12-29 — vwap_dist ships; omit from default PBO (loses SPY)
 - Context: Below-rolling-VWAP solo **−18.5%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Close vs rolling VWAP is weaker than fisher/qstick/chande_fo on us20 — research-only once those cover fair-value washouts.
