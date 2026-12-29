@@ -177,6 +177,7 @@ from hedge_fund.signals.fractal_dim import FractalDimModel
 from hedge_fund.signals.residual_vol import ResidualVolModel
 from hedge_fund.signals.correlation_break import CorrelationBreakModel
 from hedge_fund.signals.residual_sharpe import ResidualSharpeModel
+from hedge_fund.signals.beta_break import BetaBreakModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -338,6 +339,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "residual_vol": ResidualVolModel,
     "correlation_break": CorrelationBreakModel,
     "residual_sharpe": ResidualSharpeModel,
+    "beta_break": BetaBreakModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — beta_break ships; omit from default PBO (loses SPY)
+- Context: Low rolling OLS beta + positive return solo **+14.2%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Low-beta filter is weaker than residual_vol/residual_sharpe on us20 — research-only once those cover idio poles.
+- Apply when: staffing beta pods; prefer residual_sharpe or residual_vol over beta_break for the default grid.
+
 ### 2026-12-29 — residual_sharpe ships; SPY-beater; PBO holds 0.3
 - Context: Idio IR (resid_mean/resid_vol) solo **+144.1%** OOS70%; PBO arm keeps grid at **0.3**.
 - Lesson: Residual Sharpe diversifies beside residual_vol/residual_momentum without inflating PBO — keep; skip soft triple onto dual.

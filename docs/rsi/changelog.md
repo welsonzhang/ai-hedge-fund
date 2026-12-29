@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle396 — beta_break omit (loses SPY) — 2026-12-29 06:29 UTC
+- Challenger fund=+14.2% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 20%.
+- Low-beta + positive return underperforms buy-and-hold (corr_break already omitted).
+
 ## cycle395 — residual_sharpe keep PBO 0.3 (+144.1%) — 2026-12-29 06:30 UTC
 - Solo weekly fund=+144.1% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 70%.
 - Distinct gate with residual_sharpe arm: PBO **0.3** (held). Keeper — leave in default grid.
