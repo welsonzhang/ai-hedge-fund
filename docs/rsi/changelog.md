@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle419 — net_pressure keep PBO 0.3 (+164.8%) — 2026-12-29 07:11 UTC
+- Challenger fund=+164.8% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 90%.
+- Distinct gate with net_pressure arm: PBO **0.3** (held). Keeper — leave in default grid.
+
 ## cycle418 — price_volume_corr omit (loses SPY) — 2026-12-29 07:07 UTC
 - Challenger fund=-8.0% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
 - Price–volume corr underperforms (prefer volume_flow).
