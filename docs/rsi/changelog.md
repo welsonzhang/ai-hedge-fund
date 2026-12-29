@@ -750,3 +750,9 @@
 | 2026-12-28 | Long-only soft momentum (no shorts) | _blocked push_ | `open` — fund +25.5% vs SPY +98.1% (beats L/S +4.6%; not SPY) |
 | 2026-12-28 | 5y baseline: momentum L/S vs SPY (Futu) | _local_ | `open` — fund +4.6% vs SPY +98.1%; did not beat |
 | _—_ | _scaffold_ | _—_ | `open` (memory bootstrap) |
+
+## 2026-12-29 08:52 UTC — cycle 457 KEEP ols_ir_fast
+- Idea: shorter-lookback OLS IR (half-life ~60d vs ols_ir ~126d) — faster residual information ratio
+- Verify: fund +250.9% vs SPY +116.9%; WF 4/6 OOS 100%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
+- Champion unchanged (dual resid+sa)

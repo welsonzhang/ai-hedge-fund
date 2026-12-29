@@ -2105,3 +2105,7 @@ Last: cycle454 omit up_resid (−3.0%); PBO 0.2; champ dual; 2026-12-29 08:30 UT
 Last: cycle455 KEEP volume_resid (+157.6%) PBO 0.2; champ dual; 2026-12-29 08:43 UTC
 
 Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 UTC
+
+## 2026-12-29 08:52 UTC — after cycle 457
+- KEEP ols_ir_fast (+250.9%, PBO 0.2); next cycle 458 vs dual champ
+- Remain RSI until end_epoch 1798564512; PBO threshold 0.2

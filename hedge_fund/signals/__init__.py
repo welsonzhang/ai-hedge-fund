@@ -237,6 +237,7 @@ from hedge_fund.signals.vol_scaled_clv import VolScaledClvModel
 from hedge_fund.signals.up_resid import UpResidModel
 from hedge_fund.signals.volume_resid import VolumeResidModel
 from hedge_fund.signals.clv_resid import ClvResidModel
+from hedge_fund.signals.ols_ir_fast import OlsIrFastModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -458,6 +459,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "up_resid": UpResidModel,
     "volume_resid": VolumeResidModel,
     "clv_resid": ClvResidModel,
+    "ols_ir_fast": OlsIrFastModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

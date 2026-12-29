@@ -1946,3 +1946,7 @@
 - fractal_dim (Higuchi FD low + above SMA) solo weekly loses SPY (-4.7%); FD regime filter alone insufficient.
 - residual_vol (low idio vol + positive residual mean vs SPY) solo weekly beats SPY (+129.3%) and holds PBO 0.3 — keep; complements resid mom with volatility filter.
 - correlation_break (low rolling corr vs SPY + positive ret) solo weekly loses SPY (+59.3%); decorrelation alone insufficient.
+
+## 2026-12-29 08:52 UTC — ols_ir_fast KEEP (cycle 457)
+- Faster IR lookback (+250.9%, PBO 0.2) complements ols_ir (+164.7%); residual IR theme holds at shorter horizon
+- OOS beat-rate 100% despite WF 4/6 — strong path consistency when it works
