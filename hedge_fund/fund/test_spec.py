@@ -396,6 +396,7 @@ def test_all_profiles_are_explicit(name):
         ("elder_therm", "long_only"),
         ("gap_thrust", "long_only"),
         ("fractal_dim", "long_only"),
+        ("residual_vol", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -569,6 +570,7 @@ def test_initial_analyst_horizons():
         "elder_therm": 22,
         "gap_thrust": 5,
         "fractal_dim": 50,
+        "residual_vol": 60,
     }
 
 

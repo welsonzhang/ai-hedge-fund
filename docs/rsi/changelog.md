@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle393 — residual_vol keep PBO 0.3 (+129.3%) — 2026-12-29 06:20 UTC
+- Solo weekly fund=+129.3% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 70%.
+- Distinct gate with residual_vol arm: PBO **0.3** (held). Keeper — leave in default grid.
+
 ## cycle392 — fractal_dim omit (loses SPY) — 2026-12-29 06:15 UTC
 - Challenger fund=-4.7% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
 - Higuchi FD + SMA filter underperforms (frama already covers fractal family).
