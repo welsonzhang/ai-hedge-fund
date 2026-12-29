@@ -365,6 +365,7 @@ def test_all_profiles_are_explicit(name):
         ("vol_roc", "long_only"),
         ("roofing", "long_only"),
         ("wadl", "long_only"),
+        ("alma", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -507,6 +508,7 @@ def test_initial_analyst_horizons():
         "vol_roc": 10,
         "roofing": 48,
         "wadl": 20,
+        "alma": 9,
     }
 
 

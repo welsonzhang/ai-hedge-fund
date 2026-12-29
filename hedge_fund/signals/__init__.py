@@ -143,6 +143,7 @@ from hedge_fund.signals.skew import SkewModel
 from hedge_fund.signals.vol_roc import VolRocModel
 from hedge_fund.signals.roofing import RoofingModel
 from hedge_fund.signals.wadl import WadlModel
+from hedge_fund.signals.alma import AlmaModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -270,6 +271,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "vol_roc": VolRocModel,
     "roofing": RoofingModel,
     "wadl": WadlModel,
+    "alma": AlmaModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
