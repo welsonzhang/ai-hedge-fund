@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | cyber_cycle alpha | _pending_ | `done` — solo **−16.6%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | cog alpha | _pending_ | `done` — solo **−8.0%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | klinger alpha | _pending_ | `done` — solo **−1.7%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | rwi alpha | _pending_ | `done` — solo **+51.6%** loses SPY; omit default PBO (holds **0.4**) |
