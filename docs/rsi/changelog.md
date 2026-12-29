@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle387 — ravi omit (loses SPY) — 2026-12-29 06:10 UTC
+- Challenger fund=+40.5% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 50%.
+- RAVI SMA-spread trend strength underperforms buy-and-hold.
+
 ## cycle386 — adaptive_cci omit (near-SPY) — 2026-12-29 06:08 UTC
 - Challenger fund=+98.3% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 60%.
 - ER-adaptive CCI trend sleeve essentially matches buy-and-hold — omit.

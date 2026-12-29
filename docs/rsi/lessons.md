@@ -1721,3 +1721,4 @@
 - mesa_phase (dPhase + SMA) solo weekly loses SPY (+28.9%); phase-rate filter too sparse/noisy vs dual resid.
 - volume_flow (VFI) solo weekly beats SPY (+254.6%, WF 5/5, OOS 100%) and holds PBO 0.3 — keep; volatility-gated signed volume diversifies from price poles.
 - adaptive_cci (ER-scaled lookback, long when CCI>50) solo weekly near-SPY (+98.3%); omit like vidya/accel_bands.
+- ravi (SMA fast/slow abs spread) solo weekly loses SPY (+40.5%); trend-verification alone insufficient.
