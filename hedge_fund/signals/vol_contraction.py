@@ -1,8 +1,8 @@
-"""Volatility contraction (squeeze) — OHLC only (Futu-safe).
+"""Volatility contraction momentum — OHLC-only (Futu-safe).
 
-Long when the latest true range is *below* its ATR average (range compression).
-Distinct from atr_ratio / atr_breakout (expansion) and from efficiency_ratio
-(path net/path length).
+Long when short ATR% is below long ATR% (contraction) AND lookback
+return is positive. Distinct from mom_atr, range_expansion, residual_vol,
+and vol_ratio.
 """
 
 from __future__ import annotations
@@ -12,35 +12,58 @@ from datetime import timedelta
 
 from hedge_fund.data.protocol import DataClient
 from hedge_fund.models import Signal
-from hedge_fund.signals.atr_breakout import AtrBreakoutModel
 from hedge_fund.signals.base import QuantModel
 
 
+def _atr_pct(bars, window: int) -> float:
+    if len(bars) < window + 1:
+        return 0.0
+    trs = []
+    for i in range(-window, 0):
+        h = float(bars[i].high)
+        l = float(bars[i].low)
+        prev = float(bars[i - 1].close)
+        tr = max(h - l, abs(h - prev), abs(l - prev))
+        trs.append(tr)
+    close = float(bars[-1].close)
+    if close <= 0:
+        return 0.0
+    return (sum(trs) / len(trs)) / close
+
+
 class VolContractionModel(QuantModel):
-    """Long-only ATR compression strength."""
+    """Long when vol contracts into a positive trend."""
 
     investment_approach = "long_only"
-    horizon_days = 10
+    horizon_days = 40
 
     def __init__(
         self,
         *,
-        atr_days: int = 14,
-        min_bars: int = 20,
+        lookback_days: int = 40,
+        short_atr: int = 10,
+        long_atr: int = 40,
+        min_bars: int = 55,
         tilt: float = 0.5,
-        max_atr_ratio: float = 1.0,
-        scale: float = 0.5,
+        max_ratio: float = 0.85,
+        min_ret: float = 0.02,
+        scale: float = 0.25,
     ) -> None:
         if not 0.0 <= tilt <= 1.0:
             raise ValueError("tilt must be in [0, 1]")
-        if atr_days < 2:
-            raise ValueError("atr_days must be >= 2")
-        if max_atr_ratio <= 0 or scale <= 0:
-            raise ValueError("max_atr_ratio and scale must be positive")
-        self._atr_days = atr_days
+        if lookback_days < 10:
+            raise ValueError("lookback_days must be >= 10")
+        if short_atr < 3 or long_atr <= short_atr:
+            raise ValueError("need long_atr > short_atr >= 3")
+        if scale <= 0:
+            raise ValueError("scale must be positive")
+        self._lookback_days = lookback_days
+        self._short_atr = short_atr
+        self._long_atr = long_atr
         self._min_bars = min_bars
         self._tilt = tilt
-        self._max_atr_ratio = max_atr_ratio
+        self._max_ratio = max_ratio
+        self._min_ret = min_ret
         self._scale = scale
 
     @property
@@ -48,8 +71,8 @@ class VolContractionModel(QuantModel):
         return "vol_contraction"
 
     def predict(self, ticker: str, date: str, data_client: DataClient) -> Signal:
-        need = self._atr_days + 2
-        start = (date_cls.fromisoformat(date) - timedelta(days=need * 4)).isoformat()
+        need = max(self._lookback_days, self._long_atr) + 10
+        start = (date_cls.fromisoformat(date) - timedelta(days=need * 3)).isoformat()
         bars = [b for b in data_client.get_prices(ticker, start, date) if b.time[:10] <= date]
         if len(bars) < max(self._min_bars, need):
             return Signal(
@@ -59,23 +82,34 @@ class VolContractionModel(QuantModel):
                 value=0.0,
                 metadata={"abstained": True, "reason": "insufficient_bars"},
             )
-        trs = AtrBreakoutModel._true_ranges(bars[-(self._atr_days + 1) :])
-        if len(trs) < self._atr_days:
+        short = _atr_pct(bars, self._short_atr)
+        long = _atr_pct(bars, self._long_atr)
+        if long <= 1e-12:
             return Signal(
                 model_name=self.name,
                 ticker=ticker,
                 date=date,
                 value=0.0,
-                metadata={"abstained": True, "reason": "insufficient_tr"},
+                metadata={"abstained": True, "reason": "zero_long_atr"},
             )
-        atr = sum(trs[-self._atr_days :]) / self._atr_days
-        last_tr = trs[-1]
-        atr_ratio = (last_tr / atr) if atr > 1e-12 else 1.0
-        if atr_ratio > self._max_atr_ratio:
+        ratio = short / long
+        c0 = float(bars[-(self._lookback_days + 1)].close)
+        c1 = float(bars[-1].close)
+        if c0 <= 0:
+            return Signal(
+                model_name=self.name,
+                ticker=ticker,
+                date=date,
+                value=0.0,
+                metadata={"abstained": True, "reason": "bad_price"},
+            )
+        ret = c1 / c0 - 1.0
+        if ret <= self._min_ret or ratio >= self._max_ratio:
             hard = 0.0
         else:
-            # More compressed → higher hard (distance below max_atr_ratio).
-            hard = min(1.0, (self._max_atr_ratio - atr_ratio) / self._scale)
+            ret_part = min(1.0, (ret - self._min_ret) / self._scale)
+            vol_part = min(1.0, (self._max_ratio - ratio) / max(self._max_ratio, 1e-9))
+            hard = min(1.0, 0.55 * ret_part + 0.45 * vol_part)
         conviction = (1.0 - self._tilt) + self._tilt * hard
         return Signal(
             model_name=self.name,
@@ -83,11 +117,15 @@ class VolContractionModel(QuantModel):
             date=date,
             value=float(conviction),
             metadata={
-                "atr": atr,
-                "atr_ratio": atr_ratio,
+                "ratio": ratio,
+                "short_atr": short,
+                "long_atr": long,
+                "ret": ret,
                 "hard": hard,
                 "tilt": self._tilt,
-                "max_atr_ratio": self._max_atr_ratio,
+                "max_ratio": self._max_ratio,
+                "min_ret": self._min_ret,
                 "scale": self._scale,
+                "lookback_days": self._lookback_days,
             },
         )

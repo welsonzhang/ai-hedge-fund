@@ -214,6 +214,7 @@ TrialKind = Literal[
     "low_corr_mom",
     "alpha_tstat",
     "residual_hit",
+    "vol_contraction",
 ]
 
 

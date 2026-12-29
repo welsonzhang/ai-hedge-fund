@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 07:57 UTC — cycle443 vol_contraction OMIT (+2.2% vs SPY +98.1%)
+
+- Short/long ATR% contraction × mom loses SPY; WF 0/5.
+
 ## 2026-12-29 07:56 UTC — cycle442 residual_hit OMIT (+21.8% vs SPY +98.1%)
 
 - Residual hit-rate loses SPY; WF 1/5; consistency metric alone insufficient.

@@ -446,6 +446,7 @@ def test_all_profiles_are_explicit(name):
         ("low_corr_mom", "long_only"),
         ("alpha_tstat", "long_only"),
         ("residual_hit", "long_only"),
+        ("vol_contraction", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -669,6 +670,7 @@ def test_initial_analyst_horizons():
         "low_corr_mom": 60,
         "alpha_tstat": 63,
         "residual_hit": 63,
+        "vol_contraction": 40,
     }
 
 
