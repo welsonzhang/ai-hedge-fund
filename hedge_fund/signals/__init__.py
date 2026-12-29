@@ -105,6 +105,7 @@ from hedge_fund.signals.pgo import PgoModel
 from hedge_fund.signals.wad import WadModel
 from hedge_fund.signals.smi import SmiModel
 from hedge_fund.signals.connors_rsi import ConnorsRsiModel
+from hedge_fund.signals.vpt import VptModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -194,6 +195,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "wad": WadModel,
     "smi": SmiModel,
     "connors_rsi": ConnorsRsiModel,
+    "vpt": VptModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

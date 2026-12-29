@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vpt ships; omit from default PBO (loses SPY)
+- Context: Volume Price Trend delta solo **−2.8%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: Cumulative vol·%ΔP is weaker than II/OBV on us20 — research-only once those cover volume-flow poles.
+- Apply when: staffing VPT pods; prefer II or OBV over VPT for the default grid.
+
 ### 2026-12-29 — connors_rsi ships; omit from default PBO (inflates)
 - Context: Connors RSI washout solo **+123.0%** beats SPY, but adding it raised PBO **0.4→0.5**.
 - Lesson: Short-horizon composite RSI correlates with existing MR arms enough to inflate PBO — keep research-only beside fisher/qstick; prefer those for the default grid.
