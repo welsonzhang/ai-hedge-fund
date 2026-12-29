@@ -305,6 +305,7 @@ def test_all_profiles_are_explicit(name):
         ("cmo", "long_only"),
         ("bop", "long_only"),
         ("emv", "long_only"),
+        ("awesome", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -387,6 +388,7 @@ def test_initial_analyst_horizons():
         "cmo": 14,
         "bop": 14,
         "emv": 14,
+        "awesome": 34,
     }
 
 

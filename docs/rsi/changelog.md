@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | awesome alpha | _pending_ | `done` — solo **+74.9%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | emv alpha | _pending_ | `done` — solo **+74.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | bop alpha | _pending_ | `done` — solo **+3.2%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | cmo alpha | _pending_ | `done` — solo **−1.3%** loses SPY; omit default PBO (holds **0.4**) |

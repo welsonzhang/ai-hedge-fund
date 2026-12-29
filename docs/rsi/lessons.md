@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — awesome ships; omit from default PBO (loses SPY)
+- Context: Awesome Oscillator (SMA5−SMA34 mid) solo **+74.9%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Mid-price SMA gap is weaker than ema_spread/MACD on us20 — research-only once those cover spread poles.
+- Apply when: staffing AO pods; prefer ema_spread over Awesome for the default grid.
+
 ### 2026-12-29 — emv ships; omit from default PBO (loses SPY)
 - Context: Ease of Movement solo **+74.8%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Mid-move / box-ratio EMV is weaker than relvol/amihud/force_index on us20 — research-only once those cover volume-efficiency poles.
