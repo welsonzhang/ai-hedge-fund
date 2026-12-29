@@ -92,6 +92,7 @@ from hedge_fund.signals.hv_rank import HvRankModel
 from hedge_fund.signals.ret_z import RetZModel
 from hedge_fund.signals.pvi import PviModel
 from hedge_fund.signals.schaff import SchaffModel
+from hedge_fund.signals.rvi import RviModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -168,6 +169,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "ret_z": RetZModel,
     "pvi": PviModel,
     "schaff": SchaffModel,
+    "rvi": RviModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

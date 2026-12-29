@@ -83,6 +83,7 @@ from hedge_fund.signals.hv_rank import HvRankModel
 from hedge_fund.signals.ret_z import RetZModel
 from hedge_fund.signals.pvi import PviModel
 from hedge_fund.signals.schaff import SchaffModel
+from hedge_fund.signals.rvi import RviModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -171,6 +172,7 @@ _HV_RANK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-hv-rank.yaml"
 _RET_Z_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ret-z.yaml"
 _PVI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-pvi.yaml"
 _SCHAFF_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-schaff.yaml"
+_RVI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-rvi.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -530,6 +532,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         scale = 0.25 if trial.scale is None else float(trial.scale)
         cycle = 10 if trial.lookback_days is None else int(trial.lookback_days)
         models[0] = SchaffModel(cycle_days=cycle, tilt=tilt, scale=scale, max_stc=0.25)
+    elif trial.kind == "rvi":
+        lookback = 10 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = RviModel(lookback_days=lookback, tilt=tilt, scale=scale, min_rvi=0.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -759,6 +766,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "schaff":
         mandate = _with_rebalance(_SCHAFF_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "rvi":
+        mandate = _with_rebalance(_RVI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

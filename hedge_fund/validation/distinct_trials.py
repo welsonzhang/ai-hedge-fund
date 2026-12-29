@@ -82,6 +82,7 @@ TrialKind = Literal[
     "ret_z",
     "pvi",
     "schaff",
+    "rvi",
 ]
 
 
@@ -365,6 +366,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=0.25,
     ),
+    # rvi wired but omitted — beats SPY (+171%) yet raised PBO 0.4→0.5.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — rvi ships; omit from default PBO (inflates)
+- Context: Relative Vigor Index solo **+171.3%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
+- Lesson: SMA(C−O)/SMA(H−L) vigor is too collinear with BOP/body poles for PBO hygiene — research-only once qstick/fisher cover candle MR.
+- Apply when: tempted to add RVI next to qstick in the distinct grid.
+
 ### 2026-12-29 — soft schaff3 triple dilutes dual peak
 - Context: schaff3 **+1086%** vs dual **+1150.7%**.
 - Lesson: Even a +131% Schaff diversifier dilutes when carved from resid — freeze cycle sleeves off the dual with other non-resid grafts.
