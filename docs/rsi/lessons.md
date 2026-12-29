@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — smi ships; omit from default PBO (loses SPY)
+- Context: Stochastic Momentum Index oversold solo **−19.8%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: Midpoint-smoothed SMI is weaker than stochastic/schaff/demarker on us20 — research-only once those cover range-MR poles.
+- Apply when: staffing SMI pods; prefer stochastic or schaff over SMI for the default grid.
+
 ### 2026-12-29 — wad ships; omit from default PBO (loses SPY)
 - Context: Williams A/D delta solo **−4.8%** loses SPY; omit from default grid (PBO stays **0.4**).
 - Lesson: True-range accumulation without volume is weaker than II/OBV/CMF on us20 — research-only once those cover flow poles.

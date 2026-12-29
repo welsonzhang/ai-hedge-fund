@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | smi alpha | _pending_ | `done` — solo **−19.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | wad alpha | _pending_ | `done` — solo **−4.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | pgo alpha | _pending_ | `done` — solo **+100.0%** near-SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | chaikin_vol alpha | _pending_ | `done` — solo **−7.6%** loses SPY; omit default PBO (holds **0.4**) |
