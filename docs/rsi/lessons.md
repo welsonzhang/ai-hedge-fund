@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft coppock3 triple dilutes dual peak
+- Context: coppock3 **+1099%** vs dual **+1150.7%**.
+- Lesson: Even a +139% Coppock diversifier dilutes when carved from resid — freeze long-horizon ROC sleeves off the dual.
+- Apply when: tempted to graft Coppock onto the live dual after PBO keep.
+
 ### 2026-12-29 — coppock ships; SPY-beater; PBO holds 0.4
 - Context: Coppock Curve (WMA of dual ROC) solo **+139.3%**; PBO arm **+139.3%** vs SPY. PBO stays **0.4**.
 - Lesson: Smoothed dual-ROC thrust diversifies without inflating PBO (unlike raw ROC) — keep in default grid beside TRIX/vortex.
