@@ -301,6 +301,7 @@ def test_all_profiles_are_explicit(name):
         ("chaikin_osc", "long_only"),
         ("coppock", "long_only"),
         ("fisher", "long_only"),
+        ("kst", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -379,6 +380,7 @@ def test_initial_analyst_horizons():
         "chaikin_osc": 10,
         "coppock": 63,
         "fisher": 10,
+        "kst": 40,
     }
 
 

@@ -1,0 +1,35 @@
+name: sim-1m-solo-kst
+schema_version: 2
+capital: 1000000
+benchmark: SPY
+rebalance: monthly
+costs:
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+  spread_bps: 5
+risk:
+  max_drawdown_pct: 0.35
+  max_gross_exposure: 1.0
+  max_position_pct: 0.43
+  max_adv_pct: 0.1
+strategies:
+- name: kst-sleeve
+  weight: 1.0
+  blend:
+    mode: long_only
+    top_k: 5
+  models:
+  - name: kst
+    params:
+      roc1: 10
+      roc2: 15
+      roc3: 20
+      roc4: 30
+      sma1: 10
+      sma2: 10
+      sma3: 10
+      sma4: 15
+      tilt: 1.0
+      min_kst: 0.0
+      scale: 0.05

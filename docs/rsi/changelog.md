@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | kst alpha | _pending_ | `done` — solo **−5.1%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | fisher alpha + PBO | _pending_ | `done` — solo **+102.8%**; PBO arm **+102.8%**; PBO holds **0.4** |
 | 2026-12-29 | soft coppock3 triple | _pending_ | `blocked` — **+1099%** dilutes dual |
 | 2026-12-29 | coppock alpha + PBO | _pending_ | `done` — solo **+139.3%**; PBO arm **+139.3%**; PBO holds **0.4** |

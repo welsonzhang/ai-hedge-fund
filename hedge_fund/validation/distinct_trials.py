@@ -69,6 +69,7 @@ TrialKind = Literal[
     "chaikin_osc",
     "coppock",
     "fisher",
+    "kst",
 ]
 
 
@@ -334,6 +335,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=2.0,
     ),
+    # kst wired but omitted — loses SPY (−5.1%) without cutting PBO further.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

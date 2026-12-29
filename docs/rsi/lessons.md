@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — kst ships; omit from default PBO (loses SPY)
+- Context: Know Sure Thing (4× SMA-smoothed ROC stack) solo **−5.1%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Weighted multi-ROC KST is weaker than Coppock/TRIX on us20 — research-only once those cover long-horizon ROC thrust.
+- Apply when: staffing KST pods; prefer Coppock or TRIX over KST for the default grid.
+
 ### 2026-12-29 — fisher ships; SPY-beater; PBO holds 0.4
 - Context: Fisher Transform mid-price oversold solo **+102.8%**; PBO arm **+102.8%** vs SPY. PBO stays **0.4**.
 - Lesson: Nonlinear range-normalized Fisher diversifies weakly vs SPY without inflating PBO — keep beside stochastic/bollinger_z poles; skip soft triple.
