@@ -389,6 +389,7 @@ def test_all_profiles_are_explicit(name):
         ("projection", "long_only"),
         ("mesa_phase", "long_only"),
         ("volume_flow", "long_only"),
+        ("adaptive_cci", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -555,6 +556,7 @@ def test_initial_analyst_horizons():
         "projection": 14,
         "mesa_phase": 20,
         "volume_flow": 26,
+        "adaptive_cci": 20,
     }
 
 

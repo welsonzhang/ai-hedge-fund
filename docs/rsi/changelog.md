@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle386 — adaptive_cci omit (near-SPY) — 2026-12-29 06:08 UTC
+- Challenger fund=+98.3% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 60%.
+- ER-adaptive CCI trend sleeve essentially matches buy-and-hold — omit.
+
 ## cycle385 — volume_flow keep PBO 0.3 (+254.6%) — 2026-12-29 06:07 UTC
 - Solo weekly fund=+254.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF **5/5**; OOS **100%**.
 - Distinct gate with volume_flow arm: PBO **0.3** (held). Strong keeper — leave in default grid.

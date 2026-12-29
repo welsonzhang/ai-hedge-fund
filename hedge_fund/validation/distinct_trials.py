@@ -157,6 +157,7 @@ TrialKind = Literal[
     "projection",
     "mesa_phase",
     "volume_flow",
+    "adaptive_cci",
 ]
 
 
@@ -588,7 +589,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=0.3,
     ),
-    # mesa_phase / zero_lag_macd / twin_range / darvas / vhf / jma / choppiness / accel_bands / dual_thrust / percent_rank / vzo / highpass / kalman / itrend / sinewave / mama / alma / wadl / vol_roc / skew / ulcer / rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — mesa_phase loses SPY (+28.9%); zero_lag_macd beats SPY (+246.6%) yet raises PBO 0.3→0.4; twin_range loses SPY (+77.3%); darvas loses SPY (+35.6%); vhf beats SPY (+149%) yet raises PBO 0.3→0.4; sinewave/rainbow/gator/pivot inflate PBO; others lose/near SPY.
+    # adaptive_cci / mesa_phase / zero_lag_macd / twin_range / darvas / vhf / jma / choppiness / accel_bands / dual_thrust / percent_rank / vzo / highpass / kalman / itrend / sinewave / mama / alma / wadl / vol_roc / skew / ulcer / rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — adaptive_cci near-SPY (+98.3%); mesa_phase loses SPY (+28.9%); zero_lag_macd beats SPY (+246.6%) yet raises PBO 0.3→0.4; twin_range loses SPY (+77.3%); darvas loses SPY (+35.6%); vhf beats SPY (+149%) yet raises PBO 0.3→0.4; sinewave/rainbow/gator/pivot inflate PBO; others lose/near SPY.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

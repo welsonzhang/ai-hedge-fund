@@ -167,6 +167,7 @@ from hedge_fund.signals.hilbert import HilbertModel
 from hedge_fund.signals.projection import ProjectionModel
 from hedge_fund.signals.mesa_phase import MesaPhaseModel
 from hedge_fund.signals.volume_flow import VolumeFlowModel
+from hedge_fund.signals.adaptive_cci import AdaptiveCciModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -318,6 +319,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "projection": ProjectionModel,
     "mesa_phase": MesaPhaseModel,
     "volume_flow": VolumeFlowModel,
+    "adaptive_cci": AdaptiveCciModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
