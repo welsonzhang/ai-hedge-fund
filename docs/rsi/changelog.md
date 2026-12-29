@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | mfi alpha + PBO | _pending_ | `done` — solo **+172.1%**; PBO arm **+172.1%**; PBO holds **0.4** |
 | 2026-12-29 | soft obv3 triple | _pending_ | `blocked` — **+1101%** dilutes dual |
 | 2026-12-29 | rsi_osc alpha | _pending_ | `done` — solo **+61.6%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | obv alpha + PBO | _pending_ | `done` — solo **+186.9%**; PBO arm **+186.9%**; PBO holds **0.4** |

@@ -49,6 +49,7 @@ TrialKind = Literal[
     "cmf",
     "obv",
     "rsi_osc",
+    "mfi",
 ]
 
 
@@ -252,6 +253,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         scale=0.20,
     ),
     # rsi_osc wired but omitted — loses SPY (+61.6%) without cutting PBO further.
+    DistinctTrialSpec(
+        "mfi_weekly",
+        "mfi",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=30.0,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

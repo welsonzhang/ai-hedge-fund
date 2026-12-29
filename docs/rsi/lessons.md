@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — mfi ships; SPY-beater; PBO holds 0.4
+- Context: Money Flow Index oversold solo **+172.1%**; PBO arm **+172.1%** vs SPY. PBO stays **0.4**.
+- Lesson: Volume-weighted RSI-style oversold (MFI) diversifies without inflating PBO — keep in default grid beside stochastic/obv.
+- Apply when: staffing money-flow oscillator pods after rsi_osc failed SPY.
+
 ### 2026-12-29 — soft obv3 triple dilutes dual peak
 - Context: obv3 **+1101%** vs dual **+1150.7%**.
 - Lesson: Even a +187% OBV diversifier dilutes when carved from resid — freeze volume-confirm sleeves off the dual with other non-resid grafts.
