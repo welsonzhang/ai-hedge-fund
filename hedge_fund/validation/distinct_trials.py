@@ -63,6 +63,7 @@ TrialKind = Literal[
     "supertrend",
     "elder_ray",
     "dpo",
+    "vortex",
 ]
 
 
@@ -301,6 +302,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=1.0,
         rebalance="weekly",
         scale=0.05,
+    ),
+    DistinctTrialSpec(
+        "vortex_monthly",
+        "vortex",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.3,
     ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )

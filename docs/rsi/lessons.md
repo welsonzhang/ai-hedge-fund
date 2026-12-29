@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vortex ships; SPY-beater; PBO holds 0.4
+- Context: Vortex VI+−VI− solo **+150.5%**; PBO arm **+150.5%** vs SPY. PBO stays **0.4**.
+- Lesson: True-range vortex trend diversifies without inflating PBO (unlike ADX) — keep in default grid beside aroon/trix.
+- Apply when: staffing trend-direction pods after ADX inflated PBO.
+
 ### 2026-12-29 — soft dpo3 triple dilutes dual peak
 - Context: dpo3 **+1082%** vs dual **+1150.7%**.
 - Lesson: Even a +108% DPO diversifier dilutes when carved from resid — freeze detrended MR sleeves off the dual.
