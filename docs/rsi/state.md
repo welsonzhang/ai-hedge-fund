@@ -2113,3 +2113,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 ## 2026-12-29 09:00 UTC — after cycle 458
 - KEEP ols_sortino (+179.7%, PBO 0.2); next cycle 459 vs dual champ
 - PBO threshold 0.2; remain until end_epoch 1798564512
+
+## 2026-12-29 09:08 UTC — after cycle 459
+- KEEP resid_slope (+171.3%, PBO 0.2); next cycle 460 vs dual champ

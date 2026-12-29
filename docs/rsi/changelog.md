@@ -762,3 +762,9 @@
 - Verify: fund +179.7% vs SPY ~+116.9%; WF 4/6 OOS 90%; PROMOTE False
 - PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
 - Champion unchanged (dual resid+sa)
+
+## 2026-12-29 09:08 UTC — cycle 459 KEEP resid_slope
+- Idea: linear slope of beta residuals gated on +mean — residual trend acceleration cousin
+- Verify: fund +171.3% vs SPY ~+116.9%; WF 3/6 OOS 60%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
+- Champion unchanged (dual resid+sa)

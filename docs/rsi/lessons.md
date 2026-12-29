@@ -1953,3 +1953,7 @@
 
 ## 2026-12-29 09:00 UTC — ols_sortino KEEP (cycle 458)
 - Residual Sortino (+179.7%, PBO 0.2) extends ols_ir / downside_resid theme; downside-scaled IR holds
+
+## 2026-12-29 09:08 UTC — resid_slope KEEP (cycle 459)
+- Residual time-slope (+171.3%, PBO 0.2) despite weak WF 3/6 / OOS 60%; path-level PBO still OK
+- Prefer stronger OOS next; keep residual-structure theme
