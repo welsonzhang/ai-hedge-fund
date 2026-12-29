@@ -206,6 +206,7 @@ TrialKind = Literal[
     "gap_momentum",
     "body_momentum",
     "spy_excess_mom",
+    "residual_er",
 ]
 
 

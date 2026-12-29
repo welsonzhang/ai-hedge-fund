@@ -1,3 +1,4 @@
+- residual_er (+120%) barely beats SPY; residual path-efficiency alone insufficient vs dual resid.
 - Simple spy_excess_mom (+266.6%) beats SPY but trails dual champ; freeze off dual; prefer residual-adj keepers.
 # RSI Lessons
 

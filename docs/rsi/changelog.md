@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 07:50 UTC — cycle435 residual_er OMIT (+120.0% vs SPY +98.1%, trails champ)
+
+- Residual Kaufman ER soft-beats SPY; WF 3/5; freeze off dual.
+
 ## 2026-12-29 07:49 UTC — cycle434 spy_excess_mom OMIT (+266.6% vs SPY +98.1%, loses champ +1150.7%)
 
 - Soft beat SPY but far below dual-resid champion; PBO not gated (solo).
