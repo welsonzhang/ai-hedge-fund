@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — tema ships; SPY-beater; PBO holds 0.4
+- Context: Triple EMA distance solo **+261.1%**; PBO arm keeps grid at **0.4**.
+- Lesson: Nested EMA de-lag diversifies beside ema_spread/alligator without inflating PBO (unlike hull/zlema) — keep; skip soft triple.
+- Apply when: staffing TEMA pods after ema_spread/alligator coverage.
+
 ### 2026-12-29 — hull ships; omit from default PBO (loses SPY)
 - Context: Hull MA distance solo **−9.6%** loses SPY with weak WF 3/5 / OOS0%; omit from default grid (PBO stays **0.4**).
 - Lesson: WMA-nested HMA distance is weaker than ema_spread/alligator on us20 — research-only once those cover adaptive-mean poles.

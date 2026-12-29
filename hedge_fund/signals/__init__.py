@@ -120,6 +120,7 @@ from hedge_fund.signals.vidya import VidyaModel
 from hedge_fund.signals.zlema import ZlemaModel
 from hedge_fund.signals.gator import GatorModel
 from hedge_fund.signals.hull import HullModel
+from hedge_fund.signals.tema import TemaModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -224,6 +225,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "zlema": ZlemaModel,
     "gator": GatorModel,
     "hull": HullModel,
+    "tema": TemaModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
