@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vol_osc ships; omit from default PBO (near-SPY)
+- Context: Volume Oscillator solo **+105.0%** near SPY **+98.1%** with weak WF 2/5; omit from default grid (PBO stays **0.4**).
+- Lesson: Pure volume EMA gap is near-benchmark on us20 — research-only once relative_volume/II cover volume poles.
+- Apply when: staffing volume-osc pods; prefer II or relvol over VO for the default grid.
+
 ### 2026-12-29 — heikin ships; omit from default PBO (loses SPY)
 - Context: Heikin-Ashi close ROC solo **−5.8%** loses SPY; omit from default grid (PBO stays **0.4**).
 - Lesson: HA-smoothed momentum is weaker than raw mom/resid on us20 — research-only once those cover trend poles.
