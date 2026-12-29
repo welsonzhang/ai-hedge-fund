@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 08:29 UTC — cycle453 vol_scaled_clv OMIT (+80.3% vs SPY +116.9%)
+
+- CLV/ATR% loses SPY; WF 1/6. Prefer closing_strength level keeper.
+
 ## 2026-12-29 08:28 UTC — cycle452 resid_breadth OMIT (+96.2% vs SPY +116.9%)
 
 - Beta-resid hit-rate loses SPY (like residual_hit); prefer magnitude/IR/persistence keepers.

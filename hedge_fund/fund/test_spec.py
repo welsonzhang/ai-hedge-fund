@@ -455,6 +455,7 @@ def test_all_profiles_are_explicit(name):
         ("clv_volume", "long_only"),
         ("downside_resid", "long_only"),
         ("resid_breadth", "long_only"),
+        ("vol_scaled_clv", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -687,6 +688,7 @@ def test_initial_analyst_horizons():
         "clv_volume": 20,
         "downside_resid": 63,
         "resid_breadth": 42,
+        "vol_scaled_clv": 14,
     }
 
 

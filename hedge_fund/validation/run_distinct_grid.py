@@ -208,6 +208,7 @@ from hedge_fund.signals.ols_ir import OlsIrModel
 from hedge_fund.signals.clv_volume import ClvVolumeModel
 from hedge_fund.signals.downside_resid import DownsideResidModel
 from hedge_fund.signals.resid_breadth import ResidBreadthModel
+from hedge_fund.signals.vol_scaled_clv import VolScaledClvModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -421,6 +422,7 @@ _OLS_IR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ols-ir.yaml"
 _CLV_VOLUME_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-clv-volume.yaml"
 _DOWNSIDE_RESID_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-downside-resid.yaml"
 _RESID_BREADTH_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-resid-breadth.yaml"
+_VOL_SCALED_CLV_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vol-scaled-clv.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1387,6 +1389,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.2 if trial.scale is None else float(trial.scale)
         models[0] = ResidBreadthModel(lookback_days=lookback, tilt=tilt, scale=scale, min_hit=0.55)
+    elif trial.kind == "vol_scaled_clv":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 40.0 if trial.scale is None else float(trial.scale)
+        models[0] = VolScaledClvModel(tilt=tilt, scale=scale, atr_days=14, min_score=5.0, min_clv=0.1)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1991,6 +1997,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "resid_breadth":
         mandate = _with_rebalance(_RESID_BREADTH_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vol_scaled_clv":
+        mandate = _with_rebalance(_VOL_SCALED_CLV_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
