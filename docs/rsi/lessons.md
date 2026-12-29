@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — fisher ships; SPY-beater; PBO holds 0.4
+- Context: Fisher Transform mid-price oversold solo **+102.8%**; PBO arm **+102.8%** vs SPY. PBO stays **0.4**.
+- Lesson: Nonlinear range-normalized Fisher diversifies weakly vs SPY without inflating PBO — keep beside stochastic/bollinger_z poles; skip soft triple.
+- Apply when: staffing mean-reversion transform pods after stochastic/CCI coverage.
+
 ### 2026-12-29 — soft coppock3 triple dilutes dual peak
 - Context: coppock3 **+1099%** vs dual **+1150.7%**.
 - Lesson: Even a +139% Coppock diversifier dilutes when carved from resid — freeze long-horizon ROC sleeves off the dual.

@@ -78,6 +78,7 @@ from hedge_fund.signals.mass_index import MassIndexModel
 from hedge_fund.signals.roc import RocModel
 from hedge_fund.signals.chaikin_osc import ChaikinOscModel
 from hedge_fund.signals.coppock import CoppockModel
+from hedge_fund.signals.fisher import FisherModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -140,6 +141,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "roc": RocModel,
     "chaikin_osc": ChaikinOscModel,
     "coppock": CoppockModel,
+    "fisher": FisherModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

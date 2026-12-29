@@ -68,6 +68,7 @@ TrialKind = Literal[
     "roc",
     "chaikin_osc",
     "coppock",
+    "fisher",
 ]
 
 
@@ -324,6 +325,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=1.0,
         rebalance="monthly",
         scale=0.05,
+    ),
+    DistinctTrialSpec(
+        "fisher_weekly",
+        "fisher",
+        lookback_days=10,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=2.0,
     ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
