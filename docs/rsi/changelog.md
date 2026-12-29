@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 12:28 UTC — cycle 489 KEEP ols_sortino_fast PBO 0.2 (+243.9% vs SPY +116.9%)
+
+- Fast residual Sortino (21d); WF 5/6 OOS 90%; distinct PBO **0.2** (held).
+- Keeper — leave in default grid; freeze off dual.
+
 ## 2026-12-29 12:18 UTC — cycle 488 omit resid_sum15 (−5.0% vs SPY +116.9%)
 
 - 15d residual sum collapses; sweet spot is sum10/sum21/sum30 (not 15 or 63).
