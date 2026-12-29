@@ -358,6 +358,8 @@ def test_all_profiles_are_explicit(name):
         ("frama", "long_only"),
         ("hurst", "long_only"),
         ("autocorr", "long_only"),
+        ("elder_impulse", "long_only"),
+        ("rainbow", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -493,6 +495,8 @@ def test_initial_analyst_horizons():
         "frama": 16,
         "hurst": 64,
         "autocorr": 20,
+        "elder_impulse": 13,
+        "rainbow": 34,
     }
 
 

@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | rainbow alpha | _pending_ | `done` — solo **+208.1%**; omit default PBO (inflates to **0.5**) |
+| 2026-12-29 | elder_impulse alpha | _pending_ | `done` — solo **−16.8%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | autocorr alpha | _pending_ | `done` — solo **+3.6%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | hurst alpha | _pending_ | `done` — solo **+83.4%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | frama alpha + PBO | _pending_ | `done` — solo **+151.9%**; PBO arm **+151.9%**; PBO holds **0.3** |

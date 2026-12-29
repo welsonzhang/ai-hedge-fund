@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — rainbow ships; omit from default PBO (inflates 0.5)
+- Context: Rainbow SMA stack solo **+208.1%** beats SPY, but wiring into distinct grid inflates PBO to **0.5** (omit restores **0.3**).
+- Lesson: SMA rainbow is collinear with alligator/ema_spread and a PBO inflater despite strong solo — keep alligator, omit rainbow.
+- Apply when: tempted to add Rainbow beside Alligator after a strong solo verify.
+
+### 2026-12-29 — elder_impulse ships; omit from default PBO (loses SPY)
+- Context: Elder Impulse green-bar solo **−16.8%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: EMA+MACD dual-slope gate is weaker than macd/ema_spread alone on us20 — research-only.
+- Apply when: staffing Elder Impulse pods; prefer macd or ema_spread for the default grid.
+
 ### 2026-12-29 — autocorr ships; omit from default PBO (loses SPY)
 - Context: Lag-1 autocorr MR dip solo **+3.6%** loses SPY with WF 1/5; omit from default grid (PBO stays **0.3**).
 - Lesson: Short-window return autocorr is weaker than fisher/laguerre MR on us20 — research-only.

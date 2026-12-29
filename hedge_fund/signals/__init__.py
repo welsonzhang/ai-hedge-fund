@@ -136,6 +136,8 @@ from hedge_fund.signals.rs_spy import RsSpyModel
 from hedge_fund.signals.frama import FramaModel
 from hedge_fund.signals.hurst import HurstModel
 from hedge_fund.signals.autocorr import AutocorrModel
+from hedge_fund.signals.elder_impulse import ElderImpulseModel
+from hedge_fund.signals.rainbow import RainbowModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -256,6 +258,8 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "frama": FramaModel,
     "hurst": HurstModel,
     "autocorr": AutocorrModel,
+    "elder_impulse": ElderImpulseModel,
+    "rainbow": RainbowModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
