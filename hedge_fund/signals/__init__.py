@@ -67,6 +67,7 @@ from hedge_fund.signals.force_index import ForceIndexModel
 from hedge_fund.signals.macd import MacdModel
 from hedge_fund.signals.aroon import AroonModel
 from hedge_fund.signals.ultimate_osc import UltimateOscModel
+from hedge_fund.signals.keltner import KeltnerModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -118,6 +119,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "macd": MacdModel,
     "aroon": AroonModel,
     "ultimate_osc": UltimateOscModel,
+    "keltner": KeltnerModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

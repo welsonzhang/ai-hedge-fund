@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — keltner ships; omit from default PBO (loses SPY)
+- Context: Keltner upper-band breakout solo **−10.1%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: EMA±ATR breakouts are weaker than atr_breakout/Donchian on us20 — research-only once those cover vol-scaled breakouts.
+- Apply when: staffing channel-breakout pods; prefer atr_breakout over Keltner for the default grid.
+
 ### 2026-12-29 — ultimate_osc ships; omit from default PBO (loses SPY)
 - Context: Ultimate Oscillator oversold solo **+5.9%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Multi-horizon BP/TR washout is weaker than stochastic on us20 — research-only once stochastic covers range MR.
