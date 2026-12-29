@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — demarker ships; SPY-beater; PBO holds 0.4
+- Context: DeMarker oversold solo **+155.5%**; PBO arm **+155.5%** vs SPY. PBO stays **0.4**.
+- Lesson: High/low incremental exhaustion diversifies without inflating PBO — keep beside stochastic/schaff; skip soft triple.
+- Apply when: staffing DeM pods after stochastic coverage for range oversold.
+
 ### 2026-12-29 — rvi ships; omit from default PBO (inflates)
 - Context: Relative Vigor Index solo **+171.3%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
 - Lesson: SMA(C−O)/SMA(H−L) vigor is too collinear with BOP/body poles for PBO hygiene — research-only once qstick/fisher cover candle MR.
