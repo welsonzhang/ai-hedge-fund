@@ -45,6 +45,7 @@ TrialKind = Literal[
     "volume_trend",
     "nr7",
     "amihud",
+    "stochastic",
 ]
 
 
@@ -230,6 +231,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     ),
     # high/low/open / down_streak / volume_trend / nr7 / amihud wired but omitted —
     # path clones inflate PBO; volume/liquidity losers fail SPY without cutting PBO.
+    DistinctTrialSpec(
+        "stochastic_weekly",
+        "stochastic",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.30,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

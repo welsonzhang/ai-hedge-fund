@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — stochastic ships; SPY-beater; PBO holds 0.4
+- Context: Oversold %K solo **+136.7%**; PBO arm **+136.7%** vs SPY. PBO stays **0.4**.
+- Lesson: Range-position mean-reversion (stochastic) diversifies trend poles without inflating PBO — keep in default grid, not dual book.
+- Apply when: staffing oversold bounce pods next to gap_fade / close_percentile.
+
 ### 2026-12-29 — amihud ships; omit from default PBO (loses SPY)
 - Context: Self-relative Amihud improvement solo **−14.0%** vs SPY; PBO held **0.4**.
 - Lesson: Liquidity-improvement alone is a weak long book on us20 megacaps — research-only next to volume_trend.

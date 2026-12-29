@@ -277,6 +277,7 @@ def test_all_profiles_are_explicit(name):
         ("volume_trend", "long_only"),
         ("nr7", "long_only"),
         ("amihud", "long_only"),
+        ("stochastic", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -331,6 +332,7 @@ def test_initial_analyst_horizons():
         "volume_trend": 10,
         "nr7": 5,
         "amihud": 10,
+        "stochastic": 10,
     }
 
 

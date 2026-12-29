@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | stochastic alpha + PBO | _pending_ | `done` — solo **+136.7%**; PBO arm **+136.7%**; PBO holds **0.4** |
 | 2026-12-29 | amihud liquidity alpha | _pending_ | `done` — solo **−14.0%**; omit default PBO (holds **0.4**) |
 | 2026-12-29 | soft mid3 / mid5 triples | _pending_ | `blocked` — **+1119%** / **+1099%** dilute dual |
 | 2026-12-29 | nr7 narrow-range alpha | _pending_ | `done` — solo **−26.2%**; omit default PBO (holds **0.4**) |
