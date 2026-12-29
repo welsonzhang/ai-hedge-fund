@@ -1,0 +1,33 @@
+# Dual monthly hard residmom + stat_arb, feed_winners · $1M · Futu.
+schema_version: 2
+name: sim-1m-dual-residmom-statarb-monthly
+strategies:
+  - name: residmom-sleeve
+    blend: {mode: long_only}
+    weight: 0.7
+    models:
+      - name: residual_momentum
+        params: {lookback_days: 120, tilt: 1.0, scale: 0.20}
+  - name: statarb-sleeve
+    blend: {mode: long_only}
+    weight: 0.3
+    models:
+      - name: stat_arb
+        params: {lookback_days: 20, tilt: 0.5}
+allocation:
+  mode: feed_winners
+  min_evidence: 8
+  floor: 0.25
+  cut_drawdown_pct: 0.25
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  max_drawdown_pct: 0.35
+costs:
+  spread_bps: 5
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: monthly
+benchmark: SPY

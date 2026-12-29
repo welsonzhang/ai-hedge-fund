@@ -232,10 +232,16 @@ class Ledger:
     def halt(self, reason: str) -> None:
         self._write_control(True, reason)
         self.log_event("halt", reason=reason)
+        from hedge_fund.paper.notify import notify_logged
+
+        notify_logged(self, "halt", reason=reason)
 
     def resume(self) -> None:
         self._write_control(False, None)
         self.log_event("resume")
+        from hedge_fund.paper.notify import notify_logged
+
+        notify_logged(self, "resume")
 
     def _write_control(self, halted: bool, reason: str | None) -> None:
         write_atomic(self.control_path, json.dumps({

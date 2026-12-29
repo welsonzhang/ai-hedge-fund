@@ -170,6 +170,8 @@ def test_builder_minute_path_sets_interval_and_window_and_offers_start_running()
             prompts = [render(cadences.get_option_at_index(i).prompt) for i in range(cadences.option_count)]
             assert prompts[0].startswith("minute") and "set the interval and trading window" in prompts[0]
             assert "one decision at each close" in prompts[1] and "news-speed" not in "".join(prompts)
+            assert "quarterly" in builder.BuilderScreen.CADENCES
+            assert any("one decision a quarter" in p for p in prompts)
             cadences.highlighted = 0
             await pilot.press("enter")
             assert screen.query_one("#panes", ContentSwitcher).current == "step-interval"
@@ -256,6 +258,8 @@ def test_builder_minute_helpers_are_pure():
     assert cadence_identity(FundSpec(**{**make_spec().model_dump(), "rebalance": "minute", "interval": 5})) == \
         "every 5m · 09:30–16:00 ET"
     assert cadence_identity(make_spec()) == "weekly"
+    assert "quarterly" in builder.BuilderScreen.CADENCES
+    assert builder.BuilderScreen.CADENCES.index("quarterly") == 4
 
 
 def test_builder_replaces_a_taken_name_only_after_yes_and_only_at_the_end():
@@ -319,7 +323,7 @@ def test_builder_replaces_a_taken_name_only_after_yes_and_only_at_the_end():
 
 
 def test_builder_paper_mode_run_its_first_session_opens_the_approval_step(monkeypatch):
-    monkeypatch.setattr(paper, "FDClient", lambda: Mock(__enter__=lambda s: s, __exit__=lambda s, *a: None))
+    monkeypatch.setattr(paper, "make_raw_client", lambda: Mock(__enter__=lambda s: s, __exit__=lambda s, *a: None))
     monkeypatch.setattr(paper, "next_session", lambda data, benchmark, last: "2025-01-21")
     for variable in ("FINANCIAL_DATASETS_API_KEY", "TYPESAFE_API_KEY"):
         monkeypatch.setenv(variable, "x")

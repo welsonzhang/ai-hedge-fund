@@ -25,10 +25,12 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
+from hedge_fund.backtesting.fund import inject_quality_universes
 from hedge_fund.brokers.paper import PaperBroker
 from hedge_fund.data.bars import current_bar, is_intraday, is_last_bar, next_bar, previous_bar, session_date
 from hedge_fund.data.protocol import DataClient
 from hedge_fund.data.sessions import completed_through, NEW_YORK, previous_day, session_closes
+from hedge_fund.data.us_calendar import next_nyse_trading_day
 from hedge_fund.fund import Fund, FundSpec, TradingWindow
 from hedge_fund.paper.deployed import BROKER_FILE, load_deployed
 from hedge_fund.paper.ledger import Ledger
@@ -113,16 +115,14 @@ def next_session(
 
 def following_session(spec: FundSpec, after: str | None, now: datetime) -> str:
     """When the session after the current one arrives, as a short phrase
-    for a human: the next bar boundary, or the next weekday's close."""
+    for a human: the next bar boundary, or the next NYSE trading day's close
+    (skips weekends and common full-day exchange holidays)."""
     if spec.is_intraday:
         upcoming = next_bar(now, spec.interval_seconds, spec.window)
         same_day = upcoming.date() == now.astimezone(NEW_YORK).date()
         return upcoming.strftime("%H:%M:%S ET" if same_day else "%a %H:%M:%S ET")
     day = _date.fromisoformat(session_date(after)) if after else now.astimezone(NEW_YORK).date()
-    day += timedelta(days=1)
-    while day.weekday() >= 5:
-        day += timedelta(days=1)
-    return f"{day.isoformat()} close"
+    return f"{next_nyse_trading_day(day).isoformat()} close"
 
 
 def previous_session(session: str, spec: FundSpec) -> str:
@@ -260,6 +260,7 @@ def _run(
     replay starts from tonight."""
     broker = PaperBroker(directory / BROKER_FILE, deployed.spec.costs)
     fund = fund or (build_fund or Fund)(deployed.spec)
+    inject_quality_universes(fund, deployed.universe)
     try:
         allocation = (current_allocation(deployed.spec, state, session, ledger.records)
                       if is_rebalance_session(session, state.last_session, deployed.spec.rebalance) else None)
@@ -269,13 +270,28 @@ def _run(
         raise
     except Exception as exc:
         reason = f"tick {session} failed: {type(exc).__name__}: {exc}"
-        ledger.log_event("tick_failed", session=session, error=f"{type(exc).__name__}: {exc}")
+        error = f"{type(exc).__name__}: {exc}"
+        ledger.log_event("tick_failed", session=session, error=error)
+        from hedge_fund.paper.notify import notify_logged
+
+        notify_logged(ledger, "tick_failed", session=session, error=error)
         ledger.halt(reason)
         raise
     ledger.log_event(
         "tick", session=session, nav=record.nav,
         executed=record.executed is not None, decided=record.decision is not None,
     )
+    from hedge_fund.paper.notify import notify_logged, notify_on_tick_enabled
+
+    if notify_on_tick_enabled():
+        notify_logged(
+            ledger,
+            "tick",
+            session=session,
+            nav=record.nav,
+            executed=record.executed is not None,
+            decided=record.decision is not None,
+        )
     if is_intraday(session) and is_last_bar(session, deployed.spec.window):
         ledger.checkpoint(next_state(state, record))
     return record

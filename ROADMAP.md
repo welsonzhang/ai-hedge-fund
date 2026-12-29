@@ -15,7 +15,7 @@ backtest and paper, on one verb (`advance`), and a paper fund carries its book
 between sessions in a hash-chained ledger with a kill switch. `aihf paper tick` is
 idempotent and cron-safe, so the next step is the scheduler itself (market-calendar
 timing, notifications, a heartbeat) and observability over the event log. In
-parallel: retiring the v1 CLI, which needs Ollama (the free, local, no-key path) and
+parallel: retiring the v1 CLI (Ollama local path now ships in v2) and
 the remaining investor personas ported.
 
 The tables below are a capability map, not a strict order; where items depend on
@@ -35,9 +35,9 @@ through one session in backtest or paper mode, live later (see [VISION.md](./VIS
 | Persistent ledger — positions, every decision + thesis, orders, fills, NAV history | ✅ (append-only `SessionRecord`s, hash-chained; replay verifies the chain and rebuilds state; the broker book is reconciled against it before every tick) |
 | Kill switch — halt/resume a paper fund; any failure inside a tick halts it | ✅ |
 | Transaction cost model — half-spread and commission charged on every fill, in backtest and paper; the mandate's `costs:` block | ✅ (market impact from daily volume, and cost-aware sizing, next) |
-| LLM provider layer — one client factory (`make_llm`) routed by the model registry: Anthropic · OpenAI · DeepSeek · Google · xAI · Kimi | ✅ (Ollama next — the free local path, and the last blocker v1 holds over v2) |
+| LLM provider layer — one client factory (`make_llm`) routed by the model registry: Anthropic · OpenAI · DeepSeek · Google · xAI · Kimi · Ollama | ✅ (local Ollama via OpenAI-compatible `/v1`) |
 | Point-in-time data correctness — as-of / filing-date queries, no lookahead | 🚧 |
-| Validation gate — CPCV, probability of backtest overfitting (PBO) | ⬜ |
+| Validation gate — CPCV, probability of backtest overfitting (PBO) | ✅ (`aihf research gate`; distinct-trial PBO) |
 
 ## Analysts (alpha models) — the main contribution surface
 
@@ -49,11 +49,11 @@ the engine. Two flavors:
 | Model | Status |
 |-------|--------|
 | Post-Earnings Announcement Drift (PEAD) | ✅ |
-| Market-regime detection (HMM / regime-switching) | ⬜ |
-| Momentum | ⬜ |
-| Mean reversion | ⬜ |
-| Value / quality factors | ⬜ |
-| Statistical arbitrage | ⬜ |
+| Market-regime detection (HMM / regime-switching) | 🚧 (`market_regime` trend + vol cap + `confirm_days` hysteresis; full HMM next) |
+| Momentum | ✅ (absolute + `residual_momentum` vs SPY) |
+| Mean reversion | ✅ |
+| Value / quality factors | ✅ (`quality_hold` screener + quarterly sleeve) |
+| Statistical arbitrage | ✅ (`stat_arb` vs SPY + `pair_distance` fixed peers; cointegration next) |
 | *Your model here* | ⬜ |
 
 **LLM investor agents** (reason over fundamentals in a famous investor's voice, emit
@@ -64,8 +64,8 @@ can be backtested and combined — is a great first contribution:
 |-------|--------|
 | Warren Buffett | ✅ |
 | Charlie Munger · Benjamin Graham · Peter Lynch · Stanley Druckenmiller | ✅ |
-| Cathie Wood · Michael Burry · Bill Ackman · Aswath Damodaran | ⬜ |
-| Phil Fisher · Mohnish Pabrai · Nassim Taleb · Rakesh Jhunjhunwala | ⬜ |
+| Cathie Wood · Michael Burry · Bill Ackman · Aswath Damodaran | ✅ |
+| Phil Fisher · Mohnish Pabrai · Nassim Taleb · Rakesh Jhunjhunwala | ✅ |
 | *Your agent here* | ⬜ |
 
 ## Strategies & allocation
@@ -75,11 +75,11 @@ can be backtested and combined — is a great first contribution:
 | Strategy — bundle models + a blend policy + capital slice (a "pod") | ✅ (`StrategySpec` + library: fundamental-ls, deep-value, inflections, earnings-drift) |
 | Portfolio construction — blend model views → target weights | ✅ (conviction-weighted; optional market-neutral sleeves) |
 | Multi-strategy fund — many pods running at once, netted into one book | ✅ (`assess_fund` nets every sleeve into one target book, then master risk clamps it) |
-| Allocator (CIO) — pluggable capital allocation across strategies | 🚧 (static slices ship; the pluggable interface is next) |
+| Allocator (CIO) — pluggable capital allocation across strategies | 🚧 (static + inverse-vol ship; dynamic/LLM CIO next) |
 | ↳ Static (human-set dial) | ✅ (capital slices in the mandate) |
-| ↳ Risk-parity / inverse-vol | ⬜ |
-| ↳ Dynamic — feed winners, cut drawdowns (Millennium-style) | ⬜ |
-| ↳ LLM CIO — reasons over regime + each pod's track record | ⬜ |
+| ↳ Risk-parity / inverse-vol | ✅ (`allocation.mode: inverse_vol`) |
+| ↳ Dynamic — feed winners, cut drawdowns (Millennium-style) | ✅ (`feed_winners` + optional `cut_drawdown_pct`) |
+| ↳ LLM CIO — reasons over regime + each pod's track record | 🚧 (`allocation.mode=llm_cio` rules CIO + opt-in Ollama overlay via `HEDGE_FUND_LLM_CIO`) |
 
 ## Risk & execution
 
@@ -95,11 +95,11 @@ can be backtested and combined — is a great first contribution:
 
 | Item | Status |
 |------|--------|
-| Scheduler / daemon — market-calendar cron, idempotent ticks, kill-switch | 🚧 (`aihf paper tick` is idempotent, never skips a session, and honours the kill switch — point any cron at it; the built-in calendar-aware daemon is next) |
-| Observability — per-cycle events, notifications, heartbeat | 🚧 (`events.jsonl` records every tick, failure, halt and resume; notifications and a heartbeat are next) |
-| Research lab — backtest candidate strategies/allocators alongside the live fund | ⬜ |
-| Strategy generator — composes candidate strategies from the building blocks (analysts × policies × parameters), driven by the fund's mandate | ⬜ |
-| Auto-promotion — winners graduate into the live fund through the validation gate (CPCV/PBO), human-approved by default (depends: research lab, validation gate) | ⬜ |
+| Scheduler / daemon — market-calendar cron, idempotent ticks, kill-switch | 🚧 (`due`/`tick`/`run` + holiday/early-close `schedule` hints; exchange feed next) |
+| Observability — per-cycle events, notifications, heartbeat | 🚧 (`heartbeat` + webhook; Slack/Discord formats via `HEDGE_FUND_NOTIFY_FORMAT`; richer channels next) |
+| Research lab — backtest candidate strategies/allocators alongside the live fund | 🚧 (`aihf research gate` + `verify` + `champ`/`scoreboard`/`promote-check`; allocator lab next) |
+| Strategy generator — composes candidate strategies from the building blocks (analysts × policies × parameters), driven by the fund's mandate | ✅ (`aihf research generate` + `--multi-pod`) |
+| Auto-promotion — winners graduate into the live fund through the validation gate (CPCV/PBO), human-approved by default (depends: research lab, validation gate) | 🚧 (`aihf research promote-check` dry-run checklist; never auto-deploys) |
 
 ## Interfaces
 
@@ -108,7 +108,7 @@ Thin clients over the engine — pick the surface, the core stays the same.
 | Item | Status |
 |------|--------|
 | TUI — the main interface (Textual): backtest a mandate, paper trade one (deploy, advance a session with the analysts' live board, halt/resume, browse every session's report), build a mandate, model picker, in-app API-key setup | 🚧 (ships and is the default `aihf`; watch mode remains) |
-| CLI — thin machine client over the engine: `aihf backtest mandate.yaml --universe …` and `aihf paper create\|tick\|status\|list\|halt\|resume`, JSON on stdout | ✅ |
+| CLI — thin machine client over the engine: `aihf backtest` / `paper` (`due`, `heartbeat`, …) / `research gate`, JSON on stdout | ✅ |
 | Web dashboard — replayable, time-scrubbable reasoning ledger | 🚧 (frontend scaffold exists; still runs on the v1 engine) |
 | Conversational control plane — operate the fund in natural language | ⬜ |
 

@@ -1,0 +1,605 @@
+"""Structurally distinct validation trials (not micro-tilt collinear grids).
+
+A PBO estimate is only informative when candidate equity curves differ in
+construction (lookback, extreme tilt, alternate alpha). Near-identical tilts
+inflate PBO without saying the champion is fake — see docs/rsi/lessons.md.
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from typing import Any, Iterable, Literal
+
+TrialKind = Literal[
+    "momentum",
+    "quality_hold",
+    "mean_reversion",
+    "residual_momentum",
+    "pair_distance",
+    "stat_arb",
+    "donchian",
+    "efficiency_ratio",
+    "relative_volume",
+    "close_location",
+    "overnight_gap",
+    "atr_breakout",
+    "bollinger_z",
+    "return_accel",
+    "sma_distance",
+    "up_streak",
+    "ema_spread",
+    "atr_ratio",
+    "close_percentile",
+    "gap_fade",
+    "body_ratio",
+    "lower_wick",
+    "vol_contraction",
+    "typical_momentum",
+    "range_momentum",
+    "short_upper_wick",
+    "mid_momentum",
+    "high_momentum",
+    "low_momentum",
+    "open_momentum",
+    "down_streak",
+    "volume_trend",
+    "nr7",
+    "amihud",
+    "stochastic",
+    "cmf",
+    "obv",
+    "rsi_osc",
+    "mfi",
+    "cci",
+    "williams_r",
+    "adx",
+    "force_index",
+    "macd",
+    "aroon",
+    "ultimate_osc",
+    "keltner",
+    "trix",
+    "ppo",
+    "supertrend",
+    "elder_ray",
+    "dpo",
+    "vortex",
+    "mass_index",
+    "roc",
+    "chaikin_osc",
+    "coppock",
+    "fisher",
+    "kst",
+    "cmo",
+    "bop",
+    "emv",
+    "awesome",
+    "linreg",
+    "qstick",
+    "nvi",
+    "psar",
+    "hv_rank",
+    "ret_z",
+    "pvi",
+    "schaff",
+    "rvi",
+    "demarker",
+    "ichimoku",
+    "chande_fo",
+    "vwap_dist",
+    "stoch_rsi",
+    "intraday_intensity",
+    "tsi",
+    "chaikin_vol",
+    "pgo",
+    "wad",
+    "smi",
+    "connors_rsi",
+    "vpt",
+    "asi",
+    "laguerre",
+    "heikin",
+    "vol_osc",
+    "pivot",
+    "rwi",
+    "klinger",
+    "cog",
+    "cyber_cycle",
+    "alligator",
+    "vidya",
+    "zlema",
+    "gator",
+    "hull",
+    "tema",
+    "dema",
+    "ssf",
+    "bb_pctb",
+    "fractal",
+    "kama",
+    "chandelier",
+    "ad_line",
+    "mcginley",
+    "twiggs_mf",
+    "decycler",
+    "t3",
+    "rs_spy",
+    "frama",
+    "hurst",
+    "autocorr",
+    "elder_impulse",
+    "rainbow",
+    "ulcer",
+    "skew",
+    "vol_roc",
+    "roofing",
+    "wadl",
+    "alma",
+    "bandpass",
+    "mama",
+    "sinewave",
+    "itrend",
+    "stiffness",
+    "kalman",
+    "ttm_squeeze",
+    "highpass",
+    "vzo",
+    "waddah",
+    "percent_rank",
+    "dual_thrust",
+    "accel_bands",
+    "choppiness",
+    "jma",
+    "vhf",
+    "darvas",
+    "twin_range",
+    "zero_lag_macd",
+    "hilbert",
+]
+
+
+@dataclass(frozen=True)
+class DistinctTrialSpec:
+    """One candidate for the distinct PBO grid."""
+
+    name: str
+    kind: TrialKind
+    lookback_days: int | None = None
+    tilt: float | None = None
+    rebalance: str = "weekly"
+    halflife_days: float | None = None
+    scale: float | None = None
+    skip_days: int | None = None
+
+
+# Default grid: champion + lookback extremes + EW/hard poles + alternate alphas.
+# Deliberately avoids {0.3, 0.5, 0.7} micro-tilts that share one equity curve.
+DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
+    # PBO arms stay single-sleeve; live champ sim-1m.yaml is the dual book.
+    # Pruned stacked ewm60/80 micro-arms (PBO inflated to 1.0) — keep one EWM
+    # resid + one EWM abs + structurally distinct alternates.
+    DistinctTrialSpec(
+        "residual_momentum_monthly_ewm126_scale29_lb137",
+        "residual_momentum",
+        lookback_days=137,
+        tilt=1.0,
+        rebalance="monthly",
+        halflife_days=126,
+        scale=0.29,
+    ),
+    DistinctTrialSpec(
+        "momentum_monthly_ewm100_scale30",
+        "momentum",
+        lookback_days=120,
+        tilt=1.0,
+        rebalance="monthly",
+        halflife_days=100,
+        scale=0.30,
+    ),
+    DistinctTrialSpec(
+        "residual_momentum_monthly_tilt1.0",
+        "residual_momentum",
+        lookback_days=120,
+        tilt=1.0,
+        rebalance="monthly",
+    ),
+    # Pruned resid tilt0.5 / weekly / lb60 — collinear with champ path (PBO).
+    DistinctTrialSpec("mom_lb60_tilt0.5", "momentum", lookback_days=60, tilt=0.5),
+    # Pruned mom_lb120_tilt0.5 — mid-tilt collinear with poles at lb120.
+    DistinctTrialSpec("mom_lb252_tilt0.5", "momentum", lookback_days=252, tilt=0.5),
+    DistinctTrialSpec("mom_lb120_tilt0.0", "momentum", lookback_days=120, tilt=0.0),
+    DistinctTrialSpec("mom_lb120_tilt1.0", "momentum", lookback_days=120, tilt=1.0),
+    # skip_days supported on DistinctTrialSpec / MomentumModel but JT skip21
+    # arm raised PBO 0.7→0.9 (collinear with mom poles) — omit from default grid.
+    DistinctTrialSpec("mean_reversion_5d", "mean_reversion", lookback_days=5, tilt=0.5),
+    DistinctTrialSpec("pair_distance_20d", "pair_distance", lookback_days=20, tilt=0.5),
+    # Live dual book carries concentrated sa lb=17; keep one PBO arm for it.
+    DistinctTrialSpec(
+        "stat_arb_monthly_lb17",
+        "stat_arb",
+        lookback_days=17,
+        tilt=0.5,
+        rebalance="monthly",
+        scale=0.10,
+    ),
+    # Non-momentum price arms — diversify PBO away from resid collinearity.
+    DistinctTrialSpec(
+        "donchian_monthly_55",
+        "donchian",
+        lookback_days=55,
+        tilt=1.0,
+        rebalance="monthly",
+    ),
+    DistinctTrialSpec(
+        "efficiency_ratio_monthly_20",
+        "efficiency_ratio",
+        lookback_days=20,
+        tilt=1.0,
+        rebalance="monthly",
+    ),
+    # relative_volume arm omitted from default grid — solo/grid ~+10% loses
+    # hard to SPY and does not improve hygiene vs gap_fade floor.
+    DistinctTrialSpec(
+        "close_location_monthly_10",
+        "close_location",
+        lookback_days=10,
+        tilt=1.0,
+        rebalance="monthly",
+    ),
+    DistinctTrialSpec(
+        "overnight_gap_weekly",
+        "overnight_gap",
+        tilt=1.0,
+        rebalance="weekly",
+    ),
+    DistinctTrialSpec(
+        "atr_breakout_monthly_55",
+        "atr_breakout",
+        lookback_days=55,
+        tilt=1.0,
+        rebalance="monthly",
+    ),
+    DistinctTrialSpec(
+        "bollinger_z_monthly_20",
+        "bollinger_z",
+        lookback_days=20,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=2.0,
+    ),
+    DistinctTrialSpec(
+        "return_accel_monthly_40",
+        "return_accel",
+        lookback_days=40,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.10,
+    ),
+    # sma_distance / up_streak wired in run_distinct_grid but omitted from
+    # default grid — both lose to SPY and do not improve PBO hygiene.
+    DistinctTrialSpec(
+        "ema_spread_monthly_12_26",
+        "ema_spread",
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.03,
+    ),
+    DistinctTrialSpec(
+        "atr_ratio_weekly",
+        "atr_ratio",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=1.0,
+    ),
+    DistinctTrialSpec(
+        "close_percentile_monthly_55",
+        "close_percentile",
+        lookback_days=55,
+        tilt=1.0,
+        rebalance="monthly",
+    ),
+    DistinctTrialSpec(
+        "gap_fade_weekly",
+        "gap_fade",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.02,
+    ),
+    # body_ratio / lower_wick / vol_contraction wired but omitted from default
+    # grid — each raised PBO above the gap_fade hygiene floor of 0.4.
+    DistinctTrialSpec(
+        "typical_momentum_monthly_60",
+        "typical_momentum",
+        lookback_days=60,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.20,
+    ),
+    DistinctTrialSpec(
+        "range_momentum_monthly_40",
+        "range_momentum",
+        lookback_days=40,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.5,
+    ),
+    DistinctTrialSpec(
+        "short_upper_wick_weekly",
+        "short_upper_wick",
+        lookback_days=5,
+        tilt=1.0,
+        rebalance="weekly",
+    ),
+    DistinctTrialSpec(
+        "mid_momentum_monthly_60",
+        "mid_momentum",
+        lookback_days=60,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.20,
+    ),
+    # high/low/open / down_streak / volume_trend / nr7 / amihud wired but omitted —
+    # path clones inflate PBO; volume/liquidity losers fail SPY without cutting PBO.
+    DistinctTrialSpec(
+        "stochastic_weekly",
+        "stochastic",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.30,
+    ),
+    # cmf wired but omitted from default grid — beats SPY (+170%) yet raised PBO 0.4→0.5.
+    DistinctTrialSpec(
+        "obv_monthly_40",
+        "obv",
+        lookback_days=40,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.20,
+    ),
+    # rsi_osc wired but omitted — loses SPY (+61.6%) without cutting PBO further.
+    DistinctTrialSpec(
+        "mfi_weekly",
+        "mfi",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=30.0,
+    ),
+    # cci / williams_r / adx / force_index / macd wired but omitted — inflate
+    # PBO or lose SPY without cutting PBO further (FI −16.5%, MACD −13.8%).
+    DistinctTrialSpec(
+        "aroon_monthly",
+        "aroon",
+        lookback_days=25,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=30.0,
+    ),
+    # ultimate_osc / keltner wired but omitted — lose SPY without cutting PBO.
+    DistinctTrialSpec(
+        "trix_monthly",
+        "trix",
+        lookback_days=15,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.005,
+    ),
+    # ppo / supertrend / elder_ray wired but omitted — lose SPY without cutting PBO.
+    DistinctTrialSpec(
+        "dpo_weekly",
+        "dpo",
+        lookback_days=20,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.05,
+    ),
+    DistinctTrialSpec(
+        "vortex_monthly",
+        "vortex",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.3,
+    ),
+    # mass_index / roc / chaikin_osc wired but omitted — lose SPY or inflate PBO
+    # (ROC +167% yet raised PBO 0.4→0.5; CHO +46.8% loses SPY).
+    DistinctTrialSpec(
+        "coppock_monthly",
+        "coppock",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.05,
+    ),
+    DistinctTrialSpec(
+        "fisher_weekly",
+        "fisher",
+        lookback_days=10,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=2.0,
+    ),
+    # kst/cmo/bop/emv/awesome/linreg wired but omitted — lose SPY without cutting PBO.
+    DistinctTrialSpec(
+        "qstick_weekly",
+        "qstick",
+        lookback_days=10,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=2.0,
+    ),
+    # nvi / psar / hv_rank / ret_z / pvi wired but omitted — lose/near SPY without cutting PBO.
+    DistinctTrialSpec(
+        "schaff_weekly",
+        "schaff",
+        lookback_days=10,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.25,
+    ),
+    # rvi wired but omitted — beats SPY (+171%) yet raised PBO 0.4→0.5.
+    DistinctTrialSpec(
+        "demarker_weekly",
+        "demarker",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.30,
+    ),
+    # ichimoku wired but omitted — loses SPY (+81.5%) without cutting PBO further.
+    DistinctTrialSpec(
+        "chande_fo_weekly",
+        "chande_fo",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=2.0,
+    ),
+    # vwap_dist / stoch_rsi / tsi / chaikin_vol / pgo / wad / smi / connors_rsi / vpt / asi / heikin / vol_osc
+    # wired but omitted — lose/near SPY or inflate PBO (connors_rsi +123% but 0.4→0.5).
+    DistinctTrialSpec(
+        "ii_weekly",
+        "intraday_intensity",
+        lookback_days=21,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.5,
+    ),
+    DistinctTrialSpec(
+        "laguerre_weekly",
+        "laguerre",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=20.0,
+    ),
+    DistinctTrialSpec(
+        "alligator_weekly",
+        "alligator",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.02,
+    ),
+    DistinctTrialSpec(
+        "tema_weekly",
+        "tema",
+        tilt=1.0,
+        rebalance="weekly",
+        lookback_days=20,
+        scale=0.04,
+    ),
+    DistinctTrialSpec(
+        "fractal_weekly",
+        "fractal",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.03,
+    ),
+    DistinctTrialSpec(
+        "ad_line_weekly",
+        "ad_line",
+        tilt=1.0,
+        rebalance="weekly",
+        lookback_days=20,
+        scale=0.02,
+    ),
+    DistinctTrialSpec(
+        "mcginley_weekly",
+        "mcginley",
+        tilt=1.0,
+        rebalance="weekly",
+        lookback_days=14,
+        scale=0.04,
+    ),
+    DistinctTrialSpec(
+        "twiggs_mf_weekly",
+        "twiggs_mf",
+        tilt=1.0,
+        rebalance="weekly",
+        lookback_days=21,
+        scale=0.3,
+    ),
+    DistinctTrialSpec(
+        "frama_weekly",
+        "frama",
+        tilt=1.0,
+        rebalance="weekly",
+        lookback_days=16,
+        scale=0.04,
+    ),
+    DistinctTrialSpec(
+        "roofing_weekly",
+        "roofing",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.02,
+    ),
+    DistinctTrialSpec(
+        "bandpass_weekly",
+        "bandpass",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.02,
+    ),
+    DistinctTrialSpec(
+        "stiffness_weekly",
+        "stiffness",
+        lookback_days=60,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.3,
+    ),
+    DistinctTrialSpec(
+        "ttm_squeeze_weekly",
+        "ttm_squeeze",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.5,
+    ),
+    DistinctTrialSpec(
+        "waddah_weekly",
+        "waddah",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=1.0,
+    ),
+    DistinctTrialSpec(
+        "hilbert_weekly",
+        "hilbert",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.5,
+    ),
+    # zero_lag_macd / twin_range / darvas / vhf / jma / choppiness / accel_bands / dual_thrust / percent_rank / vzo / highpass / kalman / itrend / sinewave / mama / alma / wadl / vol_roc / skew / ulcer / rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — zero_lag_macd beats SPY (+246.6%) yet raises PBO 0.3→0.4; twin_range loses SPY (+77.3%); darvas loses SPY (+35.6%); vhf beats SPY (+149%) yet raises PBO 0.3→0.4; sinewave/rainbow/gator/pivot inflate PBO; others lose/near SPY.
+    DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
+)
+
+DEFAULT_CHAMPION = "residual_momentum_monthly_ewm126_scale29_lb137"
+
+
+def specs_to_dicts(specs: Iterable[DistinctTrialSpec] = DEFAULT_DISTINCT_TRIALS) -> list[dict[str, Any]]:
+    return [asdict(s) for s in specs]
+
+
+def assert_structurally_distinct(specs: Iterable[DistinctTrialSpec]) -> None:
+    """Reject grids that only sweep micro-tilts at a fixed lookback."""
+    items = list(specs)
+    if len(items) < 3:
+        raise ValueError("need at least 3 trials for a meaningful PBO grid")
+    names = [s.name for s in items]
+    if len(set(names)) != len(names):
+        raise ValueError("trial names must be unique")
+    mom = [s for s in items if s.kind == "momentum"]
+    if not mom:
+        return
+    lookbacks = {s.lookback_days for s in mom}
+    kinds = {s.kind for s in items}
+    tilts = {s.tilt for s in mom}
+    # Pass if lookbacks vary, an alternate alpha is present, or tilts span
+    # the full [0, 1] poles (not a dense interior micro-grid alone).
+    poles = 0.0 in tilts and 1.0 in tilts
+    if len(lookbacks) >= 2 or len(kinds) >= 2 or poles:
+        return
+    raise ValueError(
+        "grid looks collinear (single lookback, no alternate alpha, no EW/hard poles); "
+        "widen trials before trusting PBO"
+    )

@@ -5,23 +5,327 @@ from __future__ import annotations
 from typing import cast
 
 from hedge_fund.signals.base import AlphaModel, InvestmentApproach, QuantModel
+from hedge_fund.signals.atr_breakout import AtrBreakoutModel
+from hedge_fund.signals.atr_ratio import AtrRatioModel
+from hedge_fund.signals.aswath_damodaran import AswathDamodaranAgent
+from hedge_fund.signals.bill_ackman import BillAckmanAgent
+from hedge_fund.signals.body_ratio import BodyRatioModel
+from hedge_fund.signals.bollinger_z import BollingerZModel
 from hedge_fund.signals.buffett import BuffettAgent
+from hedge_fund.signals.cathie_wood import CathieWoodAgent
+from hedge_fund.signals.close_location import CloseLocationModel
+from hedge_fund.signals.close_percentile import ClosePercentileModel
+from hedge_fund.signals.overnight_gap import OvernightGapModel
+from hedge_fund.signals.donchian import DonchianModel
 from hedge_fund.signals.druckenmiller import DruckenmillerAgent
+from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
+from hedge_fund.signals.ema_spread import EmaSpreadModel
+from hedge_fund.signals.gap_fade import GapFadeModel
 from hedge_fund.signals.graham import GrahamAgent
 from hedge_fund.signals.llm_agent import LLMAgent
+from hedge_fund.signals.lower_wick import LowerWickModel
 from hedge_fund.signals.lynch import LynchAgent
+from hedge_fund.signals.market_regime import MarketRegimeModel
+from hedge_fund.signals.mean_reversion import MeanReversionModel
+from hedge_fund.signals.michael_burry import MichaelBurryAgent
+from hedge_fund.signals.mohnish_pabrai import MohnishPabraiAgent
+from hedge_fund.signals.momentum import MomentumModel
 from hedge_fund.signals.munger import MungerAgent
+from hedge_fund.signals.nassim_taleb import NassimTalebAgent
+from hedge_fund.signals.pair_distance import PairDistanceModel
 from hedge_fund.signals.pead import PEADModel
+from hedge_fund.signals.phil_fisher import PhilFisherAgent
+from hedge_fund.signals.quality_hold import QualityHoldModel
+from hedge_fund.signals.rakesh_jhunjhunwala import RakeshJhunjhunwalaAgent
+from hedge_fund.signals.relative_volume import RelativeVolumeModel
+from hedge_fund.signals.residual_momentum import ResidualMomentumModel
+from hedge_fund.signals.return_accel import ReturnAccelModel
+from hedge_fund.signals.sma_distance import SmaDistanceModel
+from hedge_fund.signals.stat_arb import StatArbModel
+from hedge_fund.signals.up_streak import UpStreakModel
+from hedge_fund.signals.vol_contraction import VolContractionModel
+from hedge_fund.signals.typical_momentum import TypicalMomentumModel
+from hedge_fund.signals.range_momentum import RangeMomentumModel
+from hedge_fund.signals.short_upper_wick import ShortUpperWickModel
+from hedge_fund.signals.mid_momentum import MidMomentumModel
+from hedge_fund.signals.high_momentum import HighMomentumModel
+from hedge_fund.signals.low_momentum import LowMomentumModel
+from hedge_fund.signals.open_momentum import OpenMomentumModel
+from hedge_fund.signals.down_streak import DownStreakModel
+from hedge_fund.signals.volume_trend import VolumeTrendModel
+from hedge_fund.signals.nr7 import Nr7Model
+from hedge_fund.signals.amihud import AmihudModel
+from hedge_fund.signals.stochastic import StochasticModel
+from hedge_fund.signals.cmf import CmfModel
+from hedge_fund.signals.obv import ObvModel
+from hedge_fund.signals.rsi_osc import RsiOscModel
+from hedge_fund.signals.mfi import MfiModel
+from hedge_fund.signals.cci import CciModel
+from hedge_fund.signals.williams_r import WilliamsRModel
+from hedge_fund.signals.adx import AdxModel
+from hedge_fund.signals.force_index import ForceIndexModel
+from hedge_fund.signals.macd import MacdModel
+from hedge_fund.signals.aroon import AroonModel
+from hedge_fund.signals.ultimate_osc import UltimateOscModel
+from hedge_fund.signals.keltner import KeltnerModel
+from hedge_fund.signals.trix import TrixModel
+from hedge_fund.signals.ppo import PpoModel
+from hedge_fund.signals.supertrend import SupertrendModel
+from hedge_fund.signals.elder_ray import ElderRayModel
+from hedge_fund.signals.dpo import DpoModel
+from hedge_fund.signals.vortex import VortexModel
+from hedge_fund.signals.mass_index import MassIndexModel
+from hedge_fund.signals.roc import RocModel
+from hedge_fund.signals.chaikin_osc import ChaikinOscModel
+from hedge_fund.signals.coppock import CoppockModel
+from hedge_fund.signals.fisher import FisherModel
+from hedge_fund.signals.kst import KstModel
+from hedge_fund.signals.cmo import CmoModel
+from hedge_fund.signals.bop import BopModel
+from hedge_fund.signals.emv import EmvModel
+from hedge_fund.signals.awesome import AwesomeModel
+from hedge_fund.signals.linreg import LinregModel
+from hedge_fund.signals.qstick import QstickModel
+from hedge_fund.signals.nvi import NviModel
+from hedge_fund.signals.psar import PsarModel
+from hedge_fund.signals.hv_rank import HvRankModel
+from hedge_fund.signals.ret_z import RetZModel
+from hedge_fund.signals.pvi import PviModel
+from hedge_fund.signals.schaff import SchaffModel
+from hedge_fund.signals.rvi import RviModel
+from hedge_fund.signals.demarker import DemarkerModel
+from hedge_fund.signals.ichimoku import IchimokuModel
+from hedge_fund.signals.chande_fo import ChandeFoModel
+from hedge_fund.signals.vwap_dist import VwapDistModel
+from hedge_fund.signals.stoch_rsi import StochRsiModel
+from hedge_fund.signals.intraday_intensity import IntradayIntensityModel
+from hedge_fund.signals.tsi import TsiModel
+from hedge_fund.signals.chaikin_vol import ChaikinVolModel
+from hedge_fund.signals.pgo import PgoModel
+from hedge_fund.signals.wad import WadModel
+from hedge_fund.signals.smi import SmiModel
+from hedge_fund.signals.connors_rsi import ConnorsRsiModel
+from hedge_fund.signals.vpt import VptModel
+from hedge_fund.signals.asi import AsiModel
+from hedge_fund.signals.laguerre import LaguerreModel
+from hedge_fund.signals.heikin import HeikinModel
+from hedge_fund.signals.vol_osc import VolOscModel
+from hedge_fund.signals.pivot import PivotModel
+from hedge_fund.signals.rwi import RwiModel
+from hedge_fund.signals.klinger import KlingerModel
+from hedge_fund.signals.cog import CogModel
+from hedge_fund.signals.cyber_cycle import CyberCycleModel
+from hedge_fund.signals.alligator import AlligatorModel
+from hedge_fund.signals.vidya import VidyaModel
+from hedge_fund.signals.zlema import ZlemaModel
+from hedge_fund.signals.gator import GatorModel
+from hedge_fund.signals.hull import HullModel
+from hedge_fund.signals.tema import TemaModel
+from hedge_fund.signals.dema import DemaModel
+from hedge_fund.signals.ssf import SsfModel
+from hedge_fund.signals.bb_pctb import BbPctbModel
+from hedge_fund.signals.fractal import FractalModel
+from hedge_fund.signals.kama import KamaModel
+from hedge_fund.signals.chandelier import ChandelierModel
+from hedge_fund.signals.ad_line import AdLineModel
+from hedge_fund.signals.mcginley import McginleyModel
+from hedge_fund.signals.twiggs_mf import TwiggsMfModel
+from hedge_fund.signals.decycler import DecyclerModel
+from hedge_fund.signals.t3 import T3Model
+from hedge_fund.signals.rs_spy import RsSpyModel
+from hedge_fund.signals.frama import FramaModel
+from hedge_fund.signals.hurst import HurstModel
+from hedge_fund.signals.autocorr import AutocorrModel
+from hedge_fund.signals.elder_impulse import ElderImpulseModel
+from hedge_fund.signals.rainbow import RainbowModel
+from hedge_fund.signals.ulcer import UlcerModel
+from hedge_fund.signals.skew import SkewModel
+from hedge_fund.signals.vol_roc import VolRocModel
+from hedge_fund.signals.roofing import RoofingModel
+from hedge_fund.signals.wadl import WadlModel
+from hedge_fund.signals.alma import AlmaModel
+from hedge_fund.signals.bandpass import BandpassModel
+from hedge_fund.signals.mama import MamaModel
+from hedge_fund.signals.sinewave import SinewaveModel
+from hedge_fund.signals.itrend import ItrendModel
+from hedge_fund.signals.stiffness import StiffnessModel
+from hedge_fund.signals.kalman import KalmanModel
+from hedge_fund.signals.ttm_squeeze import TtmSqueezeModel
+from hedge_fund.signals.highpass import HighpassModel
+from hedge_fund.signals.vzo import VzoModel
+from hedge_fund.signals.waddah import WaddahModel
+from hedge_fund.signals.percent_rank import PercentRankModel
+from hedge_fund.signals.dual_thrust import DualThrustModel
+from hedge_fund.signals.accel_bands import AccelBandsModel
+from hedge_fund.signals.choppiness import ChoppinessModel
+from hedge_fund.signals.jma import JmaModel
+from hedge_fund.signals.vhf import VhfModel
+from hedge_fund.signals.darvas import DarvasModel
+from hedge_fund.signals.twin_range import TwinRangeModel
+from hedge_fund.signals.zero_lag_macd import ZeroLagMacdModel
+from hedge_fund.signals.hilbert import HilbertModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
     "pead": PEADModel,
+    "momentum": MomentumModel,
+    "mean_reversion": MeanReversionModel,
+    "quality_hold": QualityHoldModel,
+    "market_regime": MarketRegimeModel,
+    "stat_arb": StatArbModel,
+    "residual_momentum": ResidualMomentumModel,
+    "pair_distance": PairDistanceModel,
+    "donchian": DonchianModel,
+    "efficiency_ratio": EfficiencyRatioModel,
+    "relative_volume": RelativeVolumeModel,
+    "close_location": CloseLocationModel,
+    "overnight_gap": OvernightGapModel,
+    "atr_breakout": AtrBreakoutModel,
+    "bollinger_z": BollingerZModel,
+    "return_accel": ReturnAccelModel,
+    "sma_distance": SmaDistanceModel,
+    "up_streak": UpStreakModel,
+    "ema_spread": EmaSpreadModel,
+    "atr_ratio": AtrRatioModel,
+    "close_percentile": ClosePercentileModel,
+    "gap_fade": GapFadeModel,
+    "body_ratio": BodyRatioModel,
+    "lower_wick": LowerWickModel,
+    "vol_contraction": VolContractionModel,
+    "typical_momentum": TypicalMomentumModel,
+    "range_momentum": RangeMomentumModel,
+    "short_upper_wick": ShortUpperWickModel,
+    "mid_momentum": MidMomentumModel,
+    "high_momentum": HighMomentumModel,
+    "low_momentum": LowMomentumModel,
+    "open_momentum": OpenMomentumModel,
+    "down_streak": DownStreakModel,
+    "volume_trend": VolumeTrendModel,
+    "nr7": Nr7Model,
+    "amihud": AmihudModel,
+    "stochastic": StochasticModel,
+    "cmf": CmfModel,
+    "obv": ObvModel,
+    "rsi_osc": RsiOscModel,
+    "mfi": MfiModel,
+    "cci": CciModel,
+    "williams_r": WilliamsRModel,
+    "adx": AdxModel,
+    "force_index": ForceIndexModel,
+    "macd": MacdModel,
+    "aroon": AroonModel,
+    "ultimate_osc": UltimateOscModel,
+    "keltner": KeltnerModel,
+    "trix": TrixModel,
+    "ppo": PpoModel,
+    "supertrend": SupertrendModel,
+    "elder_ray": ElderRayModel,
+    "dpo": DpoModel,
+    "vortex": VortexModel,
+    "mass_index": MassIndexModel,
+    "roc": RocModel,
+    "chaikin_osc": ChaikinOscModel,
+    "coppock": CoppockModel,
+    "fisher": FisherModel,
+    "kst": KstModel,
+    "cmo": CmoModel,
+    "bop": BopModel,
+    "emv": EmvModel,
+    "awesome": AwesomeModel,
+    "linreg": LinregModel,
+    "qstick": QstickModel,
+    "nvi": NviModel,
+    "psar": PsarModel,
+    "hv_rank": HvRankModel,
+    "ret_z": RetZModel,
+    "pvi": PviModel,
+    "schaff": SchaffModel,
+    "rvi": RviModel,
+    "demarker": DemarkerModel,
+    "ichimoku": IchimokuModel,
+    "chande_fo": ChandeFoModel,
+    "vwap_dist": VwapDistModel,
+    "stoch_rsi": StochRsiModel,
+    "intraday_intensity": IntradayIntensityModel,
+    "tsi": TsiModel,
+    "chaikin_vol": ChaikinVolModel,
+    "pgo": PgoModel,
+    "wad": WadModel,
+    "smi": SmiModel,
+    "connors_rsi": ConnorsRsiModel,
+    "vpt": VptModel,
+    "asi": AsiModel,
+    "laguerre": LaguerreModel,
+    "heikin": HeikinModel,
+    "vol_osc": VolOscModel,
+    "pivot": PivotModel,
+    "rwi": RwiModel,
+    "klinger": KlingerModel,
+    "cog": CogModel,
+    "cyber_cycle": CyberCycleModel,
+    "alligator": AlligatorModel,
+    "vidya": VidyaModel,
+    "zlema": ZlemaModel,
+    "gator": GatorModel,
+    "hull": HullModel,
+    "tema": TemaModel,
+    "dema": DemaModel,
+    "ssf": SsfModel,
+    "bb_pctb": BbPctbModel,
+    "fractal": FractalModel,
+    "kama": KamaModel,
+    "chandelier": ChandelierModel,
+    "ad_line": AdLineModel,
+    "mcginley": McginleyModel,
+    "twiggs_mf": TwiggsMfModel,
+    "decycler": DecyclerModel,
+    "t3": T3Model,
+    "rs_spy": RsSpyModel,
+    "frama": FramaModel,
+    "hurst": HurstModel,
+    "autocorr": AutocorrModel,
+    "elder_impulse": ElderImpulseModel,
+    "rainbow": RainbowModel,
+    "ulcer": UlcerModel,
+    "skew": SkewModel,
+    "vol_roc": VolRocModel,
+    "roofing": RoofingModel,
+    "wadl": WadlModel,
+    "alma": AlmaModel,
+    "bandpass": BandpassModel,
+    "mama": MamaModel,
+    "sinewave": SinewaveModel,
+    "itrend": ItrendModel,
+    "stiffness": StiffnessModel,
+    "kalman": KalmanModel,
+    "ttm_squeeze": TtmSqueezeModel,
+    "highpass": HighpassModel,
+    "vzo": VzoModel,
+    "waddah": WaddahModel,
+    "percent_rank": PercentRankModel,
+    "dual_thrust": DualThrustModel,
+    "accel_bands": AccelBandsModel,
+    "choppiness": ChoppinessModel,
+    "jma": JmaModel,
+    "vhf": VhfModel,
+    "darvas": DarvasModel,
+    "twin_range": TwinRangeModel,
+    "zero_lag_macd": ZeroLagMacdModel,
+    "hilbert": HilbertModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
     "graham": GrahamAgent,
     "lynch": LynchAgent,
     "druckenmiller": DruckenmillerAgent,
+    "cathie_wood": CathieWoodAgent,
+    "michael_burry": MichaelBurryAgent,
+    "bill_ackman": BillAckmanAgent,
+    "aswath_damodaran": AswathDamodaranAgent,
+    "phil_fisher": PhilFisherAgent,
+    "mohnish_pabrai": MohnishPabraiAgent,
+    "nassim_taleb": NassimTalebAgent,
+    "rakesh_jhunjhunwala": RakeshJhunjhunwalaAgent,
 }
 
 
@@ -63,7 +367,28 @@ __all__ = [
     "GrahamAgent",
     "LynchAgent",
     "DruckenmillerAgent",
+    "CathieWoodAgent",
+    "MichaelBurryAgent",
+    "BillAckmanAgent",
+    "AswathDamodaranAgent",
+    "PhilFisherAgent",
+    "MohnishPabraiAgent",
+    "NassimTalebAgent",
+    "RakeshJhunjhunwalaAgent",
     "PEADModel",
+    "MomentumModel",
+    "MeanReversionModel",
+    "QualityHoldModel",
+    "MarketRegimeModel",
+    "StatArbModel",
+    "ResidualMomentumModel",
+    "PairDistanceModel",
+    "DonchianModel",
+    "EfficiencyRatioModel",
+    "RelativeVolumeModel",
+    "CloseLocationModel",
+    "OvernightGapModel",
+    "AtrBreakoutModel",
     "ALPHA_MODEL_REGISTRY",
     "get_investment_approach",
     "get_horizon_days",

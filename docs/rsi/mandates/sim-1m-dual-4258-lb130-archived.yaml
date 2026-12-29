@@ -1,0 +1,44 @@
+# RSI champion: dual EWM100 residual momentum (42%, scale=0.30, top_k=3, lb=130)
+# + absolute momentum with EWM hl=100 and scale=0.30 (58%, top_k=10), monthly.
+# Universe: docs/rsi/universes/us20.yaml (pass via --universe).
+# Flipped 2026-12-29 from 35/65 lb=130 (+340.0%) after 42/58 posted +343.8%,
+# WF 5/5 (2022 −1.8%), CPCV OOS expected 10/10, PROMOTE True. Weight×lb interaction.
+schema_version: 2
+name: sim-1m
+strategies:
+- name: residmom-sleeve
+  blend:
+    mode: long_only
+    top_k: 3
+  weight: 0.42
+  models:
+  - name: residual_momentum
+    params:
+      lookback_days: 130
+      tilt: 1.0
+      scale: 0.3
+      halflife_days: 100
+- name: absmom-sleeve
+  blend:
+    mode: long_only
+    top_k: 10
+  weight: 0.58
+  models:
+  - name: momentum
+    params:
+      lookback_days: 120
+      tilt: 1.0
+      halflife_days: 100
+      scale: 0.3
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  max_drawdown_pct: 0.35
+costs:
+  spread_bps: 5
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: monthly
+benchmark: SPY

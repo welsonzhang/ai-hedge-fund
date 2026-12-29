@@ -127,6 +127,10 @@ def test_next_session_of_a_minute_fund_is_the_latest_bar_passed_and_asks_nothing
     assert next_session(None, spec, "2024-06-04T13:10:00", now=lambda: at("18:00:00")) is None  # the day is done
     assert following_session(spec, "2024-06-04T13:10:00", at("18:00:00")) == "Wed 13:00:00 ET"
     assert following_session(SPEC, "2024-06-07", at("18:00:00")) == "2024-06-10 close"  # a Friday: Monday
+    # Thanksgiving 2024 was Thu Nov 28 → next close after Wed is Mon Dec 2
+    assert following_session(SPEC, "2024-11-27", at("18:00:00")) == "2024-11-29 close"  # Fri still open
+    assert following_session(SPEC, "2024-11-28", at("18:00:00")) == "2024-11-29 close"  # holiday → Fri
+    assert following_session(SPEC, "2024-07-03", at("18:00:00")) == "2024-07-05 close"  # Jul 4 holiday
 
 
 # ---------------------------------------------------------------------------

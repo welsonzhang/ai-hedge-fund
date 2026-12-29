@@ -38,6 +38,19 @@ from hedge_fund.pipeline.session import (
 from hedge_fund.scorecard import current_allocation
 
 
+def inject_quality_universes(fund: Fund, universe: list[str]) -> None:
+    """Give screener models the run's ticker list when mandate params omit ``universe``."""
+    tickers = list(universe)
+    for _strategy, staff in fund.strategies:
+        for model in staff:
+            if hasattr(model, "_universe") and not model._universe:
+                setter = getattr(model, "set_universe", None)
+                if callable(setter):
+                    setter(tickers)
+                else:
+                    model._universe = tickers
+
+
 class ReplaySchedule(BaseModel):
     """Observed sessions and the assessment dates required for replay and warming."""
 
@@ -134,6 +147,7 @@ def backtest_fund(
     """
     spec = fund.spec
     universe = normalize_universe(universe)
+    inject_quality_universes(fund, universe)
     closes = session_closes(data_client, spec.benchmark, start, end)
     if not closes:
         raise ValueError(
@@ -195,8 +209,9 @@ def rebalance_grid(days: list[str], cadence: str) -> list[str]:
     """Pick the rebalance dates out of sorted trading *days* (YYYY-MM-DD).
 
     daily: every day. weekly: the first trading day of each ISO week.
-    monthly: the first trading day of each calendar month. The first day is
-    always one. Same rule as `is_rebalance_session`, applied to a whole list.
+    monthly: the first trading day of each calendar month. quarterly: the
+    first trading day of each calendar quarter. The first day is always one.
+    Same rule as `is_rebalance_session`, applied to a whole list.
     """
     grid: list[str] = []
     last: str | None = None

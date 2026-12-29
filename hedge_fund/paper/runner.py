@@ -131,6 +131,10 @@ def _run_bars(directory, deployed, data_client, fund, *, stop, build_fund, on_re
 
     def event(kind: str, **fields) -> None:
         ledger.log_event(kind, **fields)
+        if kind == "gap":
+            from hedge_fund.paper.notify import notify_logged
+
+            notify_logged(ledger, "gap", **fields)
         if on_event is not None:
             on_event(kind, fields)
 

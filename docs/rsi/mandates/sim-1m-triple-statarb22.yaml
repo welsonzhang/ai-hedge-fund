@@ -1,0 +1,47 @@
+schema_version: 2
+name: sim-1m-triple-statarb22
+strategies:
+- name: residmom-sleeve
+  blend:
+    mode: long_only
+    top_k: 3
+  weight: 0.3276
+  models:
+  - name: residual_momentum
+    params:
+      lookback_days: 130
+      tilt: 1.0
+      scale: 0.3
+      halflife_days: 100
+- name: absmom-sleeve
+  blend:
+    mode: long_only
+    top_k: 10
+  weight: 0.4524
+  models:
+  - name: momentum
+    params:
+      lookback_days: 120
+      tilt: 1.0
+      halflife_days: 100
+      scale: 0.3
+- name: statarb-sleeve
+  blend:
+    mode: long_only
+    top_k: 5
+  weight: 0.22
+  models:
+  - name: stat_arb
+    params: {}
+risk:
+  max_drawdown_pct: 0.35
+  max_gross_exposure: 1.0
+  max_position_pct: 0.25
+costs:
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+  spread_bps: 5
+capital: 1000000
+rebalance: monthly
+benchmark: SPY

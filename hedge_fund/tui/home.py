@@ -315,6 +315,15 @@ def demand_run_keys(app, resume) -> bool:
     thread: a run that dies on a missing credential has already spent
     minutes of warming."""
     if not has_data_credential():
+        from hedge_fund.data import futu_provider_selected
+        if futu_provider_selected():
+            # Futu mode needs OpenD listening on :11111, not an FD API key.
+            app.notify(
+                "Start Futu OpenD (login) so 127.0.0.1:11111 accepts quote connections, "
+                "or set HEDGE_FUND_DATA_PROVIDER=fd for Financial Datasets.",
+                severity="warning",
+            )
+            return False
         app.push_screen(DataKeyPromptScreen(),
                         lambda saved: resume() if saved else None)
         return False

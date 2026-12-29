@@ -52,6 +52,8 @@ def validate_targets(
             strategy.blend.gross_target,
             mode=strategy.blend.mode,
             investment_approaches={m.name: get_investment_approach(m.name) for m in strategy.models},
+            top_k=strategy.blend.top_k,
+            method=strategy.blend.method,
         )
         if record.eligible_scores.keys() != evidence.eligible_scores.keys():
             raise ValueError(f"{scope}: eligible score tickers do not match analyst signals")

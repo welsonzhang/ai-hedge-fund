@@ -6,9 +6,26 @@ from hedge_fund.models import Signal
 from hedge_fund.portfolio.construction import blend_signals as _blend_signals
 
 
-def blend_signals(signals, model_weights, gross_target, *, mode="long_short", investment_approaches=None):
-    return _blend_signals(signals, model_weights, gross_target, mode=mode,
-                          investment_approaches=investment_approaches or {m: "long_short" for m in model_weights})
+def blend_signals(
+    signals,
+    model_weights,
+    gross_target,
+    *,
+    mode="long_short",
+    investment_approaches=None,
+    top_k=None,
+    method="conviction_weighted",
+):
+    return _blend_signals(
+        signals,
+        model_weights,
+        gross_target,
+        mode=mode,
+        top_k=top_k,
+        method=method,
+        investment_approaches=investment_approaches
+        or {m: "long_short" for m in model_weights},
+    )
 
 
 def _sig(model, ticker, value, abstained=False):
@@ -160,3 +177,63 @@ def test_unknown_mode_or_missing_profile_is_rejected():
 def test_signal_accumulation_overflow_is_rejected():
     with pytest.raises(ValueError, match="totals must be finite"):
         blend_signals([_sig("a", "A", 1), _sig("b", "A", 1)], {"a": 1e308, "b": 1e308}, 1)
+
+
+def test_top_k_keeps_strongest_longs_only():
+    signals = [
+        _sig("a", "A", 1.0),
+        _sig("a", "B", 0.8),
+        _sig("a", "C", 0.5),
+        _sig("a", "D", 0.1),
+    ]
+    result = blend_signals(signals, {"a": 1.0}, gross_target=1.0, mode="long_only", top_k=2)
+    assert result.weights["A"] == pytest.approx(1.0 / 1.8)
+    assert result.weights["B"] == pytest.approx(0.8 / 1.8)
+    assert result.weights["C"] == 0.0
+    assert result.weights["D"] == 0.0
+    assert result.eligible_scores["C"] == 0.0
+
+
+def test_equal_weight_top_k_sizes_kept_names_evenly():
+    signals = [
+        _sig("a", "A", 1.0),
+        _sig("a", "B", 0.8),
+        _sig("a", "C", 0.5),
+        _sig("a", "D", 0.1),
+    ]
+    result = blend_signals(
+        signals,
+        {"a": 1.0},
+        gross_target=1.0,
+        mode="long_only",
+        top_k=2,
+        method="equal_weight",
+    )
+    assert result.weights["A"] == pytest.approx(0.5)
+    assert result.weights["B"] == pytest.approx(0.5)
+    assert result.weights["C"] == 0.0
+    assert result.eligible_scores["A"] == 1.0
+    assert result.eligible_scores["B"] == 1.0
+
+
+def test_min_conviction_and_gates_across_models():
+    signals = [
+        _sig("a", "A", 1.0),
+        _sig("b", "A", 0.4),
+        _sig("a", "B", 0.9),
+        _sig("b", "B", 0.0),  # veto
+        _sig("a", "C", 0.8),
+        # C missing b → veto
+    ]
+    result = blend_signals(
+        signals,
+        {"a": 1.0, "b": 1.0},
+        gross_target=1.0,
+        mode="long_only",
+        method="min_conviction",
+        investment_approaches={"a": "long_only", "b": "long_only"},
+    )
+    assert result.eligible_scores["A"] == pytest.approx(0.4)
+    assert result.eligible_scores["B"] == 0.0
+    assert result.eligible_scores["C"] == 0.0
+    assert result.weights["A"] == pytest.approx(1.0)

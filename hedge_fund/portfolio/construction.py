@@ -33,6 +33,8 @@ def blend_signals(
     *,
     mode: PortfolioMode,
     investment_approaches: Mapping[str, InvestmentApproach],
+    top_k: int | None = None,
+    method: Literal["conviction_weighted", "equal_weight", "min_conviction"] = "conviction_weighted",
 ) -> BlendResult:
     """Blend voting opinions, respecting each analyst's permission to short.
 
@@ -82,6 +84,50 @@ def blend_signals(
     convictions = {t: weighted_sum[t] / weight_total[t] if weight_total.get(t) else 0.0 for t in tickers}
     short_assessments = {t: short_sum[t] / weight_total[t] if weight_total.get(t) else 0.0 for t in tickers}
     scores = {t: max(convictions[t], 0.0) + (min(short_assessments[t], 0.0) if mode != "long_only" else 0.0) for t in tickers}
+    if method not in ("conviction_weighted", "equal_weight", "min_conviction"):
+        raise ValueError(f"unknown blend method {method!r}")
+    if method == "min_conviction":
+        # Per-ticker AND across contributing models: keep the weakest |opinion|.
+        # Rebuild from raw signals so one abstaining/zero model can veto.
+        per_model: dict[str, dict[str, float]] = {}
+        for signal in signals:
+            if signal.metadata.get("abstained") is True:
+                continue
+            name, ticker, value = signal.model_name, signal.ticker, signal.value
+            if name not in model_weights:
+                continue
+            per_model.setdefault(ticker, {})[name] = value
+        model_names = set(model_weights)
+        scores = {}
+        for ticker in tickers:
+            opinions = per_model.get(ticker, {})
+            if set(opinions) != model_names:
+                scores[ticker] = 0.0
+                continue
+            # Same-sign intersection; magnitude = min |opinion|.
+            vals = list(opinions.values())
+            if any(v > WEIGHT_TOLERANCE for v in vals) and all(v > -WEIGHT_TOLERANCE for v in vals):
+                scores[ticker] = min(vals)
+            elif any(v < -WEIGHT_TOLERANCE for v in vals) and all(v < WEIGHT_TOLERANCE for v in vals):
+                scores[ticker] = max(vals)  # most negative = min magnitude short
+            else:
+                scores[ticker] = 0.0
+    if top_k is not None:
+        if top_k < 1:
+            raise ValueError("top_k must be >= 1")
+        # Keep the strongest |score| names; zero the rest before normalize.
+        ranked = sorted(scores.items(), key=lambda kv: (-abs(kv[1]), kv[0]))
+        keep = {t for t, s in ranked[:top_k] if abs(s) > WEIGHT_TOLERANCE}
+        scores = {t: (s if t in keep else 0.0) for t, s in scores.items()}
+    if method == "equal_weight":
+        # Rank by conviction (top_k already applied); then size kept names equally.
+        kept = {t for t, s in scores.items() if abs(s) > WEIGHT_TOLERANCE}
+        scores = {
+            t: (1.0 if s > WEIGHT_TOLERANCE else (-1.0 if s < -WEIGHT_TOLERANCE else 0.0))
+            if t in kept
+            else 0.0
+            for t, s in scores.items()
+        }
     weights = dict.fromkeys(tickers, 0.0)
     flat_reason: FlatReason | None = None
     if mode == "dollar_neutral":

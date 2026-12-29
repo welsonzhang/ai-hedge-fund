@@ -18,7 +18,7 @@ from rich.table import Table
 from rich.text import Text
 
 from hedge_fund.backtesting import performance_metrics
-from hedge_fund.data import FDClient, FDClientError, has_data_credential, PriceSnapshot
+from hedge_fund.data import FDClientError, FutuClientError, has_data_credential, make_raw_client, PriceSnapshot
 from hedge_fund.data.bars import bar_time, bars_per_day, is_intraday
 from hedge_fund.data.sessions import NEW_YORK
 from hedge_fund.fund import FundSpec
@@ -33,7 +33,12 @@ from hedge_fund.tui.palette import BRIGHT, CYAN, GREEN, MUTED, RED, TEXT
 from hedge_fund.tui.report import session_row, weights_line
 from hedge_fund.tui.shared import cadence_identity, render_area_chart, session_label
 
-_PERIOD_WORD = {"daily": "day", "weekly": "week", "monthly": "month"}
+_PERIOD_WORD = {
+    "daily": "day",
+    "weekly": "week",
+    "monthly": "month",
+    "quarterly": "quarter",
+}
 
 
 # The reason the app's `h` writes to the kill switch. The ledger wants one for
@@ -305,11 +310,11 @@ def fetch_snapshots(tickers: list[str]) -> dict[str, PriceSnapshot]:
         return {}
     quotes: dict[str, PriceSnapshot] = {}
     try:
-        with FDClient() as fd, ThreadPoolExecutor(max_workers=min(8, len(tickers))) as pool:
+        with make_raw_client() as fd, ThreadPoolExecutor(max_workers=min(8, len(tickers))) as pool:
             for ticker, snapshot in zip(tickers, pool.map(fd.get_snapshot, tickers)):
                 if snapshot is not None:
                     quotes[ticker] = snapshot
-    except FDClientError:
+    except (FDClientError, FutuClientError):
         return {}
     return quotes
 

@@ -35,6 +35,7 @@ class StrategyScore(BaseModel):
     return_pct: float                 # compounded period returns
     win_rate: float | None            # periods with a positive return; flat is not a win
     t_stat: float | None              # mean period return / sample std * sqrt(n); the allocator's evidence
+    vol: float | None = None          # sample stdev of period returns; inverse-vol allocator evidence
     share_of_pnl: float | None        # pnl / fund_pnl; None when the fund made nothing
     max_drawdown_pct: float           # peak-to-trough of the sleeve's compounded curve
 

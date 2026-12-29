@@ -22,7 +22,7 @@ from hedge_fund.signals import ALPHA_MODEL_REGISTRY, LLMAgent, get_horizon_days,
 from hedge_fund.signals.base import AlphaModel
 
 PortfolioMode: TypeAlias = Literal["long_only", "long_short", "dollar_neutral"]
-Cadence: TypeAlias = Literal["minute", "daily", "weekly", "monthly"]
+Cadence: TypeAlias = Literal["minute", "daily", "weekly", "biweekly", "monthly", "quarterly"]
 
 # The shortest interval a minute fund may run at: a session key is stamped
 # to the second, so one second is the finest bar there is. A snapshot round
@@ -105,9 +105,14 @@ class BlendPolicy(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    method: Literal["conviction_weighted"] = "conviction_weighted"
+    method: Literal["conviction_weighted", "equal_weight", "min_conviction"] = "conviction_weighted"
     gross_target: float = Field(default=1.0, gt=0, description="desired sum of |weights| when views exist")
     mode: PortfolioMode
+    top_k: int | None = Field(
+        default=None,
+        ge=1,
+        description="optional: keep only the top-k names by eligible score before normalizing",
+    )
 
 
 class StrategySpec(BaseModel):
@@ -139,27 +144,52 @@ class StrategySpec(BaseModel):
 
 
 class AllocationPolicy(BaseModel):
-    """How the scorecard moves the mandate's weights: a confidence multiplier
-    on each strategy's capital slice and each model's blend weight.
+    """How the scorecard moves the mandate's weights.
 
-    `weight = mandate * clip(1 + slope * t, floor, cap)`, where t is the
+    ``mode=scorecard`` (default): a confidence multiplier on each strategy's
+    capital slice and each model's blend weight —
+    ``weight = mandate * clip(1 + slope * t, floor, cap)``, where t is the
     analyst's IC t-stat or the sleeve's mean period return over its standard
-    deviation times sqrt(n). A t-stat pays for evidence of skill, not for one
-    lucky month; below `min_evidence` graded dates or periods the mandate
-    weight stands. The floor keeps a cut analyst producing graded views, so
-    it can earn its weight back. This is the multi-manager's rule for pods
-    and the quant desk's IC weighting for signals, shrunk to the mandate
-    while the record is short.
+    deviation times sqrt(n). Below ``min_evidence`` the mandate weight stands.
+
+    ``mode=inverse_vol``: sleeve capital slices are proportional to
+    ``1 / vol`` (sample stdev of period returns), renormalized to the sum of
+    mandate weights. Models keep scorecard multipliers (or mandate weights
+    when evidence is thin). While any sleeve lacks ``min_evidence`` periods
+    or a defined vol, every sleeve keeps its mandate weight.
+
+    ``mode=feed_winners``: sleeve slices proportional to
+    ``max(floor_eps, compounded period return)`` among sleeves with enough
+    evidence (losers keep a tiny floor share so they can recover). When
+    ``cut_drawdown_pct`` is set, a sleeve whose ``max_drawdown_pct`` meets or
+    exceeds it is forced to the floor share (Millennium-style cut). Thin
+    evidence freezes every sleeve at mandate weights.
+
+    ``mode=llm_cio``: rules CIO blends scorecard t-stat multipliers with an
+    optional drawdown cut, then renormalizes sleeve capital to the mandate
+    sum. When ``HEDGE_FUND_LLM_CIO=on``, an optional local LLM (Ollama by
+    default) may propose relative weights; parse/validation failure falls
+    back to the rules path. LLM never places trades — weights only.
     """
 
     model_config = ConfigDict(extra="forbid")
 
+    mode: Literal["scorecard", "inverse_vol", "feed_winners", "llm_cio"] = Field(
+        default="scorecard",
+        description="scorecard t-stat, inverse-vol, feed-winners, or llm_cio sleeve slices",
+    )
     min_evidence: int = Field(
         default=20, ge=2, description="graded dates (analyst) or periods (strategy) before a weight moves"
     )
     slope: float = Field(default=0.25, ge=0, description="multiplier change per unit of t-stat")
     floor: float = Field(default=0.25, gt=0, le=1, description="lowest multiplier")
     cap: float = Field(default=2.0, ge=1, description="highest multiplier")
+    cut_drawdown_pct: float | None = Field(
+        default=None,
+        gt=0,
+        le=1,
+        description="feed_winners / llm_cio: force floor share when sleeve max DD ≥ this",
+    )
 
     def multiplier(self, t_stat: float | None, n: int) -> float:
         """What a mandate weight is multiplied by, given the evidence."""
@@ -192,7 +222,7 @@ class FundSpec(BaseModel):
     capital: float = Field(default=100_000.0, gt=0)
     rebalance: Cadence = Field(
         default="weekly",
-        description="how often the fund decides: every bar (minute), or the first session of each day/week/month",
+        description="how often the fund decides: every bar (minute), or the first session of each day/week/month/quarter",
     )
     interval: float = Field(
         default=1.0, gt=0,

@@ -1,0 +1,22 @@
+# EWM hl=100 scale=0.30 top_k=10 champ under stressed costs · $1M.
+schema_version: 2
+name: sim-1m-impact-hi
+strategies:
+  - name: residmom-sleeve
+    blend: {mode: long_only, top_k: 10}
+    weight: 1.0
+    models:
+      - name: residual_momentum
+        params: {lookback_days: 120, tilt: 1.0, scale: 0.30, halflife_days: 100}
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  max_drawdown_pct: 0.35
+costs:
+  spread_bps: 10
+  commission_per_share: 0.01
+  impact_coefficient: 2.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: monthly
+benchmark: SPY

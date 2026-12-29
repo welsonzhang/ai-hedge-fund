@@ -1,0 +1,33 @@
+# Dual monthly hard residmom + market_regime risk overlay · $1M · Futu.
+schema_version: 2
+name: sim-1m-dual-residmom-regime-monthly
+strategies:
+  - name: residmom-sleeve
+    blend: {mode: long_only}
+    weight: 0.8
+    models:
+      - name: residual_momentum
+        params: {lookback_days: 120, tilt: 1.0, scale: 0.20}
+  - name: regime-sleeve
+    blend: {mode: long_only}
+    weight: 0.2
+    models:
+      - name: market_regime
+        params: {lookback_days: 60, risk_off_conviction: 0.0, vol_lookback_days: 20, max_realized_vol: 0.25}
+allocation:
+  mode: feed_winners
+  min_evidence: 8
+  floor: 0.25
+  cut_drawdown_pct: 0.25
+risk:
+  max_position_pct: 0.25
+  max_gross_exposure: 1.0
+  max_drawdown_pct: 0.35
+costs:
+  spread_bps: 5
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+capital: 1000000
+rebalance: monthly
+benchmark: SPY

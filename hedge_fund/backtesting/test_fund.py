@@ -2,7 +2,8 @@
 
 import pytest
 
-from hedge_fund.backtesting.fund import backtest_fund, FundBacktestMetrics, rebalance_grid
+from hedge_fund.backtesting.fund import backtest_fund, FundBacktestMetrics, inject_quality_universes, rebalance_grid
+from hedge_fund.signals.quality_hold import QualityHoldModel
 from hedge_fund.data.models import Price
 from hedge_fund.fund.spec import Fund, FundSpec
 from hedge_fund.models import Signal
@@ -120,6 +121,16 @@ def test_grid_first_day_is_always_a_rebalance():
     assert rebalance_grid(WEEKDAYS[2:], "weekly") == ["2024-06-05", "2024-06-10", "2024-06-17"]
 
 
+def test_grid_quarterly_first_trading_day_of_quarter():
+    days = [
+        "2024-01-02", "2024-01-03", "2024-02-01", "2024-03-01",
+        "2024-04-01", "2024-04-02", "2024-07-01", "2024-10-01", "2024-10-02",
+    ]
+    assert rebalance_grid(days, "quarterly") == [
+        "2024-01-02", "2024-04-01", "2024-07-01", "2024-10-01",
+    ]
+
+
 def test_grid_unknown_cadence_raises():
     with pytest.raises(ValueError, match="cadence"):
         rebalance_grid(WEEKDAYS, "hourly")
@@ -232,6 +243,22 @@ def test_universe_round_trips_onto_the_result():
     assert result.universe == ["AAPL"]
     assert all(r.universe == ["AAPL"] for r in result.records)
     assert all(r.universe == ["AAPL"] for r in result.cycles)
+
+
+def test_inject_quality_universes_fills_empty_quality_hold_universe():
+    spec = _spec(
+        strategies=[{
+            "name": "solo",
+            "models": [{"name": "quality_hold", "params": {"top_n": 1}}],
+            "blend": {"mode": "long_only"},
+        }],
+        rebalance="quarterly",
+    )
+    model = QualityHoldModel(top_n=1)
+    assert model._universe == []
+    fund = Fund(spec, models={"solo": [model]})
+    inject_quality_universes(fund, ["AAPL", "MSFT"])
+    assert model._universe == ["AAPL", "MSFT"]
 
 
 def test_missing_benchmark_raises():

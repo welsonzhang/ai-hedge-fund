@@ -1,0 +1,37 @@
+benchmark: SPY
+capital: 1000000
+costs:
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+  spread_bps: 5
+name: sim-1m-dual-hl126-halve20
+rebalance: monthly
+risk:
+  max_drawdown_pct: 0.35
+  max_gross_exposure: 1.0
+  max_position_pct: 0.43
+  halve_drawdown_pct: 0.2
+schema_version: 2
+strategies:
+- blend:
+    mode: long_only
+    top_k: 2
+  models:
+  - name: residual_momentum
+    params:
+      halflife_days: 126
+      lookback_days: 137
+      scale: 0.3
+      tilt: 1.0
+  name: residmom-sleeve
+  weight: 0.57
+- blend:
+    mode: long_only
+    top_k: 1
+  models:
+  - name: stat_arb
+    params:
+      lookback_days: 17
+  name: statarb-sleeve
+  weight: 0.43

@@ -1,0 +1,1402 @@
+"""Run the structurally-distinct PBO grid against Futu OpenD (research only).
+
+Usage::
+
+    source .venv/bin/activate
+    export HEDGE_FUND_DATA_PROVIDER=futu
+    python -m hedge_fund.validation.run_distinct_grid
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from hedge_fund.backtesting import backtest_fund
+from hedge_fund.data import CachedDataClient, FutuClient
+from hedge_fund.fund import Fund, load_spec
+from hedge_fund.signals.atr_breakout import AtrBreakoutModel
+from hedge_fund.signals.atr_ratio import AtrRatioModel
+from hedge_fund.signals.bollinger_z import BollingerZModel
+from hedge_fund.signals.close_location import CloseLocationModel
+from hedge_fund.signals.close_percentile import ClosePercentileModel
+from hedge_fund.signals.overnight_gap import OvernightGapModel
+from hedge_fund.signals.donchian import DonchianModel
+from hedge_fund.signals.return_accel import ReturnAccelModel
+from hedge_fund.signals.sma_distance import SmaDistanceModel
+from hedge_fund.signals.up_streak import UpStreakModel
+from hedge_fund.signals.ema_spread import EmaSpreadModel
+from hedge_fund.signals.gap_fade import GapFadeModel
+from hedge_fund.signals.body_ratio import BodyRatioModel
+from hedge_fund.signals.lower_wick import LowerWickModel
+from hedge_fund.signals.vol_contraction import VolContractionModel
+from hedge_fund.signals.typical_momentum import TypicalMomentumModel
+from hedge_fund.signals.range_momentum import RangeMomentumModel
+from hedge_fund.signals.short_upper_wick import ShortUpperWickModel
+from hedge_fund.signals.mid_momentum import MidMomentumModel
+from hedge_fund.signals.high_momentum import HighMomentumModel
+from hedge_fund.signals.low_momentum import LowMomentumModel
+from hedge_fund.signals.open_momentum import OpenMomentumModel
+from hedge_fund.signals.down_streak import DownStreakModel
+from hedge_fund.signals.volume_trend import VolumeTrendModel
+from hedge_fund.signals.nr7 import Nr7Model
+from hedge_fund.signals.amihud import AmihudModel
+from hedge_fund.signals.stochastic import StochasticModel
+from hedge_fund.signals.cmf import CmfModel
+from hedge_fund.signals.obv import ObvModel
+from hedge_fund.signals.rsi_osc import RsiOscModel
+from hedge_fund.signals.mfi import MfiModel
+from hedge_fund.signals.cci import CciModel
+from hedge_fund.signals.williams_r import WilliamsRModel
+from hedge_fund.signals.adx import AdxModel
+from hedge_fund.signals.force_index import ForceIndexModel
+from hedge_fund.signals.macd import MacdModel
+from hedge_fund.signals.aroon import AroonModel
+from hedge_fund.signals.ultimate_osc import UltimateOscModel
+from hedge_fund.signals.keltner import KeltnerModel
+from hedge_fund.signals.trix import TrixModel
+from hedge_fund.signals.ppo import PpoModel
+from hedge_fund.signals.supertrend import SupertrendModel
+from hedge_fund.signals.elder_ray import ElderRayModel
+from hedge_fund.signals.dpo import DpoModel
+from hedge_fund.signals.vortex import VortexModel
+from hedge_fund.signals.mass_index import MassIndexModel
+from hedge_fund.signals.roc import RocModel
+from hedge_fund.signals.chaikin_osc import ChaikinOscModel
+from hedge_fund.signals.coppock import CoppockModel
+from hedge_fund.signals.fisher import FisherModel
+from hedge_fund.signals.kst import KstModel
+from hedge_fund.signals.cmo import CmoModel
+from hedge_fund.signals.bop import BopModel
+from hedge_fund.signals.emv import EmvModel
+from hedge_fund.signals.awesome import AwesomeModel
+from hedge_fund.signals.linreg import LinregModel
+from hedge_fund.signals.qstick import QstickModel
+from hedge_fund.signals.nvi import NviModel
+from hedge_fund.signals.psar import PsarModel
+from hedge_fund.signals.hv_rank import HvRankModel
+from hedge_fund.signals.ret_z import RetZModel
+from hedge_fund.signals.pvi import PviModel
+from hedge_fund.signals.schaff import SchaffModel
+from hedge_fund.signals.rvi import RviModel
+from hedge_fund.signals.demarker import DemarkerModel
+from hedge_fund.signals.ichimoku import IchimokuModel
+from hedge_fund.signals.chande_fo import ChandeFoModel
+from hedge_fund.signals.vwap_dist import VwapDistModel
+from hedge_fund.signals.stoch_rsi import StochRsiModel
+from hedge_fund.signals.intraday_intensity import IntradayIntensityModel
+from hedge_fund.signals.tsi import TsiModel
+from hedge_fund.signals.chaikin_vol import ChaikinVolModel
+from hedge_fund.signals.pgo import PgoModel
+from hedge_fund.signals.wad import WadModel
+from hedge_fund.signals.smi import SmiModel
+from hedge_fund.signals.connors_rsi import ConnorsRsiModel
+from hedge_fund.signals.vpt import VptModel
+from hedge_fund.signals.asi import AsiModel
+from hedge_fund.signals.laguerre import LaguerreModel
+from hedge_fund.signals.heikin import HeikinModel
+from hedge_fund.signals.vol_osc import VolOscModel
+from hedge_fund.signals.pivot import PivotModel
+from hedge_fund.signals.rwi import RwiModel
+from hedge_fund.signals.klinger import KlingerModel
+from hedge_fund.signals.cog import CogModel
+from hedge_fund.signals.cyber_cycle import CyberCycleModel
+from hedge_fund.signals.alligator import AlligatorModel
+from hedge_fund.signals.vidya import VidyaModel
+from hedge_fund.signals.zlema import ZlemaModel
+from hedge_fund.signals.gator import GatorModel
+from hedge_fund.signals.tema import TemaModel
+from hedge_fund.signals.fractal import FractalModel
+from hedge_fund.signals.ad_line import AdLineModel
+from hedge_fund.signals.mcginley import McginleyModel
+from hedge_fund.signals.twiggs_mf import TwiggsMfModel
+from hedge_fund.signals.frama import FramaModel
+from hedge_fund.signals.rainbow import RainbowModel
+from hedge_fund.signals.roofing import RoofingModel
+from hedge_fund.signals.alma import AlmaModel
+from hedge_fund.signals.bandpass import BandpassModel
+from hedge_fund.signals.mama import MamaModel
+from hedge_fund.signals.sinewave import SinewaveModel
+from hedge_fund.signals.itrend import ItrendModel
+from hedge_fund.signals.stiffness import StiffnessModel
+from hedge_fund.signals.kalman import KalmanModel
+from hedge_fund.signals.ttm_squeeze import TtmSqueezeModel
+from hedge_fund.signals.highpass import HighpassModel
+from hedge_fund.signals.vzo import VzoModel
+from hedge_fund.signals.waddah import WaddahModel
+from hedge_fund.signals.percent_rank import PercentRankModel
+from hedge_fund.signals.dual_thrust import DualThrustModel
+from hedge_fund.signals.accel_bands import AccelBandsModel
+from hedge_fund.signals.choppiness import ChoppinessModel
+from hedge_fund.signals.jma import JmaModel
+from hedge_fund.signals.vhf import VhfModel
+from hedge_fund.signals.darvas import DarvasModel
+from hedge_fund.signals.twin_range import TwinRangeModel
+from hedge_fund.signals.zero_lag_macd import ZeroLagMacdModel
+from hedge_fund.signals.hilbert import HilbertModel
+from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
+from hedge_fund.signals.mean_reversion import MeanReversionModel
+from hedge_fund.signals.momentum import MomentumModel
+from hedge_fund.signals.pair_distance import PairDistanceModel
+from hedge_fund.signals.quality_hold import QualityHoldModel
+from hedge_fund.signals.relative_volume import RelativeVolumeModel
+from hedge_fund.signals.residual_momentum import ResidualMomentumModel
+from hedge_fund.signals.stat_arb import StatArbModel
+from hedge_fund.validation.distinct_trials import (
+    DEFAULT_CHAMPION,
+    DEFAULT_DISTINCT_TRIALS,
+    DistinctTrialSpec,
+    assert_structurally_distinct,
+)
+from hedge_fund.validation.gate import TrialCurve, run_validation_gate
+
+_REPO = Path(__file__).resolve().parents[2]
+_ABS_MOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-abs-mom.yaml"
+_RESIDMOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-residmom.yaml"
+_PAIR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-pair.yaml"
+_QUALITY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-quality.yaml"
+_MEANREV_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-meanrev.yaml"
+_STATARB_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-statarb.yaml"
+_DONCHIAN_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-donchian.yaml"
+_ER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-efficiency-ratio.yaml"
+_RELVOL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-relative-volume.yaml"
+_CLV_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-close-location.yaml"
+_GAP_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-overnight-gap.yaml"
+_ATR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-atr-breakout.yaml"
+_BZ_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-bollinger-z.yaml"
+_ACCEL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-return-accel.yaml"
+_SMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-sma-distance.yaml"
+_STREAK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-up-streak.yaml"
+_EMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ema-spread.yaml"
+_ATRR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-atr-ratio.yaml"
+_CPCT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-close-percentile.yaml"
+_FADE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-gap-fade.yaml"
+_BODY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-body-ratio.yaml"
+_WICK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-lower-wick.yaml"
+_SQUEEZE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vol-contraction.yaml"
+_TYP_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-typical-momentum.yaml"
+_RANGE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-range-momentum.yaml"
+_SUW_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-short-upper-wick.yaml"
+_MID_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-mid-momentum.yaml"
+_HIGH_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-high-momentum.yaml"
+_LOW_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-low-momentum.yaml"
+_OPEN_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-open-momentum.yaml"
+_DSTREAK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-down-streak.yaml"
+_VTREND_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-volume-trend.yaml"
+_NR7_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-nr7.yaml"
+_AMIHUD_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-amihud.yaml"
+_STOCH_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-stochastic.yaml"
+_CMF_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-cmf.yaml"
+_OBV_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-obv.yaml"
+_RSI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-rsi-osc.yaml"
+_MFI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-mfi.yaml"
+_CCI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-cci.yaml"
+_WR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-williams-r.yaml"
+_ADX_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-adx.yaml"
+_FI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-force-index.yaml"
+_MACD_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-macd.yaml"
+_AROON_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-aroon.yaml"
+_UO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ultimate-osc.yaml"
+_KELTNER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-keltner.yaml"
+_TRIX_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-trix.yaml"
+_PPO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ppo.yaml"
+_ST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-supertrend.yaml"
+_ERAY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-elder-ray.yaml"
+_DPO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-dpo.yaml"
+_VORTEX_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vortex.yaml"
+_MI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-mass-index.yaml"
+_ROC_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-roc.yaml"
+_CHO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-chaikin-osc.yaml"
+_COPPOCK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-coppock.yaml"
+_FISHER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-fisher.yaml"
+_KST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-kst.yaml"
+_CMO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-cmo.yaml"
+_BOP_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-bop.yaml"
+_EMV_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-emv.yaml"
+_AWESOME_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-awesome.yaml"
+_LINREG_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-linreg.yaml"
+_QSTICK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-qstick.yaml"
+_NVI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-nvi.yaml"
+_PSAR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-psar.yaml"
+_HV_RANK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-hv-rank.yaml"
+_RET_Z_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ret-z.yaml"
+_PVI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-pvi.yaml"
+_SCHAFF_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-schaff.yaml"
+_RVI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-rvi.yaml"
+_DEMARKER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-demarker.yaml"
+_ICHIMOKU_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ichimoku.yaml"
+_CHANDE_FO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-chande-fo.yaml"
+_VWAP_DIST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vwap-dist.yaml"
+_STOCH_RSI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-stoch-rsi.yaml"
+_II_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ii.yaml"
+_TSI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-tsi.yaml"
+_CHAIKIN_VOL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-chaikin-vol.yaml"
+_PGO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-pgo.yaml"
+_WAD_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-wad.yaml"
+_SMI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-smi.yaml"
+_CONNORS_RSI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-connors-rsi.yaml"
+_VPT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vpt.yaml"
+_ASI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-asi.yaml"
+_LAGUERRE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-laguerre.yaml"
+_HEIKIN_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-heikin.yaml"
+_VOL_OSC_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vol-osc.yaml"
+_PIVOT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-pivot.yaml"
+_RWI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-rwi.yaml"
+_KLINGER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-klinger.yaml"
+_COG_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-cog.yaml"
+_CYBER_CYCLE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-cyber-cycle.yaml"
+_ALLIGATOR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-alligator.yaml"
+_VIDYA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vidya.yaml"
+_ZLEMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-zlema.yaml"
+_GATOR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-gator.yaml"
+_TEMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-tema.yaml"
+_FRACTAL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-fractal.yaml"
+_AD_LINE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ad-line.yaml"
+_MCGINLEY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-mcginley.yaml"
+_TWIGGS_MF_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-twiggs-mf.yaml"
+_FRAMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-frama.yaml"
+_RAINBOW_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-rainbow.yaml"
+_ROOFING_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-roofing.yaml"
+_ALMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-alma.yaml"
+_BANDPASS_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-bandpass.yaml"
+_MAMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-mama.yaml"
+_SINEWAVE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-sinewave.yaml"
+_ITREND_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-itrend.yaml"
+_STIFFNESS_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-stiffness.yaml"
+_KALMAN_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-kalman.yaml"
+_TTM_SQUEEZE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ttm-squeeze.yaml"
+_HIGHPASS_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-highpass.yaml"
+_VZO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vzo.yaml"
+_WADDAH_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-waddah.yaml"
+_PERCENT_RANK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-percent-rank.yaml"
+_DUAL_THRUST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-dual-thrust.yaml"
+_ACCEL_BANDS_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-accel-bands.yaml"
+_CHOPPINESS_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-choppiness.yaml"
+_JMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-jma.yaml"
+_VHF_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vhf.yaml"
+_DARVAS_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-darvas.yaml"
+_TWIN_RANGE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-twin-range.yaml"
+_ZERO_LAG_MACD_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-zero-lag-macd.yaml"
+_HILBERT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-hilbert.yaml"
+_US20 = _REPO / "docs/rsi/universes/us20.yaml"
+_US50 = _REPO / "docs/rsi/universes/us50.yaml"
+
+
+def _tickers(path: Path) -> list[str]:
+    return list(yaml.safe_load(path.read_text())["tickers"])
+
+
+def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
+    fund = Fund(load_spec(spec_path), blind=True)
+    _sspec, models = fund.strategies[0]
+    if trial.kind == "momentum":
+        lookback = 120 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale_kw = {} if trial.scale is None else {"scale": float(trial.scale)}
+        skip_kw = {} if trial.skip_days is None else {"skip_days": int(trial.skip_days)}
+        models[0] = MomentumModel(
+            lookback_days=lookback,
+            tilt=tilt,
+            halflife_days=trial.halflife_days,
+            **scale_kw,
+            **skip_kw,
+        )
+    elif trial.kind == "residual_momentum":
+        lookback = 120 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale_kw = {} if trial.scale is None else {"scale": float(trial.scale)}
+        skip_kw = {} if trial.skip_days is None else {"skip_days": int(trial.skip_days)}
+        models[0] = ResidualMomentumModel(
+            lookback_days=lookback,
+            tilt=tilt,
+            halflife_days=trial.halflife_days,
+            **scale_kw,
+            **skip_kw,
+        )
+    elif trial.kind == "pair_distance":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = PairDistanceModel(lookback_days=lookback, tilt=tilt)
+    elif trial.kind == "mean_reversion":
+        lookback = 5 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = MeanReversionModel(lookback_days=lookback, tilt=tilt)
+    elif trial.kind == "stat_arb":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale_kw = {} if trial.scale is None else {"scale": float(trial.scale)}
+        models[0] = StatArbModel(
+            lookback_days=lookback,
+            tilt=tilt,
+            halflife_days=trial.halflife_days,
+            **scale_kw,
+        )
+    elif trial.kind == "quality_hold":
+        # Keep constructor defaults; env veto stays off for research grids.
+        models[0] = QualityHoldModel()
+    elif trial.kind == "donchian":
+        lookback = 55 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = DonchianModel(lookback_days=lookback, tilt=tilt, soft_floor=0.95)
+    elif trial.kind == "efficiency_ratio":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = EfficiencyRatioModel(lookback_days=lookback, tilt=tilt)
+    elif trial.kind == "relative_volume":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = RelativeVolumeModel(
+            lookback_days=lookback, tilt=tilt, min_rel_volume=1.5
+        )
+    elif trial.kind == "close_location":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = CloseLocationModel(lookback_days=lookback, tilt=tilt)
+    elif trial.kind == "overnight_gap":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale_kw = {} if trial.scale is None else {"scale": float(trial.scale)}
+        models[0] = OvernightGapModel(tilt=tilt, **scale_kw)
+    elif trial.kind == "atr_breakout":
+        lookback = 55 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = AtrBreakoutModel(
+            lookback_days=lookback, atr_days=14, tilt=tilt, soft_floor=0.95, min_atr_ratio=1.1
+        )
+    elif trial.kind == "bollinger_z":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 2.0 if trial.scale is None else float(trial.scale)
+        models[0] = BollingerZModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "return_accel":
+        lookback = 40 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.10 if trial.scale is None else float(trial.scale)
+        models[0] = ReturnAccelModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "sma_distance":
+        lookback = 50 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.05 if trial.scale is None else float(trial.scale)
+        models[0] = SmaDistanceModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "up_streak":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 5.0 if trial.scale is None else float(trial.scale)
+        models[0] = UpStreakModel(tilt=tilt, scale=scale)
+    elif trial.kind == "ema_spread":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.03 if trial.scale is None else float(trial.scale)
+        models[0] = EmaSpreadModel(tilt=tilt, scale=scale)
+    elif trial.kind == "atr_ratio":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.0 if trial.scale is None else float(trial.scale)
+        models[0] = AtrRatioModel(tilt=tilt, scale=scale, min_atr_ratio=1.0)
+    elif trial.kind == "close_percentile":
+        lookback = 55 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = ClosePercentileModel(lookback_days=lookback, tilt=tilt, min_percentile=0.5)
+    elif trial.kind == "gap_fade":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = GapFadeModel(tilt=tilt, scale=scale)
+    elif trial.kind == "body_ratio":
+        lookback = 5 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = BodyRatioModel(lookback_days=lookback, tilt=tilt, min_body=0.3)
+    elif trial.kind == "lower_wick":
+        lookback = 5 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = LowerWickModel(lookback_days=lookback, tilt=tilt, min_wick=0.2)
+    elif trial.kind == "vol_contraction":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = VolContractionModel(tilt=tilt, scale=scale, max_atr_ratio=1.0)
+    elif trial.kind == "typical_momentum":
+        lookback = 60 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.20 if trial.scale is None else float(trial.scale)
+        models[0] = TypicalMomentumModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "range_momentum":
+        lookback = 40 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = RangeMomentumModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "short_upper_wick":
+        lookback = 5 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = ShortUpperWickModel(lookback_days=lookback, tilt=tilt, max_upper=0.25)
+    elif trial.kind == "mid_momentum":
+        lookback = 60 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.20 if trial.scale is None else float(trial.scale)
+        models[0] = MidMomentumModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "high_momentum":
+        lookback = 60 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.20 if trial.scale is None else float(trial.scale)
+        models[0] = HighMomentumModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "low_momentum":
+        lookback = 60 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.20 if trial.scale is None else float(trial.scale)
+        models[0] = LowMomentumModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "open_momentum":
+        lookback = 60 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.20 if trial.scale is None else float(trial.scale)
+        models[0] = OpenMomentumModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "down_streak":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 5.0 if trial.scale is None else float(trial.scale)
+        models[0] = DownStreakModel(tilt=tilt, scale=scale, min_streak=2)
+    elif trial.kind == "volume_trend":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = VolumeTrendModel(tilt=tilt, scale=scale, min_ratio=1.0)
+    elif trial.kind == "nr7":
+        lookback = 7 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        models[0] = Nr7Model(lookback_days=lookback, tilt=tilt, require_upper_half=True)
+    elif trial.kind == "amihud":
+        lookback = 40 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = AmihudModel(lookback_days=lookback, tilt=tilt, scale=scale, max_ratio=1.0)
+    elif trial.kind == "stochastic":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.30 if trial.scale is None else float(trial.scale)
+        models[0] = StochasticModel(lookback_days=lookback, tilt=tilt, scale=scale, max_k=0.30)
+    elif trial.kind == "cmf":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.20 if trial.scale is None else float(trial.scale)
+        models[0] = CmfModel(lookback_days=lookback, tilt=tilt, scale=scale, min_cmf=0.0)
+    elif trial.kind == "obv":
+        lookback = 40 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.20 if trial.scale is None else float(trial.scale)
+        models[0] = ObvModel(lookback_days=lookback, tilt=tilt, scale=scale)
+    elif trial.kind == "rsi_osc":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 30.0 if trial.scale is None else float(trial.scale)
+        models[0] = RsiOscModel(lookback_days=lookback, tilt=tilt, scale=scale, max_rsi=30.0)
+    elif trial.kind == "mfi":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 30.0 if trial.scale is None else float(trial.scale)
+        models[0] = MfiModel(lookback_days=lookback, tilt=tilt, scale=scale, max_mfi=30.0)
+    elif trial.kind == "cci":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 100.0 if trial.scale is None else float(trial.scale)
+        models[0] = CciModel(lookback_days=lookback, tilt=tilt, scale=scale, max_cci=-100.0)
+    elif trial.kind == "williams_r":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 20.0 if trial.scale is None else float(trial.scale)
+        models[0] = WilliamsRModel(lookback_days=lookback, tilt=tilt, scale=scale, max_r=-80.0)
+    elif trial.kind == "adx":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 25.0 if trial.scale is None else float(trial.scale)
+        models[0] = AdxModel(lookback_days=lookback, tilt=tilt, scale=scale, min_adx=25.0)
+    elif trial.kind == "force_index":
+        lookback = 13 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = ForceIndexModel(lookback_days=lookback, tilt=tilt, scale=scale, max_fi=0.0)
+    elif trial.kind == "macd":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = MacdModel(tilt=tilt, scale=scale, max_hist=0.0)
+    elif trial.kind == "aroon":
+        lookback = 25 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 30.0 if trial.scale is None else float(trial.scale)
+        models[0] = AroonModel(lookback_days=lookback, tilt=tilt, scale=scale, min_aroon=70.0)
+    elif trial.kind == "ultimate_osc":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 30.0 if trial.scale is None else float(trial.scale)
+        models[0] = UltimateOscModel(tilt=tilt, scale=scale, max_uo=30.0)
+    elif trial.kind == "keltner":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = KeltnerModel(lookback_days=lookback, tilt=tilt, scale=scale, atr_mult=1.5)
+    elif trial.kind == "trix":
+        lookback = 15 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.005 if trial.scale is None else float(trial.scale)
+        models[0] = TrixModel(lookback_days=lookback, tilt=tilt, scale=scale, min_trix=0.0)
+    elif trial.kind == "ppo":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 2.0 if trial.scale is None else float(trial.scale)
+        models[0] = PpoModel(tilt=tilt, scale=scale, min_ppo=0.0)
+    elif trial.kind == "supertrend":
+        lookback = 10 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.05 if trial.scale is None else float(trial.scale)
+        models[0] = SupertrendModel(lookback_days=lookback, tilt=tilt, scale=scale, atr_mult=3.0)
+    elif trial.kind == "elder_ray":
+        lookback = 13 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.03 if trial.scale is None else float(trial.scale)
+        models[0] = ElderRayModel(lookback_days=lookback, tilt=tilt, scale=scale, min_bull=0.0)
+    elif trial.kind == "dpo":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.05 if trial.scale is None else float(trial.scale)
+        models[0] = DpoModel(lookback_days=lookback, tilt=tilt, scale=scale, max_dpo=0.0)
+    elif trial.kind == "vortex":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.3 if trial.scale is None else float(trial.scale)
+        models[0] = VortexModel(lookback_days=lookback, tilt=tilt, scale=scale, min_diff=0.0)
+    elif trial.kind == "mass_index":
+        lookback = 25 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 3.0 if trial.scale is None else float(trial.scale)
+        models[0] = MassIndexModel(lookback_days=lookback, tilt=tilt, scale=scale, min_mi=27.0)
+    elif trial.kind == "roc":
+        lookback = 12 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.10 if trial.scale is None else float(trial.scale)
+        models[0] = RocModel(lookback_days=lookback, tilt=tilt, scale=scale, min_roc=0.0)
+    elif trial.kind == "chaikin_osc":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.0 if trial.scale is None else float(trial.scale)
+        models[0] = ChaikinOscModel(tilt=tilt, scale=scale, max_osc=0.0)
+    elif trial.kind == "coppock":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.05 if trial.scale is None else float(trial.scale)
+        models[0] = CoppockModel(tilt=tilt, scale=scale, min_coppock=0.0)
+    elif trial.kind == "fisher":
+        lookback = 10 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 2.0 if trial.scale is None else float(trial.scale)
+        models[0] = FisherModel(lookback_days=lookback, tilt=tilt, scale=scale, max_fisher=0.0)
+    elif trial.kind == "kst":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.05 if trial.scale is None else float(trial.scale)
+        models[0] = KstModel(tilt=tilt, scale=scale, min_kst=0.0)
+    elif trial.kind == "cmo":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 50.0 if trial.scale is None else float(trial.scale)
+        models[0] = CmoModel(lookback_days=lookback, tilt=tilt, scale=scale, min_cmo=0.0)
+    elif trial.kind == "bop":
+        smooth = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = BopModel(smooth_days=smooth, tilt=tilt, scale=scale, min_bop=0.0)
+    elif trial.kind == "emv":
+        smooth = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.0 if trial.scale is None else float(trial.scale)
+        models[0] = EmvModel(smooth_days=smooth, tilt=tilt, scale=scale, min_emv=0.0)
+    elif trial.kind == "awesome":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 5.0 if trial.scale is None else float(trial.scale)
+        models[0] = AwesomeModel(tilt=tilt, scale=scale, min_ao=0.0)
+    elif trial.kind == "linreg":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = LinregModel(lookback_days=lookback, tilt=tilt, scale=scale, min_slope=0.0)
+    elif trial.kind == "qstick":
+        lookback = 10 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 2.0 if trial.scale is None else float(trial.scale)
+        models[0] = QstickModel(lookback_days=lookback, tilt=tilt, scale=scale, max_qstick=0.0)
+    elif trial.kind == "nvi":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.05 if trial.scale is None else float(trial.scale)
+        models[0] = NviModel(lookback_days=lookback, tilt=tilt, scale=scale, min_nvi_chg=0.0)
+    elif trial.kind == "psar":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.05 if trial.scale is None else float(trial.scale)
+        models[0] = PsarModel(tilt=tilt, scale=scale, min_gap=0.0)
+    elif trial.kind == "hv_rank":
+        vol_days = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.3 if trial.scale is None else float(trial.scale)
+        models[0] = HvRankModel(vol_days=vol_days, tilt=tilt, scale=scale, max_rank=0.3)
+    elif trial.kind == "ret_z":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.5 if trial.scale is None else float(trial.scale)
+        models[0] = RetZModel(lookback_days=lookback, tilt=tilt, scale=scale, max_z=0.0)
+    elif trial.kind == "pvi":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.05 if trial.scale is None else float(trial.scale)
+        models[0] = PviModel(lookback_days=lookback, tilt=tilt, scale=scale, min_pvi_chg=0.0)
+    elif trial.kind == "schaff":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.25 if trial.scale is None else float(trial.scale)
+        cycle = 10 if trial.lookback_days is None else int(trial.lookback_days)
+        models[0] = SchaffModel(cycle_days=cycle, tilt=tilt, scale=scale, max_stc=0.25)
+    elif trial.kind == "rvi":
+        lookback = 10 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = RviModel(lookback_days=lookback, tilt=tilt, scale=scale, min_rvi=0.0)
+    elif trial.kind == "demarker":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.30 if trial.scale is None else float(trial.scale)
+        models[0] = DemarkerModel(lookback_days=lookback, tilt=tilt, scale=scale, max_dem=0.30)
+    elif trial.kind == "ichimoku":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.03 if trial.scale is None else float(trial.scale)
+        models[0] = IchimokuModel(tilt=tilt, scale=scale, min_spread=0.0)
+    elif trial.kind == "chande_fo":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 2.0 if trial.scale is None else float(trial.scale)
+        models[0] = ChandeFoModel(lookback_days=lookback, tilt=tilt, scale=scale, max_cfo=0.0)
+    elif trial.kind == "vwap_dist":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.03 if trial.scale is None else float(trial.scale)
+        models[0] = VwapDistModel(lookback_days=lookback, tilt=tilt, scale=scale, max_dist=0.0)
+    elif trial.kind == "stoch_rsi":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.20 if trial.scale is None else float(trial.scale)
+        models[0] = StochRsiModel(
+            rsi_days=lookback, stoch_days=lookback, tilt=tilt, scale=scale, max_k=0.20
+        )
+    elif trial.kind == "intraday_intensity":
+        lookback = 21 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = IntradayIntensityModel(
+            lookback_days=lookback, tilt=tilt, scale=scale, min_ii=0.0
+        )
+    elif trial.kind == "tsi":
+        lookback = 25 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 25.0 if trial.scale is None else float(trial.scale)
+        models[0] = TsiModel(
+            long_days=lookback, short_days=13, tilt=tilt, scale=scale, min_tsi=0.0
+        )
+    elif trial.kind == "chaikin_vol":
+        lookback = 10 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.15 if trial.scale is None else float(trial.scale)
+        models[0] = ChaikinVolModel(
+            ema_days=lookback, roc_days=lookback, tilt=tilt, scale=scale, max_cv=0.0
+        )
+    elif trial.kind == "pgo":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.5 if trial.scale is None else float(trial.scale)
+        models[0] = PgoModel(lookback_days=lookback, tilt=tilt, scale=scale, min_pgo=0.0)
+    elif trial.kind == "wad":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 5.0 if trial.scale is None else float(trial.scale)
+        models[0] = WadModel(lookback_days=lookback, tilt=tilt, scale=scale, min_delta=0.0)
+    elif trial.kind == "smi":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 40.0 if trial.scale is None else float(trial.scale)
+        models[0] = SmiModel(
+            lookback_days=lookback, smooth_days=5, tilt=tilt, scale=scale, max_smi=-20.0
+        )
+    elif trial.kind == "connors_rsi":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 20.0 if trial.scale is None else float(trial.scale)
+        models[0] = ConnorsRsiModel(tilt=tilt, scale=scale, max_crsi=20.0)
+    elif trial.kind == "vpt":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 5.0 if trial.scale is None else float(trial.scale)
+        models[0] = VptModel(lookback_days=lookback, tilt=tilt, scale=scale, min_delta=0.0)
+    elif trial.kind == "asi":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 10.0 if trial.scale is None else float(trial.scale)
+        models[0] = AsiModel(lookback_days=lookback, tilt=tilt, scale=scale, min_delta=0.0)
+    elif trial.kind == "laguerre":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 20.0 if trial.scale is None else float(trial.scale)
+        models[0] = LaguerreModel(tilt=tilt, scale=scale, max_lrsi=20.0, gamma=0.5)
+    elif trial.kind == "heikin":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.08 if trial.scale is None else float(trial.scale)
+        models[0] = HeikinModel(lookback_days=lookback, tilt=tilt, scale=scale, min_roc=0.0)
+    elif trial.kind == "vol_osc":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.30 if trial.scale is None else float(trial.scale)
+        models[0] = VolOscModel(tilt=tilt, scale=scale, min_vo=0.0)
+    elif trial.kind == "pivot":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.03 if trial.scale is None else float(trial.scale)
+        models[0] = PivotModel(tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "rwi":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.0 if trial.scale is None else float(trial.scale)
+        models[0] = RwiModel(lookback_days=lookback, tilt=tilt, scale=scale, min_rwi=1.0)
+    elif trial.kind == "klinger":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1e7 if trial.scale is None else float(trial.scale)
+        models[0] = KlingerModel(tilt=tilt, scale=scale, min_kvo=0.0)
+    elif trial.kind == "cog":
+        lookback = 10 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 2.0 if trial.scale is None else float(trial.scale)
+        models[0] = CogModel(lookback_days=lookback, tilt=tilt, scale=scale, max_cg=-3.0)
+    elif trial.kind == "cyber_cycle":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = CyberCycleModel(tilt=tilt, scale=scale, max_cycle=0.0, alpha=0.07)
+    elif trial.kind == "alligator":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = AlligatorModel(tilt=tilt, scale=scale, min_spread=0.0)
+    elif trial.kind == "vidya":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.05 if trial.scale is None else float(trial.scale)
+        models[0] = VidyaModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "zlema":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = ZlemaModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "gator":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.005 if trial.scale is None else float(trial.scale)
+        models[0] = GatorModel(tilt=tilt, scale=scale, min_expand=0.0)
+    elif trial.kind == "tema":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = TemaModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "fractal":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.03 if trial.scale is None else float(trial.scale)
+        models[0] = FractalModel(tilt=tilt, scale=scale, min_break=0.0)
+    elif trial.kind == "ad_line":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = AdLineModel(lookback_days=lookback, tilt=tilt, scale=scale, min_slope=0.0)
+    elif trial.kind == "mcginley":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = McginleyModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "twiggs_mf":
+        lookback = 21 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.3 if trial.scale is None else float(trial.scale)
+        models[0] = TwiggsMfModel(lookback_days=lookback, tilt=tilt, scale=scale, min_tmf=0.0)
+    elif trial.kind == "frama":
+        lookback = 16 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = FramaModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "rainbow":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = RainbowModel(tilt=tilt, scale=scale, min_spread=0.0)
+    elif trial.kind == "roofing":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = RoofingModel(tilt=tilt, scale=scale, min_roof=0.0)
+    elif trial.kind == "alma":
+        lookback = 9 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = AlmaModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "bandpass":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = BandpassModel(tilt=tilt, scale=scale, min_bp=0.0)
+    elif trial.kind == "mama":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = MamaModel(tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "sinewave":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = SinewaveModel(tilt=tilt, scale=scale, min_sine=0.0)
+    elif trial.kind == "itrend":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = ItrendModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "stiffness":
+        lookback = 60 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.3 if trial.scale is None else float(trial.scale)
+        models[0] = StiffnessModel(lookback_days=lookback, tilt=tilt, scale=scale, min_stiff=0.5)
+    elif trial.kind == "kalman":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = KalmanModel(tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "ttm_squeeze":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = TtmSqueezeModel(tilt=tilt, scale=scale, min_mom=0.0)
+    elif trial.kind == "highpass":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = HighpassModel(tilt=tilt, scale=scale, min_hp=0.0)
+    elif trial.kind == "vzo":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 40.0 if trial.scale is None else float(trial.scale)
+        models[0] = VzoModel(lookback_days=lookback, tilt=tilt, scale=scale, min_vzo=0.0)
+    elif trial.kind == "waddah":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.0 if trial.scale is None else float(trial.scale)
+        models[0] = WaddahModel(tilt=tilt, scale=scale, min_excess=0.0)
+    elif trial.kind == "percent_rank":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.4 if trial.scale is None else float(trial.scale)
+        models[0] = PercentRankModel(lookback_days=lookback, tilt=tilt, scale=scale, min_rank=0.5)
+    elif trial.kind == "dual_thrust":
+        lookback = 4 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = DualThrustModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "accel_bands":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.02 if trial.scale is None else float(trial.scale)
+        models[0] = AccelBandsModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "choppiness":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.3 if trial.scale is None else float(trial.scale)
+        models[0] = ChoppinessModel(lookback_days=lookback, tilt=tilt, scale=scale, min_trend=0.4)
+    elif trial.kind == "jma":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = JmaModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
+    elif trial.kind == "vhf":
+        lookback = 28 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.3 if trial.scale is None else float(trial.scale)
+        models[0] = VhfModel(lookback_days=lookback, tilt=tilt, scale=scale, min_vhf=0.3)
+    elif trial.kind == "darvas":
+        form = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.15 if trial.scale is None else float(trial.scale)
+        models[0] = DarvasModel(form_days=form, tilt=tilt, scale=scale, min_excess=0.0)
+    elif trial.kind == "twin_range":
+        lookback = 27 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = TwinRangeModel(lookback_days=lookback, tilt=tilt, scale=scale, min_excess=0.0)
+    elif trial.kind == "zero_lag_macd":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.005 if trial.scale is None else float(trial.scale)
+        models[0] = ZeroLagMacdModel(tilt=tilt, scale=scale, min_hist=0.0)
+    elif trial.kind == "hilbert":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.5 if trial.scale is None else float(trial.scale)
+        models[0] = HilbertModel(tilt=tilt, scale=scale, min_disc=0.0)
+    else:
+        raise ValueError(f"unknown trial kind {trial.kind!r}")
+    return fund
+
+
+def _with_rebalance(spec_path: Path, rebalance: str, dest: Path) -> Path:
+    raw = yaml.safe_load(spec_path.read_text())
+    raw["rebalance"] = rebalance
+    dest.write_text(yaml.safe_dump(raw, sort_keys=False))
+    return dest
+
+
+def run_trial(
+    trial: DistinctTrialSpec,
+    *,
+    data: CachedDataClient,
+    start: str,
+    end: str,
+    tmp_dir: Path,
+) -> tuple[list[float], list[float], dict[str, Any]]:
+    if trial.kind == "momentum":
+        mandate = _with_rebalance(_ABS_MOM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "residual_momentum":
+        mandate = _with_rebalance(_RESIDMOM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "pair_distance":
+        mandate = _with_rebalance(_PAIR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "mean_reversion":
+        mandate = _with_rebalance(_MEANREV_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "stat_arb":
+        mandate = _with_rebalance(_STATARB_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "donchian":
+        mandate = _with_rebalance(_DONCHIAN_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "efficiency_ratio":
+        mandate = _with_rebalance(_ER_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "relative_volume":
+        mandate = _with_rebalance(_RELVOL_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "close_location":
+        mandate = _with_rebalance(_CLV_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "overnight_gap":
+        mandate = _with_rebalance(_GAP_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "atr_breakout":
+        mandate = _with_rebalance(_ATR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "bollinger_z":
+        mandate = _with_rebalance(_BZ_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "return_accel":
+        mandate = _with_rebalance(_ACCEL_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "sma_distance":
+        mandate = _with_rebalance(_SMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "up_streak":
+        mandate = _with_rebalance(_STREAK_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "ema_spread":
+        mandate = _with_rebalance(_EMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "atr_ratio":
+        mandate = _with_rebalance(_ATRR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "close_percentile":
+        mandate = _with_rebalance(_CPCT_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "gap_fade":
+        mandate = _with_rebalance(_FADE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "body_ratio":
+        mandate = _with_rebalance(_BODY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "lower_wick":
+        mandate = _with_rebalance(_WICK_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vol_contraction":
+        mandate = _with_rebalance(_SQUEEZE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "typical_momentum":
+        mandate = _with_rebalance(_TYP_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "range_momentum":
+        mandate = _with_rebalance(_RANGE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "short_upper_wick":
+        mandate = _with_rebalance(_SUW_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "mid_momentum":
+        mandate = _with_rebalance(_MID_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "high_momentum":
+        mandate = _with_rebalance(_HIGH_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "low_momentum":
+        mandate = _with_rebalance(_LOW_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "open_momentum":
+        mandate = _with_rebalance(_OPEN_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "down_streak":
+        mandate = _with_rebalance(_DSTREAK_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "volume_trend":
+        mandate = _with_rebalance(_VTREND_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "nr7":
+        mandate = _with_rebalance(_NR7_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "amihud":
+        mandate = _with_rebalance(_AMIHUD_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "stochastic":
+        mandate = _with_rebalance(_STOCH_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "cmf":
+        mandate = _with_rebalance(_CMF_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "obv":
+        mandate = _with_rebalance(_OBV_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "rsi_osc":
+        mandate = _with_rebalance(_RSI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "mfi":
+        mandate = _with_rebalance(_MFI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "cci":
+        mandate = _with_rebalance(_CCI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "williams_r":
+        mandate = _with_rebalance(_WR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "adx":
+        mandate = _with_rebalance(_ADX_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "force_index":
+        mandate = _with_rebalance(_FI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "macd":
+        mandate = _with_rebalance(_MACD_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "aroon":
+        mandate = _with_rebalance(_AROON_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "ultimate_osc":
+        mandate = _with_rebalance(_UO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "keltner":
+        mandate = _with_rebalance(_KELTNER_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "trix":
+        mandate = _with_rebalance(_TRIX_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "ppo":
+        mandate = _with_rebalance(_PPO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "supertrend":
+        mandate = _with_rebalance(_ST_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "elder_ray":
+        mandate = _with_rebalance(_ERAY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "dpo":
+        mandate = _with_rebalance(_DPO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vortex":
+        mandate = _with_rebalance(_VORTEX_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "mass_index":
+        mandate = _with_rebalance(_MI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "roc":
+        mandate = _with_rebalance(_ROC_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "chaikin_osc":
+        mandate = _with_rebalance(_CHO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "coppock":
+        mandate = _with_rebalance(_COPPOCK_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "fisher":
+        mandate = _with_rebalance(_FISHER_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "kst":
+        mandate = _with_rebalance(_KST_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "cmo":
+        mandate = _with_rebalance(_CMO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "bop":
+        mandate = _with_rebalance(_BOP_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "emv":
+        mandate = _with_rebalance(_EMV_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "awesome":
+        mandate = _with_rebalance(_AWESOME_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "linreg":
+        mandate = _with_rebalance(_LINREG_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "qstick":
+        mandate = _with_rebalance(_QSTICK_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "nvi":
+        mandate = _with_rebalance(_NVI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "psar":
+        mandate = _with_rebalance(_PSAR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "hv_rank":
+        mandate = _with_rebalance(_HV_RANK_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "ret_z":
+        mandate = _with_rebalance(_RET_Z_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "pvi":
+        mandate = _with_rebalance(_PVI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "schaff":
+        mandate = _with_rebalance(_SCHAFF_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "rvi":
+        mandate = _with_rebalance(_RVI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "demarker":
+        mandate = _with_rebalance(_DEMARKER_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "ichimoku":
+        mandate = _with_rebalance(_ICHIMOKU_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "chande_fo":
+        mandate = _with_rebalance(_CHANDE_FO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vwap_dist":
+        mandate = _with_rebalance(_VWAP_DIST_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "stoch_rsi":
+        mandate = _with_rebalance(_STOCH_RSI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "intraday_intensity":
+        mandate = _with_rebalance(_II_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "tsi":
+        mandate = _with_rebalance(_TSI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "chaikin_vol":
+        mandate = _with_rebalance(_CHAIKIN_VOL_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "pgo":
+        mandate = _with_rebalance(_PGO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "wad":
+        mandate = _with_rebalance(_WAD_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "smi":
+        mandate = _with_rebalance(_SMI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "connors_rsi":
+        mandate = _with_rebalance(_CONNORS_RSI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vpt":
+        mandate = _with_rebalance(_VPT_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "asi":
+        mandate = _with_rebalance(_ASI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "laguerre":
+        mandate = _with_rebalance(_LAGUERRE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "heikin":
+        mandate = _with_rebalance(_HEIKIN_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vol_osc":
+        mandate = _with_rebalance(_VOL_OSC_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "pivot":
+        mandate = _with_rebalance(_PIVOT_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "rwi":
+        mandate = _with_rebalance(_RWI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "klinger":
+        mandate = _with_rebalance(_KLINGER_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "cog":
+        mandate = _with_rebalance(_COG_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "cyber_cycle":
+        mandate = _with_rebalance(_CYBER_CYCLE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "alligator":
+        mandate = _with_rebalance(_ALLIGATOR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vidya":
+        mandate = _with_rebalance(_VIDYA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "zlema":
+        mandate = _with_rebalance(_ZLEMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "gator":
+        mandate = _with_rebalance(_GATOR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "tema":
+        mandate = _with_rebalance(_TEMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "fractal":
+        mandate = _with_rebalance(_FRACTAL_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "ad_line":
+        mandate = _with_rebalance(_AD_LINE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "mcginley":
+        mandate = _with_rebalance(_MCGINLEY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "twiggs_mf":
+        mandate = _with_rebalance(_TWIGGS_MF_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "frama":
+        mandate = _with_rebalance(_FRAMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "rainbow":
+        mandate = _with_rebalance(_RAINBOW_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "roofing":
+        mandate = _with_rebalance(_ROOFING_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "alma":
+        mandate = _with_rebalance(_ALMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "bandpass":
+        mandate = _with_rebalance(_BANDPASS_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "mama":
+        mandate = _with_rebalance(_MAMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "sinewave":
+        mandate = _with_rebalance(_SINEWAVE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "itrend":
+        mandate = _with_rebalance(_ITREND_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "stiffness":
+        mandate = _with_rebalance(_STIFFNESS_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "kalman":
+        mandate = _with_rebalance(_KALMAN_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "ttm_squeeze":
+        mandate = _with_rebalance(_TTM_SQUEEZE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "highpass":
+        mandate = _with_rebalance(_HIGHPASS_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vzo":
+        mandate = _with_rebalance(_VZO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "waddah":
+        mandate = _with_rebalance(_WADDAH_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "percent_rank":
+        mandate = _with_rebalance(_PERCENT_RANK_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "dual_thrust":
+        mandate = _with_rebalance(_DUAL_THRUST_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "accel_bands":
+        mandate = _with_rebalance(_ACCEL_BANDS_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "choppiness":
+        mandate = _with_rebalance(_CHOPPINESS_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "jma":
+        mandate = _with_rebalance(_JMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vhf":
+        mandate = _with_rebalance(_VHF_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "darvas":
+        mandate = _with_rebalance(_DARVAS_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "twin_range":
+        mandate = _with_rebalance(_TWIN_RANGE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "zero_lag_macd":
+        mandate = _with_rebalance(_ZERO_LAG_MACD_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "hilbert":
+        mandate = _with_rebalance(_HILBERT_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    else:
+        mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US50)
+    fund = _fund_for(mandate, trial)
+    result = backtest_fund(fund, start, end, data, universe)
+    meta = {
+        "name": trial.name,
+        "kind": trial.kind,
+        "final_nav": result.nav[-1],
+        "total_return": result.metrics.total_return_pct,
+        "bench_return": result.metrics.benchmark_return_pct,
+        "sharpe": result.metrics.sharpe_ratio,
+        "max_dd": result.metrics.max_drawdown_pct,
+        "n_sessions": len(result.dates),
+    }
+    return result.nav, result.benchmark_nav, meta
+
+
+def run_distinct_pbo_grid(
+    *,
+    start: str = "2021-01-01",
+    end: str = "2025-12-31",
+    champion: str = DEFAULT_CHAMPION,
+    trials: tuple[DistinctTrialSpec, ...] = DEFAULT_DISTINCT_TRIALS,
+    out_dir: Path | None = None,
+) -> dict[str, Any]:
+    assert_structurally_distinct(trials)
+    out_dir = out_dir or Path.home() / ".hedge-fund" / "research"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp_dir = out_dir / "_tmp_mandates"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+
+    curves: list[TrialCurve] = []
+    metas: list[dict[str, Any]] = []
+    with FutuClient() as raw:
+        data = CachedDataClient(raw)
+        for trial in trials:
+            print(f"running {trial.name} …", flush=True)
+            nav, bench, meta = run_trial(trial, data=data, start=start, end=end, tmp_dir=tmp_dir)
+            metas.append(meta)
+            curves.append(TrialCurve(trial.name, nav, bench))
+            print(
+                f"  {trial.name}: fund={meta['total_return']:+.1%} "
+                f"spy={meta['bench_return']:+.1%} sharpe={meta['sharpe']:.2f}",
+                flush=True,
+            )
+
+    # Align on shortest common length (quality/momentum calendars should match).
+    n = min(len(c.nav) for c in curves)
+    aligned = [TrialCurve(c.name, c.nav[:n], c.benchmark_nav[:n]) for c in curves]
+    report = run_validation_gate(aligned, champion=champion, n_groups=5, n_test_groups=2, purge=5, embargo=5)
+
+    payload = {
+        "window": {"start": start, "end": end, "nav_len": n},
+        "trials": metas,
+        "gate": {
+            "champion": report.champion,
+            "n_paths": report.n_paths,
+            "n_groups": report.n_groups,
+            "n_test_groups": report.n_test_groups,
+            "purge": 5,
+            "embargo": 5,
+            "pbo": report.pbo,
+            "champion_oos_beat_rate": report.champion_oos_beat_rate,
+            "champion_oos_excess_median": report.champion_oos_excess_median,
+            "path_omegas": report.path_omegas,
+            "trial_names": report.trial_names,
+        },
+    }
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    path = out_dir / f"validation-gate-distinct-{stamp}.json"
+    path.write_text(json.dumps(payload, indent=2))
+    payload["artifact"] = str(path)
+    return payload
+
+
+def main() -> None:
+    os.environ.setdefault("HEDGE_FUND_DATA_PROVIDER", "futu")
+    os.environ.setdefault("HEDGE_FUND_QUALITY_LLM", "off")
+    payload = run_distinct_pbo_grid()
+    gate = payload["gate"]
+    print(
+        f"PBO={gate['pbo']:.1%} champion_oos_beat={gate['champion_oos_beat_rate']:.0%} "
+        f"median_excess={gate['champion_oos_excess_median']:+.1%}",
+        flush=True,
+    )
+    print(f"artifact {payload['artifact']}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

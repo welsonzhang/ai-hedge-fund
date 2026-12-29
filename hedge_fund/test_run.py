@@ -3,6 +3,7 @@
 import json
 import sys
 from datetime import datetime
+from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -38,7 +39,7 @@ def offline(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "ensure_mandates_dir", lambda: tmp_path)
     monkeypatch.setattr(run, "Fund", build_fund)
     monkeypatch.setattr(tick_module, "Fund", build_fund)
-    monkeypatch.setattr(run, "FDClient", OfflineClient)
+    monkeypatch.setattr(run, "make_raw_client", lambda meter=None: OfflineClient(meter=meter))
     monkeypatch.setattr(run, "CachedDataClient", lambda client, **kwargs: client)
     monkeypatch.setattr(run, "PAPER_DIR", tmp_path / "paper")
     monkeypatch.setattr(paths, "RESEARCH_DIR", tmp_path / "research")
@@ -85,7 +86,7 @@ def test_cli_rejects_invalid_configuration_before_clients(tmp_path, monkeypatch,
     monkeypatch.setattr(run, "apply_credentials", lambda: None)
     monkeypatch.setattr(run, "ensure_mandates_dir", lambda: tmp_path)
     monkeypatch.setattr(run, "Fund", forbidden)
-    monkeypatch.setattr(run, "FDClient", forbidden)
+    monkeypatch.setattr(run, "make_raw_client", forbidden)
     monkeypatch.setattr(run, "deploy", forbidden)
     monkeypatch.setattr(run, "PAPER_DIR", tmp_path / "paper")
     argv = (["backtest", str(path), "--universe", "AAPL"] if command == "backtest"
@@ -154,11 +155,22 @@ def test_paper_flow_create_tick_status_halt_resume(tmp_path, monkeypatch, capsys
     listed = capsys.readouterr().out
     assert "alpha" in listed and "not started" in listed
 
+    with pytest.raises(SystemExit) as due_exc:
+        _main(monkeypatch, "paper", "due", "alpha")
+    assert due_exc.value.code == 0
+    due_payload = json.loads(capsys.readouterr().out)
+    assert due_payload == {"due": True, "session": "2025-01-06", "halted": None}
+
     _main(monkeypatch, "paper", "tick", "alpha")
     output = capsys.readouterr()
     record = json.loads(output.out)
     assert record["session"] == "2025-01-06" and record["decision"] is not None and record["executed"] is None
     assert "decided on" in output.err and "executes next close" in output.err
+
+    with pytest.raises(SystemExit) as idle_due:
+        _main(monkeypatch, "paper", "due", "alpha")
+    assert idle_due.value.code == 1
+    assert json.loads(capsys.readouterr().out)["due"] is False
 
     with pytest.raises(SystemExit) as exc:
         _main(monkeypatch, "paper", "tick", "alpha")  # nothing new has closed
@@ -176,6 +188,13 @@ def test_paper_flow_create_tick_status_halt_resume(tmp_path, monkeypatch, capsys
     status = capsys.readouterr().out
     assert "alpha" in status and "2 sessions" in status and "last 2025-01-07" in status
     assert "AAPL:" in status and "book:" in status and "HALTED" not in status
+
+    _main(monkeypatch, "paper", "heartbeat", "alpha")
+    pulse = json.loads(capsys.readouterr().out)
+    assert pulse["name"] == "alpha" and pulse["last_session"] == "2025-01-07"
+    assert pulse["n_sessions"] == 2 and pulse["halted"] is None
+    events = (tmp_path / "paper" / "alpha" / "events.jsonl").read_text()
+    assert '"kind": "heartbeat"' in events
 
     _main(monkeypatch, "paper", "halt", "alpha", "--reason", "operator review")
     _main(monkeypatch, "paper", "status", "alpha")
@@ -224,7 +243,7 @@ def test_paper_minute_fund_ticks_and_runs_like_a_daily_one(tmp_path, monkeypatch
     tape = CliTape({"AAPL": {"2025-01-07T09:30:00": 100.0, "2025-01-07T09:30:30": 101.0},
                     "SPY": {"2025-01-07T09:30:00": 500.0}},
                    now=datetime(2025, 1, 7, 9, 30, 40, tzinfo=NEW_YORK))  # 10s into the 09:30:30 bar
-    monkeypatch.setattr(run, "FDClient", lambda meter=None: tape)
+    monkeypatch.setattr(run, "make_raw_client", lambda meter=None: tape)
     tick_module = importlib.import_module("hedge_fund.paper.tick")
     class Clock(datetime):  # the tick's wall clock is the tape's; everything else is datetime's
         @classmethod
@@ -266,3 +285,54 @@ def test_paper_minute_fund_ticks_and_runs_like_a_daily_one(tmp_path, monkeypatch
     monkeypatch.setattr(run, "stop_runner", lambda directory: True)
     _main(monkeypatch, "paper", "stop", "fast")
     assert "asked to stop" in capsys.readouterr().err
+
+
+def test_research_gate_prints_json_summary(monkeypatch, capsys, offline):
+    """CLI research gate delegates to the distinct PBO runner (no OpenD in unit test)."""
+    import hedge_fund.validation.run_distinct_grid as grid
+
+    payload = {
+        "artifact": "/tmp/fake-gate.json",
+        "gate": {
+            "champion": "mom_lb120_tilt0.5",
+            "pbo": 0.5,
+            "champion_oos_beat_rate": 1.0,
+            "champion_oos_excess_median": 0.23,
+            "n_paths": 10,
+        },
+    }
+    monkeypatch.setattr(grid, "run_distinct_pbo_grid", lambda **kwargs: payload)
+    _main(monkeypatch, "research", "gate", "--start", "2021-01-01", "--end", "2025-12-31")
+    out = capsys.readouterr()
+    summary = json.loads(out.out)
+    assert summary["artifact"] == payload["artifact"]
+    assert summary["gate"]["pbo"] == 0.5
+    assert "research gate" in out.err
+    assert "PBO=50.0%" in out.err
+
+
+def test_research_generate_writes_candidate_yaml(tmp_path, monkeypatch, capsys, offline):
+    monkeypatch.setattr(paths, "RESEARCH_DIR", tmp_path / "research")
+    _main(monkeypatch, "research", "generate", "--analysts", "momentum,mean_reversion")
+    out = capsys.readouterr()
+    summary = json.loads(out.out)
+    assert summary["n"] == 2
+    for p in summary["paths"]:
+        assert Path(p).is_file()
+    assert "research generate" in out.err
+
+
+def test_research_generate_multi_pod(tmp_path, monkeypatch, capsys, offline):
+    monkeypatch.setattr(paths, "RESEARCH_DIR", tmp_path / "research")
+    _main(
+        monkeypatch,
+        "research",
+        "generate",
+        "--analysts",
+        "momentum,mean_reversion",
+        "--multi-pod",
+    )
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["n"] == 1
+    text = Path(summary["paths"][0]).read_text()
+    assert "momentum" in text and "mean_reversion" in text
