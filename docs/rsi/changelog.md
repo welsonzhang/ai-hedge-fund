@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle408 — volume_breakout omit (loses SPY) — 2026-12-29 06:46 UTC
+- Challenger fund=+32.7% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 20%.
+- Rel-vol surge + upper CLV underperforms (prefer volume_flow).
+
 ## cycle407 — vol_ratio omit (loses SPY) — 2026-12-29 06:45 UTC
 - Challenger fund=+10.8% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 40%.
 - Low stock/SPY vol + positive excess underperforms (prefer residual_vol).

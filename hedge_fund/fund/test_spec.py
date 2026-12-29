@@ -411,6 +411,7 @@ def test_all_profiles_are_explicit(name):
         ("calmar", "long_only"),
         ("tail_ratio", "long_only"),
         ("vol_ratio", "long_only"),
+        ("volume_breakout", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -599,6 +600,7 @@ def test_initial_analyst_horizons():
         "calmar": 60,
         "tail_ratio": 60,
         "vol_ratio": 40,
+        "volume_breakout": 20,
     }
 
 
