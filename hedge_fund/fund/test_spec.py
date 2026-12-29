@@ -375,6 +375,7 @@ def test_all_profiles_are_explicit(name):
         ("ttm_squeeze", "long_only"),
         ("highpass", "long_only"),
         ("vzo", "long_only"),
+        ("waddah", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -527,6 +528,7 @@ def test_initial_analyst_horizons():
         "ttm_squeeze": 20,
         "highpass": 48,
         "vzo": 14,
+        "waddah": 26,
     }
 
 

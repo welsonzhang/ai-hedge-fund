@@ -153,6 +153,7 @@ from hedge_fund.signals.kalman import KalmanModel
 from hedge_fund.signals.ttm_squeeze import TtmSqueezeModel
 from hedge_fund.signals.highpass import HighpassModel
 from hedge_fund.signals.vzo import VzoModel
+from hedge_fund.signals.waddah import WaddahModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -290,6 +291,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "ttm_squeeze": TtmSqueezeModel,
     "highpass": HighpassModel,
     "vzo": VzoModel,
+    "waddah": WaddahModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

@@ -143,6 +143,7 @@ TrialKind = Literal[
     "ttm_squeeze",
     "highpass",
     "vzo",
+    "waddah",
 ]
 
 
@@ -543,6 +544,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=1.0,
         rebalance="weekly",
         scale=0.5,
+    ),
+    DistinctTrialSpec(
+        "waddah_weekly",
+        "waddah",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=1.0,
     ),
     # vzo / highpass / kalman / itrend / sinewave / mama / alma / wadl / vol_roc / skew / ulcer / rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — sinewave/rainbow/gator/pivot inflate PBO; others lose/near SPY.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),

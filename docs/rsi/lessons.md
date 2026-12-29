@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — waddah ships; SPY-beater; PBO holds 0.3
+- Context: Waddah Attar Explosion solo **+129.7%** OOS60%; PBO arm keeps grid at **0.3**.
+- Lesson: MACD-hist vs BB-width explosion diversifies beside macd/bb_pctb/ttm_squeeze without inflating PBO — keep; skip soft triple onto dual.
+- Apply when: staffing Waddah pods after MACD/squeeze coverage; do not soft-triple onto resid+sa peak.
+
 ### 2026-12-29 — vzo ships; omit from default PBO (loses SPY)
 - Context: Volume Zone Oscillator solo **+69.3%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Signed-volume EMA is weaker than mfi/obv/twiggs on us20 — research-only once those cover volume-flow poles.
