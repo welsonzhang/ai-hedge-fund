@@ -825,3 +825,8 @@
 - Idea: 20% trimmed mean of beta residuals
 - Verify: fund +291.2% vs SPY ~+116.9%; WF 4/6 OOS 90%; PROMOTE False
 - PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
+
+## 2026-12-29 10:26 UTC — cycle 472 omit resid_winsor
+- Idea: winsorized (10/90) mean of beta residuals
+- Verify: fund +253.4% vs SPY ~+116.9%; WF 5/6 OOS 80%; PROMOTE False
+- PBO=0.3 (>0.2) with arm → omit; removed DEFAULT_DISTINCT_TRIALS arm (PBO restored)

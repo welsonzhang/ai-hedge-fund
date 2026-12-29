@@ -1993,3 +1993,6 @@
 
 ## 2026-12-29 10:12 UTC — resid_trim KEEP (cycle 471)
 - Trimmed residual mean (+291.2%, PBO 0.2) joins median/ewm/sum magnitude family
+
+## 2026-12-29 10:26 UTC — resid_winsor omit (cycle 472)
+- Winsor mean beats SPY (+253%) but raises PBO 0.2→0.3; prefer trim/median over soft-clip mean
