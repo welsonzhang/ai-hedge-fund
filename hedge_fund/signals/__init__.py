@@ -134,6 +134,8 @@ from hedge_fund.signals.decycler import DecyclerModel
 from hedge_fund.signals.t3 import T3Model
 from hedge_fund.signals.rs_spy import RsSpyModel
 from hedge_fund.signals.frama import FramaModel
+from hedge_fund.signals.hurst import HurstModel
+from hedge_fund.signals.autocorr import AutocorrModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -252,6 +254,8 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "t3": T3Model,
     "rs_spy": RsSpyModel,
     "frama": FramaModel,
+    "hurst": HurstModel,
+    "autocorr": AutocorrModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

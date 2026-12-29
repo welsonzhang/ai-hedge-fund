@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — autocorr ships; omit from default PBO (loses SPY)
+- Context: Lag-1 autocorr MR dip solo **+3.6%** loses SPY with WF 1/5; omit from default grid (PBO stays **0.3**).
+- Lesson: Short-window return autocorr is weaker than fisher/laguerre MR on us20 — research-only.
+- Apply when: staffing autocorr pods; prefer fisher or laguerre for MR poles.
+
+### 2026-12-29 — hurst ships; omit from default PBO (loses SPY)
+- Context: Hurst MR-regime + dip solo **+83.4%** loses SPY with weak WF 2/5; omit from default grid (PBO stays **0.3**).
+- Lesson: Single-window R/S Hurst is noisier than fisher/laguerre MR on us20 — research-only.
+- Apply when: staffing Hurst pods; prefer fisher or laguerre for MR poles.
+
 ### 2026-12-29 — frama ships; SPY-beater; PBO holds 0.3
 - Context: Fractal Adaptive MA distance solo **+151.9%**; PBO arm keeps grid at **0.3**.
 - Lesson: Fractal-dimension adaptive EMA diversifies beside kama/mcginley/tema without inflating PBO — keep; skip soft triple onto dual.
