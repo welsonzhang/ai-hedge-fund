@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft vortex3 triple dilutes dual peak
+- Context: vortex3 **+1101%** vs dual **+1150.7%**.
+- Lesson: Even a +150% Vortex diversifier dilutes when carved from resid — freeze vortex sleeves off the dual with other non-resid grafts.
+- Apply when: tempted to add Vortex to the live dual after PBO keep.
+
 ### 2026-12-29 — mass_index ships; omit from default PBO (loses SPY)
 - Context: Mass Index range-bulge solo **−6.1%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Range-expansion bulge alone is too weak on us20 — research-only once atr_ratio/atr_breakout cover vol expansion.
