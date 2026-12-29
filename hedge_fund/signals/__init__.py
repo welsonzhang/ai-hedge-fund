@@ -175,6 +175,7 @@ from hedge_fund.signals.elder_therm import ElderThermModel
 from hedge_fund.signals.gap_thrust import GapThrustModel
 from hedge_fund.signals.fractal_dim import FractalDimModel
 from hedge_fund.signals.residual_vol import ResidualVolModel
+from hedge_fund.signals.correlation_break import CorrelationBreakModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -334,6 +335,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "gap_thrust": GapThrustModel,
     "fractal_dim": FractalDimModel,
     "residual_vol": ResidualVolModel,
+    "correlation_break": CorrelationBreakModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

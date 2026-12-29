@@ -1728,3 +1728,4 @@
 - gap_thrust (gap-up + close in upper range) solo weekly loses SPY (-27.4%); event sparsity kills coverage.
 - fractal_dim (Higuchi FD low + above SMA) solo weekly loses SPY (-4.7%); FD regime filter alone insufficient.
 - residual_vol (low idio vol + positive residual mean vs SPY) solo weekly beats SPY (+129.3%) and holds PBO 0.3 — keep; complements resid mom with volatility filter.
+- correlation_break (low rolling corr vs SPY + positive ret) solo weekly loses SPY (+59.3%); decorrelation alone insufficient.
