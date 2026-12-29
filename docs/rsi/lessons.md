@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — ad_line ships; SPY-beater; PBO improves 0.4→0.3
+- Context: A/D line slope solo **+231.2%** OOS100%; adding to distinct grid cuts PBO **0.4→0.3**.
+- Lesson: Volume-weighted accumulation slope diversifies vs cmf/obv/ii and *improves* PBO hygiene — keep; skip soft triple onto dual.
+- Apply when: staffing A/D pods after cmf/obv/ii coverage; prefer as PBO-hygiene arm.
+
 ### 2026-12-29 — chandelier ships; omit from default PBO (loses SPY)
 - Context: Chandelier headroom solo **−2.7%** loses SPY; omit from default grid (PBO stays **0.4**).
 - Lesson: ATR trailing proximity is weaker than supertrend/donchian on us20 — research-only.

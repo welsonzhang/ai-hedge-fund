@@ -349,6 +349,7 @@ def test_all_profiles_are_explicit(name):
         ("fractal", "long_only"),
         ("kama", "long_only"),
         ("chandelier", "long_only"),
+        ("ad_line", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -475,6 +476,7 @@ def test_initial_analyst_horizons():
         "fractal": 5,
         "kama": 10,
         "chandelier": 22,
+        "ad_line": 20,
     }
 
 
