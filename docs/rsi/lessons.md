@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — bop ships; omit from default PBO (loses SPY)
+- Context: Balance of Power solo **+3.2%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: SMA-smoothed (C−O)/(H−L) is weaker than body_ratio/CLV on us20 — research-only once those cover intrabar buyer dominance.
+- Apply when: staffing BOP pods; prefer CLV or body_ratio over BOP for the default grid.
+
 ### 2026-12-29 — cmo ships; omit from default PBO (loses SPY)
 - Context: Chande Momentum Oscillator solo **−1.3%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Raw up/down sum CMO is weaker than rsi_osc/stochastic on us20 — research-only once those cover oscillator poles.

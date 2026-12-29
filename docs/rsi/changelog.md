@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | bop alpha | _pending_ | `done` — solo **+3.2%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | cmo alpha | _pending_ | `done` — solo **−1.3%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | kst alpha | _pending_ | `done` — solo **−5.1%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | fisher alpha + PBO | _pending_ | `done` — solo **+102.8%**; PBO arm **+102.8%**; PBO holds **0.4** |
