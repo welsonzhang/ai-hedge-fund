@@ -1,3 +1,4 @@
+- resid_ewm21 (+390.3%, PBO 0.3): slow EWM hl=21 beats SPY hard but inflates PBO; keep resid_ewm hl=10 in grid.
 - resid_l1 (−4.2%): signed residual L1 loses SPY; signed sum/ewm/trim beat L1 magnitude.
 - resid_pos_sum (−6.6%): positive-only residual sum path-collapses; signed resid_sum/resid_ewm keepers win.
 - vol_scaled_mom (−2.6%): raw return IR loses SPY; residual IR keepers dominate (ols_ir family).

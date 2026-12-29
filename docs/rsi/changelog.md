@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 11:50 UTC — cycle 485 omit resid_ewm21 (+390.3%, PBO 0.3→0.2)
+
+- Slow residual EWM hl=21 beats SPY (WF 6/6 OOS 100%) but raises distinct PBO 0.2→0.3; arm removed; PBO restored **0.2**.
+
 ## 2026-12-29 11:36 UTC — cycle 484 omit resid_l1 (−4.2% vs SPY +116.9%)
 
 - Signed residual L1 collapses; prefer signed sum/ewm/trim keepers over L1 magnitude.
