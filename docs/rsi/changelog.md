@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | soft ii3 triple | _pending_ | `blocked` — **+1114%** dilutes dual |
 | 2026-12-29 | intraday_intensity alpha + PBO | _pending_ | `done` — solo **+259.3%**; PBO arm **+259.3%**; PBO holds **0.4** |
 | 2026-12-29 | stoch_rsi alpha | _pending_ | `done` — solo **+43.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | vwap_dist alpha | _pending_ | `done` — solo **−18.5%** loses SPY; omit default PBO (holds **0.4**) |
