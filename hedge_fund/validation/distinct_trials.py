@@ -56,6 +56,7 @@ TrialKind = Literal[
     "force_index",
     "macd",
     "aroon",
+    "ultimate_osc",
 ]
 
 
@@ -277,6 +278,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=30.0,
     ),
+    # ultimate_osc wired but omitted — loses SPY (+5.9%) without cutting PBO.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

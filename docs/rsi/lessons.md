@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — ultimate_osc ships; omit from default PBO (loses SPY)
+- Context: Ultimate Oscillator oversold solo **+5.9%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Multi-horizon BP/TR washout is weaker than stochastic on us20 — research-only once stochastic covers range MR.
+- Apply when: staffing oscillator pods; prefer stochastic over UO for the default grid.
+
 ### 2026-12-29 — aroon ships; SPY-beater; PBO holds 0.4
 - Context: Aroon Up fresh-highs solo **+108.0%**; PBO arm **+108%** vs SPY. PBO stays **0.4**.
 - Lesson: Time-since-high trend timing diversifies without inflating PBO (unlike ADX DI magnitude) — keep in default grid.

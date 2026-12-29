@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | ultimate_osc alpha | _pending_ | `done` — solo **+5.9%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | aroon alpha + PBO | _pending_ | `done` — solo **+108.0%**; PBO arm **+108%**; PBO holds **0.4** |
 | 2026-12-29 | macd alpha | _pending_ | `done` — solo **−13.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | force_index alpha | _pending_ | `done` — solo **−16.5%** loses SPY; omit default PBO (holds **0.4**) |
