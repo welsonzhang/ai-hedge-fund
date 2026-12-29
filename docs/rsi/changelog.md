@@ -777,3 +777,9 @@
 ## 2026-12-29 09:10 UTC — cycle 461 omit resid_vol_contract
 - Idea: short/long residual-vol ratio < 0.85 with +mean residual
 - Verify: fund −6.2% vs SPY ~+116.9%; WF 5/6 OOS 10%; PROMOTE False → omit
+
+## 2026-12-29 09:18 UTC — cycle 462 KEEP resid_sum
+- Idea: sum of beta residuals over 21d (cumulative idio drift)
+- Verify: fund +305.2% vs SPY ~+116.9%; WF 5/6 OOS 100%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
+- Champion unchanged (dual resid+sa)

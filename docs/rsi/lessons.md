@@ -1963,3 +1963,6 @@
 
 ## 2026-12-29 09:10 UTC — resid_vol_contract omit (cycle 461)
 - Residual vol contraction (−6.2%) can win most calendar years yet lose full-sample / OOS (10%); prefer IR/magnitude over vol-ratio gates
+
+## 2026-12-29 09:18 UTC — resid_sum KEEP (cycle 462)
+- Raw cumulative residual (+305.2%, OOS 100%, PBO 0.2) beats scaled IR variants; magnitude of idio drift matters
