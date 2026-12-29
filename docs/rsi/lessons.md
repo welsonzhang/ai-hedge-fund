@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — overnight_drift ships; omit from default PBO (loses SPY)
+- Context: Mean overnight gap solo **−3.6%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Raw overnight drift is weaker than overnight_gap / gap_fade on us20 — research-only.
+- Apply when: staffing overnight pods; prefer overnight_gap for the default grid.
+
 ### 2026-12-29 — idio_slope ships; keep in default PBO (held 0.3)
 - Context: Cum-resid OLS slope solo **+262.7%** / WF **4/5** / OOS **100%**; distinct gate PBO stays **0.3**.
 - Lesson: Residual path slope is a strong residual-adjacent keeper — distinct from residual_momentum mean and residual_sharpe IR.

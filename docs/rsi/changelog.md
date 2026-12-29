@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle423 — overnight_drift omit (loses SPY) — 2026-12-29 07:25 UTC
+- Challenger fund=-3.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
+- Mean overnight gap underperforms (prefer overnight_gap / gap_fade).
+
 ## cycle422 — idio_slope keep PBO 0.3 (+262.7%) — 2026-12-29 07:24 UTC
 - Challenger fund=+262.7% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 4/5; OOS 100%.
 - Distinct gate with idio_slope arm: PBO **0.3** (held). Strong keeper — leave in default grid.
