@@ -2075,3 +2075,5 @@ Last: cycle439 omit clv_trend (+165.6%); champ +1150.7% PBO 0.3; 2026-12-29 07:5
 Last: cycle440 omit low_corr_mom (+64.8%); champ +1150.7% PBO 0.3; 2026-12-29 07:55 UTC
 
 Last: cycle441 omit alpha_tstat (+110.9%); champ +1150.7% PBO 0.3; 2026-12-29 07:55 UTC
+
+Last: cycle442 omit residual_hit (+21.8%); champ +1150.7% PBO 0.3; 2026-12-29 07:56 UTC

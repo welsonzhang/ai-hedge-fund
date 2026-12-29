@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 07:56 UTC — cycle442 residual_hit OMIT (+21.8% vs SPY +98.1%)
+
+- Residual hit-rate loses SPY; WF 1/5; consistency metric alone insufficient.
+
 ## 2026-12-29 07:55 UTC — cycle441 alpha_tstat OMIT (+110.9% vs SPY +98.1%, trails champ)
 
 - OLS alpha t-stat soft-beats SPY; WF 3/5; freeze off dual (jensen raw alpha already omit).

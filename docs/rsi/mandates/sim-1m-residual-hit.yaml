@@ -1,0 +1,29 @@
+name: sim-1m-residual-hit
+schema_version: 2
+capital: 1000000
+benchmark: SPY
+rebalance: weekly
+costs:
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+  spread_bps: 5
+risk:
+  max_drawdown_pct: 0.35
+  max_gross_exposure: 1.0
+  max_position_pct: 0.43
+  max_adv_pct: 0.1
+strategies:
+- name: residual-hit-sleeve
+  weight: 1.0
+  blend:
+    mode: long_only
+    top_k: 5
+  models:
+  - name: residual_hit
+    params:
+      lookback_days: 63
+      tilt: 1.0
+      min_hit: 0.55
+      scale: 0.15
+      require_positive_mean: true

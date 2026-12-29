@@ -198,6 +198,7 @@ from hedge_fund.signals.upside_resid import UpsideResidModel
 from hedge_fund.signals.clv_trend import ClvTrendModel
 from hedge_fund.signals.low_corr_mom import LowCorrMomModel
 from hedge_fund.signals.alpha_tstat import AlphaTstatModel
+from hedge_fund.signals.residual_hit import ResidualHitModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -401,6 +402,7 @@ _UPSIDE_RESID_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-upside-resid.yaml"
 _CLV_TREND_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-clv-trend.yaml"
 _LOW_CORR_MOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-low-corr-mom.yaml"
 _ALPHA_TSTAT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-alpha-tstat.yaml"
+_RESIDUAL_HIT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-residual-hit.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1319,6 +1321,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 1.5 if trial.scale is None else float(trial.scale)
         models[0] = AlphaTstatModel(lookback_days=lookback, tilt=tilt, scale=scale, min_tstat=0.5)
+    elif trial.kind == "residual_hit":
+        lookback = 63 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.15 if trial.scale is None else float(trial.scale)
+        models[0] = ResidualHitModel(lookback_days=lookback, tilt=tilt, scale=scale, min_hit=0.55)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1893,6 +1900,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "alpha_tstat":
         mandate = _with_rebalance(_ALPHA_TSTAT_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "residual_hit":
+        mandate = _with_rebalance(_RESIDUAL_HIT_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

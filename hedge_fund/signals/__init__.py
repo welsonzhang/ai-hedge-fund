@@ -223,6 +223,7 @@ from hedge_fund.signals.upside_resid import UpsideResidModel
 from hedge_fund.signals.clv_trend import ClvTrendModel
 from hedge_fund.signals.low_corr_mom import LowCorrMomModel
 from hedge_fund.signals.alpha_tstat import AlphaTstatModel
+from hedge_fund.signals.residual_hit import ResidualHitModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -430,6 +431,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "clv_trend": ClvTrendModel,
     "low_corr_mom": LowCorrMomModel,
     "alpha_tstat": AlphaTstatModel,
+    "residual_hit": ResidualHitModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
