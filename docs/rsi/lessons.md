@@ -1,3 +1,4 @@
+- resid_trim_fast (+473.3%, PBO 0.2): 21d trimmed residual mean is a strong fast keeper (unlike median/slope fast).
 - resid_slope_fast (+99.5%): 21d residual slope near-misses SPY; keep resid_slope 42d only.
 - resid_median_fast (+4.3%): 21d residual median path-collapses; keep resid_median 42d only.
 - ols_sortino_mid (+236.2%, PBO 0.2): 42d residual Sortino fills fast/slow gap; IR+Sortino mid pair both keep.

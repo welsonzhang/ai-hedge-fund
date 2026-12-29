@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 12:52 UTC — cycle 493 KEEP resid_trim_fast PBO 0.2 (+473.3% vs SPY +116.9%)
+
+- Fast trimmed residual mean (21d); WF 5/6 OOS 100%; distinct PBO **0.2** (held).
+- Keeper — leave in default grid; freeze off dual.
+
 ## 2026-12-29 12:42 UTC — cycle 492 omit resid_slope_fast (+99.5% vs SPY +116.9%)
 
 - Fast residual slope near-misses SPY; prefer resid_slope (42d) keeper.
