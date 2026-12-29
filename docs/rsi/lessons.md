@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — wad ships; omit from default PBO (loses SPY)
+- Context: Williams A/D delta solo **−4.8%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: True-range accumulation without volume is weaker than II/OBV/CMF on us20 — research-only once those cover flow poles.
+- Apply when: staffing WAD pods; prefer II or OBV over WAD for the default grid.
+
 ### 2026-12-29 — pgo ships; omit from default PBO (near-SPY)
 - Context: Pretty Good Oscillator solo **+100.0%** near SPY **+98.1%**; omit from default grid (PBO stays **0.4**).
 - Lesson: (Close−SMA)/ATR is near-benchmark on us20 — research-only once bollinger_z/sma_distance cover mean-gap poles.

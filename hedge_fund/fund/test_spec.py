@@ -324,6 +324,7 @@ def test_all_profiles_are_explicit(name):
         ("tsi", "long_only"),
         ("chaikin_vol", "long_only"),
         ("pgo", "long_only"),
+        ("wad", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -425,6 +426,7 @@ def test_initial_analyst_horizons():
         "tsi": 25,
         "chaikin_vol": 10,
         "pgo": 14,
+        "wad": 20,
     }
 
 
