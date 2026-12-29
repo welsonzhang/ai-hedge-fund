@@ -112,6 +112,7 @@ from hedge_fund.signals.heikin import HeikinModel
 from hedge_fund.signals.vol_osc import VolOscModel
 from hedge_fund.signals.pivot import PivotModel
 from hedge_fund.signals.rwi import RwiModel
+from hedge_fund.signals.klinger import KlingerModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -208,6 +209,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "vol_osc": VolOscModel,
     "pivot": PivotModel,
     "rwi": RwiModel,
+    "klinger": KlingerModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
