@@ -175,6 +175,7 @@ TrialKind = Literal[
     "downside_capture",
     "sortino",
     "mom_atr",
+    "omega",
 ]
 
 
@@ -630,7 +631,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=0.4,
     ),
-    # mom_atr / sortino / adv_trend / adaptive_mom / trend_r2 / upside_capture / beta_break / correlation_break / fractal_dim / gap_thrust / elder_therm / price_channel / ehlers_cg / ravi / adaptive_cci / mesa_phase / zero_lag_macd / twin_range / darvas / vhf / jma / choppiness / accel_bands / dual_thrust / percent_rank / vzo / highpass / kalman / itrend / sinewave / mama / alma / wadl / vol_roc / skew / ulcer / rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — mom_atr loses SPY (+1.1%); sortino loses SPY (-3.4%); adv_trend near-SPY (+91.4%); adaptive_mom loses SPY (+81.8%); trend_r2 loses SPY (+40.9%); upside_capture loses SPY (+3.4%); beta_break loses SPY (+14.2%); correlation_break loses SPY (+59.3%); fractal_dim loses SPY (-4.7%); gap_thrust loses SPY (-27.4%); elder_therm loses SPY (-23.3%); price_channel loses SPY (-9.4%); ehlers_cg loses SPY (+42.2%); ravi loses SPY (+40.5%); adaptive_cci near-SPY (+98.3%); mesa_phase loses SPY (+28.9%); zero_lag_macd beats SPY (+246.6%) yet raises PBO 0.3→0.4; twin_range loses SPY (+77.3%); darvas loses SPY (+35.6%); vhf beats SPY (+149%) yet raises PBO 0.3→0.4; sinewave/rainbow/gator/pivot inflate PBO; others lose/near SPY.
+    # omega / mom_atr / sortino / adv_trend / adaptive_mom / trend_r2 / upside_capture / beta_break / correlation_break / fractal_dim / gap_thrust / elder_therm / price_channel / ehlers_cg / ravi / adaptive_cci / mesa_phase / zero_lag_macd / twin_range / darvas / vhf / jma / choppiness / accel_bands / dual_thrust / percent_rank / vzo / highpass / kalman / itrend / sinewave / mama / alma / wadl / vol_roc / skew / ulcer / rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — omega loses SPY (+58.0%); mom_atr loses SPY (+1.1%); sortino loses SPY (-3.4%); adv_trend near-SPY (+91.4%); adaptive_mom loses SPY (+81.8%); trend_r2 loses SPY (+40.9%); upside_capture loses SPY (+3.4%); beta_break loses SPY (+14.2%); correlation_break loses SPY (+59.3%); fractal_dim loses SPY (-4.7%); gap_thrust loses SPY (-27.4%); elder_therm loses SPY (-23.3%); price_channel loses SPY (-9.4%); ehlers_cg loses SPY (+42.2%); ravi loses SPY (+40.5%); adaptive_cci near-SPY (+98.3%); mesa_phase loses SPY (+28.9%); zero_lag_macd beats SPY (+246.6%) yet raises PBO 0.3→0.4; twin_range loses SPY (+77.3%); darvas loses SPY (+35.6%); vhf beats SPY (+149%) yet raises PBO 0.3→0.4; sinewave/rainbow/gator/pivot inflate PBO; others lose/near SPY.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

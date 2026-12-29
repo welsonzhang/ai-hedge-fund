@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle404 — omega omit (loses SPY) — 2026-12-29 06:42 UTC
+- Challenger fund=+58.0% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 50%.
+- Gains/|losses| Omega underperforms buy-and-hold.
+
 ## cycle403 — mom_atr omit (loses SPY) — 2026-12-29 06:41 UTC
 - Challenger fund=+1.1% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 10%.
 - Momentum/ATR risk-adjusted score underperforms buy-and-hold.

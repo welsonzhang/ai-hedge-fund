@@ -160,6 +160,7 @@ from hedge_fund.signals.adv_trend import AdvTrendModel
 from hedge_fund.signals.downside_capture import DownsideCaptureModel
 from hedge_fund.signals.sortino import SortinoModel
 from hedge_fund.signals.mom_atr import MomAtrModel
+from hedge_fund.signals.omega import OmegaModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -325,6 +326,7 @@ _ADV_TREND_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-adv-trend.yaml"
 _DOWNSIDE_CAPTURE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-downside-capture.yaml"
 _SORTINO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-sortino.yaml"
 _MOM_ATR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-mom-atr.yaml"
+_OMEGA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-omega.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1053,6 +1055,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 2.0 if trial.scale is None else float(trial.scale)
         models[0] = MomAtrModel(mom_days=mom_days, tilt=tilt, scale=scale, min_score=0.5)
+    elif trial.kind == "omega":
+        lookback = 40 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.0 if trial.scale is None else float(trial.scale)
+        models[0] = OmegaModel(lookback_days=lookback, tilt=tilt, scale=scale, min_omega=1.2)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1513,6 +1520,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "mom_atr":
         mandate = _with_rebalance(_MOM_ATR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "omega":
+        mandate = _with_rebalance(_OMEGA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

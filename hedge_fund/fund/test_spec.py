@@ -407,6 +407,7 @@ def test_all_profiles_are_explicit(name):
         ("downside_capture", "long_only"),
         ("sortino", "long_only"),
         ("mom_atr", "long_only"),
+        ("omega", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -591,6 +592,7 @@ def test_initial_analyst_horizons():
         "downside_capture": 60,
         "sortino": 60,
         "mom_atr": 20,
+        "omega": 40,
     }
 
 
