@@ -383,6 +383,7 @@ def test_all_profiles_are_explicit(name):
         ("jma", "long_only"),
         ("vhf", "long_only"),
         ("darvas", "long_only"),
+        ("twin_range", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -543,6 +544,7 @@ def test_initial_analyst_horizons():
         "jma": 14,
         "vhf": 28,
         "darvas": 20,
+        "twin_range": 27,
     }
 
 

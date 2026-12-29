@@ -1714,3 +1714,4 @@
 - jma (Jurik MA approx) solo weekly loses SPY (-15.6%); adaptive MA distance alone insufficient vs dual resid champ.
 - vhf (Vertical Horizontal Filter) solo weekly beats SPY (+149%) yet raises PBO 0.3→0.4; omit from default grid like rvi/cmf/roc.
 - darvas box breakout solo weekly loses SPY (+35.6%); consolidation+breakout too sparse vs dual resid champ.
+- twin_range (ATR filter) solo weekly loses SPY (+77.3%) despite WF 4/5; filter cross alone insufficient.

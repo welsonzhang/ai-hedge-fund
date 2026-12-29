@@ -161,6 +161,7 @@ from hedge_fund.signals.choppiness import ChoppinessModel
 from hedge_fund.signals.jma import JmaModel
 from hedge_fund.signals.vhf import VhfModel
 from hedge_fund.signals.darvas import DarvasModel
+from hedge_fund.signals.twin_range import TwinRangeModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -306,6 +307,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "jma": JmaModel,
     "vhf": VhfModel,
     "darvas": DarvasModel,
+    "twin_range": TwinRangeModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
