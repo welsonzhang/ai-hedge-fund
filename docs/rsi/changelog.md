@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 11:29 UTC — cycle 480 omit turnover_mom (−4.0% vs SPY +116.9%)
+
+- High-turnover-day return sum collapses vs SPY; WF 4/6 but path fails; omit from default grid.
+
 ## 2026-12-29 11:20 UTC — cycle 479 omit dollar_thrust (+165.7%, PBO 0.3→0.2)
 
 - Dollar-volume thrust beats SPY (+165.7% vs +116.9%) but raises distinct PBO 0.2→0.3; arm removed; PBO restored **0.2**.

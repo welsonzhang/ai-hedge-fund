@@ -260,6 +260,7 @@ from hedge_fund.signals.beta_resid_sum import BetaResidSumModel
 from hedge_fund.signals.low_beta_mom import LowBetaMomModel
 from hedge_fund.signals.rs_vol import RsVolModel
 from hedge_fund.signals.dollar_thrust import DollarThrustModel
+from hedge_fund.signals.turnover_mom import TurnoverMomModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -504,6 +505,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "low_beta_mom": LowBetaMomModel,
     "rs_vol": RsVolModel,
     "dollar_thrust": DollarThrustModel,
+    "turnover_mom": TurnoverMomModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

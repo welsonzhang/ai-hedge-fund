@@ -2176,3 +2176,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 11:20 UTC — after cycle 479
 - omit dollar_thrust (+165.7%, PBO 0.3→0.2 restored); next cycle 480 vs dual champ
+
+## 2026-12-29 11:29 UTC — after cycle 480
+- omit turnover_mom (−4.0% vs SPY); next cycle 481 vs dual champ
