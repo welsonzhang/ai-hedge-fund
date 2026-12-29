@@ -2005,3 +2005,6 @@
 
 ## 2026-12-29 10:55 UTC — resid_breakout omit (cycle 475)
 - Cum-residual near-high (+2.2%) loses SPY; prefer raw magnitude (sum/ewm) over path-high proximity
+
+## 2026-12-29 11:09 UTC — beta_resid_sum omit (cycle 476)
+- Strong OOS 100% / +272% still raises PBO 0.2→0.3; residual-grid saturation — diversify away from resid magnitude variants

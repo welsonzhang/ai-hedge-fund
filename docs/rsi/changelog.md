@@ -844,3 +844,8 @@
 ## 2026-12-29 10:55 UTC — cycle 475 omit resid_breakout
 - Idea: cum residual near lookback high (idio breakout)
 - Verify: fund +2.2% vs SPY ~+116.9%; WF 3/6 OOS 10%; PROMOTE False → omit
+
+## 2026-12-29 11:09 UTC — cycle 476 omit beta_resid_sum
+- Idea: falling short/long beta + positive 21d residual sum
+- Verify: fund +272.4% vs SPY ~+116.9%; WF 5/6 OOS 100%; dd=23.5%; PROMOTE False
+- PBO=0.3 (>0.2) with arm → omit; removed DEFAULT_DISTINCT_TRIALS arm
