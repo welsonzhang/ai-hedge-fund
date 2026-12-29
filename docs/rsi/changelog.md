@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 11:36 UTC — cycle 484 omit resid_l1 (−4.2% vs SPY +116.9%)
+
+- Signed residual L1 collapses; prefer signed sum/ewm/trim keepers over L1 magnitude.
+
 ## 2026-12-29 11:35 UTC — cycle 483 omit resid_pos_sum (−6.6% vs SPY +116.9%)
 
 - Positive-only residual sum collapses; signed resid_sum keeper remains the useful pole.

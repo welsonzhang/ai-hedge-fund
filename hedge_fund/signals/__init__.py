@@ -264,6 +264,7 @@ from hedge_fund.signals.turnover_mom import TurnoverMomModel
 from hedge_fund.signals.up_gap_hold import UpGapHoldModel
 from hedge_fund.signals.vol_scaled_mom import VolScaledMomModel
 from hedge_fund.signals.resid_pos_sum import ResidPosSumModel
+from hedge_fund.signals.resid_l1 import ResidL1Model
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -512,6 +513,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "up_gap_hold": UpGapHoldModel,
     "vol_scaled_mom": VolScaledMomModel,
     "resid_pos_sum": ResidPosSumModel,
+    "resid_l1": ResidL1Model,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
