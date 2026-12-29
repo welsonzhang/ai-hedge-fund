@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — zlema ships; omit from default PBO (loses SPY)
+- Context: Zero-Lag EMA distance solo **−12.8%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: De-lagged EMA distance is weaker than ema_spread/alligator on us20 — research-only once those cover adaptive-mean poles.
+- Apply when: staffing ZLEMA pods; prefer ema_spread or alligator over ZLEMA for the default grid.
+
 ### 2026-12-29 — vidya ships; omit from default PBO (near-SPY)
 - Context: VIDYA distance solo **+98.4%** ≈ SPY **+98.1%** with weak WF 2/5; omit from default grid (PBO stays **0.4**).
 - Lesson: CMO-scaled EMA distance is near-benchmark on us20 — research-only once ema_spread/sma_distance cover adaptive-mean poles.
