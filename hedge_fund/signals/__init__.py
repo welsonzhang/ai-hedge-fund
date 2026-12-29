@@ -62,6 +62,7 @@ from hedge_fund.signals.rsi_osc import RsiOscModel
 from hedge_fund.signals.mfi import MfiModel
 from hedge_fund.signals.cci import CciModel
 from hedge_fund.signals.williams_r import WilliamsRModel
+from hedge_fund.signals.adx import AdxModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -108,6 +109,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "mfi": MfiModel,
     "cci": CciModel,
     "williams_r": WilliamsRModel,
+    "adx": AdxModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

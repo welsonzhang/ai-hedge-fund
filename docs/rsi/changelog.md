@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | adx alpha | _pending_ | `done` — solo **+139.2%**; omit default PBO (inflates to **0.7**) |
 | 2026-12-29 | williams_r alpha | _pending_ | `done` — solo **+139.9%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | soft mfi3 triple | _pending_ | `blocked` — **+1114%** dilutes dual |
 | 2026-12-29 | cci alpha | _pending_ | `done` — solo **+98.4%** near-SPY; omit default PBO (inflates to **0.5**) |

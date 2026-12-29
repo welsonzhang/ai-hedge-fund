@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — adx ships; omit from default PBO (inflates hard)
+- Context: Wilder ADX/+DI trend-strength solo **+139.2%** beats SPY, but raised PBO **0.4→0.7**. Omitting restores **0.4**.
+- Lesson: Trend-strength filters are collinear with the resid path — they expand the winning-cluster and smash PBO hygiene even when they beat SPY alone.
+- Apply when: tempted to add DI/ADX-style trend gates next to residual_momentum in the distinct grid.
+
 ### 2026-12-29 — williams_r ships; omit from default PBO (inflates)
 - Context: Williams %R oversold solo **+139.9%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
 - Lesson: %R is too collinear with stochastic for PBO hygiene once stochastic is in the grid — research-only.
