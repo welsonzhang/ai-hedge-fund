@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — aroon ships; SPY-beater; PBO holds 0.4
+- Context: Aroon Up fresh-highs solo **+108.0%**; PBO arm **+108%** vs SPY. PBO stays **0.4**.
+- Lesson: Time-since-high trend timing diversifies without inflating PBO (unlike ADX DI magnitude) — keep in default grid.
+- Apply when: staffing breakout-timing pods beside Donchian/ATR; prefer Aroon Up over ADX for the distinct grid.
+
 ### 2026-12-29 — macd ships; omit from default PBO (loses SPY)
 - Context: MACD histogram-oversold solo **−13.8%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Classic MACD washout is too weak on us20 once ema_spread/return_accel cover EMA-gap momentum — research-only.

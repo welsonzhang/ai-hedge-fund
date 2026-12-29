@@ -287,6 +287,7 @@ def test_all_profiles_are_explicit(name):
         ("adx", "long_only"),
         ("force_index", "long_only"),
         ("macd", "long_only"),
+        ("aroon", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -351,6 +352,7 @@ def test_initial_analyst_horizons():
         "adx": 20,
         "force_index": 10,
         "macd": 20,
+        "aroon": 20,
     }
 
 
