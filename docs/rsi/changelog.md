@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dpo alpha + PBO | _pending_ | `done` — solo **+108.3%**; PBO arm **+108.3%**; PBO holds **0.4** |
 | 2026-12-29 | elder_ray alpha | _pending_ | `done` — solo **−10.2%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | supertrend alpha | _pending_ | `done` — solo **−13.2%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | ppo alpha | _pending_ | `done` — solo **+10.8%** loses SPY; omit default PBO (holds **0.4**) |
