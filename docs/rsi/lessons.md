@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — wadl ships; omit from default PBO (loses SPY)
+- Context: Williams A/D Line slope solo **−4.8%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Price-only WADL is weaker than volume-weighted ad_line/twiggs on us20 — research-only once those cover A/D poles.
+- Apply when: staffing WADL pods; prefer ad_line over wadl for the default grid.
+
 ### 2026-12-29 — roofing ships; SPY-beater; PBO holds 0.3
 - Context: Ehlers Roofing Filter solo **+177.9%** OOS90%; PBO arm keeps grid at **0.3**.
 - Lesson: HP→SSF roofing diversifies beside fisher/laguerre/ssf without inflating PBO (unlike decycler alone) — keep; skip soft triple onto dual.
