@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — rs_spy ships; omit from default PBO (loses SPY)
+- Context: Raw relative strength vs SPY solo **+5.4%** loses SPY with OOS10%; omit from default grid (PBO stays **0.3**).
+- Lesson: Unhedged RS ratio is much weaker than residual_momentum on us20 — resid already covers the SPY-relative pole.
+- Apply when: tempted to add plain RS beside resid; prefer residual_momentum.
+
 ### 2026-12-29 — t3 ships; omit from default PBO (loses SPY)
 - Context: Tillson T3 distance solo **−13.0%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Nested GD T3 is weaker than tema/mcginley on us20 — research-only once those cover adaptive-MA poles.

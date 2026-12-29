@@ -354,6 +354,7 @@ def test_all_profiles_are_explicit(name):
         ("twiggs_mf", "long_only"),
         ("decycler", "long_only"),
         ("t3", "long_only"),
+        ("rs_spy", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -485,6 +486,7 @@ def test_initial_analyst_horizons():
         "twiggs_mf": 21,
         "decycler": 40,
         "t3": 5,
+        "rs_spy": 63,
     }
 
 
