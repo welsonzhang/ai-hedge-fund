@@ -247,6 +247,7 @@ TrialKind = Literal[
     "resid_iqr",
     "resid_breakout",
     "beta_resid_sum",
+    "low_beta_mom",
 ]
 
 

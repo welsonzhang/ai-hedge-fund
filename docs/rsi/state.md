@@ -2167,3 +2167,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 11:09 UTC — after cycle 476
 - omit beta_resid_sum (+272.4%, PBO 0.3); next cycle 477 — diversify off residual-magnitude family
+
+## 2026-12-29 11:11 UTC — after cycle 477
+- omit low_beta_mom (+10.1% vs SPY); next cycle 478 vs dual champ

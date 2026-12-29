@@ -232,6 +232,7 @@ from hedge_fund.signals.resid_hmean import ResidHmeanModel
 from hedge_fund.signals.resid_iqr import ResidIqrModel
 from hedge_fund.signals.resid_breakout import ResidBreakoutModel
 from hedge_fund.signals.beta_resid_sum import BetaResidSumModel
+from hedge_fund.signals.low_beta_mom import LowBetaMomModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -469,6 +470,7 @@ _RESID_HMEAN_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-resid-hmean.yaml"
 _RESID_IQR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-resid-iqr.yaml"
 _RESID_BREAKOUT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-resid-breakout.yaml"
 _BETA_RESID_SUM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-beta-resid-sum.yaml"
+_LOW_BETA_MOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-low-beta-mom.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1553,6 +1555,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.08 if trial.scale is None else float(trial.scale)
         models[0] = BetaResidSumModel(tilt=tilt, scale=scale, min_sum=0.015, max_beta_ratio=0.9)
+    elif trial.kind == "low_beta_mom":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.25 if trial.scale is None else float(trial.scale)
+        lookback = 63 if trial.lookback_days is None else int(trial.lookback_days)
+        models[0] = LowBetaMomModel(mom_days=lookback, beta_days=lookback, tilt=tilt, scale=scale, min_mom=0.08, max_beta=0.85)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -2229,6 +2236,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "beta_resid_sum":
         mandate = _with_rebalance(_BETA_RESID_SUM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "low_beta_mom":
+        mandate = _with_rebalance(_LOW_BETA_MOM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

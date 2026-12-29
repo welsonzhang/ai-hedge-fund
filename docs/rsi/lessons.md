@@ -2008,3 +2008,6 @@
 
 ## 2026-12-29 11:09 UTC — beta_resid_sum omit (cycle 476)
 - Strong OOS 100% / +272% still raises PBO 0.2→0.3; residual-grid saturation — diversify away from resid magnitude variants
+
+## 2026-12-29 11:11 UTC — low_beta_mom omit (cycle 477)
+- Low-beta price momentum (+10.1%) loses SPY; raw price mom + beta ceiling weaker than residual magnitude family

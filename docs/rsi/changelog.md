@@ -849,3 +849,7 @@
 - Idea: falling short/long beta + positive 21d residual sum
 - Verify: fund +272.4% vs SPY ~+116.9%; WF 5/6 OOS 100%; dd=23.5%; PROMOTE False
 - PBO=0.3 (>0.2) with arm → omit; removed DEFAULT_DISTINCT_TRIALS arm
+
+## 2026-12-29 11:11 UTC — cycle 477 omit low_beta_mom
+- Idea: 63d momentum gated on beta ≤ 0.85 (diversify off resid magnitude)
+- Verify: fund +10.1% vs SPY ~+116.9%; WF 4/6 OOS 20%; PROMOTE False → omit
