@@ -2197,3 +2197,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 12:05 UTC — after cycle 486
 - KEEP ols_ir_mid (+224.5%, PBO 0.2); next cycle 487 vs dual champ
+
+## 2026-12-29 12:15 UTC — after cycle 487
+- KEEP resid_sum30 (+398.5%, PBO 0.2); next cycle 488 vs dual champ

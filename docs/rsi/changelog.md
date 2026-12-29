@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 12:15 UTC — cycle 487 KEEP resid_sum30 PBO 0.2 (+398.5% vs SPY +116.9%)
+
+- Mid residual sum (30d); WF 5/6 OOS 100%; distinct PBO **0.2** (held).
+- Keeper — leave in default grid; freeze off dual.
+
 ## 2026-12-29 12:05 UTC — cycle 486 KEEP ols_ir_mid PBO 0.2 (+224.5% vs SPY +116.9%)
 
 - Mid-horizon beta residual IR (42d); WF 3/6 OOS 90%; distinct PBO **0.2** (held).
