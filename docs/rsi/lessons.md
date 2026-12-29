@@ -1,3 +1,4 @@
+- resid_pos_sum (−6.6%): positive-only residual sum path-collapses; signed resid_sum/resid_ewm keepers win.
 - vol_scaled_mom (−2.6%): raw return IR loses SPY; residual IR keepers dominate (ols_ir family).
 - up_gap_hold (+2.0%): up-gap hold-through year-beats but total collapses; prefer overnight_gap / closing_strength keepers.
 - turnover_mom (−4.0%): high-turnover-day return sum path-collapses vs SPY; prefer volume_thrust / volume_resid keepers.

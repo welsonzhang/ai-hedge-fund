@@ -485,6 +485,7 @@ def test_all_profiles_are_explicit(name):
         ("turnover_mom", "long_only"),
         ("up_gap_hold", "long_only"),
         ("vol_scaled_mom", "long_only"),
+        ("resid_pos_sum", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -747,6 +748,7 @@ def test_initial_analyst_horizons():
         "turnover_mom": 21,
         "up_gap_hold": 20,
         "vol_scaled_mom": 42,
+        "resid_pos_sum": 21,
     }
 
 

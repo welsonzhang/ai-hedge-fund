@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 11:35 UTC — cycle 483 omit resid_pos_sum (−6.6% vs SPY +116.9%)
+
+- Positive-only residual sum collapses; signed resid_sum keeper remains the useful pole.
+
 ## 2026-12-29 11:33 UTC — cycle 482 omit vol_scaled_mom (−2.6% vs SPY +116.9%)
 
 - Raw return IR loses SPY; prefer residual IR keepers (ols_ir / residual_sharpe).
