@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft qstick3 triple dilutes dual peak
+- Context: qstick3 **+1083%** vs dual **+1150.7%**.
+- Lesson: Even a +154% QStick diversifier dilutes when carved from resid — freeze candle-washout sleeves off the dual with other non-resid grafts.
+- Apply when: tempted to graft QStick onto the live dual after PBO keep.
+
 ### 2026-12-29 — ret_z ships; omit from default PBO (near-SPY)
 - Context: Return z-score oversold solo **+97.2%** ≈ SPY **+98.1%**; PBO held **0.4** with or without it.
 - Lesson: Single-day return z is weaker than fisher/qstick washouts on us20 — research-only once those cover MR transform poles.
