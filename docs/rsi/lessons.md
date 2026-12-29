@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — heikin ships; omit from default PBO (loses SPY)
+- Context: Heikin-Ashi close ROC solo **−5.8%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: HA-smoothed momentum is weaker than raw mom/resid on us20 — research-only once those cover trend poles.
+- Apply when: staffing Heikin-Ashi pods; prefer residual_momentum over HA ROC for the default grid.
+
 ### 2026-12-29 — soft laguerre3 triple dilutes dual peak
 - Context: laguerre3 **+1094%** vs dual **+1150.7%**.
 - Lesson: Even a +151% Laguerre diversifier dilutes when carved from resid — freeze smooth-RSI sleeves off the dual with other non-resid grafts.

@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | heikin alpha | _pending_ | `done` — solo **−5.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | soft laguerre3 triple | _pending_ | `blocked` — **+1094%** dilutes dual |
 | 2026-12-29 | laguerre alpha + PBO | _pending_ | `done` — solo **+151.1%**; PBO arm **+151.1%**; PBO holds **0.4** |
 | 2026-12-29 | asi alpha | _pending_ | `done` — solo **+5.3%** loses SPY; omit default PBO (holds **0.4**) |

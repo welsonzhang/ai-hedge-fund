@@ -330,6 +330,7 @@ def test_all_profiles_are_explicit(name):
         ("vpt", "long_only"),
         ("asi", "long_only"),
         ("laguerre", "long_only"),
+        ("heikin", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -437,6 +438,7 @@ def test_initial_analyst_horizons():
         "vpt": 20,
         "asi": 20,
         "laguerre": 14,
+        "heikin": 20,
     }
 
 
