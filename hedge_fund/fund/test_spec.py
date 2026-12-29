@@ -480,6 +480,7 @@ def test_all_profiles_are_explicit(name):
         ("resid_breakout", "long_only"),
         ("beta_resid_sum", "long_only"),
         ("low_beta_mom", "long_only"),
+        ("rs_vol", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -737,6 +738,7 @@ def test_initial_analyst_horizons():
         "resid_breakout": 42,
         "beta_resid_sum": 63,
         "low_beta_mom": 63,
+        "rs_vol": 21,
     }
 
 

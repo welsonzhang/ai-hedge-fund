@@ -2011,3 +2011,6 @@
 
 ## 2026-12-29 11:11 UTC — low_beta_mom omit (cycle 477)
 - Low-beta price momentum (+10.1%) loses SPY; raw price mom + beta ceiling weaker than residual magnitude family
+
+## 2026-12-29 11:12 UTC — rs_vol omit (cycle 478)
+- Simple excess×rel_vol (+88.3%) loses SPY; beta-residual magnitude still dominates price-excess hybrids

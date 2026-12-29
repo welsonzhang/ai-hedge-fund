@@ -258,6 +258,7 @@ from hedge_fund.signals.resid_iqr import ResidIqrModel
 from hedge_fund.signals.resid_breakout import ResidBreakoutModel
 from hedge_fund.signals.beta_resid_sum import BetaResidSumModel
 from hedge_fund.signals.low_beta_mom import LowBetaMomModel
+from hedge_fund.signals.rs_vol import RsVolModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -500,6 +501,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "resid_breakout": ResidBreakoutModel,
     "beta_resid_sum": BetaResidSumModel,
     "low_beta_mom": LowBetaMomModel,
+    "rs_vol": RsVolModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

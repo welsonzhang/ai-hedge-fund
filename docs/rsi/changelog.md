@@ -853,3 +853,7 @@
 ## 2026-12-29 11:11 UTC — cycle 477 omit low_beta_mom
 - Idea: 63d momentum gated on beta ≤ 0.85 (diversify off resid magnitude)
 - Verify: fund +10.1% vs SPY ~+116.9%; WF 4/6 OOS 20%; PROMOTE False → omit
+
+## 2026-12-29 11:12 UTC — cycle 478 omit rs_vol
+- Idea: excess return vs SPY gated on elevated relative volume
+- Verify: fund +88.3% vs SPY ~+116.9%; WF 4/6 OOS 40%; PROMOTE False → omit
