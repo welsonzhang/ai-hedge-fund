@@ -1,3 +1,4 @@
+- dollar_thrust (+165.7%, PBO 0.3): dollar-vol thrust beats SPY but inflates PBO; omit from grid (volume_thrust keeper stays).
 - clv_resid (−20.8%): CLV×resid gate loses SPY; volume_resid hybrid worked, CLV hybrid did not.
 - volume_resid (+157.6%, PBO 0.2): residual×relvol hybrid beats SPY; complements volume_thrust/ols_ir; freeze off dual.
 - up_resid (−3.0%): up-day residual mean path-collapses vs SPY; downside_resid keeper is the useful pole.

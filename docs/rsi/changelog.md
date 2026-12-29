@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 11:20 UTC — cycle 479 omit dollar_thrust (+165.7%, PBO 0.3→0.2)
+
+- Dollar-volume thrust beats SPY (+165.7% vs +116.9%) but raises distinct PBO 0.2→0.3; arm removed; PBO restored **0.2**.
+
 ## 2026-12-29 08:44 UTC — cycle456 clv_resid OMIT (−20.8% vs SPY +116.9%)
 
 - CLV × residual hybrid loses SPY hard; WF 0/6. Prefer separate closing_strength / ols_ir keepers.

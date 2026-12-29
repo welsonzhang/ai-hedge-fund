@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.3** (typical/range/suw/mid/stochastic/obv/mfi/aroon/trix/dpo/vortex/coppock/fisher/qstick/schaff/demarker/chande_fo/ii/laguerre/alligator/tema/fractal/ad_line/mcginley/twiggs_mf/frama/roofing/bandpass/stiffness/ttm_squeeze/waddah/hilbert/projection/volume_flow/residual_vol/residual_sharpe/downside_capture/treynor/coskew/net_pressure/closing_strength/idio_slope/residual_accel/residual_corr/volume_thrust kept; omit body_momentum/gap_momentum/high_low_ratio/drawdown_recovery/return_entropy/vw_momentum/intraday_mom/overnight_drift/range_expansion/price_volume_corr/beta_stability/residual_kurtosis/downside_beta/er_momentum/residual_skew/idio_sortino/jensen_alpha/volume_breakout/vol_ratio/tail_ratio/calmar/omega/mom_atr/sortino/adv_trend/adaptive_mom/trend_r2/upside_capture/beta_break/correlation_break/fractal_dim/gap_thrust/elder_therm/price_channel/ehlers_cg/ravi/adaptive_cci/mesa_phase/zero_lag_macd/twin_range/darvas/vhf/choppiness/accel_bands/dual_thrust/percent_rank/vzo/highpass/kalman/itrend/sinewave/mama/alma/wadl/vol_roc/skew/ulcer/rainbow/elder_impulse/autocorr/hurst/rs_spy/t3/decycler/chandelier/kama/bb_pctb/ssf/dema/hull/gator/zlema/vidya/cyber_cycle/cog/klinger/rwi/pivot/vol_osc/heikin/asi/vpt/connors_rsi/smi/wad/pgo/chaikin_vol/tsi/stoch_rsi/vwap_dist/ichimoku/rvi/pvi/ret_z/hv_rank/psar/nvi/linreg/awesome/emv/bop/cmo/kst/chaikin_osc/roc/mass_index/elder_ray/supertrend/ppo/keltner/ultimate_osc/macd/force_index/adx/williams_r/cci/rsi_osc/cmf/amihud/nr7/high/low/open/down_streak/volume_trend/squeeze/body/lower_wick/max_avg_upper_wick). Freeze non-resid sleeves off dual.
+1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.2** (typical/range/suw/mid/stochastic/obv/mfi/aroon/trix/dpo/vortex/coppock/fisher/qstick/schaff/demarker/chande_fo/ii/laguerre/alligator/tema/fractal/ad_line/mcginley/twiggs_mf/frama/roofing/bandpass/stiffness/ttm_squeeze/waddah/hilbert/projection/volume_flow/residual_vol/residual_sharpe/downside_capture/treynor/coskew/net_pressure/closing_strength/idio_slope/residual_accel/residual_corr/volume_thrust/resid_persistence/ols_ir/downside_resid/volume_resid/ols_ir_fast/ols_sortino/resid_slope/resid_sum/resid_ewm/resid_median/resid_sum10/vol_resid_sum/resid_delta/resid_trim kept; omit dollar_thrust/rs_vol/low_beta_mom/beta_resid_sum/resid_breakout/resid_iqr/resid_hmean/resid_winsor/resid_ewm5/ols_calmar/resid_sum63/resid_pos_frac/resid_vol_contract/body_momentum/gap_momentum/high_low_ratio/drawdown_recovery/return_entropy/vw_momentum/intraday_mom/overnight_drift). Freeze non-resid sleeves off dual.
 2. Freeze resid scale/hl/lb/weights/maxpos/relvol/min_avg_clv/min_ER/max_avg_upper_wick.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -2173,3 +2173,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 11:12 UTC — after cycle 478
 - omit rs_vol (+88.3% vs SPY); next cycle 479 vs dual champ
+
+## 2026-12-29 11:20 UTC — after cycle 479
+- omit dollar_thrust (+165.7%, PBO 0.3→0.2 restored); next cycle 480 vs dual champ
