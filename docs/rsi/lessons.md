@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — cci ships; omit from default PBO (inflates)
+- Context: CCI oversold solo **+98.4%** ≈ SPY; adding it raised PBO **0.4→0.5**. Omitting restores **0.4**.
+- Lesson: Near-SPY oscillator arms can still inflate PBO once stochastic/mfi cover MR hygiene — research-only.
+- Apply when: tempted to stack more typical-price oscillators into the distinct grid.
+
 ### 2026-12-29 — mfi ships; SPY-beater; PBO holds 0.4
 - Context: Money Flow Index oversold solo **+172.1%**; PBO arm **+172.1%** vs SPY. PBO stays **0.4**.
 - Lesson: Volume-weighted RSI-style oversold (MFI) diversifies without inflating PBO — keep in default grid beside stochastic/obv.
