@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — williams_r ships; omit from default PBO (inflates)
+- Context: Williams %R oversold solo **+139.9%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
+- Lesson: %R is too collinear with stochastic for PBO hygiene once stochastic is in the grid — research-only.
+- Apply when: tempted to add inverted-range oscillators next to stochastic.
+
+### 2026-12-29 — soft mfi3 triple dilutes dual peak
+- Context: mfi3 **+1114%** vs dual **+1150.7%**.
+- Lesson: MFI sleeve also dilutes when carved from resid — freeze oscillator sleeves off the dual.
+- Apply when: tempted to graft MFI onto the live dual after PBO keep.
+
 ### 2026-12-29 — cci ships; omit from default PBO (inflates)
 - Context: CCI oversold solo **+98.4%** ≈ SPY; adding it raised PBO **0.4→0.5**. Omitting restores **0.4**.
 - Lesson: Near-SPY oscillator arms can still inflate PBO once stochastic/mfi cover MR hygiene — research-only.

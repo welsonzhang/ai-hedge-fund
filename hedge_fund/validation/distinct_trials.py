@@ -51,6 +51,7 @@ TrialKind = Literal[
     "rsi_osc",
     "mfi",
     "cci",
+    "williams_r",
 ]
 
 
@@ -262,7 +263,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=30.0,
     ),
-    # cci wired but omitted — near-SPY (+98.4%) yet raised PBO 0.4→0.5.
+    # cci / williams_r wired but omitted — near-SPY or SPY-beat yet raise PBO
+    # above stochastic hygiene floor (collinear range-position MR).
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

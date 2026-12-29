@@ -283,6 +283,7 @@ def test_all_profiles_are_explicit(name):
         ("rsi_osc", "long_only"),
         ("mfi", "long_only"),
         ("cci", "long_only"),
+        ("williams_r", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -343,6 +344,7 @@ def test_initial_analyst_horizons():
         "rsi_osc": 10,
         "mfi": 10,
         "cci": 10,
+        "williams_r": 10,
     }
 
 
