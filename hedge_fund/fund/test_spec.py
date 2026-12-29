@@ -477,6 +477,7 @@ def test_all_profiles_are_explicit(name):
         ("resid_winsor", "long_only"),
         ("resid_hmean", "long_only"),
         ("resid_iqr", "long_only"),
+        ("resid_breakout", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -731,6 +732,7 @@ def test_initial_analyst_horizons():
         "resid_winsor": 42,
         "resid_hmean": 42,
         "resid_iqr": 42,
+        "resid_breakout": 42,
     }
 
 

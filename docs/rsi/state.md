@@ -2161,3 +2161,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 10:54 UTC — after cycle 474
 - omit resid_iqr (+208.2%, PBO 0.3); next cycle 475 vs dual champ
+
+## 2026-12-29 10:55 UTC — after cycle 475
+- omit resid_breakout (+2.2% vs SPY); next cycle 476 vs dual champ

@@ -2002,3 +2002,6 @@
 
 ## 2026-12-29 10:54 UTC — resid_iqr omit (cycle 474)
 - IQR-scaled residual mean (+208%, PBO 0.3) joins soft-robust variants that inflate grid PBO; keep hard trim/median/sum
+
+## 2026-12-29 10:55 UTC — resid_breakout omit (cycle 475)
+- Cum-residual near-high (+2.2%) loses SPY; prefer raw magnitude (sum/ewm) over path-high proximity

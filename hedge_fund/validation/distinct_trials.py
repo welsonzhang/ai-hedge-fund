@@ -245,6 +245,7 @@ TrialKind = Literal[
     "resid_winsor",
     "resid_hmean",
     "resid_iqr",
+    "resid_breakout",
 ]
 
 
