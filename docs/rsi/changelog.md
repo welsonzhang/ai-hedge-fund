@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | frama alpha + PBO | _pending_ | `done` — solo **+151.9%**; PBO arm **+151.9%**; PBO holds **0.3** |
 | 2026-12-29 | rs_spy alpha | _pending_ | `done` — solo **+5.4%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | t3 alpha | _pending_ | `done` — solo **−13.0%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | decycler alpha | _pending_ | `done` — solo **−7.7%** loses SPY; omit default PBO (holds **0.3**) |

@@ -115,6 +115,7 @@ from hedge_fund.signals.fractal import FractalModel
 from hedge_fund.signals.ad_line import AdLineModel
 from hedge_fund.signals.mcginley import McginleyModel
 from hedge_fund.signals.twiggs_mf import TwiggsMfModel
+from hedge_fund.signals.frama import FramaModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -235,6 +236,7 @@ _FRACTAL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-fractal.yaml"
 _AD_LINE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ad-line.yaml"
 _MCGINLEY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-mcginley.yaml"
 _TWIGGS_MF_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-twiggs-mf.yaml"
+_FRAMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-frama.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -754,6 +756,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.3 if trial.scale is None else float(trial.scale)
         models[0] = TwiggsMfModel(lookback_days=lookback, tilt=tilt, scale=scale, min_tmf=0.0)
+    elif trial.kind == "frama":
+        lookback = 16 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.04 if trial.scale is None else float(trial.scale)
+        models[0] = FramaModel(lookback_days=lookback, tilt=tilt, scale=scale, min_dist=0.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1079,6 +1086,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "twiggs_mf":
         mandate = _with_rebalance(_TWIGGS_MF_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "frama":
+        mandate = _with_rebalance(_FRAMA_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

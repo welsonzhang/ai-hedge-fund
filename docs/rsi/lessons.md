@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — frama ships; SPY-beater; PBO holds 0.3
+- Context: Fractal Adaptive MA distance solo **+151.9%**; PBO arm keeps grid at **0.3**.
+- Lesson: Fractal-dimension adaptive EMA diversifies beside kama/mcginley/tema without inflating PBO — keep; skip soft triple onto dual.
+- Apply when: staffing FRAMA pods after kama/mcginley coverage.
+
 ### 2026-12-29 — rs_spy ships; omit from default PBO (loses SPY)
 - Context: Raw relative strength vs SPY solo **+5.4%** loses SPY with OOS10%; omit from default grid (PBO stays **0.3**).
 - Lesson: Unhedged RS ratio is much weaker than residual_momentum on us20 — resid already covers the SPY-relative pole.

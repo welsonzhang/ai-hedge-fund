@@ -133,6 +133,7 @@ from hedge_fund.signals.twiggs_mf import TwiggsMfModel
 from hedge_fund.signals.decycler import DecyclerModel
 from hedge_fund.signals.t3 import T3Model
 from hedge_fund.signals.rs_spy import RsSpyModel
+from hedge_fund.signals.frama import FramaModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -250,6 +251,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "decycler": DecyclerModel,
     "t3": T3Model,
     "rs_spy": RsSpyModel,
+    "frama": FramaModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
