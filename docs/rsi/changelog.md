@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 08:26 UTC — cycle451 downside_resid KEEP PBO 0.2 (+151.6% vs SPY +116.9%)
+
+- Down-market beta residual mean; WF 4/6 OOS 60%; distinct PBO **0.2** (held).
+- Keeper — leave in default grid; freeze off dual.
+
 ## 2026-12-29 08:20 UTC — cycle450 clv_volume OMIT (+24.7% vs SPY +116.9%)
 
 - CLV×relvol product loses SPY; WF 2/6. Prefer closing_strength / volume_thrust keepers.
