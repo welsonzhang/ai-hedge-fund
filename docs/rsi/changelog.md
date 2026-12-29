@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | percent_rank alpha | _pending_ | `done` — solo **−10.3%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | waddah alpha + PBO | _pending_ | `done` — solo **+129.7%**; PBO arm **+129.7%**; PBO holds **0.3** |
 | 2026-12-29 | vzo alpha | _pending_ | `done` — solo **+69.3%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | highpass alpha | _pending_ | `done` — solo **−21.4%** loses SPY; omit default PBO (holds **0.3**) |

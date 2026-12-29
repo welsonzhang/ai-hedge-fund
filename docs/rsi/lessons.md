@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — percent_rank ships; omit from default PBO (loses SPY)
+- Context: Percent-rank of 20d return solo **−10.3%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Historical return percentile is weaker than momentum/roc/ret_z poles on us20 — research-only once those cover return-rank.
+- Apply when: staffing percent-rank pods; prefer momentum or close_percentile for the default grid.
+
 ### 2026-12-29 — waddah ships; SPY-beater; PBO holds 0.3
 - Context: Waddah Attar Explosion solo **+129.7%** OOS60%; PBO arm keeps grid at **0.3**.
 - Lesson: MACD-hist vs BB-width explosion diversifies beside macd/bb_pctb/ttm_squeeze without inflating PBO — keep; skip soft triple onto dual.

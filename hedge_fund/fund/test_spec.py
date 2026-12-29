@@ -376,6 +376,7 @@ def test_all_profiles_are_explicit(name):
         ("highpass", "long_only"),
         ("vzo", "long_only"),
         ("waddah", "long_only"),
+        ("percent_rank", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -529,6 +530,7 @@ def test_initial_analyst_horizons():
         "highpass": 48,
         "vzo": 14,
         "waddah": 26,
+        "percent_rank": 20,
     }
 
 
