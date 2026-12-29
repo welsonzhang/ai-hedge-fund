@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle432 — gap_momentum omit (loses SPY) — 2026-12-29 07:47 UTC
+- Challenger fund=-10.7% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
+- Cum overnight gap underperforms (prefer overnight_gap; overnight_drift already omitted).
+
 ## cycle431 — volume_thrust keep PBO 0.3 (+115.8%) — 2026-12-29 07:47 UTC
 - Challenger fund=+115.8% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 70%.
 - Distinct gate with volume_thrust arm: PBO **0.3** (held). Keeper — leave in default grid.
