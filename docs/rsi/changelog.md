@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle411 — residual_skew omit (loses SPY) — 2026-12-29 06:49 UTC
+- Challenger fund=-2.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
+- Positive resid skew + mean underperforms (raw skew already omitted).
+
 ## cycle410 — idio_sortino omit (loses SPY) — 2026-12-29 06:48 UTC
 - Challenger fund=+1.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 10%.
 - Resid mean/downside-dev underperforms (prefer residual_sharpe).

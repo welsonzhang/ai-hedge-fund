@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — residual_skew ships; omit from default PBO (loses SPY)
+- Context: Positive resid skew + mean solo **−2.6%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Resid skew is weaker than residual_sharpe / residual_vol on us20 — research-only (raw skew already omitted).
+- Apply when: staffing resid-skew pods; prefer residual_sharpe for the default grid.
+
 ### 2026-12-29 — idio_sortino ships; omit from default PBO (loses SPY)
 - Context: Idio Sortino (resid mean / downside-dev) solo **+1.6%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Idio Sortino is weaker than residual_sharpe (full resid vol) on us20 — research-only; downside-only denom does not help.
