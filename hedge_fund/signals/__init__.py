@@ -165,6 +165,7 @@ from hedge_fund.signals.twin_range import TwinRangeModel
 from hedge_fund.signals.zero_lag_macd import ZeroLagMacdModel
 from hedge_fund.signals.hilbert import HilbertModel
 from hedge_fund.signals.projection import ProjectionModel
+from hedge_fund.signals.mesa_phase import MesaPhaseModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -314,6 +315,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "zero_lag_macd": ZeroLagMacdModel,
     "hilbert": HilbertModel,
     "projection": ProjectionModel,
+    "mesa_phase": MesaPhaseModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

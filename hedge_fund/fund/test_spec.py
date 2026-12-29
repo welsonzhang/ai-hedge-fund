@@ -387,6 +387,7 @@ def test_all_profiles_are_explicit(name):
         ("zero_lag_macd", "long_only"),
         ("hilbert", "long_only"),
         ("projection", "long_only"),
+        ("mesa_phase", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -551,6 +552,7 @@ def test_initial_analyst_horizons():
         "zero_lag_macd": 26,
         "hilbert": 20,
         "projection": 14,
+        "mesa_phase": 20,
     }
 
 

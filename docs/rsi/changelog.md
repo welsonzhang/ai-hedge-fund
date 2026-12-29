@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle384 — mesa_phase omit (loses SPY) — 2026-12-29 06:02 UTC
+- Challenger fund=+28.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 20%.
+- MESA phase-rate + SMA filter underperforms; phase delta alone too noisy.
+
 ## cycle383 — projection keep PBO 0.3 (+114.6%) — 2026-12-29 06:01 UTC
 - Solo weekly fund=+114.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 50%.
 - Distinct gate with projection arm: PBO **0.3** (held). Keeper — leave in default grid.
