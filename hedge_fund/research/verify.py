@@ -21,6 +21,7 @@ class YearRow:
     fund_return: float
     benchmark_return: float
     beat: bool
+    partial: bool = False
 
 
 @dataclass(frozen=True)
@@ -58,8 +59,10 @@ def format_verify_report(report: VerifyReport) -> str:
         f"PROMOTE {report.promote}",
     ]
     for y in report.years:
+        flag = " partial" if y.partial else ""
         lines.append(
-            f"  {y.year}: fund={y.fund_return:+.1%} spy={y.benchmark_return:+.1%} beat={y.beat}"
+            f"  {y.year}: fund={y.fund_return:+.1%} spy={y.benchmark_return:+.1%} "
+            f"beat={y.beat}{flag}"
         )
     if report.artifact:
         lines.append(f"ARTIFACT {report.artifact}")
@@ -100,6 +103,7 @@ def build_verify_report(
             fund_return=y.fund_return,
             benchmark_return=y.benchmark_return,
             beat=y.beat_benchmark,
+            partial=y.partial,
         )
         for y in challenger_wf.years
     )
@@ -154,8 +158,8 @@ def run_verify(
         rr = backtest_fund(Fund(load_spec(champ), blind=True), s, e, data, uni)
         return rr.metrics.total_return_pct, rr.metrics.benchmark_return_pct
 
-    wf_c = walk_forward_calendar(run_c)
-    wf_m = walk_forward_calendar(run_m)
+    wf_c = walk_forward_calendar(run_c, start=start, end=end)
+    wf_m = walk_forward_calendar(run_m, start=start, end=end)
     n = min(len(r_c.nav), len(r_m.nav))
     trials = [
         TrialCurve("champ", list(r_m.nav)[:n], list(r_m.benchmark_nav)[:n]),
@@ -198,6 +202,8 @@ def run_verify(
                 "wf": f"{report.challenger_wf_beat}/{report.challenger_wf_years}",
                 "oos": report.challenger_oos_beat_rate,
                 "flip": report.promote,
+                "start": start,
+                "end": end,
             }
         )
         path.write_text(json.dumps(payload, indent=2))

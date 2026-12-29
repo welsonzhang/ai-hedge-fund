@@ -8,12 +8,20 @@ from hedge_fund.research.verify import (
 from hedge_fund.validation.walk_forward import WalkForwardReport, YearResult
 
 
-def _wf(beats: list[bool]) -> WalkForwardReport:
+def _wf(beats: list[bool], *, partial_last: bool = False) -> WalkForwardReport:
     years = []
     for i, beat in enumerate(beats):
         fund = 0.20 if beat else 0.10
         spy = 0.15
-        years.append(YearResult(year=2021 + i, fund_return=fund, benchmark_return=spy))
+        partial = partial_last and i == len(beats) - 1
+        years.append(
+            YearResult(
+                year=2021 + i,
+                fund_return=fund,
+                benchmark_return=spy,
+                partial=partial,
+            )
+        )
     return WalkForwardReport(years=tuple(years))
 
 
@@ -70,3 +78,27 @@ def test_build_verify_report_promotes_when_gates_pass():
     text = format_verify_report(report)
     assert "PROMOTE True" in text
     assert "ARTIFACT /tmp/x.json" in text
+
+
+def test_format_verify_report_marks_partial_year():
+    years = []
+    for i in range(5):
+        years.append(YearResult(year=2021 + i, fund_return=0.2, benchmark_return=0.15))
+    years.append(YearResult(year=2026, fund_return=-0.1, benchmark_return=0.09, partial=True))
+    wf = WalkForwardReport(years=tuple(years))
+    report = build_verify_report(
+        challenger_return=1.0,
+        incumbent_return=0.9,
+        spy_return=0.5,
+        challenger_sharpe=1.0,
+        challenger_max_dd=0.2,
+        challenger_wf=wf,
+        incumbent_wf=wf,
+        challenger_oos_beat_rate=1.0,
+        incumbent_oos_beat_rate=1.0,
+    )
+    text = format_verify_report(report)
+    assert "2026:" in text and "partial" in text
+    assert report.years[-1].partial is True
+    d = verify_report_dict(report)
+    assert d["years"][-1]["partial"] is True
