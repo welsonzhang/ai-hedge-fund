@@ -322,6 +322,7 @@ def test_all_profiles_are_explicit(name):
         ("stoch_rsi", "long_only"),
         ("intraday_intensity", "long_only"),
         ("tsi", "long_only"),
+        ("chaikin_vol", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -421,6 +422,7 @@ def test_initial_analyst_horizons():
         "stoch_rsi": 14,
         "intraday_intensity": 21,
         "tsi": 25,
+        "chaikin_vol": 10,
     }
 
 

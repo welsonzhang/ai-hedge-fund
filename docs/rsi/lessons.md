@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — chaikin_vol ships; omit from default PBO (loses SPY)
+- Context: Chaikin Volatility contraction solo **−7.6%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: Range-EMA ROC squeeze is weaker than vol_contraction/NR7 on us20 — research-only once those cover squeeze poles.
+- Apply when: staffing Chaikin Vol pods; prefer NR7/vol_contraction over CV for the default grid.
+
 ### 2026-12-29 — tsi ships; omit from default PBO (near-SPY)
 - Context: True Strength Index solo **+99.7%** near SPY **+98.1%**; omit from default grid (PBO stays **0.4**).
 - Lesson: Double-smoothed momentum is near-benchmark on us20 — research-only once MACD/ROC/CMO cover momentum washouts.
