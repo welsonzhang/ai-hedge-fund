@@ -492,6 +492,7 @@ def test_all_profiles_are_explicit(name):
         ("resid_sum30", "long_only"),
         ("resid_sum15", "long_only"),
         ("ols_sortino_fast", "long_only"),
+        ("ols_sortino_mid", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -761,6 +762,7 @@ def test_initial_analyst_horizons():
         "resid_sum30": 30,
         "resid_sum15": 15,
         "ols_sortino_fast": 21,
+        "ols_sortino_mid": 42,
     }
 
 

@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 12:38 UTC — cycle 490 KEEP ols_sortino_mid PBO 0.2 (+236.2% vs SPY +116.9%)
+
+- Mid residual Sortino (42d); WF 4/6 OOS 90%; distinct PBO **0.2** (held).
+- Keeper — leave in default grid; freeze off dual.
+
 ## 2026-12-29 12:28 UTC — cycle 489 KEEP ols_sortino_fast PBO 0.2 (+243.9% vs SPY +116.9%)
 
 - Fast residual Sortino (21d); WF 5/6 OOS 90%; distinct PBO **0.2** (held).

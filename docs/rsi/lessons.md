@@ -1,3 +1,4 @@
+- ols_sortino_mid (+236.2%, PBO 0.2): 42d residual Sortino fills fast/slow gap; IR+Sortino mid pair both keep.
 - ols_sortino_fast (+243.9%, PBO 0.2): 21d residual Sortino complements ols_sortino(63); safe keeper.
 - resid_sum15 (−5.0%): 15d residual sum path-collapses; keep sum10/21/30, skip 15/63.
 - resid_sum30 (+398.5%, PBO 0.2): 30d residual sum fills gap between sum10/sum21; strong keeper (sum63 failed).
