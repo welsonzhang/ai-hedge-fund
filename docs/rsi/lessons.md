@@ -1,3 +1,4 @@
+- atr_squeeze_mom (+2.2%): multi-window ATR squeeze×mom fails; do not collide with existing vol_contraction name.
 - residual_hit (+21.8%): hit-rate of positive resid loses SPY; prefer magnitude (resid mom/sharpe/slope).
 - alpha_tstat (+110.9%) soft SPY beat; significance-scaled Jensen still trails dual resid champ.
 - low_corr_mom (+64.8%): corr-ceiling × raw mom loses SPY; prefer residual_corr/idio_slope keepers.

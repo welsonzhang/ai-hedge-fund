@@ -10,27 +10,25 @@ from hedge_fund.signals.vol_contraction import VolContractionModel
 
 
 class _Bar:
-    def __init__(self, time: str, o: float, h: float, l: float, c: float) -> None:
+    def __init__(self, time: str, *, high: float, low: float, close: float) -> None:
         self.time = time
-        self.open = o
-        self.high = h
-        self.low = l
-        self.close = c
-        self.volume = 1_000_000.0
+        self.open = close
+        self.high = high
+        self.low = low
+        self.close = close
+        self.volume = 1_000_000
 
 
-def _bars(n: int) -> list[_Bar]:
-    day0 = date(2024, 1, 1)
-    out = []
-    px = 100.0
-    for i in range(n):
-        # early wide range, late narrow + uptrend
-        width = 3.0 if i < n // 2 else 0.8
-        h, l = px + width, px - width
-        c = px + 0.3
-        out.append(_Bar((day0 + timedelta(days=i)).isoformat(), px, h, l, c))
-        px *= 1.004
-    return out
+def _quiet_then(n: int, *, last_high: float, last_low: float) -> list[_Bar]:
+    start = date(2024, 1, 1)
+    bars = [
+        _Bar((start + timedelta(days=i)).isoformat(), high=102.0, low=98.0, close=100.0)
+        for i in range(n - 1)
+    ]
+    bars.append(
+        _Bar((start + timedelta(days=n - 1)).isoformat(), high=last_high, low=last_low, close=100.0)
+    )
+    return bars
 
 
 class _Data:
@@ -42,20 +40,16 @@ class _Data:
         return [b for b in self._bars if start <= b.time[:10] <= end]
 
 
-def test_vol_contraction_emits():
-    model = VolContractionModel(tilt=1.0, min_ret=0.0, max_ratio=1.5, scale=1.0)
-    data = _Data(_bars(80))
-    sig = model.predict("AAPL", data.as_of, data)
-    assert not sig.metadata.get("abstained"), sig.metadata
-    assert "ratio" in sig.metadata
-    assert 0.0 <= sig.value <= 1.0
+def test_vol_contraction_prefers_squeeze():
+    squeeze = _quiet_then(30, last_high=100.5, last_low=99.5)
+    expand = _quiet_then(30, last_high=110.0, last_low=90.0)
+    model = VolContractionModel(tilt=1.0, max_atr_ratio=1.0, scale=0.5)
+    a = model.predict("AAPL", _Data(squeeze).as_of, _Data(squeeze))
+    b = model.predict("AAPL", _Data(expand).as_of, _Data(expand))
+    assert a.value > b.value
+    assert b.value == 0.0
 
 
 def test_vol_contraction_rejects_bad_scale():
-    with pytest.raises(ValueError, match="scale"):
+    with pytest.raises(ValueError, match="max_atr_ratio|scale"):
         VolContractionModel(scale=0)
-
-
-def test_vol_contraction_rejects_bad_windows():
-    with pytest.raises(ValueError, match="long_atr"):
-        VolContractionModel(short_atr=20, long_atr=10)

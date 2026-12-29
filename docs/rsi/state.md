@@ -2079,3 +2079,5 @@ Last: cycle441 omit alpha_tstat (+110.9%); champ +1150.7% PBO 0.3; 2026-12-29 07
 Last: cycle442 omit residual_hit (+21.8%); champ +1150.7% PBO 0.3; 2026-12-29 07:56 UTC
 
 Last: cycle443 omit vol_contraction (+2.2%); champ +1150.7% PBO 0.3; 2026-12-29 07:57 UTC
+
+Last: cycle444 omit atr_squeeze_mom (+2.2%); restored vol_contraction; champ +1150.7% PBO 0.3; 2026-12-29 07:58 UTC

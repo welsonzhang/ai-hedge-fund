@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 07:58 UTC — cycle443/444 fix: restore vol_contraction; atr_squeeze_mom OMIT (+2.2%)
+
+- Accidental overwrite of existing vol_contraction; restored prior ATR-compression API.
+- Retried idea as atr_squeeze_mom (short/long ATR% × mom): +2.2% vs SPY +98.1%, WF 0/5.
+
 ## 2026-12-29 07:57 UTC — cycle443 vol_contraction OMIT (+2.2% vs SPY +98.1%)
 
 - Short/long ATR% contraction × mom loses SPY; WF 0/5.
