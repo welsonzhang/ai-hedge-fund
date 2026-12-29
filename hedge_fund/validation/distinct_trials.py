@@ -218,6 +218,7 @@ TrialKind = Literal[
     "resid_range",
     "beta_adj_clv",
     "resid_persistence",
+    "resid_skew_mom",
 ]
 
 

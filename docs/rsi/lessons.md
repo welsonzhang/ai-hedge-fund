@@ -1,3 +1,4 @@
+- resid_skew_mom (−14.3%): skew+mean still loses SPY; prefer resid_persistence ACF over higher moments.
 - resid_persistence (+249%, WF 6/6): residual ACF(1)+mean keeps PBO 0.3→0.2; strong residual-structure keeper; freeze off dual.
 - beta_adj_clv (+76.1%): CLV gated by max beta loses SPY; weaker than closing_strength/treynor.
 - resid_range (+75.4%): high residual share alone loses SPY; prefer residual magnitude keepers.

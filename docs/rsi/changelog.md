@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 08:12 UTC — cycle448 resid_skew_mom OMIT (−14.3% vs SPY +116.9%)
+
+- Residual skew + mean gate loses SPY (raw residual_skew also lost); WF 3/6.
+
 ## 2026-12-29 08:11 UTC — cycle447 resid_persistence KEEP PBO 0.2 (+249.0% vs SPY +116.9%)
 
 - Residual ACF(1) gated on +mean; WF 6/6 OOS 100%; distinct gate PBO **0.2** (was 0.3).
