@@ -286,6 +286,7 @@ def test_all_profiles_are_explicit(name):
         ("williams_r", "long_only"),
         ("adx", "long_only"),
         ("force_index", "long_only"),
+        ("macd", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -349,6 +350,7 @@ def test_initial_analyst_horizons():
         "williams_r": 10,
         "adx": 20,
         "force_index": 10,
+        "macd": 20,
     }
 
 

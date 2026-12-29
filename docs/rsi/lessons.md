@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — macd ships; omit from default PBO (loses SPY)
+- Context: MACD histogram-oversold solo **−13.8%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Classic MACD washout is too weak on us20 once ema_spread/return_accel cover EMA-gap momentum — research-only.
+- Apply when: tempted to add another EMA-diff oscillator; prefer keeping ema_spread in the grid over MACD hist.
+
 ### 2026-12-29 — force_index ships; omit from default PBO (loses SPY)
 - Context: Elder Force Index (return×relvol EMA) oversold solo **−16.5%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Dimensionless FI selling-exhaustion alone is too weak on us20 — research-only once OBV/MFI already cover volume-confirm MR.

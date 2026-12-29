@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | macd alpha | _pending_ | `done` — solo **−13.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | force_index alpha | _pending_ | `done` — solo **−16.5%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | adx alpha | _pending_ | `done` — solo **+139.2%**; omit default PBO (inflates to **0.7**) |
 | 2026-12-29 | williams_r alpha | _pending_ | `done` — solo **+139.9%**; omit default PBO (inflates to **0.5**) |

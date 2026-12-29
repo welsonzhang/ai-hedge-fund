@@ -54,6 +54,7 @@ TrialKind = Literal[
     "williams_r",
     "adx",
     "force_index",
+    "macd",
 ]
 
 
@@ -265,8 +266,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=30.0,
     ),
-    # cci / williams_r / adx / force_index wired but omitted — inflate PBO or
-    # lose SPY without cutting PBO further (FI solo −16.5%).
+    # cci / williams_r / adx / force_index / macd wired but omitted — inflate
+    # PBO or lose SPY without cutting PBO further (FI −16.5%, MACD −13.8%).
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
