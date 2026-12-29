@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 11:33 UTC — cycle 482 omit vol_scaled_mom (−2.6% vs SPY +116.9%)
+
+- Raw return IR loses SPY; prefer residual IR keepers (ols_ir / residual_sharpe).
+
 ## 2026-12-29 11:31 UTC — cycle 481 omit up_gap_hold (+2.0% vs SPY +116.9%)
 
 - Up-gap hold-through mean year-beats often but path collapses; omit from default grid.

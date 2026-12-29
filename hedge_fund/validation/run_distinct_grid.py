@@ -237,6 +237,7 @@ from hedge_fund.signals.rs_vol import RsVolModel
 from hedge_fund.signals.dollar_thrust import DollarThrustModel
 from hedge_fund.signals.turnover_mom import TurnoverMomModel
 from hedge_fund.signals.up_gap_hold import UpGapHoldModel
+from hedge_fund.signals.vol_scaled_mom import VolScaledMomModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -479,6 +480,7 @@ _RS_VOL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-rs-vol.yaml"
 _DOLLAR_THRUST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-dollar-thrust.yaml"
 _TURNOVER_MOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-turnover-mom.yaml"
 _UP_GAP_HOLD_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-up-gap-hold.yaml"
+_VOL_SCALED_MOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vol-scaled-mom.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1588,6 +1590,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.02 if trial.scale is None else float(trial.scale)
         models[0] = UpGapHoldModel(lookback_days=lookback, tilt=tilt, scale=scale, min_hold=0.005)
+    elif trial.kind == "vol_scaled_mom":
+        lookback = 63 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 1.5 if trial.scale is None else float(trial.scale)
+        models[0] = VolScaledMomModel(lookback_days=lookback, tilt=tilt, scale=scale, min_ir=0.4)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -2279,6 +2286,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "up_gap_hold":
         mandate = _with_rebalance(_UP_GAP_HOLD_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "vol_scaled_mom":
+        mandate = _with_rebalance(_VOL_SCALED_MOM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

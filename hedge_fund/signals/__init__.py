@@ -262,6 +262,7 @@ from hedge_fund.signals.rs_vol import RsVolModel
 from hedge_fund.signals.dollar_thrust import DollarThrustModel
 from hedge_fund.signals.turnover_mom import TurnoverMomModel
 from hedge_fund.signals.up_gap_hold import UpGapHoldModel
+from hedge_fund.signals.vol_scaled_mom import VolScaledMomModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -508,6 +509,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "dollar_thrust": DollarThrustModel,
     "turnover_mom": TurnoverMomModel,
     "up_gap_hold": UpGapHoldModel,
+    "vol_scaled_mom": VolScaledMomModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

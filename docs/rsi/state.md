@@ -2182,3 +2182,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 11:31 UTC — after cycle 481
 - omit up_gap_hold (+2.0% vs SPY); next cycle 482 vs dual champ
+
+## 2026-12-29 11:33 UTC — after cycle 482
+- omit vol_scaled_mom (−2.6% vs SPY); next cycle 483 vs dual champ

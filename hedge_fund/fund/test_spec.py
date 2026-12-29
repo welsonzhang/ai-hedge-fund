@@ -484,6 +484,7 @@ def test_all_profiles_are_explicit(name):
         ("dollar_thrust", "long_only"),
         ("turnover_mom", "long_only"),
         ("up_gap_hold", "long_only"),
+        ("vol_scaled_mom", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -745,6 +746,7 @@ def test_initial_analyst_horizons():
         "dollar_thrust": 20,
         "turnover_mom": 21,
         "up_gap_hold": 20,
+        "vol_scaled_mom": 42,
     }
 
 
