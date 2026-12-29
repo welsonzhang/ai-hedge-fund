@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — pivot ships; omit from default PBO (inflates)
+- Context: Below-classic-pivot washout solo **+269.9%** beats SPY, but adding it raised PBO **0.4→0.5**.
+- Lesson: Single-bar pivot distance correlates with existing MR arms enough to inflate PBO — keep research-only beside laguerre/fisher; prefer those for the default grid.
+- Apply when: staffing pivot-MR pods after laguerre/fisher coverage.
+
 ### 2026-12-29 — vol_osc ships; omit from default PBO (near-SPY)
 - Context: Volume Oscillator solo **+105.0%** near SPY **+98.1%** with weak WF 2/5; omit from default grid (PBO stays **0.4**).
 - Lesson: Pure volume EMA gap is near-benchmark on us20 — research-only once relative_volume/II cover volume poles.

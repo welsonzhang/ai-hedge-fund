@@ -101,6 +101,7 @@ from hedge_fund.signals.asi import AsiModel
 from hedge_fund.signals.laguerre import LaguerreModel
 from hedge_fund.signals.heikin import HeikinModel
 from hedge_fund.signals.vol_osc import VolOscModel
+from hedge_fund.signals.pivot import PivotModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -207,6 +208,7 @@ _ASI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-asi.yaml"
 _LAGUERRE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-laguerre.yaml"
 _HEIKIN_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-heikin.yaml"
 _VOL_OSC_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vol-osc.yaml"
+_PIVOT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-pivot.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -662,6 +664,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.30 if trial.scale is None else float(trial.scale)
         models[0] = VolOscModel(tilt=tilt, scale=scale, min_vo=0.0)
+    elif trial.kind == "pivot":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.03 if trial.scale is None else float(trial.scale)
+        models[0] = PivotModel(tilt=tilt, scale=scale, min_dist=0.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -945,6 +951,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "vol_osc":
         mandate = _with_rebalance(_VOL_OSC_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "pivot":
+        mandate = _with_rebalance(_PIVOT_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
