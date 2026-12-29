@@ -788,3 +788,8 @@
 - Idea: EWM mean of beta residuals (hl=10 over 63d window)
 - Verify: fund +357.6% vs SPY ~+116.9%; WF 4/6 OOS 100%; PROMOTE False
 - PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
+
+## 2026-12-29 09:33 UTC — cycle 464 KEEP resid_median
+- Idea: median of beta residuals (robust location)
+- Verify: fund +201.2% vs SPY ~+116.9%; WF 3/6 OOS 80%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm

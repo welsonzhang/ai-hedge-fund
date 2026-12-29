@@ -1969,3 +1969,6 @@
 
 ## 2026-12-29 09:25 UTC — resid_ewm KEEP (cycle 463)
 - EWM residual mean (+357.6%, OOS 100%, PBO 0.2) rivals resid_sum; recent-weighted idio drift is strong
+
+## 2026-12-29 09:33 UTC — resid_median KEEP (cycle 464)
+- Robust residual location (+201.2%, PBO 0.2) works; magnitude family (sum/ewm/median) consistently beats SPY
