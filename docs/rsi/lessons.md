@@ -1978,3 +1978,6 @@
 
 ## 2026-12-29 09:41 UTC — resid_sum10 KEEP (cycle 466)
 - Ultra-short residual sum (+207.4%, PBO 0.2) works; sweet spot ~10–21d (63d failed)
+
+## 2026-12-29 09:42 UTC — ols_calmar omit (cycle 467)
+- Residual Calmar (−4.6%, OOS 0%) too sparse / over-gated; prefer raw residual magnitude (sum/ewm)

@@ -802,3 +802,7 @@
 - Idea: 10d cumulative beta residual (ultra-short cousin of resid_sum)
 - Verify: fund +207.4% vs SPY ~+116.9%; WF 3/6 OOS 60%; PROMOTE False
 - PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
+
+## 2026-12-29 09:42 UTC — cycle 467 omit ols_calmar
+- Idea: mean(beta resid) / max_dd(cum resid)
+- Verify: fund −4.6% vs SPY ~+116.9%; WF 1/6 OOS 0%; mostly abstains → omit

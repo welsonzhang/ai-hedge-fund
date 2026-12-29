@@ -237,6 +237,7 @@ TrialKind = Literal[
     "resid_median",
     "resid_sum63",
     "resid_sum10",
+    "ols_calmar",
 ]
 
 
