@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | mama alpha | _pending_ | `done` — solo **−5.6%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | bandpass alpha + PBO | _pending_ | `done` — solo **+115.7%**; PBO arm **+115.7%**; PBO holds **0.3** |
 | 2026-12-29 | alma alpha | _pending_ | `done` — solo **−16.9%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | wadl alpha | _pending_ | `done` — solo **−4.8%** loses SPY; omit default PBO (holds **0.3**) |

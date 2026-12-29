@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — mama ships; omit from default PBO (loses SPY)
+- Context: MESA Adaptive MA distance solo **−5.6%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Hilbert-phase adaptive MA is weaker than frama/kama/mcginley on us20 — research-only once those cover adaptive-mean poles.
+- Apply when: staffing MAMA pods; prefer frama or mcginley over MAMA for the default grid.
+
 ### 2026-12-29 — bandpass ships; SPY-beater; PBO holds 0.3
 - Context: Ehlers BandPass solo **+115.7%** OOS60%; PBO arm keeps grid at **0.3**.
 - Lesson: Cycle-band filter diversifies beside roofing/fisher/cyber_cycle without inflating PBO — keep; skip soft triple onto dual.

@@ -367,6 +367,7 @@ def test_all_profiles_are_explicit(name):
         ("wadl", "long_only"),
         ("alma", "long_only"),
         ("bandpass", "long_only"),
+        ("mama", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -511,6 +512,7 @@ def test_initial_analyst_horizons():
         "wadl": 20,
         "alma": 9,
         "bandpass": 20,
+        "mama": 20,
     }
 
 

@@ -145,6 +145,7 @@ from hedge_fund.signals.roofing import RoofingModel
 from hedge_fund.signals.wadl import WadlModel
 from hedge_fund.signals.alma import AlmaModel
 from hedge_fund.signals.bandpass import BandpassModel
+from hedge_fund.signals.mama import MamaModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -274,6 +275,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "wadl": WadlModel,
     "alma": AlmaModel,
     "bandpass": BandpassModel,
+    "mama": MamaModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
