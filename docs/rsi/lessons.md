@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft dpo3 triple dilutes dual peak
+- Context: dpo3 **+1082%** vs dual **+1150.7%**.
+- Lesson: Even a +108% DPO diversifier dilutes when carved from resid — freeze detrended MR sleeves off the dual.
+- Apply when: tempted to graft DPO onto the live dual after PBO keep.
+
 ### 2026-12-29 — dpo ships; SPY-beater; PBO holds 0.4
 - Context: Detrended Price Oscillator oversold solo **+108.3%**; PBO arm **+108.3%** vs SPY. PBO stays **0.4**.
 - Lesson: Lagged-SMA washout diversifies without inflating PBO (unlike unshifted sma_distance omit) — keep in default grid beside gap_fade/stochastic.
