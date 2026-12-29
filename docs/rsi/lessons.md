@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — roofing ships; SPY-beater; PBO holds 0.3
+- Context: Ehlers Roofing Filter solo **+177.9%** OOS90%; PBO arm keeps grid at **0.3**.
+- Lesson: HP→SSF roofing diversifies beside fisher/laguerre/ssf without inflating PBO (unlike decycler alone) — keep; skip soft triple onto dual.
+- Apply when: staffing Roofing pods after fisher/laguerre coverage.
+
 ### 2026-12-29 — vol_roc ships; omit from default PBO (loses SPY)
 - Context: Volume ROC + price confirm solo **+86.4%** loses SPY with weak WF 2/5; omit from default grid (PBO stays **0.3**).
 - Lesson: Plain volume ROC is weaker than relative_volume/obv/ad_line on us20 — research-only.
