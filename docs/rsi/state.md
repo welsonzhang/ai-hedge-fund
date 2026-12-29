@@ -2224,3 +2224,18 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 13:05 UTC — after cycle 495
 - omit resid_delta_fast (+28.5% vs SPY); next cycle 496 vs dual champ
+
+## 2026-12-29 22:54 UTC — after cycle 496 + 24h wrap
+- omit resid_median_mid (+462.9%, PBO 0.3); end_epoch 1798564512 reached
+- Champ dual resid/sa still ~**+1021.3%** vs SPY ~**+116.9%**; distinct PBO target **0.2** (restore by omitting mid-median arm)
+- Costs: commission **$0.005**/share, spread 5bps, impact Y=1.0
+
+### 24h accepted (KEEP, PBO 0.2 held) — late window highlights
+- resid_trim_fast (+473.3%), resid_trim_mid (+445.9%), resid_sum30 (+398.5%), resid_ewm (+357.6%), resid_sum (+305.2%), resid_trim (+291.2%)
+- ols_ir_fast (+250.9%), resid_persistence (+249%), ols_sortino_fast (+243.9%), ols_sortino_mid (+236.2%), ols_ir_mid (+224.5%), resid_delta (+221.5%)
+- resid_sum10 (+207.4%), resid_median (+201.2%), vol_resid_sum (+187.4%), ols_sortino (+179.7%), resid_slope (+171.3%)
+- ols_ir (+164.7%), volume_resid (+157.6%), downside_resid (+151.6%)
+
+### 24h blocked (omit)
+- PBO inflate (beat SPY, omit grid): resid_median_mid (+462.9%), resid_ewm21 (+390.3%), dollar_thrust (+165.7%), resid_winsor/hmean/iqr/beta_resid_sum soft-robust cluster
+- Lose/near SPY: resid_delta_fast (+28.5%), resid_slope_fast (+99.5%), resid_median_fast (+4.3%), resid_sum15 (−5%), resid_l1/pos_sum/vol_scaled_mom/up_gap_hold/turnover_mom, plus earlier liquidity/gap/CLV hybrids

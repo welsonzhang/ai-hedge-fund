@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 22:54 UTC — cycle 496 omit resid_median_mid (+462.9%, PBO 0.3)
+
+- Mid residual median (30d) beats SPY hard (WF 5/6 OOS 100%) but raises distinct PBO 0.2→0.3; omit grid arm. Prefer resid_median (42d) / resid_trim_mid keepers.
+- 24h RSI window ended (end_epoch 1798564512); wrap summary in state.md.
+
 ## 2026-12-29 13:05 UTC — cycle 495 omit resid_delta_fast (+28.5% vs SPY +116.9%)
 
 - Fast residual-sum delta (5d) loses SPY; prefer resid_delta (10d) keeper.

@@ -1,3 +1,4 @@
+- resid_median_mid (+462.9%, PBO 0.3): 30d residual median beats SPY but inflates PBO; keep resid_median 42d / resid_trim_mid; mid works for trim/IR/Sortino not median.
 - resid_delta_fast (+28.5%): 5d residual-sum delta loses SPY; keep resid_delta window=10.
 - resid_trim_mid (+445.9%, PBO 0.2): 30d trimmed residual mean WF 6/6; trim family strong at 21/30/42.
 - resid_trim_fast (+473.3%, PBO 0.2): 21d trimmed residual mean is a strong fast keeper (unlike median/slope fast).
