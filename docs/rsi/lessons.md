@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft obv3 triple dilutes dual peak
+- Context: obv3 **+1101%** vs dual **+1150.7%**.
+- Lesson: Even a +187% OBV diversifier dilutes when carved from resid — freeze volume-confirm sleeves off the dual with other non-resid grafts.
+- Apply when: tempted to add OBV to the live dual after PBO keep.
+
 ### 2026-12-29 — rsi_osc ships; omit from default PBO (loses SPY)
 - Context: Wilder RSI oversold solo **+61.6%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Classic RSI-oversold alone is weaker than stochastic on us20 — research-only once stochastic already covers range-position MR.
