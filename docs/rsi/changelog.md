@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle427 — return_entropy omit (loses SPY) — 2026-12-29 07:32 UTC
+- Challenger fund=-16.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 0%.
+- Low sign-entropy underperforms (prefer efficiency_ratio / trend_r2).
+
 ## cycle426 — vw_momentum omit (loses SPY) — 2026-12-29 07:32 UTC
 - Challenger fund=-0.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
 - Volume-weighted return underperforms (prefer volume_flow / momentum).
