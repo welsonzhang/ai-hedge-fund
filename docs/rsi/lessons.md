@@ -1,3 +1,4 @@
+- clv_trend (+165.6%) soft SPY beat; CLV slope weaker than closing_strength level keeper; freeze off dual.
 - upside_resid (+0.8%): up-market residual mean year-beats but total collapses; prefer full-path residual keepers.
 - idio_er (−17.1%): relative ER vs SPY + resid gate fails; prefer residual_er-style path ER or idio_slope keepers.
 - vp_confirm (+115.8%) soft SPY beat; CLV×relvol alone weaker than volume_thrust/closing_strength keepers.

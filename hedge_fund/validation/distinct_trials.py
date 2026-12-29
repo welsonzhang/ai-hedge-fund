@@ -210,6 +210,7 @@ TrialKind = Literal[
     "vp_confirm",
     "idio_er",
     "upside_resid",
+    "clv_trend",
 ]
 
 

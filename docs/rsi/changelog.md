@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 07:54 UTC — cycle439 clv_trend OMIT (+165.6% vs SPY +98.1%, trails champ)
+
+- CLV slope soft-beats SPY; WF 3/5; freeze off dual (closing_strength already keeper).
+
 ## 2026-12-29 07:53 UTC — cycle438 upside_resid OMIT (+0.8% vs SPY +98.1%)
 
 - Upside-day residual mean loses SPY on total; WF 4/5 but path-dependent collapse.
