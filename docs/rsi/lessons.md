@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vidya ships; omit from default PBO (near-SPY)
+- Context: VIDYA distance solo **+98.4%** ≈ SPY **+98.1%** with weak WF 2/5; omit from default grid (PBO stays **0.4**).
+- Lesson: CMO-scaled EMA distance is near-benchmark on us20 — research-only once ema_spread/sma_distance cover adaptive-mean poles.
+- Apply when: staffing VIDYA pods; prefer ema_spread over VIDYA for the default grid.
+
 ### 2026-12-29 — soft alligator3 triple dilutes dual peak
 - Context: alligator3 **+1094%** vs dual **+1150.7%**.
 - Lesson: Even a +135% Alligator diversifier dilutes when carved from resid — freeze SMMA-stack sleeves off the dual with other non-resid grafts.

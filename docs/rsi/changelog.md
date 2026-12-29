@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | vidya alpha | _pending_ | `done` — solo **+98.4%** near-SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | soft alligator3 triple | _pending_ | `blocked` — **+1094%** dilutes dual |
 | 2026-12-29 | alligator alpha + PBO | _pending_ | `done` — solo **+135.1%**; PBO arm **+135.1%**; PBO holds **0.4** |
 | 2026-12-29 | cyber_cycle alpha | _pending_ | `done` — solo **−16.6%** loses SPY; omit default PBO (holds **0.4**) |

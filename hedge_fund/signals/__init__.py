@@ -116,6 +116,7 @@ from hedge_fund.signals.klinger import KlingerModel
 from hedge_fund.signals.cog import CogModel
 from hedge_fund.signals.cyber_cycle import CyberCycleModel
 from hedge_fund.signals.alligator import AlligatorModel
+from hedge_fund.signals.vidya import VidyaModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -216,6 +217,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "cog": CogModel,
     "cyber_cycle": CyberCycleModel,
     "alligator": AlligatorModel,
+    "vidya": VidyaModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
