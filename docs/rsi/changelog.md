@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle389 — price_channel omit (loses SPY) — 2026-12-29 06:12 UTC
+- Challenger fund=-9.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
+- Channel midpoint distance alone underperforms badly.
+
 ## cycle388 — ehlers_cg omit (loses SPY) — 2026-12-29 06:11 UTC
 - Challenger fund=+42.2% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 0%.
 - Rising-CG oscillator underperforms (oversold cog already omitted).

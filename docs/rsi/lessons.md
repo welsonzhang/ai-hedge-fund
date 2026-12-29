@@ -1723,3 +1723,4 @@
 - adaptive_cci (ER-scaled lookback, long when CCI>50) solo weekly near-SPY (+98.3%); omit like vidya/accel_bands.
 - ravi (SMA fast/slow abs spread) solo weekly loses SPY (+40.5%); trend-verification alone insufficient.
 - ehlers_cg (rising CG) solo weekly loses SPY (+42.2%); CG family remains weak vs dual resid.
+- price_channel (upper-half of HH/LL channel) solo weekly loses SPY (-9.4%); midpoint distance too coarse.
