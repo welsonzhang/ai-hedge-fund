@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — choppiness ships; omit from default PBO (loses SPY)
+- Context: Inverse Choppiness Index solo **+5.5%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Trendiness-via-CI is weaker than efficiency_ratio/adx/stiffness on us20 — research-only once those cover regime poles.
+- Apply when: staffing Choppiness pods; prefer ER or stiffness over CI for the default grid.
+
 ### 2026-12-29 — accel_bands ships; omit from default PBO (near SPY)
 - Context: Acceleration Bands breakout solo **+97.9%** near SPY **+98.1%**; omit from default grid (PBO stays **0.3**).
 - Lesson: Accel-band upper breakout is near-benchmark vs bollinger/keltner/donchian on us20 — research-only.
