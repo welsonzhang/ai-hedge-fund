@@ -206,6 +206,7 @@ from hedge_fund.signals.closing_strength import ClosingStrengthModel
 from hedge_fund.signals.idio_slope import IdioSlopeModel
 from hedge_fund.signals.overnight_drift import OvernightDriftModel
 from hedge_fund.signals.intraday_mom import IntradayMomModel
+from hedge_fund.signals.residual_accel import ResidualAccelModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -396,6 +397,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "idio_slope": IdioSlopeModel,
     "overnight_drift": OvernightDriftModel,
     "intraday_mom": IntradayMomModel,
+    "residual_accel": ResidualAccelModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

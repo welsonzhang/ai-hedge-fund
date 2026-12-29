@@ -196,6 +196,7 @@ TrialKind = Literal[
     "idio_slope",
     "overnight_drift",
     "intraday_mom",
+    "residual_accel",
 ]
 
 
@@ -686,6 +687,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec(
         "idio_slope_weekly",
         "idio_slope",
+        lookback_days=60,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.001,
+    ),
+    DistinctTrialSpec(
+        "residual_accel_weekly",
+        "residual_accel",
         lookback_days=60,
         tilt=1.0,
         rebalance="weekly",

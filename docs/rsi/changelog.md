@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle425 — residual_accel keep PBO 0.3 (+122.1%) — 2026-12-29 07:30 UTC
+- Challenger fund=+122.1% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 70%.
+- Distinct gate with residual_accel arm: PBO **0.3** (held). Keeper — leave in default grid.
+
 ## cycle424 — intraday_mom omit (loses SPY) — 2026-12-29 07:25 UTC
 - Challenger fund=+1.7% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 10%.
 - Mean open→close underperforms (prefer qstick / body_ratio / closing_strength).

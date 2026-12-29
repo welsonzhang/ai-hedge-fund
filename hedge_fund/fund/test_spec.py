@@ -428,6 +428,7 @@ def test_all_profiles_are_explicit(name):
         ("idio_slope", "long_only"),
         ("overnight_drift", "long_only"),
         ("intraday_mom", "long_only"),
+        ("residual_accel", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -633,6 +634,7 @@ def test_initial_analyst_horizons():
         "idio_slope": 60,
         "overnight_drift": 20,
         "intraday_mom": 20,
+        "residual_accel": 60,
     }
 
 
