@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — schaff ships; SPY-beater; PBO holds 0.4
+- Context: Schaff Trend Cycle (double-smoothed MACD stochastic) solo **+131.1%**; PBO arm **+131.1%** vs SPY. PBO stays **0.4**.
+- Lesson: Cycle washout on MACD diversifies without inflating PBO (unlike raw MACD) — keep beside stochastic/fisher; skip soft triple.
+- Apply when: staffing cycle-oscillator pods after MACD failed as a trend sleeve.
+
 ### 2026-12-29 — pvi ships; omit from default PBO (loses SPY)
 - Context: Positive Volume Index solo **−4.5%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Loud-day accumulation PVI is weaker than OBV/MFI on us20 — research-only once those cover volume-flow poles.
