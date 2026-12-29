@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — idio_sortino ships; omit from default PBO (loses SPY)
+- Context: Idio Sortino (resid mean / downside-dev) solo **+1.6%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Idio Sortino is weaker than residual_sharpe (full resid vol) on us20 — research-only; downside-only denom does not help.
+- Apply when: staffing idio risk-adj pods; prefer residual_sharpe over idio_sortino for the default grid.
+
 ### 2026-12-29 — jensen_alpha ships; omit from default PBO (loses SPY)
 - Context: OLS Jensen alpha solo **+8.2%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Raw Jensen alpha is weaker than residual_sharpe / residual_momentum on us20 — research-only; good calendar years can still fail full-sample.

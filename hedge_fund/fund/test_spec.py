@@ -413,6 +413,7 @@ def test_all_profiles_are_explicit(name):
         ("vol_ratio", "long_only"),
         ("volume_breakout", "long_only"),
         ("jensen_alpha", "long_only"),
+        ("idio_sortino", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -603,6 +604,7 @@ def test_initial_analyst_horizons():
         "vol_ratio": 40,
         "volume_breakout": 20,
         "jensen_alpha": 60,
+        "idio_sortino": 60,
     }
 
 

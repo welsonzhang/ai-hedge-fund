@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle410 — idio_sortino omit (loses SPY) — 2026-12-29 06:48 UTC
+- Challenger fund=+1.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 10%.
+- Resid mean/downside-dev underperforms (prefer residual_sharpe).
+
 ## cycle409 — jensen_alpha omit (loses SPY) — 2026-12-29 06:47 UTC
 - Challenger fund=+8.2% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 20%.
 - OLS alpha vs SPY underperforms full-sample (prefer residual_sharpe / residual_momentum).
