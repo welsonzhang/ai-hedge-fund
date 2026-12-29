@@ -475,6 +475,7 @@ def test_all_profiles_are_explicit(name):
         ("resid_ewm5", "long_only"),
         ("resid_trim", "long_only"),
         ("resid_winsor", "long_only"),
+        ("resid_hmean", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -727,6 +728,7 @@ def test_initial_analyst_horizons():
         "resid_ewm5": 21,
         "resid_trim": 42,
         "resid_winsor": 42,
+        "resid_hmean": 42,
     }
 
 

@@ -1996,3 +1996,6 @@
 
 ## 2026-12-29 10:26 UTC — resid_winsor omit (cycle 472)
 - Winsor mean beats SPY (+253%) but raises PBO 0.2→0.3; prefer trim/median over soft-clip mean
+
+## 2026-12-29 10:40 UTC — resid_hmean omit (cycle 473)
+- Soft-clipped residual mean (+286%, PBO 0.3) like winsor: strong full-sample, grid-overfit; stick to trim/median/sum/ewm
