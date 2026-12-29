@@ -201,6 +201,7 @@ from hedge_fund.signals.residual_kurtosis import ResidualKurtosisModel
 from hedge_fund.signals.beta_stability import BetaStabilityModel
 from hedge_fund.signals.price_volume_corr import PriceVolumeCorrModel
 from hedge_fund.signals.net_pressure import NetPressureModel
+from hedge_fund.signals.range_expansion import RangeExpansionModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -386,6 +387,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "beta_stability": BetaStabilityModel,
     "price_volume_corr": PriceVolumeCorrModel,
     "net_pressure": NetPressureModel,
+    "range_expansion": RangeExpansionModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

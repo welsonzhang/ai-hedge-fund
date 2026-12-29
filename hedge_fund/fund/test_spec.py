@@ -423,6 +423,7 @@ def test_all_profiles_are_explicit(name):
         ("beta_stability", "long_only"),
         ("price_volume_corr", "long_only"),
         ("net_pressure", "long_only"),
+        ("range_expansion", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -623,6 +624,7 @@ def test_initial_analyst_horizons():
         "beta_stability": 60,
         "price_volume_corr": 40,
         "net_pressure": 20,
+        "range_expansion": 20,
     }
 
 

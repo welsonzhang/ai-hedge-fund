@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — range_expansion ships; omit from default PBO (loses SPY)
+- Context: Range/median + upper CLV solo **−16.6%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: One-bar range expansion is weaker than atr_breakout / donchian on us20 — research-only.
+- Apply when: staffing range-expansion pods; prefer atr_breakout for the default grid.
+
 ### 2026-12-29 — net_pressure ships; keep in default PBO (held 0.3)
 - Context: Volume-weighted CLV net pressure solo **+164.8%**; distinct gate PBO stays **0.3**.
 - Lesson: VW-CLV pressure is a useful volume/structure keeper — distinct from cmf / volume_flow / close_location.

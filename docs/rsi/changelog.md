@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle420 — range_expansion omit (loses SPY) — 2026-12-29 07:12 UTC
+- Challenger fund=-16.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 0%.
+- Range-expansion + upper CLV underperforms (prefer atr_breakout / donchian).
+
 ## cycle419 — net_pressure keep PBO 0.3 (+164.8%) — 2026-12-29 07:11 UTC
 - Challenger fund=+164.8% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 90%.
 - Distinct gate with net_pressure arm: PBO **0.3** (held). Keeper — leave in default grid.
