@@ -369,6 +369,7 @@ def test_all_profiles_are_explicit(name):
         ("bandpass", "long_only"),
         ("mama", "long_only"),
         ("sinewave", "long_only"),
+        ("itrend", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -515,6 +516,7 @@ def test_initial_analyst_horizons():
         "bandpass": 20,
         "mama": 20,
         "sinewave": 20,
+        "itrend": 20,
     }
 
 

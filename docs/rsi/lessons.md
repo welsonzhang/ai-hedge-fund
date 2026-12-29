@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — itrend ships; omit from default PBO (loses SPY)
+- Context: Instantaneous Trendline distance solo **−7.3%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: 2-pole iTrend distance is weaker than tema/ssf/roofing on us20 — research-only once those cover smoother poles.
+- Apply when: staffing iTrend pods; prefer tema or roofing over iTrend for the default grid.
+
 ### 2026-12-29 — sinewave ships; omit from default PBO (inflates 0.5)
 - Context: Ehlers Sinewave solo **+187.1%** OOS70% but raised distinct-grid PBO **0.3→0.5**.
 - Lesson: Dominant-cycle sine can be a PBO inflater despite beating SPY — keep research-only beside bandpass/roofing/fisher.

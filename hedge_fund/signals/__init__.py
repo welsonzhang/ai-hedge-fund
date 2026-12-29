@@ -147,6 +147,7 @@ from hedge_fund.signals.alma import AlmaModel
 from hedge_fund.signals.bandpass import BandpassModel
 from hedge_fund.signals.mama import MamaModel
 from hedge_fund.signals.sinewave import SinewaveModel
+from hedge_fund.signals.itrend import ItrendModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -278,6 +279,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "bandpass": BandpassModel,
     "mama": MamaModel,
     "sinewave": SinewaveModel,
+    "itrend": ItrendModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

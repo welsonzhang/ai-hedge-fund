@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | itrend alpha | _pending_ | `done` — solo **−7.3%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | sinewave alpha | _pending_ | `done` — solo **+187.1%** but PBO **0.3→0.5**; omit default PBO |
 | 2026-12-29 | mama alpha | _pending_ | `done` — solo **−5.6%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | bandpass alpha + PBO | _pending_ | `done` — solo **+115.7%**; PBO arm **+115.7%**; PBO holds **0.3** |
