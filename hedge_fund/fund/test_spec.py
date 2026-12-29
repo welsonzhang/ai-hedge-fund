@@ -452,6 +452,7 @@ def test_all_profiles_are_explicit(name):
         ("resid_persistence", "long_only"),
         ("resid_skew_mom", "long_only"),
         ("ols_ir", "long_only"),
+        ("clv_volume", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -681,6 +682,7 @@ def test_initial_analyst_horizons():
         "resid_persistence": 63,
         "resid_skew_mom": 63,
         "ols_ir": 63,
+        "clv_volume": 20,
     }
 
 

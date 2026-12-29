@@ -220,6 +220,7 @@ TrialKind = Literal[
     "resid_persistence",
     "resid_skew_mom",
     "ols_ir",
+    "clv_volume",
 ]
 
 

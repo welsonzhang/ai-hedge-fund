@@ -1,3 +1,4 @@
+- clv_volume (+24.7%): CLV×relvol product loses SPY; weaker than closing_strength/volume_thrust.
 - ols_ir (+164.7%, PBO 0.2): beta-only residual IR (not intercept-demean) beats SPY; distinct from residual_sharpe simple excess; freeze off dual.
 - resid_skew_mom (−14.3%): skew+mean still loses SPY; prefer resid_persistence ACF over higher moments.
 - resid_persistence (+249%, WF 6/6): residual ACF(1)+mean keeps PBO 0.3→0.2; strong residual-structure keeper; freeze off dual.

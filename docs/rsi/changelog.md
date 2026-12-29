@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 08:20 UTC — cycle450 clv_volume OMIT (+24.7% vs SPY +116.9%)
+
+- CLV×relvol product loses SPY; WF 2/6. Prefer closing_strength / volume_thrust keepers.
+
 ## 2026-12-29 08:19 UTC — cycle449 ols_ir KEEP PBO 0.2 (+164.7% vs SPY +116.9%)
 
 - Beta-only CAPM residual IR; WF 4/6 OOS 80%; distinct PBO **0.2** (held).
