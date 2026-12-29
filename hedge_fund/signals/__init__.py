@@ -169,6 +169,7 @@ from hedge_fund.signals.mesa_phase import MesaPhaseModel
 from hedge_fund.signals.volume_flow import VolumeFlowModel
 from hedge_fund.signals.adaptive_cci import AdaptiveCciModel
 from hedge_fund.signals.ravi import RaviModel
+from hedge_fund.signals.ehlers_cg import EhlersCgModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -322,6 +323,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "volume_flow": VolumeFlowModel,
     "adaptive_cci": AdaptiveCciModel,
     "ravi": RaviModel,
+    "ehlers_cg": EhlersCgModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

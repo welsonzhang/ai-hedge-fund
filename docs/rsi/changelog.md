@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle388 — ehlers_cg omit (loses SPY) — 2026-12-29 06:11 UTC
+- Challenger fund=+42.2% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 0%.
+- Rising-CG oscillator underperforms (oversold cog already omitted).
+
 ## cycle387 — ravi omit (loses SPY) — 2026-12-29 06:10 UTC
 - Challenger fund=+40.5% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 50%.
 - RAVI SMA-spread trend strength underperforms buy-and-hold.
