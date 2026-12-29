@@ -71,6 +71,7 @@ from hedge_fund.signals.chaikin_osc import ChaikinOscModel
 from hedge_fund.signals.coppock import CoppockModel
 from hedge_fund.signals.fisher import FisherModel
 from hedge_fund.signals.kst import KstModel
+from hedge_fund.signals.cmo import CmoModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -147,6 +148,7 @@ _CHO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-chaikin-osc.yaml"
 _COPPOCK_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-coppock.yaml"
 _FISHER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-fisher.yaml"
 _KST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-kst.yaml"
+_CMO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-cmo.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -448,6 +450,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.05 if trial.scale is None else float(trial.scale)
         models[0] = KstModel(tilt=tilt, scale=scale, min_kst=0.0)
+    elif trial.kind == "cmo":
+        lookback = 14 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 50.0 if trial.scale is None else float(trial.scale)
+        models[0] = CmoModel(lookback_days=lookback, tilt=tilt, scale=scale, min_cmo=0.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -641,6 +648,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "kst":
         mandate = _with_rebalance(_KST_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "cmo":
+        mandate = _with_rebalance(_CMO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

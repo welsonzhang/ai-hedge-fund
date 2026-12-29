@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — cmo ships; omit from default PBO (loses SPY)
+- Context: Chande Momentum Oscillator solo **−1.3%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Raw up/down sum CMO is weaker than rsi_osc/stochastic on us20 — research-only once those cover oscillator poles.
+- Apply when: staffing CMO pods; prefer RSI or stochastic over CMO for the default grid.
+
 ### 2026-12-29 — kst ships; omit from default PBO (loses SPY)
 - Context: Know Sure Thing (4× SMA-smoothed ROC stack) solo **−5.1%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Weighted multi-ROC KST is weaker than Coppock/TRIX on us20 — research-only once those cover long-horizon ROC thrust.

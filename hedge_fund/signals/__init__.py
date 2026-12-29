@@ -80,6 +80,7 @@ from hedge_fund.signals.chaikin_osc import ChaikinOscModel
 from hedge_fund.signals.coppock import CoppockModel
 from hedge_fund.signals.fisher import FisherModel
 from hedge_fund.signals.kst import KstModel
+from hedge_fund.signals.cmo import CmoModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -144,6 +145,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "coppock": CoppockModel,
     "fisher": FisherModel,
     "kst": KstModel,
+    "cmo": CmoModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
