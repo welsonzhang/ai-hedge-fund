@@ -756,3 +756,9 @@
 - Verify: fund +250.9% vs SPY +116.9%; WF 4/6 OOS 100%; PROMOTE False
 - PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
 - Champion unchanged (dual resid+sa)
+
+## 2026-12-29 09:00 UTC — cycle 458 KEEP ols_sortino
+- Idea: beta-residual Sortino (mean resid / downside_dev) — downside-aware cousin of ols_ir
+- Verify: fund +179.7% vs SPY ~+116.9%; WF 4/6 OOS 90%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
+- Champion unchanged (dual resid+sa)

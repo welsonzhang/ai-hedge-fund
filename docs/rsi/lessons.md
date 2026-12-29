@@ -1950,3 +1950,6 @@
 ## 2026-12-29 08:52 UTC — ols_ir_fast KEEP (cycle 457)
 - Faster IR lookback (+250.9%, PBO 0.2) complements ols_ir (+164.7%); residual IR theme holds at shorter horizon
 - OOS beat-rate 100% despite WF 4/6 — strong path consistency when it works
+
+## 2026-12-29 09:00 UTC — ols_sortino KEEP (cycle 458)
+- Residual Sortino (+179.7%, PBO 0.2) extends ols_ir / downside_resid theme; downside-scaled IR holds

@@ -460,6 +460,7 @@ def test_all_profiles_are_explicit(name):
         ("volume_resid", "long_only"),
         ("clv_resid", "long_only"),
         ("ols_ir_fast", "long_only"),
+        ("ols_sortino", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -697,6 +698,7 @@ def test_initial_analyst_horizons():
         "volume_resid": 20,
         "clv_resid": 20,
         "ols_ir_fast": 21,
+        "ols_sortino": 63,
     }
 
 

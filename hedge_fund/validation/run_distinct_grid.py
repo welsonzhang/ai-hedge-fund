@@ -213,6 +213,7 @@ from hedge_fund.signals.up_resid import UpResidModel
 from hedge_fund.signals.volume_resid import VolumeResidModel
 from hedge_fund.signals.clv_resid import ClvResidModel
 from hedge_fund.signals.ols_ir_fast import OlsIrFastModel
+from hedge_fund.signals.ols_sortino import OlsSortinoModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -431,6 +432,7 @@ _UP_RESID_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-up-resid.yaml"
 _VOLUME_RESID_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-volume-resid.yaml"
 _CLV_RESID_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-clv-resid.yaml"
 _OLS_IR_FAST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ols-ir-fast.yaml"
+_OLS_SORTINO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ols-sortino.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1421,6 +1423,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.2 if trial.scale is None else float(trial.scale)
         models[0] = OlsIrFastModel(lookback_days=lookback, tilt=tilt, scale=scale, min_ir=0.08)
+    elif trial.kind == "ols_sortino":
+        lookback = 63 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.25 if trial.scale is None else float(trial.scale)
+        models[0] = OlsSortinoModel(lookback_days=lookback, tilt=tilt, scale=scale, min_sortino=0.08)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -2040,6 +2047,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "ols_ir_fast":
         mandate = _with_rebalance(_OLS_IR_FAST_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "ols_sortino":
+        mandate = _with_rebalance(_OLS_SORTINO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
