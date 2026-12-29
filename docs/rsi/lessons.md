@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — linreg ships; omit from default PBO (loses SPY)
+- Context: OLS close-slope solo **−10.8%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Normalized regression slope is weaker than ROC/return_accel on us20 — research-only once those cover path-velocity poles.
+- Apply when: staffing linreg pods; prefer ROC or mid_momentum over OLS slope for the default grid.
+
 ### 2026-12-29 — awesome ships; omit from default PBO (loses SPY)
 - Context: Awesome Oscillator (SMA5−SMA34 mid) solo **+74.9%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Mid-price SMA gap is weaker than ema_spread/MACD on us20 — research-only once those cover spread poles.

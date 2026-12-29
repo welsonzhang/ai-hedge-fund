@@ -84,6 +84,7 @@ from hedge_fund.signals.cmo import CmoModel
 from hedge_fund.signals.bop import BopModel
 from hedge_fund.signals.emv import EmvModel
 from hedge_fund.signals.awesome import AwesomeModel
+from hedge_fund.signals.linreg import LinregModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -152,6 +153,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "bop": BopModel,
     "emv": EmvModel,
     "awesome": AwesomeModel,
+    "linreg": LinregModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
