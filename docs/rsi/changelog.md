@@ -1,5 +1,17 @@
 # RSI Changelog
 
+## cycle414 — treynor keep PBO 0.3 (+183.2%) — 2026-12-29 06:56 UTC
+- Challenger fund=+183.2% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 5/5; OOS 100%.
+- Distinct gate with treynor arm: PBO **0.3** (held). Keeper — leave in default grid.
+
+## cycle413 — downside_beta omit (loses SPY) — 2026-12-29 06:51 UTC
+- Challenger fund=+71.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 50%.
+- Low downside-beta + positive resid underperforms (prefer downside_capture).
+
+## cycle412 — er_momentum omit (loses SPY) — 2026-12-29 06:50 UTC
+- Challenger fund=+59.5% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 60%.
+- ER×momentum underperforms buy-and-hold (prefer residual_momentum / residual_sharpe).
+
 ## cycle411 — residual_skew omit (loses SPY) — 2026-12-29 06:49 UTC
 - Challenger fund=-2.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
 - Positive resid skew + mean underperforms (raw skew already omitted).

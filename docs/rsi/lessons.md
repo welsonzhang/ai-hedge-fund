@@ -2,6 +2,21 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — treynor ships; keep in default PBO (held 0.3)
+- Context: Treynor (excess/beta) solo **+183.2%** / WF **5/5** / OOS **100%**; distinct gate PBO stays **0.3**.
+- Lesson: Beta-scaled excess is a useful residual-adjacent keeper — distinct from residual_sharpe (IR) and jensen_alpha (raw alpha).
+- Apply when: staffing beta-scaled pods; treynor is safe to leave in the default grid.
+
+### 2026-12-29 — downside_beta ships; omit from default PBO (loses SPY)
+- Context: Low downside-beta + positive resid solo **+71.9%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Conditional beta is weaker than downside_capture (mean ratios) on us20 — research-only.
+- Apply when: staffing downside-beta pods; prefer downside_capture for the default grid.
+
+### 2026-12-29 — er_momentum ships; omit from default PBO (loses SPY)
+- Context: ER×momentum solo **+59.5%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Efficiency-ratio gated momentum is weaker than residual_momentum / residual_sharpe on us20 — research-only.
+- Apply when: staffing ER pods; prefer residual_sharpe or residual_momentum for the default grid.
+
 ### 2026-12-29 — residual_skew ships; omit from default PBO (loses SPY)
 - Context: Positive resid skew + mean solo **−2.6%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Resid skew is weaker than residual_sharpe / residual_vol on us20 — research-only (raw skew already omitted).

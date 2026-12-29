@@ -193,6 +193,9 @@ from hedge_fund.signals.volume_breakout import VolumeBreakoutModel
 from hedge_fund.signals.jensen_alpha import JensenAlphaModel
 from hedge_fund.signals.idio_sortino import IdioSortinoModel
 from hedge_fund.signals.residual_skew import ResidualSkewModel
+from hedge_fund.signals.er_momentum import ErMomentumModel
+from hedge_fund.signals.downside_beta import DownsideBetaModel
+from hedge_fund.signals.treynor import TreynorModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -370,6 +373,9 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "jensen_alpha": JensenAlphaModel,
     "idio_sortino": IdioSortinoModel,
     "residual_skew": ResidualSkewModel,
+    "er_momentum": ErMomentumModel,
+    "downside_beta": DownsideBetaModel,
+    "treynor": TreynorModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

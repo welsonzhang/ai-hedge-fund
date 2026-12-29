@@ -415,6 +415,9 @@ def test_all_profiles_are_explicit(name):
         ("jensen_alpha", "long_only"),
         ("idio_sortino", "long_only"),
         ("residual_skew", "long_only"),
+        ("er_momentum", "long_only"),
+        ("downside_beta", "long_only"),
+        ("treynor", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -607,6 +610,9 @@ def test_initial_analyst_horizons():
         "jensen_alpha": 60,
         "idio_sortino": 60,
         "residual_skew": 60,
+        "er_momentum": 40,
+        "downside_beta": 60,
+        "treynor": 60,
     }
 
 
