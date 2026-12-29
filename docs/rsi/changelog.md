@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 12:42 UTC — cycle 492 omit resid_slope_fast (+99.5% vs SPY +116.9%)
+
+- Fast residual slope near-misses SPY; prefer resid_slope (42d) keeper.
+
 ## 2026-12-29 12:40 UTC — cycle 491 omit resid_median_fast (+4.3% vs SPY +116.9%)
 
 - Fast residual median collapses; prefer resid_median (42d) keeper.
