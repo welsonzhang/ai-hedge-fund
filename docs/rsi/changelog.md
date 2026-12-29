@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | hull alpha | _pending_ | `done` — solo **−9.6%** loses SPY; omit default PBO (holds **0.4**) |
+| 2026-12-29 | gator alpha | _pending_ | `done` — solo **+355.8%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | zlema alpha | _pending_ | `done` — solo **−12.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | vidya alpha | _pending_ | `done` — solo **+98.4%** near-SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | soft alligator3 triple | _pending_ | `blocked` — **+1094%** dilutes dual |

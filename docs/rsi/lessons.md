@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — hull ships; omit from default PBO (loses SPY)
+- Context: Hull MA distance solo **−9.6%** loses SPY with weak WF 3/5 / OOS0%; omit from default grid (PBO stays **0.4**).
+- Lesson: WMA-nested HMA distance is weaker than ema_spread/alligator on us20 — research-only once those cover adaptive-mean poles.
+- Apply when: staffing Hull pods; prefer ema_spread or alligator over Hull for the default grid.
+
+### 2026-12-29 — gator ships; omit from default PBO (inflates 0.5)
+- Context: Williams Gator expansion solo **+355.8%** beats SPY, but wiring into distinct grid inflates PBO to **0.5** (omit restores **0.4**).
+- Lesson: Expansion-gated Alligator cousin is collinear with alligator and a PBO inflater despite strong solo — keep alligator, omit gator.
+- Apply when: tempted to add Gator beside Alligator after a strong solo verify.
+
 ### 2026-12-29 — zlema ships; omit from default PBO (loses SPY)
 - Context: Zero-Lag EMA distance solo **−12.8%** loses SPY; omit from default grid (PBO stays **0.4**).
 - Lesson: De-lagged EMA distance is weaker than ema_spread/alligator on us20 — research-only once those cover adaptive-mean poles.
