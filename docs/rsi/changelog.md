@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 07:55 UTC — cycle440 low_corr_mom OMIT (+64.8% vs SPY +98.1%)
+
+- Low-corr gated momentum loses SPY; WF 3/5 OOS 30%.
+
 ## 2026-12-29 07:54 UTC — cycle439 clv_trend OMIT (+165.6% vs SPY +98.1%, trails champ)
 
 - CLV slope soft-beats SPY; WF 3/5; freeze off dual (closing_strength already keeper).

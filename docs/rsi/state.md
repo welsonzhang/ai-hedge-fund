@@ -2071,3 +2071,5 @@ Last: cycle437 omit idio_er (−17.1%); champ +1150.7% PBO 0.3; 2026-12-29 07:52
 Last: cycle438 omit upside_resid (+0.8%); champ +1150.7% PBO 0.3; 2026-12-29 07:53 UTC
 
 Last: cycle439 omit clv_trend (+165.6%); champ +1150.7% PBO 0.3; 2026-12-29 07:54 UTC
+
+Last: cycle440 omit low_corr_mom (+64.8%); champ +1150.7% PBO 0.3; 2026-12-29 07:55 UTC

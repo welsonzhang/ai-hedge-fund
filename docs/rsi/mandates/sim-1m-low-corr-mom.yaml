@@ -1,0 +1,30 @@
+name: sim-1m-low-corr-mom
+schema_version: 2
+capital: 1000000
+benchmark: SPY
+rebalance: weekly
+costs:
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+  spread_bps: 5
+risk:
+  max_drawdown_pct: 0.35
+  max_gross_exposure: 1.0
+  max_position_pct: 0.43
+  max_adv_pct: 0.1
+strategies:
+- name: low-corr-mom-sleeve
+  weight: 1.0
+  blend:
+    mode: long_only
+    top_k: 5
+  models:
+  - name: low_corr_mom
+    params:
+      lookback_days: 60
+      corr_window: 42
+      tilt: 1.0
+      max_corr: 0.55
+      min_ret: 0.03
+      scale: 0.15

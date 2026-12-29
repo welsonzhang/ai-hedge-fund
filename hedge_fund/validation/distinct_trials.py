@@ -211,6 +211,7 @@ TrialKind = Literal[
     "idio_er",
     "upside_resid",
     "clv_trend",
+    "low_corr_mom",
 ]
 
 
