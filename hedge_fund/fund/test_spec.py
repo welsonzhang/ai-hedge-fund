@@ -434,6 +434,7 @@ def test_all_profiles_are_explicit(name):
         ("drawdown_recovery", "long_only"),
         ("residual_corr", "long_only"),
         ("high_low_ratio", "long_only"),
+        ("volume_thrust", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -645,6 +646,7 @@ def test_initial_analyst_horizons():
         "drawdown_recovery": 60,
         "residual_corr": 60,
         "high_low_ratio": 40,
+        "volume_thrust": 20,
     }
 
 
