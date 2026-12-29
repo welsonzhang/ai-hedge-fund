@@ -252,7 +252,11 @@ def _parser() -> argparse.ArgumentParser:
         "champion OOS beat-SPY rate. Requires Futu OpenD for live prices.",
     )
     gate.add_argument("--start", default="2021-01-01", help="first session YYYY-MM-DD")
-    gate.add_argument("--end", default="2025-12-31", help="last session YYYY-MM-DD")
+    gate.add_argument(
+        "--end",
+        default=None,
+        help="last session YYYY-MM-DD (default: latest completed session)",
+    )
     gate.add_argument(
         "--champion",
         default=None,
@@ -293,7 +297,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     verify = research_actions.add_parser(
         "verify",
-        help="5y challenger vs champion gate (WF + CPCV + flip)",
+        help="challenger vs champion (rolling window, WF + CPCV + flip)",
         description="Backtest a challenger mandate against the RSI champion, "
         "report calendar WF, CPCV OOS beat-rate, and should_flip_champion. "
         "Educational only; never deploys or places trades. Requires Futu OpenD.",
@@ -314,7 +318,11 @@ def _parser() -> argparse.ArgumentParser:
         "(default: docs/rsi/universes/us20.yaml)",
     )
     verify.add_argument("--start", default="2021-01-01", help="first session YYYY-MM-DD")
-    verify.add_argument("--end", default="2025-12-31", help="last session YYYY-MM-DD")
+    verify.add_argument(
+        "--end",
+        default=None,
+        help="last session YYYY-MM-DD (default: latest completed session)",
+    )
     verify.add_argument(
         "--slug",
         default=None,
@@ -363,6 +371,10 @@ def _parser() -> argparse.ArgumentParser:
 
 
 _UNIVERSE_HELP = "tickers to trade, comma or space separated, e.g. AAPL,MSFT,NVDA"
+
+
+def resolve_research_end(end: str | None) -> str:
+    return end if end is not None else completed_through()
 
 
 def _universe(text: str, parser: argparse.ArgumentParser) -> list[str]:
@@ -476,13 +488,14 @@ def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
                 uni = _universe(uni_arg, parser)
         with FutuClient() as raw:
             data = CachedDataClient(raw)
+            end = resolve_research_end(args.end)
             report = run_verify(
                 challenger_mandate=chal,
                 incumbent_mandate=champ,
                 universe=uni,
                 data=data,
                 start=args.start,
-                end=args.end,
+                end=end,
                 artifact_dir=RESEARCH_DIR,
                 artifact_slug=args.slug,
             )
@@ -541,11 +554,12 @@ def _research(args, parser: argparse.ArgumentParser, console: Console) -> None:
     from hedge_fund.validation.run_distinct_grid import run_distinct_pbo_grid
 
     champion = args.champion or DEFAULT_CHAMPION
+    end = resolve_research_end(args.end)
     console.print(
-        f"[dim]research gate[/] {args.start} → {args.end}  ·  champion={champion}  ·  OpenD required"
+        f"[dim]research gate[/] {args.start} → {end}  ·  champion={champion}  ·  OpenD required"
     )
     try:
-        payload = run_distinct_pbo_grid(start=args.start, end=args.end, champion=champion)
+        payload = run_distinct_pbo_grid(start=args.start, end=end, champion=champion)
     except Exception as exc:  # OpenD down / empty universe — fail loud for RSI
         console.print(f"[red]research gate failed:[/] {exc}")
         sys.exit(1)

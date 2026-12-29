@@ -336,3 +336,26 @@ def test_research_generate_multi_pod(tmp_path, monkeypatch, capsys, offline):
     assert summary["n"] == 1
     text = Path(summary["paths"][0]).read_text()
     assert "momentum" in text and "mean_reversion" in text
+
+
+from hedge_fund.run import resolve_research_end  # export from run.py
+
+
+def test_resolve_research_end_explicit_preserved():
+    assert resolve_research_end("2025-12-31") == "2025-12-31"
+
+
+def test_resolve_research_end_none_uses_completed_through(monkeypatch):
+    monkeypatch.setattr(
+        "hedge_fund.data.sessions.completed_through",
+        lambda now=None: "2026-12-28",
+    )
+    # If resolve_research_end imports completed_through inside the function,
+    # monkeypatch the name it looks up:
+    import hedge_fund.run as run_mod
+    monkeypatch.setattr(
+        run_mod,
+        "completed_through",
+        lambda now=None: "2026-12-28",
+    )
+    assert resolve_research_end(None) == "2026-12-28"
