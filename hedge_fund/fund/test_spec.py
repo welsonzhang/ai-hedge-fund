@@ -381,6 +381,7 @@ def test_all_profiles_are_explicit(name):
         ("accel_bands", "long_only"),
         ("choppiness", "long_only"),
         ("jma", "long_only"),
+        ("vhf", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -539,6 +540,7 @@ def test_initial_analyst_horizons():
         "accel_bands": 20,
         "choppiness": 14,
         "jma": 14,
+        "vhf": 28,
     }
 
 

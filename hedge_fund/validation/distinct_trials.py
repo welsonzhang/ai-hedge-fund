@@ -149,6 +149,7 @@ TrialKind = Literal[
     "accel_bands",
     "choppiness",
     "jma",
+    "vhf",
 ]
 
 
@@ -557,7 +558,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=1.0,
     ),
-    # jma / choppiness / accel_bands / dual_thrust / percent_rank / vzo / highpass / kalman / itrend / sinewave / mama / alma / wadl / vol_roc / skew / ulcer / rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — sinewave/rainbow/gator/pivot inflate PBO; others lose/near SPY.
+    # vhf / jma / choppiness / accel_bands / dual_thrust / percent_rank / vzo / highpass / kalman / itrend / sinewave / mama / alma / wadl / vol_roc / skew / ulcer / rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — vhf beats SPY (+149%) yet raises PBO 0.3→0.4; sinewave/rainbow/gator/pivot inflate PBO; others lose/near SPY.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

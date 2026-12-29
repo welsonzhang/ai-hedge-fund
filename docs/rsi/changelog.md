@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle378 — vhf omit (PBO 0.3→0.4) — 2026-12-29 05:40 UTC
+- Solo weekly fund=+149.0% vs SPY +98.1% (beats SPY); champ +1150.7%; PROMOTE False; WF 3/5; OOS 70%.
+- Distinct gate with vhf arm: PBO **0.4** (was **0.3**). Omitting from default grid to preserve hygiene.
+
 ## cycle377 — jma omit (loses SPY) — 2026-12-29 05:35 UTC
 - Challenger fund=-15.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS beat 0%.
 - Jurik MA distance approx as solo weekly long_only; underperforms buy-and-hold.

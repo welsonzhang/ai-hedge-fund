@@ -159,6 +159,7 @@ from hedge_fund.signals.dual_thrust import DualThrustModel
 from hedge_fund.signals.accel_bands import AccelBandsModel
 from hedge_fund.signals.choppiness import ChoppinessModel
 from hedge_fund.signals.jma import JmaModel
+from hedge_fund.signals.vhf import VhfModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -302,6 +303,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "accel_bands": AccelBandsModel,
     "choppiness": ChoppinessModel,
     "jma": JmaModel,
+    "vhf": VhfModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
