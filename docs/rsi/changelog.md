@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle377 — jma omit (loses SPY) — 2026-12-29 05:35 UTC
+- Challenger fund=-15.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS beat 0%.
+- Jurik MA distance approx as solo weekly long_only; underperforms buy-and-hold.
+
 > One line per cycle. Newest first.
 
 | Date | Slice | PR | Outcome |

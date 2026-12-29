@@ -1711,3 +1711,4 @@
 - Context: `sim-1m` momentum · AAPL/MSFT/NVDA/GOOGL/AMZN · 2021-01-04→2025-12-31 · Futu.
 - Lesson: Fund **+4.6%** vs SPY **+98.1%** (excess **-93.5%**). Long/short on mega-caps in a strong bull gets crushed by shorts + turnover ($1M → ~$1.05M NAV). Beating SPY needs a different edge (long-biased, broader universe, factor mix, or lower turnover)—not raw 60d L/S momentum on 5 names.
 - Apply when: choosing the next RSI alpha/policy slice for the beat-SPY goal.
+- jma (Jurik MA approx) solo weekly loses SPY (-15.6%); adaptive MA distance alone insufficient vs dual resid champ.

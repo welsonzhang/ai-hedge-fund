@@ -2023,3 +2023,5 @@ Beat **SPY** on ~5y us20; validation gate required before paper promote. Educati
 | Field | Value |
 |-------|-------|
 | Fund | **+4.6%** vs SPY **+98.1%** (L/S momentum, tight DD) |
+
+Last: cycle377 jma omit (-15.6% vs SPY). Champ dual +1150.7% PBO 0.3. 2026-12-29 05:35 UTC
