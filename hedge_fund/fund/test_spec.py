@@ -333,6 +333,7 @@ def test_all_profiles_are_explicit(name):
         ("heikin", "long_only"),
         ("vol_osc", "long_only"),
         ("pivot", "long_only"),
+        ("rwi", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -443,6 +444,7 @@ def test_initial_analyst_horizons():
         "heikin": 20,
         "vol_osc": 14,
         "pivot": 5,
+        "rwi": 14,
     }
 
 

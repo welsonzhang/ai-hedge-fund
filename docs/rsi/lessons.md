@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — rwi ships; omit from default PBO (loses SPY)
+- Context: Random Walk Index high solo **+51.6%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: ATR-normalized range break is weaker than donchian/ER/ADX on us20 — research-only once those cover trend-strength poles.
+- Apply when: staffing RWI pods; prefer efficiency_ratio or donchian over RWI for the default grid.
+
 ### 2026-12-29 — pivot ships; omit from default PBO (inflates)
 - Context: Below-classic-pivot washout solo **+269.9%** beats SPY, but adding it raised PBO **0.4→0.5**.
 - Lesson: Single-bar pivot distance correlates with existing MR arms enough to inflate PBO — keep research-only beside laguerre/fisher; prefer those for the default grid.

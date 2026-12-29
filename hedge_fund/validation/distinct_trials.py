@@ -101,6 +101,7 @@ TrialKind = Literal[
     "heikin",
     "vol_osc",
     "pivot",
+    "rwi",
 ]
 
 
@@ -419,7 +420,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=20.0,
     ),
-    # pivot wired but omitted — beats SPY (+270%) yet raised PBO 0.4→0.5.
+    # pivot / rwi wired but omitted — pivot inflates PBO; rwi loses SPY.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
