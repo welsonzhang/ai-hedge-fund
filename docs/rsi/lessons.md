@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — dual_thrust ships; omit from default PBO (loses SPY)
+- Context: Dual Thrust breakout distance solo **+27.4%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Short-lookback range breakout is weaker than donchian/atr_breakout on us20 — research-only once those cover breakout poles.
+- Apply when: staffing Dual Thrust pods; prefer donchian over Dual Thrust for the default grid.
+
 ### 2026-12-29 — percent_rank ships; omit from default PBO (loses SPY)
 - Context: Percent-rank of 20d return solo **−10.3%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Historical return percentile is weaker than momentum/roc/ret_z poles on us20 — research-only once those cover return-rank.

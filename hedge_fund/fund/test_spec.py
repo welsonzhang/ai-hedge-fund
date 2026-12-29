@@ -377,6 +377,7 @@ def test_all_profiles_are_explicit(name):
         ("vzo", "long_only"),
         ("waddah", "long_only"),
         ("percent_rank", "long_only"),
+        ("dual_thrust", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -531,6 +532,7 @@ def test_initial_analyst_horizons():
         "vzo": 14,
         "waddah": 26,
         "percent_rank": 20,
+        "dual_thrust": 4,
     }
 
 
