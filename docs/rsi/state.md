@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.4** (typical/range/suw/mid/stochastic/obv/mfi/aroon/trix kept; omit keltner/ultimate_osc/macd/force_index/adx/williams_r/cci/rsi_osc/cmf/amihud/nr7/high/low/open/down_streak/volume_trend/squeeze/body/lower_wick/max_avg_upper_wick). Freeze non-resid sleeves off dual.
+1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.4** (typical/range/suw/mid/stochastic/obv/mfi/aroon/trix kept; omit ppo/keltner/ultimate_osc/macd/force_index/adx/williams_r/cci/rsi_osc/cmf/amihud/nr7/high/low/open/down_streak/volume_trend/squeeze/body/lower_wick/max_avg_upper_wick). Freeze non-resid sleeves off dual.
 2. Freeze resid scale/hl/lb/weights/maxpos/relvol/min_avg_clv/min_ER/max_avg_upper_wick.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 

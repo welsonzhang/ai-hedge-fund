@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — ppo ships; omit from default PBO (loses SPY)
+- Context: Percentage Price Oscillator solo **+10.8%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: %EMA-gap (PPO) is weaker than absolute ema_spread / TRIX on us20 — research-only once those cover EMA-momentum.
+- Apply when: staffing EMA-gap pods; prefer ema_spread or TRIX over PPO for the default grid.
+
 ### 2026-12-29 — soft trix3 triple dilutes dual peak
 - Context: trix3 **+1109%** vs dual **+1150.7%**.
 - Lesson: Even a +140% TRIX diversifier dilutes when carved from resid — freeze smoothed-momentum sleeves off the dual.
