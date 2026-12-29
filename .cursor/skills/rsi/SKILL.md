@@ -28,7 +28,7 @@ Keep a slice only if it beats **both** (or document why a process-only slice ski
 - One invocation = **one small PR**, or a clean **blocked** stop.
 - **Do not merge.** No force-push. No git config changes. No secrets / `.env` in commits.
 - Unit tests must pass before claiming success.
-- Alpha/policy slices that change signals or portfolio rules must run the **5y verify** below when OpenD is up; if OpenD is down, mark `blocked` with evidence (do not fake metrics).
+- Alpha/policy slices that change signals or portfolio rules must run the **verify gate** below when OpenD is up; if OpenD is down, mark `blocked` with evidence (do not fake metrics).
 - Honor `VISION.md`: PIT honesty; LLM never places trades; risk caps hard; paper before live.
 - Edit this `SKILL.md` only when a **process** defect is proven; PR needs **Skill changes**.
 - YAGNI. No live broker work.
@@ -52,18 +52,21 @@ python -m pytest hedge_fund/data/test_futu_client.py hedge_fund/signals/test_mom
 # broaden if the slice touches more packages
 ```
 
-### 5y verify (alpha/policy slices)
+### Verify gate (alpha/policy slices)
 
-Prefer the packaged gate (full-sample + calendar WF + CPCV OOS + `should_flip_champion` + artifact):
+Prefer the packaged gate (full-sample + calendar WF + CPCV OOS + `should_flip_champion` + artifact).
+Default window: `2021-01-01` → latest completed session (`completed_through`). Partial current calendar years count in WF.
+To reproduce the legacy fixed window: `--end 2025-12-31`.
 
 ```bash
 aihf research verify docs/rsi/mandates/<challenger>.yaml \
   --slug <short-slug>
 # optional: --champion docs/rsi/mandates/sim-1m.yaml
 # optional: --universe docs/rsi/universes/us20.yaml
+# optional: --end 2025-12-31   # legacy fixed window
 ```
 
-Fallback smoke (no flip gate):
+Fallback smoke (no flip gate; example fixed window):
 
 ```bash
 aihf backtest docs/rsi/mandates/sim-1m.yaml \
