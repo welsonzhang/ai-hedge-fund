@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 08:43 UTC — cycle455 volume_resid KEEP PBO 0.2 (+157.6% vs SPY +116.9%)
+
+- Beta residual × rel-vol confirm; WF 4/6 OOS 50%; distinct PBO **0.2** (held).
+- Keeper — leave in default grid; freeze off dual.
+
 ## 2026-12-29 08:30 UTC — cycle454 up_resid OMIT (−3.0% vs SPY +116.9%)
 
 - Up-day beta residual mean year-beats sometimes but total collapses; prefer downside_resid.

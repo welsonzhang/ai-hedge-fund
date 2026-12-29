@@ -1,3 +1,4 @@
+- volume_resid (+157.6%, PBO 0.2): residual×relvol hybrid beats SPY; complements volume_thrust/ols_ir; freeze off dual.
 - up_resid (−3.0%): up-day residual mean path-collapses vs SPY; downside_resid keeper is the useful pole.
 - vol_scaled_clv (+80.3%): CLV/ATR% loses SPY; quiet-range CLV alone insufficient.
 - resid_breadth (+96.2%): beta-resid hit-rate loses SPY; consistency without magnitude insufficient.
