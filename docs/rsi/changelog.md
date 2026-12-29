@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle382 — hilbert keep PBO 0.3 (+154.9%) — 2026-12-29 05:57 UTC
+- Solo weekly fund=+154.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 80%.
+- Distinct gate with hilbert arm: PBO **0.3** (held). Keeper — leave in default grid.
+
 ## cycle381 — zero_lag_macd omit (PBO 0.3→0.4) — 2026-12-29 05:50 UTC
 - Solo weekly fund=+246.6% vs SPY +98.1% (beats SPY); champ +1150.7%; PROMOTE False; WF 4/5; OOS 90%.
 - Distinct gate with zl-macd arm: PBO **0.4** (was **0.3**). Omitting from default grid.
