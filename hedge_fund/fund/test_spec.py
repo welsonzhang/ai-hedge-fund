@@ -340,6 +340,7 @@ def test_all_profiles_are_explicit(name):
         ("alligator", "long_only"),
         ("vidya", "long_only"),
         ("zlema", "long_only"),
+        ("gator", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -457,6 +458,7 @@ def test_initial_analyst_horizons():
         "alligator": 13,
         "vidya": 20,
         "zlema": 20,
+        "gator": 13,
     }
 
 
