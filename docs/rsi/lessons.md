@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — adaptive_mom ships; omit from default PBO (loses SPY)
+- Context: ER-adaptive momentum lookback solo **+81.8%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Adaptive-lb momentum is weaker than fixed momentum/efficiency_ratio poles on us20 — research-only (adaptive_cci already near-SPY omit).
+- Apply when: staffing adaptive-mom pods; prefer fixed momentum or ER alone for the default grid.
+
 ### 2026-12-29 — trend_r2 ships; omit from default PBO (loses SPY)
 - Context: Log-price OLS R² + positive slope solo **+40.9%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Trend-stability R² is weaker than efficiency_ratio/stiffness/linreg poles on us20 — research-only.
