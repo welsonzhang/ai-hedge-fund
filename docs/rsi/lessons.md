@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — mass_index ships; omit from default PBO (loses SPY)
+- Context: Mass Index range-bulge solo **−6.1%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Range-expansion bulge alone is too weak on us20 — research-only once atr_ratio/atr_breakout cover vol expansion.
+- Apply when: staffing range-bulge pods; prefer atr_breakout over Mass Index for the default grid.
+
 ### 2026-12-29 — vortex ships; SPY-beater; PBO holds 0.4
 - Context: Vortex VI+−VI− solo **+150.5%**; PBO arm **+150.5%** vs SPY. PBO stays **0.4**.
 - Lesson: True-range vortex trend diversifies without inflating PBO (unlike ADX) — keep in default grid beside aroon/trix.

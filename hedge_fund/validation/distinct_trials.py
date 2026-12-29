@@ -64,6 +64,7 @@ TrialKind = Literal[
     "elder_ray",
     "dpo",
     "vortex",
+    "mass_index",
 ]
 
 
@@ -311,6 +312,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=0.3,
     ),
+    # mass_index wired but omitted — loses SPY (−6.1%) without cutting PBO.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

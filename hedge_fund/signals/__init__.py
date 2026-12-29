@@ -74,6 +74,7 @@ from hedge_fund.signals.supertrend import SupertrendModel
 from hedge_fund.signals.elder_ray import ElderRayModel
 from hedge_fund.signals.dpo import DpoModel
 from hedge_fund.signals.vortex import VortexModel
+from hedge_fund.signals.mass_index import MassIndexModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -132,6 +133,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "elder_ray": ElderRayModel,
     "dpo": DpoModel,
     "vortex": VortexModel,
+    "mass_index": MassIndexModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
