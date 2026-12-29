@@ -1999,3 +1999,6 @@
 
 ## 2026-12-29 10:40 UTC — resid_hmean omit (cycle 473)
 - Soft-clipped residual mean (+286%, PBO 0.3) like winsor: strong full-sample, grid-overfit; stick to trim/median/sum/ewm
+
+## 2026-12-29 10:54 UTC — resid_iqr omit (cycle 474)
+- IQR-scaled residual mean (+208%, PBO 0.3) joins soft-robust variants that inflate grid PBO; keep hard trim/median/sum
