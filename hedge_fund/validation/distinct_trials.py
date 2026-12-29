@@ -120,6 +120,8 @@ TrialKind = Literal[
     "ad_line",
     "mcginley",
     "twiggs_mf",
+    "decycler",
+    "t3",
 ]
 
 
@@ -484,7 +486,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         lookback_days=21,
         scale=0.3,
     ),
-    # chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — gator/pivot inflate PBO; others lose/near SPY.
+    # t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — gator/pivot inflate PBO; others lose/near SPY.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

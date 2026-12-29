@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — t3 ships; omit from default PBO (loses SPY)
+- Context: Tillson T3 distance solo **−13.0%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Nested GD T3 is weaker than tema/mcginley on us20 — research-only once those cover adaptive-MA poles.
+- Apply when: staffing T3 pods; prefer tema or mcginley over T3 for the default grid.
+
+### 2026-12-29 — decycler ships; omit from default PBO (loses SPY)
+- Context: Ehlers high-pass Decycler solo **−7.7%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: 1-pole HP decycler is weaker than cyber_cycle/dpo/fisher on us20 — research-only.
+- Apply when: staffing Decycler pods; prefer fisher or laguerre over decycler for the default grid.
+
 ### 2026-12-29 — twiggs_mf ships; SPY-beater; PBO holds 0.3
 - Context: Twiggs Money Flow solo **+161.4%** with WF **5/5** / OOS **100%**; PBO stays **0.3**.
 - Lesson: True-range CLV×volume EMA diversifies beside cmf/ad_line/ii without inflating PBO — keep; skip soft triple onto dual.

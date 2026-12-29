@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | t3 alpha | _pending_ | `done` — solo **−13.0%** loses SPY; omit default PBO (holds **0.3**) |
+| 2026-12-29 | decycler alpha | _pending_ | `done` — solo **−7.7%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | twiggs_mf alpha + PBO | _pending_ | `done` — solo **+161.4%** WF5/5 OOS100%; PBO holds **0.3** |
 | 2026-12-29 | mcginley alpha + PBO | _pending_ | `done` — solo **+171.3%**; PBO arm **+171.3%**; PBO holds **0.3** |
 | 2026-12-29 | ad_line alpha + PBO | _pending_ | `done` — solo **+231.2%**; PBO arm keeps grid; PBO **0.4→0.3** |
