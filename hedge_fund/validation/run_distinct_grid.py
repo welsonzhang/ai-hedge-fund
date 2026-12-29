@@ -141,6 +141,7 @@ from hedge_fund.signals.zero_lag_macd import ZeroLagMacdModel
 from hedge_fund.signals.hilbert import HilbertModel
 from hedge_fund.signals.projection import ProjectionModel
 from hedge_fund.signals.mesa_phase import MesaPhaseModel
+from hedge_fund.signals.volume_flow import VolumeFlowModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -287,6 +288,7 @@ _ZERO_LAG_MACD_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-zero-lag-macd.yaml"
 _HILBERT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-hilbert.yaml"
 _PROJECTION_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-projection.yaml"
 _MESA_PHASE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-mesa-phase.yaml"
+_VOLUME_FLOW_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-volume-flow.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -924,6 +926,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.2 if trial.scale is None else float(trial.scale)
         models[0] = MesaPhaseModel(tilt=tilt, scale=scale, min_dphase=0.0)
+    elif trial.kind == "volume_flow":
+        lookback = 26 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.3 if trial.scale is None else float(trial.scale)
+        models[0] = VolumeFlowModel(lookback_days=lookback, tilt=tilt, scale=scale, min_vfi=0.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1327,6 +1334,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "mesa_phase":
         mandate = _with_rebalance(_MESA_PHASE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "volume_flow":
+        mandate = _with_rebalance(_VOLUME_FLOW_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

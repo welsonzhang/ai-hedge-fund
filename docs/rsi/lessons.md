@@ -1719,3 +1719,4 @@
 - hilbert discriminator solo weekly beats SPY (+154.9%) and holds PBO 0.3 — keep in default grid (phase-aware, not collinear with resid poles).
 - projection oscillator solo weekly beats SPY (+114.6%) and holds PBO 0.3 despite weak WF 2/5 — keep; linreg residual vs ATR diversifies poles.
 - mesa_phase (dPhase + SMA) solo weekly loses SPY (+28.9%); phase-rate filter too sparse/noisy vs dual resid.
+- volume_flow (VFI) solo weekly beats SPY (+254.6%, WF 5/5, OOS 100%) and holds PBO 0.3 — keep; volatility-gated signed volume diversifies from price poles.

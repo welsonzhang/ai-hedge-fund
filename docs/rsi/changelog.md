@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle385 — volume_flow keep PBO 0.3 (+254.6%) — 2026-12-29 06:07 UTC
+- Solo weekly fund=+254.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF **5/5**; OOS **100%**.
+- Distinct gate with volume_flow arm: PBO **0.3** (held). Strong keeper — leave in default grid.
+
 ## cycle384 — mesa_phase omit (loses SPY) — 2026-12-29 06:02 UTC
 - Challenger fund=+28.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 20%.
 - MESA phase-rate + SMA filter underperforms; phase delta alone too noisy.
