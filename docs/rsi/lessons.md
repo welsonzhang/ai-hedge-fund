@@ -1957,3 +1957,6 @@
 ## 2026-12-29 09:08 UTC — resid_slope KEEP (cycle 459)
 - Residual time-slope (+171.3%, PBO 0.2) despite weak WF 3/6 / OOS 60%; path-level PBO still OK
 - Prefer stronger OOS next; keep residual-structure theme
+
+## 2026-12-29 09:10 UTC — resid_pos_frac omit (cycle 460)
+- Hit-rate of residual signs alone (+32.4%) loses SPY; magnitude/IR/structure beat count-based hit rates

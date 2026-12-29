@@ -230,6 +230,7 @@ TrialKind = Literal[
     "ols_ir_fast",
     "ols_sortino",
     "resid_slope",
+    "resid_pos_frac",
 ]
 
 

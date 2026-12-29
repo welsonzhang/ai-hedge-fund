@@ -768,3 +768,8 @@
 - Verify: fund +171.3% vs SPY ~+116.9%; WF 3/6 OOS 60%; PROMOTE False
 - PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
 - Champion unchanged (dual resid+sa)
+
+## 2026-12-29 09:10 UTC — cycle 460 omit resid_pos_frac
+- Idea: fraction of +beta-residual days gated on +mean
+- Verify: fund +32.4% vs SPY ~+116.9%; WF 2/6 OOS 30%; PROMOTE False → omit (loses SPY)
+- Signal kept in registry for distinct-grid completeness; no DEFAULT_DISTINCT_TRIALS arm
