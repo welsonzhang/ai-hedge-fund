@@ -440,6 +440,7 @@ def test_all_profiles_are_explicit(name):
         ("spy_excess_mom", "long_only"),
         ("residual_er", "long_only"),
         ("vp_confirm", "long_only"),
+        ("idio_er", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -657,6 +658,7 @@ def test_initial_analyst_horizons():
         "spy_excess_mom": 60,
         "residual_er": 63,
         "vp_confirm": 20,
+        "idio_er": 42,
     }
 
 

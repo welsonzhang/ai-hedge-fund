@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 07:52 UTC — cycle437 idio_er OMIT (−17.1% vs SPY +98.1%)
+
+- Stock-ER/SPY-ER ratio gated on positive resid; loses SPY hard; WF 1/5.
+
 ## 2026-12-29 07:51 UTC — cycle436 vp_confirm OMIT (+115.8% vs SPY +98.1%, trails champ)
 
 - Rel-vol × CLV confirmation soft-beats SPY; WF 3/5 OOS 50%; freeze off dual.
