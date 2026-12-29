@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle422 — idio_slope keep PBO 0.3 (+262.7%) — 2026-12-29 07:24 UTC
+- Challenger fund=+262.7% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 4/5; OOS 100%.
+- Distinct gate with idio_slope arm: PBO **0.3** (held). Strong keeper — leave in default grid.
+
 ## cycle421 — closing_strength keep PBO 0.3 (+118.6%) — 2026-12-29 07:18 UTC
 - Challenger fund=+118.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 70%.
 - Distinct gate with closing_strength arm: PBO **0.3** (held). Keeper — leave in default grid.

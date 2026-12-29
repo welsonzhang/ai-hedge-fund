@@ -425,6 +425,7 @@ def test_all_profiles_are_explicit(name):
         ("net_pressure", "long_only"),
         ("range_expansion", "long_only"),
         ("closing_strength", "long_only"),
+        ("idio_slope", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -627,6 +628,7 @@ def test_initial_analyst_horizons():
         "net_pressure": 20,
         "range_expansion": 20,
         "closing_strength": 20,
+        "idio_slope": 60,
     }
 
 
