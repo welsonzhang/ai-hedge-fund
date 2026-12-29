@@ -366,6 +366,7 @@ def test_all_profiles_are_explicit(name):
         ("roofing", "long_only"),
         ("wadl", "long_only"),
         ("alma", "long_only"),
+        ("bandpass", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -509,6 +510,7 @@ def test_initial_analyst_horizons():
         "roofing": 48,
         "wadl": 20,
         "alma": 9,
+        "bandpass": 20,
     }
 
 

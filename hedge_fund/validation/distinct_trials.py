@@ -134,6 +134,7 @@ TrialKind = Literal[
     "roofing",
     "wadl",
     "alma",
+    "bandpass",
 ]
 
 
@@ -509,6 +510,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     DistinctTrialSpec(
         "roofing_weekly",
         "roofing",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.02,
+    ),
+    DistinctTrialSpec(
+        "bandpass_weekly",
+        "bandpass",
         tilt=1.0,
         rebalance="weekly",
         scale=0.02,

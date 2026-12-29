@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — bandpass ships; SPY-beater; PBO holds 0.3
+- Context: Ehlers BandPass solo **+115.7%** OOS60%; PBO arm keeps grid at **0.3**.
+- Lesson: Cycle-band filter diversifies beside roofing/fisher/cyber_cycle without inflating PBO — keep; skip soft triple onto dual.
+- Apply when: staffing BandPass pods after roofing coverage; do not soft-triple onto resid+sa peak.
+
 ### 2026-12-29 — alma ships; omit from default PBO (loses SPY)
 - Context: ALMA distance solo **−16.9%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Offset-Gaussian MA is weaker than tema/frama/mcginley on us20 — research-only once those cover adaptive-mean poles.
