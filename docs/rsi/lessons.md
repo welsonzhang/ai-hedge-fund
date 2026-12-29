@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — sinewave ships; omit from default PBO (inflates 0.5)
+- Context: Ehlers Sinewave solo **+187.1%** OOS70% but raised distinct-grid PBO **0.3→0.5**.
+- Lesson: Dominant-cycle sine can be a PBO inflater despite beating SPY — keep research-only beside bandpass/roofing/fisher.
+- Apply when: staffing Sinewave pods; prefer bandpass or roofing for the default grid.
+
 ### 2026-12-29 — mama ships; omit from default PBO (loses SPY)
 - Context: MESA Adaptive MA distance solo **−5.6%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Hilbert-phase adaptive MA is weaker than frama/kama/mcginley on us20 — research-only once those cover adaptive-mean poles.
