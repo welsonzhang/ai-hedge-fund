@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — coskew ships; keep in default PBO (held 0.3)
+- Context: Negative coskew + positive resid solo **+121.9%**; distinct gate PBO stays **0.3** (WF 3/5, OOS 50%).
+- Lesson: Crash-coskew hedge is a useful residual-adjacent keeper — distinct from residual_skew and downside_capture.
+- Apply when: staffing coskew pods; safe in default grid despite softer calendar WF.
+
 ### 2026-12-29 — treynor ships; keep in default PBO (held 0.3)
 - Context: Treynor (excess/beta) solo **+183.2%** / WF **5/5** / OOS **100%**; distinct gate PBO stays **0.3**.
 - Lesson: Beta-scaled excess is a useful residual-adjacent keeper — distinct from residual_sharpe (IR) and jensen_alpha (raw alpha).

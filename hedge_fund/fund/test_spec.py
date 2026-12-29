@@ -418,6 +418,7 @@ def test_all_profiles_are_explicit(name):
         ("er_momentum", "long_only"),
         ("downside_beta", "long_only"),
         ("treynor", "long_only"),
+        ("coskew", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -613,6 +614,7 @@ def test_initial_analyst_horizons():
         "er_momentum": 40,
         "downside_beta": 60,
         "treynor": 60,
+        "coskew": 60,
     }
 
 

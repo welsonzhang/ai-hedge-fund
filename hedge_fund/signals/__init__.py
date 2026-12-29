@@ -196,6 +196,7 @@ from hedge_fund.signals.residual_skew import ResidualSkewModel
 from hedge_fund.signals.er_momentum import ErMomentumModel
 from hedge_fund.signals.downside_beta import DownsideBetaModel
 from hedge_fund.signals.treynor import TreynorModel
+from hedge_fund.signals.coskew import CoskewModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -376,6 +377,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "er_momentum": ErMomentumModel,
     "downside_beta": DownsideBetaModel,
     "treynor": TreynorModel,
+    "coskew": CoskewModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

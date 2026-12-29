@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle415 — coskew keep PBO 0.3 (+121.9%) — 2026-12-29 07:00 UTC
+- Challenger fund=+121.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 50%.
+- Distinct gate with coskew arm: PBO **0.3** (held). Keeper — leave in default grid.
+
 ## cycle414 — treynor keep PBO 0.3 (+183.2%) — 2026-12-29 06:56 UTC
 - Challenger fund=+183.2% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 5/5; OOS 100%.
 - Distinct gate with treynor arm: PBO **0.3** (held). Keeper — leave in default grid.
