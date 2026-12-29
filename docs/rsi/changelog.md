@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle418 — price_volume_corr omit (loses SPY) — 2026-12-29 07:07 UTC
+- Challenger fund=-8.0% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
+- Price–volume corr underperforms (prefer volume_flow).
+
 ## cycle417 — beta_stability omit (loses SPY) — 2026-12-29 07:06 UTC
 - Challenger fund=-3.8% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 4/5; OOS 0%.
 - Stable-beta + positive resid underperforms badly full-sample.

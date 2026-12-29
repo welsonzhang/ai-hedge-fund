@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — price_volume_corr ships; omit from default PBO (loses SPY)
+- Context: corr(ret, Δlog vol) solo **−8.0%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Raw price–volume correlation is weaker than volume_flow on us20 — research-only.
+- Apply when: staffing PV-corr pods; prefer volume_flow for the default grid.
+
 ### 2026-12-29 — beta_stability ships; omit from default PBO (loses SPY)
 - Context: Half-window beta stability + positive resid solo **−3.8%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Beta *stability* alone is weaker than treynor / residual_sharpe on us20 — research-only.

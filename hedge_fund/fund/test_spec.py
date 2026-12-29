@@ -421,6 +421,7 @@ def test_all_profiles_are_explicit(name):
         ("coskew", "long_only"),
         ("residual_kurtosis", "long_only"),
         ("beta_stability", "long_only"),
+        ("price_volume_corr", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -619,6 +620,7 @@ def test_initial_analyst_horizons():
         "coskew": 60,
         "residual_kurtosis": 60,
         "beta_stability": 60,
+        "price_volume_corr": 40,
     }
 
 
