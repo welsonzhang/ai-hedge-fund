@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — downside_capture ships; SPY-beater; PBO holds 0.3
+- Context: Low downside-capture + positive return solo **+121.5%** OOS70%; PBO arm keeps grid at **0.3**.
+- Lesson: Defensive capture (unlike upside_capture omit) diversifies beside residual_vol/residual_sharpe without inflating PBO — keep; skip soft triple onto dual.
+- Apply when: staffing capture-ratio pods after residual coverage; prefer downside over upside capture; do not soft-triple onto resid+sa peak.
+
 ### 2026-12-29 — adv_trend ships; omit from default PBO (near SPY)
 - Context: Rising short/long ADV + momentum solo **+91.4%** near SPY **+98.1%**; omit from default grid (PBO stays **0.3**).
 - Lesson: ADV-trend gate is weaker than volume_flow/relative_volume poles on us20 — research-only.

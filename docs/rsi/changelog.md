@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle401 — downside_capture keep PBO 0.3 (+121.5%) — 2026-12-29 06:39 UTC
+- Solo weekly fund=+121.5% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 70%.
+- Distinct gate with downside_capture arm: PBO **0.3** (held). Keeper — leave in default grid.
+
 ## cycle400 — adv_trend omit (near-SPY) — 2026-12-29 06:34 UTC
 - Challenger fund=+91.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 50%.
 - Rising ADV + momentum near buy-and-hold — omit.
