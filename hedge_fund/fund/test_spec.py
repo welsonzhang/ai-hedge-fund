@@ -465,6 +465,7 @@ def test_all_profiles_are_explicit(name):
         ("resid_pos_frac", "long_only"),
         ("resid_vol_contract", "long_only"),
         ("resid_sum", "long_only"),
+        ("resid_ewm", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -707,6 +708,7 @@ def test_initial_analyst_horizons():
         "resid_pos_frac": 42,
         "resid_vol_contract": 63,
         "resid_sum": 21,
+        "resid_ewm": 42,
     }
 
 

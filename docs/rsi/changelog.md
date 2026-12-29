@@ -783,3 +783,8 @@
 - Verify: fund +305.2% vs SPY ~+116.9%; WF 5/6 OOS 100%; PROMOTE False
 - PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
 - Champion unchanged (dual resid+sa)
+
+## 2026-12-29 09:25 UTC — cycle 463 KEEP resid_ewm
+- Idea: EWM mean of beta residuals (hl=10 over 63d window)
+- Verify: fund +357.6% vs SPY ~+116.9%; WF 4/6 OOS 100%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm

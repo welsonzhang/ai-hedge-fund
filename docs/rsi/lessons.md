@@ -1966,3 +1966,6 @@
 
 ## 2026-12-29 09:18 UTC — resid_sum KEEP (cycle 462)
 - Raw cumulative residual (+305.2%, OOS 100%, PBO 0.2) beats scaled IR variants; magnitude of idio drift matters
+
+## 2026-12-29 09:25 UTC — resid_ewm KEEP (cycle 463)
+- EWM residual mean (+357.6%, OOS 100%, PBO 0.2) rivals resid_sum; recent-weighted idio drift is strong
