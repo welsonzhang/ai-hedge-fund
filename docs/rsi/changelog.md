@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle397 — upside_capture omit (loses SPY) — 2026-12-29 06:31 UTC
+- Challenger fund=+3.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 4/5; OOS 10%.
+- High upside-capture vs SPY collapses in 2022; full-sample underperforms.
+
 ## cycle396 — beta_break omit (loses SPY) — 2026-12-29 06:29 UTC
 - Challenger fund=+14.2% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 20%.
 - Low-beta + positive return underperforms buy-and-hold (corr_break already omitted).

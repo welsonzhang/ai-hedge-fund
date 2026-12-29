@@ -400,6 +400,7 @@ def test_all_profiles_are_explicit(name):
         ("correlation_break", "long_only"),
         ("residual_sharpe", "long_only"),
         ("beta_break", "long_only"),
+        ("upside_capture", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -577,6 +578,7 @@ def test_initial_analyst_horizons():
         "correlation_break": 40,
         "residual_sharpe": 60,
         "beta_break": 40,
+        "upside_capture": 60,
     }
 
 

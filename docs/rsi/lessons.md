@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — upside_capture ships; omit from default PBO (loses SPY)
+- Context: Upside capture ratio solo **+3.4%** loses SPY (2022 −37.9%); omit from default grid (PBO stays **0.3**).
+- Lesson: Pure upside-capture is weaker than residual_sharpe/rs_spy poles on us20 — research-only; high WF years can still fail full-sample.
+- Apply when: staffing capture-ratio pods; prefer residual_sharpe over upside_capture for the default grid.
+
 ### 2026-12-29 — beta_break ships; omit from default PBO (loses SPY)
 - Context: Low rolling OLS beta + positive return solo **+14.2%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Low-beta filter is weaker than residual_vol/residual_sharpe on us20 — research-only once those cover idio poles.
