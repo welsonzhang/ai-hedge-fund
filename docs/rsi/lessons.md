@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — chaikin_osc ships; omit from default PBO (loses SPY)
+- Context: Chaikin Oscillator ADL washout solo **+46.8%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Fast−slow ADL EMA gap is weaker than OBV/MFI on us20 — research-only once those cover volume-flow MR.
+- Apply when: staffing Chaikin pods; prefer OBV or MFI over CHO for the default grid.
+
 ### 2026-12-29 — roc ships; omit from default PBO (inflates)
 - Context: Absolute ROC solo **+167.0%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
 - Lesson: Raw price velocity is too collinear with residual_momentum for PBO hygiene — research-only once mid/typical poles cover path momentum.

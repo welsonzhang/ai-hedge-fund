@@ -66,6 +66,7 @@ TrialKind = Literal[
     "vortex",
     "mass_index",
     "roc",
+    "chaikin_osc",
 ]
 
 
@@ -313,8 +314,8 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=0.3,
     ),
-    # mass_index / roc wired but omitted — lose SPY or inflate PBO
-    # (ROC +167% yet raised PBO 0.4→0.5; collinear with resid path).
+    # mass_index / roc / chaikin_osc wired but omitted — lose SPY or inflate PBO
+    # (ROC +167% yet raised PBO 0.4→0.5; CHO +46.8% loses SPY).
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
