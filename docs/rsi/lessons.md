@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — intraday_intensity ships; SPY-beater; PBO holds 0.4
+- Context: Volume-weighted CLV (II) solo **+259.3%**; PBO arm **+259.3%** vs SPY. PBO stays **0.4**.
+- Lesson: Volume-weighted bar location diversifies without inflating PBO (stronger than unweighted CLV on us20) — keep beside clv/cmf; skip soft triple for now.
+- Apply when: staffing volume×location pods after CMF/CLV coverage.
+
 ### 2026-12-29 — stoch_rsi ships; omit from default PBO (loses SPY)
 - Context: Stochastic RSI solo **+43.8%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Nested RSI %K is weaker than stochastic/rsi_osc on us20 — research-only once those cover oscillator washouts.

@@ -88,6 +88,7 @@ TrialKind = Literal[
     "chande_fo",
     "vwap_dist",
     "stoch_rsi",
+    "intraday_intensity",
 ]
 
 
@@ -390,6 +391,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         scale=2.0,
     ),
     # vwap_dist / stoch_rsi wired but omitted — lose SPY without cutting PBO further.
+    DistinctTrialSpec(
+        "ii_weekly",
+        "intraday_intensity",
+        lookback_days=21,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=0.5,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
