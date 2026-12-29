@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | pgo alpha | _pending_ | `done` — solo **+100.0%** near-SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | chaikin_vol alpha | _pending_ | `done` — solo **−7.6%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | tsi alpha | _pending_ | `done` — solo **+99.7%** near-SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | soft ii3 triple | _pending_ | `blocked` — **+1114%** dilutes dual |

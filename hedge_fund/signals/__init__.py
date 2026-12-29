@@ -101,6 +101,7 @@ from hedge_fund.signals.stoch_rsi import StochRsiModel
 from hedge_fund.signals.intraday_intensity import IntradayIntensityModel
 from hedge_fund.signals.tsi import TsiModel
 from hedge_fund.signals.chaikin_vol import ChaikinVolModel
+from hedge_fund.signals.pgo import PgoModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -186,6 +187,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "intraday_intensity": IntradayIntensityModel,
     "tsi": TsiModel,
     "chaikin_vol": ChaikinVolModel,
+    "pgo": PgoModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
