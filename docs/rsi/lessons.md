@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — stiffness ships; SPY-beater; PBO holds 0.3
+- Context: Close-above-SMA fraction solo **+164.4%** OOS90%; PBO arm keeps grid at **0.3**.
+- Lesson: Stiffness diversifies beside up_streak/sma_distance/ER without inflating PBO — keep; skip soft triple onto dual.
+- Apply when: staffing Stiffness pods after trend-persistence coverage; do not soft-triple onto resid+sa peak.
+
 ### 2026-12-29 — itrend ships; omit from default PBO (loses SPY)
 - Context: Instantaneous Trendline distance solo **−7.3%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: 2-pole iTrend distance is weaker than tema/ssf/roofing on us20 — research-only once those cover smoother poles.
