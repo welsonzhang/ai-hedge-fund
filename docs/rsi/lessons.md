@@ -1981,3 +1981,6 @@
 
 ## 2026-12-29 09:42 UTC — ols_calmar omit (cycle 467)
 - Residual Calmar (−4.6%, OOS 0%) too sparse / over-gated; prefer raw residual magnitude (sum/ewm)
+
+## 2026-12-29 09:50 UTC — vol_resid_sum KEEP (cycle 468)
+- Volume gate on residual sum (+187.4%, PBO 0.2) confirms volume_resid + resid_sum synergy

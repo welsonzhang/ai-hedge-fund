@@ -806,3 +806,8 @@
 ## 2026-12-29 09:42 UTC — cycle 467 omit ols_calmar
 - Idea: mean(beta resid) / max_dd(cum resid)
 - Verify: fund −4.6% vs SPY ~+116.9%; WF 1/6 OOS 0%; mostly abstains → omit
+
+## 2026-12-29 09:50 UTC — cycle 468 KEEP vol_resid_sum
+- Idea: resid_sum gated on elevated relative volume
+- Verify: fund +187.4% vs SPY ~+116.9%; WF 4/6 OOS 90%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm

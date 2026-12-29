@@ -470,6 +470,7 @@ def test_all_profiles_are_explicit(name):
         ("resid_sum63", "long_only"),
         ("resid_sum10", "long_only"),
         ("ols_calmar", "long_only"),
+        ("vol_resid_sum", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -717,6 +718,7 @@ def test_initial_analyst_horizons():
         "resid_sum63": 63,
         "resid_sum10": 10,
         "ols_calmar": 63,
+        "vol_resid_sum": 21,
     }
 
 
