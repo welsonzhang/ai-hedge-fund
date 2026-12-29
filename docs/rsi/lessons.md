@@ -2,9 +2,14 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft alligator3 triple dilutes dual peak
+- Context: alligator3 **+1094%** vs dual **+1150.7%**.
+- Lesson: Even a +135% Alligator diversifier dilutes when carved from resid — freeze SMMA-stack sleeves off the dual with other non-resid grafts.
+- Apply when: tempted to graft Alligator onto the live dual after PBO keep.
+
 ### 2026-12-29 — alligator ships; SPY-beater; PBO holds 0.4
 - Context: Williams Alligator lips>teeth>jaw solo **+135.1%**; PBO arm **+135.1%** vs SPY. PBO stays **0.4**.
-- Lesson: SMMA stack alignment diversifies without inflating PBO (unlike ichimoku TK) — keep beside ema_spread/donchian; skip soft triple for now.
+- Lesson: SMMA stack alignment diversifies without inflating PBO (unlike ichimoku TK) — keep beside ema_spread/donchian; skip soft triple.
 - Apply when: staffing Alligator pods after ema_spread/ichimoku coverage.
 
 ### 2026-12-29 — cyber_cycle ships; omit from default PBO (loses SPY)
