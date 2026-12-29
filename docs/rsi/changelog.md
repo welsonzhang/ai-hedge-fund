@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle392 — fractal_dim omit (loses SPY) — 2026-12-29 06:15 UTC
+- Challenger fund=-4.7% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
+- Higuchi FD + SMA filter underperforms (frama already covers fractal family).
+
 ## cycle391 — gap_thrust omit (loses SPY) — 2026-12-29 06:14 UTC
 - Challenger fund=-27.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 0%.
 - Gap-up + upper-range close too sparse on weekly us20.

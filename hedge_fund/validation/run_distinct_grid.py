@@ -148,6 +148,7 @@ from hedge_fund.signals.ehlers_cg import EhlersCgModel
 from hedge_fund.signals.price_channel import PriceChannelModel
 from hedge_fund.signals.elder_therm import ElderThermModel
 from hedge_fund.signals.gap_thrust import GapThrustModel
+from hedge_fund.signals.fractal_dim import FractalDimModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -301,6 +302,7 @@ _EHLERS_CG_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ehlers-cg.yaml"
 _PRICE_CHANNEL_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-price-channel.yaml"
 _ELDER_THERM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-elder-therm.yaml"
 _GAP_THRUST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-gap-thrust.yaml"
+_FRACTAL_DIM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-fractal-dim.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -970,6 +972,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.02 if trial.scale is None else float(trial.scale)
         models[0] = GapThrustModel(tilt=tilt, scale=scale, min_gap=0.005, min_thrust=0.6)
+    elif trial.kind == "fractal_dim":
+        lookback = 50 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.4 if trial.scale is None else float(trial.scale)
+        models[0] = FractalDimModel(lookback_days=lookback, tilt=tilt, scale=scale, max_fd=1.6)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1394,6 +1401,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "gap_thrust":
         mandate = _with_rebalance(_GAP_THRUST_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "fractal_dim":
+        mandate = _with_rebalance(_FRACTAL_DIM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

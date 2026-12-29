@@ -173,6 +173,7 @@ from hedge_fund.signals.ehlers_cg import EhlersCgModel
 from hedge_fund.signals.price_channel import PriceChannelModel
 from hedge_fund.signals.elder_therm import ElderThermModel
 from hedge_fund.signals.gap_thrust import GapThrustModel
+from hedge_fund.signals.fractal_dim import FractalDimModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -330,6 +331,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "price_channel": PriceChannelModel,
     "elder_therm": ElderThermModel,
     "gap_thrust": GapThrustModel,
+    "fractal_dim": FractalDimModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
