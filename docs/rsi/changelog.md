@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 07:55 UTC — cycle441 alpha_tstat OMIT (+110.9% vs SPY +98.1%, trails champ)
+
+- OLS alpha t-stat soft-beats SPY; WF 3/5; freeze off dual (jensen raw alpha already omit).
+
 ## 2026-12-29 07:55 UTC — cycle440 low_corr_mom OMIT (+64.8% vs SPY +98.1%)
 
 - Low-corr gated momentum loses SPY; WF 3/5 OOS 30%.
