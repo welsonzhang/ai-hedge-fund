@@ -1984,3 +1984,6 @@
 
 ## 2026-12-29 09:50 UTC — vol_resid_sum KEEP (cycle 468)
 - Volume gate on residual sum (+187.4%, PBO 0.2) confirms volume_resid + resid_sum synergy
+
+## 2026-12-29 09:57 UTC — resid_delta KEEP (cycle 469)
+- Residual-sum acceleration (+221.5%, PBO 0.2) extends magnitude theme into momentum-of-idio

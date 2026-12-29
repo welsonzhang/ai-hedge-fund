@@ -1,0 +1,28 @@
+name: sim-1m-resid-delta
+schema_version: 2
+capital: 1000000
+benchmark: SPY
+rebalance: weekly
+costs:
+  commission_per_share: 0.005
+  impact_coefficient: 1.0
+  min_trade_pct: 0.005
+  spread_bps: 5
+risk:
+  max_drawdown_pct: 0.35
+  max_gross_exposure: 1.0
+  max_position_pct: 0.43
+  max_adv_pct: 0.1
+strategies:
+- name: resid-delta-sleeve
+  weight: 1.0
+  blend:
+    mode: long_only
+    top_k: 5
+  models:
+  - name: resid_delta
+    params:
+      window: 10
+      tilt: 1.0
+      min_delta: 0.01
+      scale: 0.06

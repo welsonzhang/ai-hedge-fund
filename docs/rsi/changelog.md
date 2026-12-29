@@ -811,3 +811,8 @@
 - Idea: resid_sum gated on elevated relative volume
 - Verify: fund +187.4% vs SPY ~+116.9%; WF 4/6 OOS 90%; PROMOTE False
 - PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
+
+## 2026-12-29 09:57 UTC — cycle 469 KEEP resid_delta
+- Idea: acceleration of residual sum (recent 10d − prior 10d)
+- Verify: fund +221.5% vs SPY ~+116.9%; WF 3/6 OOS 70%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
