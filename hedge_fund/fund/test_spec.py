@@ -393,6 +393,7 @@ def test_all_profiles_are_explicit(name):
         ("ravi", "long_only"),
         ("ehlers_cg", "long_only"),
         ("price_channel", "long_only"),
+        ("elder_therm", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -563,6 +564,7 @@ def test_initial_analyst_horizons():
         "ravi": 65,
         "ehlers_cg": 10,
         "price_channel": 20,
+        "elder_therm": 22,
     }
 
 

@@ -171,6 +171,7 @@ from hedge_fund.signals.adaptive_cci import AdaptiveCciModel
 from hedge_fund.signals.ravi import RaviModel
 from hedge_fund.signals.ehlers_cg import EhlersCgModel
 from hedge_fund.signals.price_channel import PriceChannelModel
+from hedge_fund.signals.elder_therm import ElderThermModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -326,6 +327,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "ravi": RaviModel,
     "ehlers_cg": EhlersCgModel,
     "price_channel": PriceChannelModel,
+    "elder_therm": ElderThermModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

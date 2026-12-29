@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle390 — elder_therm omit (loses SPY) — 2026-12-29 06:13 UTC
+- Challenger fund=-23.3% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 0%.
+- Cool-down + up-day filter too sparse / wrong regime.
+
 ## cycle389 — price_channel omit (loses SPY) — 2026-12-29 06:12 UTC
 - Challenger fund=-9.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
 - Channel midpoint distance alone underperforms badly.
