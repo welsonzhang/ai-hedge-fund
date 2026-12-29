@@ -429,6 +429,7 @@ def test_all_profiles_are_explicit(name):
         ("overnight_drift", "long_only"),
         ("intraday_mom", "long_only"),
         ("residual_accel", "long_only"),
+        ("vw_momentum", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -635,6 +636,7 @@ def test_initial_analyst_horizons():
         "overnight_drift": 20,
         "intraday_mom": 20,
         "residual_accel": 60,
+        "vw_momentum": 40,
     }
 
 

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vw_momentum ships; omit from default PBO (loses SPY)
+- Context: Volume-weighted return solo **−0.6%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Raw VW-mom is weaker than volume_flow / residual_momentum on us20 — research-only.
+- Apply when: staffing VW-mom pods; prefer volume_flow for the default grid.
+
 ### 2026-12-29 — residual_accel ships; keep in default PBO (held 0.3)
 - Context: Resid half-window accel solo **+122.1%**; distinct gate PBO stays **0.3**.
 - Lesson: Residual acceleration is a useful residual-adjacent keeper — distinct from return_accel and idio_slope.
