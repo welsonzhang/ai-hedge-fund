@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vzo ships; omit from default PBO (loses SPY)
+- Context: Volume Zone Oscillator solo **+69.3%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Signed-volume EMA is weaker than mfi/obv/twiggs on us20 — research-only once those cover volume-flow poles.
+- Apply when: staffing VZO pods; prefer mfi or twiggs_mf over VZO for the default grid.
+
 ### 2026-12-29 — highpass ships; omit from default PBO (loses SPY)
 - Context: Standalone Ehlers high-pass solo **−21.4%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: HP alone is weaker than roofing (HP+SSF) / bandpass on us20 — research-only once those cover cycle-filter poles.
