@@ -125,6 +125,8 @@ from hedge_fund.signals.dema import DemaModel
 from hedge_fund.signals.ssf import SsfModel
 from hedge_fund.signals.bb_pctb import BbPctbModel
 from hedge_fund.signals.fractal import FractalModel
+from hedge_fund.signals.kama import KamaModel
+from hedge_fund.signals.chandelier import ChandelierModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -234,6 +236,8 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "ssf": SsfModel,
     "bb_pctb": BbPctbModel,
     "fractal": FractalModel,
+    "kama": KamaModel,
+    "chandelier": ChandelierModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

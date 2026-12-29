@@ -347,6 +347,8 @@ def test_all_profiles_are_explicit(name):
         ("ssf", "long_only"),
         ("bb_pctb", "long_only"),
         ("fractal", "long_only"),
+        ("kama", "long_only"),
+        ("chandelier", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -471,6 +473,8 @@ def test_initial_analyst_horizons():
         "ssf": 10,
         "bb_pctb": 20,
         "fractal": 5,
+        "kama": 10,
+        "chandelier": 22,
     }
 
 

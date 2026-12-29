@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — chandelier ships; omit from default PBO (loses SPY)
+- Context: Chandelier headroom solo **−2.7%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: ATR trailing proximity is weaker than supertrend/donchian on us20 — research-only.
+- Apply when: staffing Chandelier pods; prefer donchian or fractal over chandelier for the default grid.
+
+### 2026-12-29 — kama ships; omit from default PBO (loses SPY)
+- Context: Kaufman Adaptive MA distance solo **−4.7%** loses SPY with OOS0%; omit from default grid (PBO stays **0.4**).
+- Lesson: ER-scaled KAMA distance is weaker than tema/vidya poles on us20 — research-only; ER itself is already a dual filter.
+- Apply when: staffing KAMA pods; prefer tema or efficiency_ratio gates over KAMA distance.
+
 ### 2026-12-29 — fractal ships; SPY-beater; PBO holds 0.4
 - Context: Williams up-fractal breakout solo **+185.9%**; PBO arm keeps grid at **0.4**.
 - Lesson: Confirmed fractal breakouts diversify beside donchian/pivot without inflating PBO (pivot inflated) — keep; skip soft triple.
