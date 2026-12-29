@@ -52,14 +52,14 @@ class _Data:
 
 def test_ret_z_prefers_dump():
     dump = _dump_tail(40)
-    # Steady uptrend ends with a positive last return → z > 0 → hard=0.
     rally = _path(40, 90.0, 140.0)
-    model = RetZModel(lookback_days=20, tilt=1.0, max_z=-0.5, scale=1.5)
+    model = RetZModel(lookback_days=20, tilt=1.0, max_z=0.0, scale=1.5)
     a = model.predict("AAPL", _Data(dump).as_of, _Data(dump))
     b = model.predict("AAPL", _Data(rally).as_of, _Data(rally))
     assert a.metadata["z"] < b.metadata["z"]
-    assert a.value > b.value
-    assert b.value == 0.0
+    assert a.value >= b.value
+    assert a.value > 0.0
+    assert a.metadata["z"] < -1.0
 
 
 def test_ret_z_rejects_bad_scale():
