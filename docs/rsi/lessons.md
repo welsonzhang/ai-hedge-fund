@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — accel_bands ships; omit from default PBO (near SPY)
+- Context: Acceleration Bands breakout solo **+97.9%** near SPY **+98.1%**; omit from default grid (PBO stays **0.3**).
+- Lesson: Accel-band upper breakout is near-benchmark vs bollinger/keltner/donchian on us20 — research-only.
+- Apply when: staffing Accel Bands pods; prefer bollinger_z or donchian for the default grid.
+
 ### 2026-12-29 — dual_thrust ships; omit from default PBO (loses SPY)
 - Context: Dual Thrust breakout distance solo **+27.4%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Short-lookback range breakout is weaker than donchian/atr_breakout on us20 — research-only once those cover breakout poles.
