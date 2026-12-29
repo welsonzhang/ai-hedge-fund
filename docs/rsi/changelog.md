@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle421 — closing_strength keep PBO 0.3 (+118.6%) — 2026-12-29 07:18 UTC
+- Challenger fund=+118.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 70%.
+- Distinct gate with closing_strength arm: PBO **0.3** (held). Keeper — leave in default grid.
+
 ## cycle420 — range_expansion omit (loses SPY) — 2026-12-29 07:12 UTC
 - Challenger fund=-16.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 0%.
 - Range-expansion + upper CLV underperforms (prefer atr_breakout / donchian).

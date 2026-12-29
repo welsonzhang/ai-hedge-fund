@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — closing_strength ships; keep in default PBO (held 0.3)
+- Context: Mean CLV solo **+118.6%**; distinct gate PBO stays **0.3** (WF 2/5, OOS 70%).
+- Lesson: Average close-location is a useful structure keeper — distinct from close_location / net_pressure.
+- Apply when: staffing CLV pods; safe in default grid despite soft calendar WF.
+
 ### 2026-12-29 — range_expansion ships; omit from default PBO (loses SPY)
 - Context: Range/median + upper CLV solo **−16.6%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: One-bar range expansion is weaker than atr_breakout / donchian on us20 — research-only.

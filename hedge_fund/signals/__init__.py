@@ -202,6 +202,7 @@ from hedge_fund.signals.beta_stability import BetaStabilityModel
 from hedge_fund.signals.price_volume_corr import PriceVolumeCorrModel
 from hedge_fund.signals.net_pressure import NetPressureModel
 from hedge_fund.signals.range_expansion import RangeExpansionModel
+from hedge_fund.signals.closing_strength import ClosingStrengthModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -388,6 +389,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "price_volume_corr": PriceVolumeCorrModel,
     "net_pressure": NetPressureModel,
     "range_expansion": RangeExpansionModel,
+    "closing_strength": ClosingStrengthModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
