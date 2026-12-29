@@ -181,6 +181,7 @@ from hedge_fund.signals.beta_break import BetaBreakModel
 from hedge_fund.signals.upside_capture import UpsideCaptureModel
 from hedge_fund.signals.trend_r2 import TrendR2Model
 from hedge_fund.signals.adaptive_mom import AdaptiveMomModel
+from hedge_fund.signals.adv_trend import AdvTrendModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -346,6 +347,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "upside_capture": UpsideCaptureModel,
     "trend_r2": TrendR2Model,
     "adaptive_mom": AdaptiveMomModel,
+    "adv_trend": AdvTrendModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

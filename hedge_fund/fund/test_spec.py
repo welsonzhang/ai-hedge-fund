@@ -403,6 +403,7 @@ def test_all_profiles_are_explicit(name):
         ("upside_capture", "long_only"),
         ("trend_r2", "long_only"),
         ("adaptive_mom", "long_only"),
+        ("adv_trend", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -583,6 +584,7 @@ def test_initial_analyst_horizons():
         "upside_capture": 60,
         "trend_r2": 40,
         "adaptive_mom": 40,
+        "adv_trend": 40,
     }
 
 

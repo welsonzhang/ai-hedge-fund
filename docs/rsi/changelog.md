@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle400 — adv_trend omit (near-SPY) — 2026-12-29 06:34 UTC
+- Challenger fund=+91.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 50%.
+- Rising ADV + momentum near buy-and-hold — omit.
+
 ## cycle399 — adaptive_mom omit (loses SPY) — 2026-12-29 06:33 UTC
 - Challenger fund=+81.8% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 50%.
 - ER-adaptive lookback momentum underperforms buy-and-hold.

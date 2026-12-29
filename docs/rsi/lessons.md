@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — adv_trend ships; omit from default PBO (near SPY)
+- Context: Rising short/long ADV + momentum solo **+91.4%** near SPY **+98.1%**; omit from default grid (PBO stays **0.3**).
+- Lesson: ADV-trend gate is weaker than volume_flow/relative_volume poles on us20 — research-only.
+- Apply when: staffing ADV-trend pods; prefer volume_flow over ADV ratio for the default grid.
+
 ### 2026-12-29 — adaptive_mom ships; omit from default PBO (loses SPY)
 - Context: ER-adaptive momentum lookback solo **+81.8%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Adaptive-lb momentum is weaker than fixed momentum/efficiency_ratio poles on us20 — research-only (adaptive_cci already near-SPY omit).
