@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 08:30 UTC — cycle454 up_resid OMIT (−3.0% vs SPY +116.9%)
+
+- Up-day beta residual mean year-beats sometimes but total collapses; prefer downside_resid.
+
 ## 2026-12-29 08:29 UTC — cycle453 vol_scaled_clv OMIT (+80.3% vs SPY +116.9%)
 
 - CLV/ATR% loses SPY; WF 1/6. Prefer closing_strength level keeper.

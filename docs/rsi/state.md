@@ -2099,3 +2099,5 @@ Last: cycle451 KEEP downside_resid (+151.6%) PBO 0.2; champ dual; 2026-12-29 08:
 Last: cycle452 omit resid_breadth (+96.2%); PBO 0.2; champ dual; 2026-12-29 08:28 UTC
 
 Last: cycle453 omit vol_scaled_clv (+80.3%); PBO 0.2; champ dual; 2026-12-29 08:29 UTC
+
+Last: cycle454 omit up_resid (−3.0%); PBO 0.2; champ dual; 2026-12-29 08:30 UTC

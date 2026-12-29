@@ -224,6 +224,7 @@ TrialKind = Literal[
     "downside_resid",
     "resid_breadth",
     "vol_scaled_clv",
+    "up_resid",
 ]
 
 

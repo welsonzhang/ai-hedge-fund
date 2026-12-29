@@ -1,3 +1,4 @@
+- up_resid (−3.0%): up-day residual mean path-collapses vs SPY; downside_resid keeper is the useful pole.
 - vol_scaled_clv (+80.3%): CLV/ATR% loses SPY; quiet-range CLV alone insufficient.
 - resid_breadth (+96.2%): beta-resid hit-rate loses SPY; consistency without magnitude insufficient.
 - downside_resid (+151.6%, PBO 0.2): down-day CAPM residual mean beats SPY; complements downside_capture; freeze off dual.
