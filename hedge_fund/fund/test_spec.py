@@ -309,6 +309,7 @@ def test_all_profiles_are_explicit(name):
         ("linreg", "long_only"),
         ("qstick", "long_only"),
         ("nvi", "long_only"),
+        ("psar", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -395,6 +396,7 @@ def test_initial_analyst_horizons():
         "linreg": 20,
         "qstick": 10,
         "nvi": 20,
+        "psar": 20,
     }
 
 

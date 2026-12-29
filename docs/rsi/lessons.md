@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — psar ships; omit from default PBO (loses SPY)
+- Context: Parabolic SAR trail solo **−9.9%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Wilder PSAR gap is weaker than supertrend/donchian on us20 — research-only once those cover trail poles.
+- Apply when: staffing PSAR pods; prefer donchian or supertrend over PSAR for the default grid.
+
 ### 2026-12-29 — nvi ships; omit from default PBO (loses SPY)
 - Context: Negative Volume Index solo **−17.6%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Quiet-day accumulation NVI is weaker than OBV/MFI on us20 — research-only once those cover volume-flow poles.
