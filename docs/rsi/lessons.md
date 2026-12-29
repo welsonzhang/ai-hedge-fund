@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — trix ships; SPY-beater; PBO holds 0.4
+- Context: Triple-smoothed EMA ROC solo **+139.6%**; PBO arm **+139.6%** vs SPY. PBO stays **0.4**.
+- Lesson: Persistent TRIX uptrend diversifies without inflating PBO (unlike MACD hist washout) — keep in default grid beside ema_spread/aroon.
+- Apply when: staffing smoothed-momentum pods after MACD oversold failed SPY.
+
 ### 2026-12-29 — soft aroon3 triple dilutes dual peak
 - Context: aroon3 **+1094%** vs dual **+1150.7%**.
 - Lesson: Even a +108% Aroon diversifier dilutes when carved from resid — freeze timing sleeves off the dual with other non-resid grafts.

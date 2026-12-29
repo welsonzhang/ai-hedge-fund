@@ -58,6 +58,7 @@ TrialKind = Literal[
     "aroon",
     "ultimate_osc",
     "keltner",
+    "trix",
 ]
 
 
@@ -280,6 +281,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         scale=30.0,
     ),
     # ultimate_osc / keltner wired but omitted — lose SPY without cutting PBO.
+    DistinctTrialSpec(
+        "trix_monthly",
+        "trix",
+        lookback_days=15,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.005,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

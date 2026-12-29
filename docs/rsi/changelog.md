@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | trix alpha + PBO | _pending_ | `done` — solo **+139.6%**; PBO arm **+139.6%**; PBO holds **0.4** |
 | 2026-12-29 | soft aroon3 triple | _pending_ | `blocked` — **+1094%** dilutes dual |
 | 2026-12-29 | keltner alpha | _pending_ | `done` — solo **−10.1%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | ultimate_osc alpha | _pending_ | `done` — solo **+5.9%** loses SPY; omit default PBO (holds **0.4**) |
