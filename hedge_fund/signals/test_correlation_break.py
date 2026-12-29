@@ -49,7 +49,7 @@ def test_corr_helper():
 
 
 def test_correlation_break_emits():
-    # stock geometric up; bench alternating noise → finite corr path
+    # noisy up stock vs weakly related bench (nonzero variances)
     day0 = date(2024, 1, 1)
     stock = []
     bench = []
@@ -58,12 +58,12 @@ def test_correlation_break_emits():
         d = (day0 + timedelta(days=i)).isoformat()
         stock.append(_Bar(d, px_s))
         bench.append(_Bar(d, px_b))
-        px_s *= 1.012
-        px_b *= 1.0 + (0.008 if i % 2 == 0 else -0.004)
+        px_s *= 1.0 + 0.01 + (0.004 if i % 3 == 0 else -0.002)
+        px_b *= 1.0 + (0.006 if i % 2 == 0 else -0.003)
     model = CorrelationBreakModel(tilt=1.0, max_corr=0.95, scale=1.0, min_bars=40)
     data = _Data(stock, bench)
     sig = model.predict("AAPL", data.as_of, data)
-    assert not sig.metadata.get("abstained")
+    assert not sig.metadata.get("abstained"), sig.metadata
     assert "corr" in sig.metadata
     assert 0.0 <= sig.value <= 1.0
 
