@@ -240,6 +240,7 @@ TrialKind = Literal[
     "ols_calmar",
     "vol_resid_sum",
     "resid_delta",
+    "resid_ewm5",
 ]
 
 

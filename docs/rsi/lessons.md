@@ -1987,3 +1987,6 @@
 
 ## 2026-12-29 09:57 UTC — resid_delta KEEP (cycle 469)
 - Residual-sum acceleration (+221.5%, PBO 0.2) extends magnitude theme into momentum-of-idio
+
+## 2026-12-29 09:58 UTC — resid_ewm5 omit (cycle 470)
+- Faster EWM (+10%) collapses vs hl=10 (+357%); too reactive / noisy for weekly rebalance
