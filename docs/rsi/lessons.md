@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — trend_r2 ships; omit from default PBO (loses SPY)
+- Context: Log-price OLS R² + positive slope solo **+40.9%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Trend-stability R² is weaker than efficiency_ratio/stiffness/linreg poles on us20 — research-only.
+- Apply when: staffing trend-R² pods; prefer ER or stiffness over raw R² for the default grid.
+
 ### 2026-12-29 — upside_capture ships; omit from default PBO (loses SPY)
 - Context: Upside capture ratio solo **+3.4%** loses SPY (2022 −37.9%); omit from default grid (PBO stays **0.3**).
 - Lesson: Pure upside-capture is weaker than residual_sharpe/rs_spy poles on us20 — research-only; high WF years can still fail full-sample.
