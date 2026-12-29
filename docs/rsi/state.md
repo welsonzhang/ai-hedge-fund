@@ -2059,3 +2059,5 @@ Last: cycle392 fractal_dim omit (-4.7% vs SPY). Champ dual +1150.7% PBO 0.3. 202
 Last: cycle393 residual_vol KEEP (+129.3%, PBO 0.3). Champ dual +1150.7% PBO 0.3. 2026-12-29 06:20 UTC
 
 Last: cycle394 correlation_break omit (+59.3% vs SPY). Champ dual +1150.7% PBO 0.3. 2026-12-29 06:21 UTC
+
+Last: cycle434 omit spy_excess_mom (+266.6%); champ dual +1150.7% PBO 0.3; 2026-12-29 07:49 UTC

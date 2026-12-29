@@ -215,6 +215,7 @@ from hedge_fund.signals.high_low_ratio import HighLowRatioModel
 from hedge_fund.signals.volume_thrust import VolumeThrustModel
 from hedge_fund.signals.gap_momentum import GapMomentumModel
 from hedge_fund.signals.body_momentum import BodyMomentumModel
+from hedge_fund.signals.spy_excess_mom import SpyExcessMomModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -414,6 +415,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "volume_thrust": VolumeThrustModel,
     "gap_momentum": GapMomentumModel,
     "body_momentum": BodyMomentumModel,
+    "spy_excess_mom": SpyExcessMomModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

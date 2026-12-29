@@ -205,6 +205,7 @@ TrialKind = Literal[
     "volume_thrust",
     "gap_momentum",
     "body_momentum",
+    "spy_excess_mom",
 ]
 
 

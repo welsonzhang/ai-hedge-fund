@@ -1,3 +1,4 @@
+- Simple spy_excess_mom (+266.6%) beats SPY but trails dual champ; freeze off dual; prefer residual-adj keepers.
 # RSI Lessons
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
