@@ -1972,3 +1972,6 @@
 
 ## 2026-12-29 09:33 UTC — resid_median KEEP (cycle 464)
 - Robust residual location (+201.2%, PBO 0.2) works; magnitude family (sum/ewm/median) consistently beats SPY
+
+## 2026-12-29 09:34 UTC — resid_sum63 omit (cycle 465)
+- Long residual sum (+7.4%) fails where 21d resid_sum (+305%) worked; prefer short idio-drift windows

@@ -2131,3 +2131,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 09:33 UTC — after cycle 464
 - KEEP resid_median (+201.2%, PBO 0.2); next cycle 465 vs dual champ
+
+## 2026-12-29 09:34 UTC — after cycle 465
+- omit resid_sum63 (+7.4% vs SPY); next cycle 466 vs dual champ
