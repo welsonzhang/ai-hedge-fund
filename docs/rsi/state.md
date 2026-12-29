@@ -2085,3 +2085,5 @@ Last: cycle444 omit atr_squeeze_mom (+2.2%); restored vol_contraction; champ +11
 Last: cycle445 omit resid_range (+75.4%); champ dual; 2026-12-29 08:00 UTC
 
 Last: cycle446 omit beta_adj_clv (+76.1%); champ dual; 2026-12-29 08:01 UTC
+
+Last: cycle447 KEEP resid_persistence (+249%) PBO 0.2; champ dual; 2026-12-29 08:11 UTC

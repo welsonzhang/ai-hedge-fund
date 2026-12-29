@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 08:11 UTC — cycle447 resid_persistence KEEP PBO 0.2 (+249.0% vs SPY +116.9%)
+
+- Residual ACF(1) gated on +mean; WF 6/6 OOS 100%; distinct gate PBO **0.2** (was 0.3).
+- Strong keeper — leave in default grid; freeze off dual.
+
 ## 2026-12-29 08:01 UTC — cycle446 beta_adj_clv OMIT (+76.1% vs SPY +116.9%)
 
 - Low-beta × CLV loses SPY; WF 2/6. Prefer closing_strength / treynor keepers.
