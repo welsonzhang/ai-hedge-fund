@@ -129,6 +129,7 @@ from hedge_fund.signals.kama import KamaModel
 from hedge_fund.signals.chandelier import ChandelierModel
 from hedge_fund.signals.ad_line import AdLineModel
 from hedge_fund.signals.mcginley import McginleyModel
+from hedge_fund.signals.twiggs_mf import TwiggsMfModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -242,6 +243,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "chandelier": ChandelierModel,
     "ad_line": AdLineModel,
     "mcginley": McginleyModel,
+    "twiggs_mf": TwiggsMfModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

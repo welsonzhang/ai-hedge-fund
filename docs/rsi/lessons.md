@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — twiggs_mf ships; SPY-beater; PBO holds 0.3
+- Context: Twiggs Money Flow solo **+161.4%** with WF **5/5** / OOS **100%**; PBO stays **0.3**.
+- Lesson: True-range CLV×volume EMA diversifies beside cmf/ad_line/ii without inflating PBO — keep; skip soft triple onto dual.
+- Apply when: staffing Twiggs pods after cmf/ad_line coverage.
+
 ### 2026-12-29 — mcginley ships; SPY-beater; PBO holds 0.3
 - Context: McGinley Dynamic distance solo **+171.3%**; PBO arm keeps grid at **0.3**.
 - Lesson: Speed-adaptive MD diversifies beside tema/kama without inflating PBO — keep; skip soft triple onto dual.

@@ -351,6 +351,7 @@ def test_all_profiles_are_explicit(name):
         ("chandelier", "long_only"),
         ("ad_line", "long_only"),
         ("mcginley", "long_only"),
+        ("twiggs_mf", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -479,6 +480,7 @@ def test_initial_analyst_horizons():
         "chandelier": 22,
         "ad_line": 20,
         "mcginley": 14,
+        "twiggs_mf": 21,
     }
 
 
