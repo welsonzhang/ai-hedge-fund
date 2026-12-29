@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft aroon3 triple dilutes dual peak
+- Context: aroon3 **+1094%** vs dual **+1150.7%**.
+- Lesson: Even a +108% Aroon diversifier dilutes when carved from resid — freeze timing sleeves off the dual with other non-resid grafts.
+- Apply when: tempted to add Aroon to the live dual after PBO keep.
+
 ### 2026-12-29 — keltner ships; omit from default PBO (loses SPY)
 - Context: Keltner upper-band breakout solo **−10.1%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: EMA±ATR breakouts are weaker than atr_breakout/Donchian on us20 — research-only once those cover vol-scaled breakouts.
