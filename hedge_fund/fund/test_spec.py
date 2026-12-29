@@ -386,6 +386,7 @@ def test_all_profiles_are_explicit(name):
         ("twin_range", "long_only"),
         ("zero_lag_macd", "long_only"),
         ("hilbert", "long_only"),
+        ("projection", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -549,6 +550,7 @@ def test_initial_analyst_horizons():
         "twin_range": 27,
         "zero_lag_macd": 26,
         "hilbert": 20,
+        "projection": 14,
     }
 
 

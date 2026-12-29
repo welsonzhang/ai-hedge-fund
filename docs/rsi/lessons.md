@@ -1717,3 +1717,4 @@
 - twin_range (ATR filter) solo weekly loses SPY (+77.3%) despite WF 4/5; filter cross alone insufficient.
 - zero_lag_macd solo weekly beats SPY (+246.6%, WF 4/5) yet raises PBO 0.3→0.4; omit from default grid like vhf/rvi.
 - hilbert discriminator solo weekly beats SPY (+154.9%) and holds PBO 0.3 — keep in default grid (phase-aware, not collinear with resid poles).
+- projection oscillator solo weekly beats SPY (+114.6%) and holds PBO 0.3 despite weak WF 2/5 — keep; linreg residual vs ATR diversifies poles.

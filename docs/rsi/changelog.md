@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle383 — projection keep PBO 0.3 (+114.6%) — 2026-12-29 06:01 UTC
+- Solo weekly fund=+114.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 50%.
+- Distinct gate with projection arm: PBO **0.3** (held). Keeper — leave in default grid.
+
 ## cycle382 — hilbert keep PBO 0.3 (+154.9%) — 2026-12-29 05:57 UTC
 - Solo weekly fund=+154.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 80%.
 - Distinct gate with hilbert arm: PBO **0.3** (held). Keeper — leave in default grid.
