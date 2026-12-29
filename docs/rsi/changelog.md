@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 08:28 UTC — cycle452 resid_breadth OMIT (+96.2% vs SPY +116.9%)
+
+- Beta-resid hit-rate loses SPY (like residual_hit); prefer magnitude/IR/persistence keepers.
+
 ## 2026-12-29 08:26 UTC — cycle451 downside_resid KEEP PBO 0.2 (+151.6% vs SPY +116.9%)
 
 - Down-market beta residual mean; WF 4/6 OOS 60%; distinct PBO **0.2** (held).

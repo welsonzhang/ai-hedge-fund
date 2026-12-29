@@ -2095,3 +2095,5 @@ Last: cycle449 KEEP ols_ir (+164.7%) PBO 0.2; champ dual; 2026-12-29 08:19 UTC
 Last: cycle450 omit clv_volume (+24.7%); PBO 0.2; champ dual; 2026-12-29 08:20 UTC
 
 Last: cycle451 KEEP downside_resid (+151.6%) PBO 0.2; champ dual; 2026-12-29 08:26 UTC
+
+Last: cycle452 omit resid_breadth (+96.2%); PBO 0.2; champ dual; 2026-12-29 08:28 UTC

@@ -1,3 +1,4 @@
+- resid_breadth (+96.2%): beta-resid hit-rate loses SPY; consistency without magnitude insufficient.
 - downside_resid (+151.6%, PBO 0.2): down-day CAPM residual mean beats SPY; complements downside_capture; freeze off dual.
 - clv_volume (+24.7%): CLV×relvol product loses SPY; weaker than closing_strength/volume_thrust.
 - ols_ir (+164.7%, PBO 0.2): beta-only residual IR (not intercept-demean) beats SPY; distinct from residual_sharpe simple excess; freeze off dual.
