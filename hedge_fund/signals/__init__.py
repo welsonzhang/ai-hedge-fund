@@ -82,6 +82,7 @@ from hedge_fund.signals.fisher import FisherModel
 from hedge_fund.signals.kst import KstModel
 from hedge_fund.signals.cmo import CmoModel
 from hedge_fund.signals.bop import BopModel
+from hedge_fund.signals.emv import EmvModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -148,6 +149,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "kst": KstModel,
     "cmo": CmoModel,
     "bop": BopModel,
+    "emv": EmvModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

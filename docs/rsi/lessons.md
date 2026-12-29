@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — emv ships; omit from default PBO (loses SPY)
+- Context: Ease of Movement solo **+74.8%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Mid-move / box-ratio EMV is weaker than relvol/amihud/force_index on us20 — research-only once those cover volume-efficiency poles.
+- Apply when: staffing EMV pods; prefer relative_volume over EMV for the default grid.
+
 ### 2026-12-29 — bop ships; omit from default PBO (loses SPY)
 - Context: Balance of Power solo **+3.2%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: SMA-smoothed (C−O)/(H−L) is weaker than body_ratio/CLV on us20 — research-only once those cover intrabar buyer dominance.
