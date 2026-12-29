@@ -84,6 +84,7 @@ TrialKind = Literal[
     "schaff",
     "rvi",
     "demarker",
+    "ichimoku",
 ]
 
 
@@ -376,6 +377,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=0.30,
     ),
+    # ichimoku wired but omitted — loses SPY (+81.5%) without cutting PBO further.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

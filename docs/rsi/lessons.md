@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — ichimoku ships; omit from default PBO (loses SPY)
+- Context: Ichimoku Tenkan−Kijun spread solo **+81.5%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: TK mid-range spread is weaker than ema_spread/donchian on us20 — research-only once those cover trend-spread poles.
+- Apply when: staffing Ichimoku pods; prefer ema_spread over TK for the default grid.
+
 ### 2026-12-29 — soft demarker3 triple dilutes dual peak
 - Context: demarker3 **+1111%** vs dual **+1150.7%**.
 - Lesson: Even a +155% DeMarker diversifier dilutes when carved from resid — freeze DeM sleeves off the dual with other non-resid grafts.
