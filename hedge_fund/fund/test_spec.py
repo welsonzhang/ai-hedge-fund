@@ -317,6 +317,7 @@ def test_all_profiles_are_explicit(name):
         ("rvi", "long_only"),
         ("demarker", "long_only"),
         ("ichimoku", "long_only"),
+        ("chande_fo", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -411,6 +412,7 @@ def test_initial_analyst_horizons():
         "rvi": 10,
         "demarker": 14,
         "ichimoku": 26,
+        "chande_fo": 14,
     }
 
 

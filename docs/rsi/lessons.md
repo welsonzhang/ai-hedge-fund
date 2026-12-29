@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — chande_fo ships; SPY-beater; PBO holds 0.4
+- Context: Chande Forecast Oscillator (price vs OLS line) solo **+109.8%**; PBO arm **+109.8%** vs SPY. PBO stays **0.4**.
+- Lesson: Under-forecast washout diversifies without inflating PBO (unlike linreg slope) — keep beside fisher/qstick; skip soft triple.
+- Apply when: staffing regression-MR pods after linreg failed as a trend sleeve.
+
 ### 2026-12-29 — ichimoku ships; omit from default PBO (loses SPY)
 - Context: Ichimoku Tenkan−Kijun spread solo **+81.5%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: TK mid-range spread is weaker than ema_spread/donchian on us20 — research-only once those cover trend-spread poles.
