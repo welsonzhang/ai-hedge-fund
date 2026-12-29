@@ -1960,3 +1960,6 @@
 
 ## 2026-12-29 09:10 UTC — resid_pos_frac omit (cycle 460)
 - Hit-rate of residual signs alone (+32.4%) loses SPY; magnitude/IR/structure beat count-based hit rates
+
+## 2026-12-29 09:10 UTC — resid_vol_contract omit (cycle 461)
+- Residual vol contraction (−6.2%) can win most calendar years yet lose full-sample / OOS (10%); prefer IR/magnitude over vol-ratio gates

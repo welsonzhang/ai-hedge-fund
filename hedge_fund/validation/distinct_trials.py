@@ -231,6 +231,7 @@ TrialKind = Literal[
     "ols_sortino",
     "resid_slope",
     "resid_pos_frac",
+    "resid_vol_contract",
 ]
 
 

@@ -773,3 +773,7 @@
 - Idea: fraction of +beta-residual days gated on +mean
 - Verify: fund +32.4% vs SPY ~+116.9%; WF 2/6 OOS 30%; PROMOTE False → omit (loses SPY)
 - Signal kept in registry for distinct-grid completeness; no DEFAULT_DISTINCT_TRIALS arm
+
+## 2026-12-29 09:10 UTC — cycle 461 omit resid_vol_contract
+- Idea: short/long residual-vol ratio < 0.85 with +mean residual
+- Verify: fund −6.2% vs SPY ~+116.9%; WF 5/6 OOS 10%; PROMOTE False → omit
