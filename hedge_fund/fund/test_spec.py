@@ -292,6 +292,7 @@ def test_all_profiles_are_explicit(name):
         ("keltner", "long_only"),
         ("trix", "long_only"),
         ("ppo", "long_only"),
+        ("supertrend", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -361,6 +362,7 @@ def test_initial_analyst_horizons():
         "keltner": 20,
         "trix": 20,
         "ppo": 20,
+        "supertrend": 20,
     }
 
 

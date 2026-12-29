@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — supertrend ships; omit from default PBO (loses SPY)
+- Context: SuperTrend uptrend solo **−13.2%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: ATR band flip-state trailing is weaker than atr_breakout/Donchian on us20 — research-only once those cover vol-scaled trend.
+- Apply when: staffing trend-follower pods; prefer atr_breakout over SuperTrend for the default grid.
+
 ### 2026-12-29 — ppo ships; omit from default PBO (loses SPY)
 - Context: Percentage Price Oscillator solo **+10.8%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: %EMA-gap (PPO) is weaker than absolute ema_spread / TRIX on us20 — research-only once those cover EMA-momentum.

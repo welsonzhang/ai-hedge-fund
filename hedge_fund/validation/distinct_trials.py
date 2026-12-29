@@ -60,6 +60,7 @@ TrialKind = Literal[
     "keltner",
     "trix",
     "ppo",
+    "supertrend",
 ]
 
 
@@ -290,7 +291,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="monthly",
         scale=0.005,
     ),
-    # ppo wired but omitted — loses SPY (+10.8%) without cutting PBO.
+    # ppo / supertrend wired but omitted — lose SPY without cutting PBO.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

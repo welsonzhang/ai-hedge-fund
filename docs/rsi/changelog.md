@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | supertrend alpha | _pending_ | `done` — solo **−13.2%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | ppo alpha | _pending_ | `done` — solo **+10.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | soft trix3 triple | _pending_ | `blocked` — **+1109%** dilutes dual |
 | 2026-12-29 | trix alpha + PBO | _pending_ | `done` — solo **+139.6%**; PBO arm **+139.6%**; PBO holds **0.4** |
