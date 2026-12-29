@@ -299,6 +299,7 @@ def test_all_profiles_are_explicit(name):
         ("mass_index", "long_only"),
         ("roc", "long_only"),
         ("chaikin_osc", "long_only"),
+        ("coppock", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -375,6 +376,7 @@ def test_initial_analyst_horizons():
         "mass_index": 20,
         "roc": 20,
         "chaikin_osc": 10,
+        "coppock": 63,
     }
 
 

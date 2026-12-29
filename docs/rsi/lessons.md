@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — coppock ships; SPY-beater; PBO holds 0.4
+- Context: Coppock Curve (WMA of dual ROC) solo **+139.3%**; PBO arm **+139.3%** vs SPY. PBO stays **0.4**.
+- Lesson: Smoothed dual-ROC thrust diversifies without inflating PBO (unlike raw ROC) — keep in default grid beside TRIX/vortex.
+- Apply when: staffing long-horizon momentum pods after raw ROC failed PBO hygiene.
+
 ### 2026-12-29 — chaikin_osc ships; omit from default PBO (loses SPY)
 - Context: Chaikin Oscillator ADL washout solo **+46.8%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Fast−slow ADL EMA gap is weaker than OBV/MFI on us20 — research-only once those cover volume-flow MR.

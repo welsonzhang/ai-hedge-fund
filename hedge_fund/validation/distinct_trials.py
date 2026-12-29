@@ -67,6 +67,7 @@ TrialKind = Literal[
     "mass_index",
     "roc",
     "chaikin_osc",
+    "coppock",
 ]
 
 
@@ -316,6 +317,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
     ),
     # mass_index / roc / chaikin_osc wired but omitted — lose SPY or inflate PBO
     # (ROC +167% yet raised PBO 0.4→0.5; CHO +46.8% loses SPY).
+    DistinctTrialSpec(
+        "coppock_monthly",
+        "coppock",
+        lookback_days=14,
+        tilt=1.0,
+        rebalance="monthly",
+        scale=0.05,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
