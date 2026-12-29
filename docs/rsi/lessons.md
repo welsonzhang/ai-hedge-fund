@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — pvi ships; omit from default PBO (loses SPY)
+- Context: Positive Volume Index solo **−4.5%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Loud-day accumulation PVI is weaker than OBV/MFI on us20 — research-only once those cover volume-flow poles.
+- Apply when: staffing PVI pods; prefer OBV over PVI for the default grid.
+
 ### 2026-12-29 — soft qstick3 triple dilutes dual peak
 - Context: qstick3 **+1083%** vs dual **+1150.7%**.
 - Lesson: Even a +154% QStick diversifier dilutes when carved from resid — freeze candle-washout sleeves off the dual with other non-resid grafts.

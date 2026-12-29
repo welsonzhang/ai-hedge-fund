@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | pvi alpha | _pending_ | `done` — solo **−4.5%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | soft qstick3 triple | _pending_ | `blocked` — **+1083%** dilutes dual |
 | 2026-12-29 | ret_z alpha | _pending_ | `done` — solo **+97.2%** near-SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | hv_rank alpha | _pending_ | `done` — solo **−5.8%** loses SPY; omit default PBO (holds **0.4**) |
