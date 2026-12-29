@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — cmf ships; omit from default PBO (inflates)
+- Context: Chaikin Money Flow solo **+170.4%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
+- Lesson: Volume-weighted CLV accumulation can beat SPY yet still inflate PBO once stochastic/gap_fade already cover mean-reversion hygiene.
+- Apply when: staffing money-flow pods; keep research-only beside body/wick omit list.
+
+### 2026-12-29 — soft stoch / suw triples dilute dual peak
+- Context: stoch3 **+1087%** / suw5 **+1076%** vs dual **+1150.7%**.
+- Lesson: Mean-reversion and candle sleeves also dilute when carved from resid — freeze non-resid sleeves off the dual book with path clones.
+- Apply when: tempted to graft PBO-kept diversifiers onto the live dual.
+
 ### 2026-12-29 — stochastic ships; SPY-beater; PBO holds 0.4
 - Context: Oversold %K solo **+136.7%**; PBO arm **+136.7%** vs SPY. PBO stays **0.4**.
 - Lesson: Range-position mean-reversion (stochastic) diversifies trend poles without inflating PBO — keep in default grid, not dual book.

@@ -56,6 +56,7 @@ from hedge_fund.signals.volume_trend import VolumeTrendModel
 from hedge_fund.signals.nr7 import Nr7Model
 from hedge_fund.signals.amihud import AmihudModel
 from hedge_fund.signals.stochastic import StochasticModel
+from hedge_fund.signals.cmf import CmfModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -96,6 +97,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "nr7": Nr7Model,
     "amihud": AmihudModel,
     "stochastic": StochasticModel,
+    "cmf": CmfModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
