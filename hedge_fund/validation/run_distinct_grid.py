@@ -186,6 +186,7 @@ from hedge_fund.signals.vw_momentum import VwMomentumModel
 from hedge_fund.signals.return_entropy import ReturnEntropyModel
 from hedge_fund.signals.drawdown_recovery import DrawdownRecoveryModel
 from hedge_fund.signals.residual_corr import ResidualCorrModel
+from hedge_fund.signals.high_low_ratio import HighLowRatioModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -377,6 +378,7 @@ _VW_MOMENTUM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vw-momentum.yaml"
 _RETURN_ENTROPY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-return-entropy.yaml"
 _DRAWDOWN_RECOVERY_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-drawdown-recovery.yaml"
 _RESIDUAL_CORR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-residual-corr.yaml"
+_HIGH_LOW_RATIO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-high-low-ratio.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1235,6 +1237,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.3 if trial.scale is None else float(trial.scale)
         models[0] = ResidualCorrModel(lookback_days=lookback, tilt=tilt, scale=scale, max_ac1=-0.05)
+    elif trial.kind == "high_low_ratio":
+        lookback = 40 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.08 if trial.scale is None else float(trial.scale)
+        models[0] = HighLowRatioModel(lookback_days=lookback, tilt=tilt, scale=scale, min_score=0.02)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1773,6 +1780,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "residual_corr":
         mandate = _with_rebalance(_RESIDUAL_CORR_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "high_low_ratio":
+        mandate = _with_rebalance(_HIGH_LOW_RATIO_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

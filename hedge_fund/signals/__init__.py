@@ -211,6 +211,7 @@ from hedge_fund.signals.vw_momentum import VwMomentumModel
 from hedge_fund.signals.return_entropy import ReturnEntropyModel
 from hedge_fund.signals.drawdown_recovery import DrawdownRecoveryModel
 from hedge_fund.signals.residual_corr import ResidualCorrModel
+from hedge_fund.signals.high_low_ratio import HighLowRatioModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -406,6 +407,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "return_entropy": ReturnEntropyModel,
     "drawdown_recovery": DrawdownRecoveryModel,
     "residual_corr": ResidualCorrModel,
+    "high_low_ratio": HighLowRatioModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

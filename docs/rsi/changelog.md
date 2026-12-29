@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle430 — high_low_ratio omit (loses SPY) — 2026-12-29 07:41 UTC
+- Challenger fund=+9.8% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 20%.
+- close/sma(H,L) score underperforms (prefer close_percentile / donchian).
+
 ## cycle429 — residual_corr keep PBO 0.3 (+113.1%) — 2026-12-29 07:40 UTC
 - Challenger fund=+113.1% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 2/5; OOS 70%.
 - Distinct gate with residual_corr arm: PBO **0.3** (held). Keeper — leave in default grid.
