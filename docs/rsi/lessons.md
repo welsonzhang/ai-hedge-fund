@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — tsi ships; omit from default PBO (near-SPY)
+- Context: True Strength Index solo **+99.7%** near SPY **+98.1%**; omit from default grid (PBO stays **0.4**).
+- Lesson: Double-smoothed momentum is near-benchmark on us20 — research-only once MACD/ROC/CMO cover momentum washouts.
+- Apply when: staffing TSI pods; prefer resid/MACD poles over TSI for the default grid.
+
 ### 2026-12-29 — soft ii3 triple dilutes dual peak
 - Context: ii3 **+1114%** vs dual **+1150.7%**.
 - Lesson: Even a +259% II diversifier dilutes when carved from resid — freeze volume×location sleeves off the dual with other non-resid grafts.

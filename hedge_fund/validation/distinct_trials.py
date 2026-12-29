@@ -89,6 +89,7 @@ TrialKind = Literal[
     "vwap_dist",
     "stoch_rsi",
     "intraday_intensity",
+    "tsi",
 ]
 
 
@@ -390,7 +391,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=2.0,
     ),
-    # vwap_dist / stoch_rsi wired but omitted — lose SPY without cutting PBO further.
+    # vwap_dist / stoch_rsi / tsi wired but omitted — lose/near SPY without cutting PBO further.
     DistinctTrialSpec(
         "ii_weekly",
         "intraday_intensity",

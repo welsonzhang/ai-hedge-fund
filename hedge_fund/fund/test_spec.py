@@ -321,6 +321,7 @@ def test_all_profiles_are_explicit(name):
         ("vwap_dist", "long_only"),
         ("stoch_rsi", "long_only"),
         ("intraday_intensity", "long_only"),
+        ("tsi", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -419,6 +420,7 @@ def test_initial_analyst_horizons():
         "vwap_dist": 20,
         "stoch_rsi": 14,
         "intraday_intensity": 21,
+        "tsi": 25,
     }
 
 
