@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | ret_z alpha | _pending_ | `done` — solo **+97.2%** near-SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | hv_rank alpha | _pending_ | `done` — solo **−5.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | psar alpha | _pending_ | `done` — solo **−9.9%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | nvi alpha | _pending_ | `done` — solo **−17.6%** loses SPY; omit default PBO (holds **0.4**) |

@@ -89,6 +89,7 @@ from hedge_fund.signals.qstick import QstickModel
 from hedge_fund.signals.nvi import NviModel
 from hedge_fund.signals.psar import PsarModel
 from hedge_fund.signals.hv_rank import HvRankModel
+from hedge_fund.signals.ret_z import RetZModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -162,6 +163,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "nvi": NviModel,
     "psar": PsarModel,
     "hv_rank": HvRankModel,
+    "ret_z": RetZModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

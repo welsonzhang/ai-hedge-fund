@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — ret_z ships; omit from default PBO (near-SPY)
+- Context: Return z-score oversold solo **+97.2%** ≈ SPY **+98.1%**; PBO held **0.4** with or without it.
+- Lesson: Single-day return z is weaker than fisher/qstick washouts on us20 — research-only once those cover MR transform poles.
+- Apply when: staffing ret-z pods; prefer fisher or qstick over raw return z for the default grid.
+
 ### 2026-12-29 — hv_rank ships; omit from default PBO (loses SPY)
 - Context: HV percentile-rank compression solo **−5.8%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Low realized-vol rank alone is weaker than vol_contraction/atr_ratio on us20 — research-only once those cover compression poles.
