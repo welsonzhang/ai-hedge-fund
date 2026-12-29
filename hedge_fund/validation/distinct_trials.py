@@ -75,6 +75,7 @@ TrialKind = Literal[
     "emv",
     "awesome",
     "linreg",
+    "qstick",
 ]
 
 
@@ -341,6 +342,14 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         scale=2.0,
     ),
     # kst/cmo/bop/emv/awesome/linreg wired but omitted — lose SPY without cutting PBO.
+    DistinctTrialSpec(
+        "qstick_weekly",
+        "qstick",
+        lookback_days=10,
+        tilt=1.0,
+        rebalance="weekly",
+        scale=2.0,
+    ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 

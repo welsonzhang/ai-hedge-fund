@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — qstick ships; SPY-beater; PBO holds 0.4
+- Context: QStick oversold (SMA of C−O, long when negative) solo **+154.4%**; PBO arm **+154.4%** vs SPY. PBO stays **0.4**.
+- Lesson: Candle-body washout diversifies like Fisher without inflating PBO — keep beside fisher/gap_fade; skip soft triple.
+- Apply when: staffing open−close mean-reversion pods after BOP failed.
+
 ### 2026-12-29 — linreg ships; omit from default PBO (loses SPY)
 - Context: OLS close-slope solo **−10.8%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: Normalized regression slope is weaker than ROC/return_accel on us20 — research-only once those cover path-velocity poles.

@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | qstick alpha + PBO | _pending_ | `done` — solo **+154.4%**; PBO arm **+154.4%**; PBO holds **0.4** |
 | 2026-12-29 | linreg alpha | _pending_ | `done` — solo **−10.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | awesome alpha | _pending_ | `done` — solo **+74.9%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | emv alpha | _pending_ | `done` — solo **+74.8%** loses SPY; omit default PBO (holds **0.4**) |
