@@ -328,6 +328,7 @@ def test_all_profiles_are_explicit(name):
         ("smi", "long_only"),
         ("connors_rsi", "long_only"),
         ("vpt", "long_only"),
+        ("asi", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -433,6 +434,7 @@ def test_initial_analyst_horizons():
         "smi": 20,
         "connors_rsi": 5,
         "vpt": 20,
+        "asi": 20,
     }
 
 

@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — asi ships; omit from default PBO (loses SPY)
+- Context: Accumulative Swing Index delta solo **+5.3%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: Wilder SI accumulation is weaker than qstick/BOP on us20 — research-only once those cover body-swing poles.
+- Apply when: staffing ASI pods; prefer qstick over ASI for the default grid.
+
 ### 2026-12-29 — vpt ships; omit from default PBO (loses SPY)
 - Context: Volume Price Trend delta solo **−2.8%** loses SPY; omit from default grid (PBO stays **0.4**).
 - Lesson: Cumulative vol·%ΔP is weaker than II/OBV on us20 — research-only once those cover volume-flow poles.

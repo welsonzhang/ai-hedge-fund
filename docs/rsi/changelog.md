@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | asi alpha | _pending_ | `done` — solo **+5.3%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | vpt alpha | _pending_ | `done` — solo **−2.8%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | connors_rsi alpha | _pending_ | `done` — solo **+123.0%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | smi alpha | _pending_ | `done` — solo **−19.8%** loses SPY; omit default PBO (holds **0.4**) |

@@ -96,6 +96,7 @@ TrialKind = Literal[
     "smi",
     "connors_rsi",
     "vpt",
+    "asi",
 ]
 
 
@@ -397,7 +398,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         rebalance="weekly",
         scale=2.0,
     ),
-    # vwap_dist / stoch_rsi / tsi / chaikin_vol / pgo / wad / smi / connors_rsi / vpt wired but omitted —
+    # vwap_dist / stoch_rsi / tsi / chaikin_vol / pgo / wad / smi / connors_rsi / vpt / asi wired but omitted —
     # lose/near SPY or inflate PBO (connors_rsi +123% but 0.4→0.5) without cutting PBO further.
     DistinctTrialSpec(
         "ii_weekly",
