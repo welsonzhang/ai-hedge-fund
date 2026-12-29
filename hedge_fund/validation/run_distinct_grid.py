@@ -98,6 +98,7 @@ from hedge_fund.signals.smi import SmiModel
 from hedge_fund.signals.connors_rsi import ConnorsRsiModel
 from hedge_fund.signals.vpt import VptModel
 from hedge_fund.signals.asi import AsiModel
+from hedge_fund.signals.laguerre import LaguerreModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -201,6 +202,7 @@ _SMI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-smi.yaml"
 _CONNORS_RSI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-connors-rsi.yaml"
 _VPT_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vpt.yaml"
 _ASI_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-asi.yaml"
+_LAGUERRE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-laguerre.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -643,6 +645,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 10.0 if trial.scale is None else float(trial.scale)
         models[0] = AsiModel(lookback_days=lookback, tilt=tilt, scale=scale, min_delta=0.0)
+    elif trial.kind == "laguerre":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 20.0 if trial.scale is None else float(trial.scale)
+        models[0] = LaguerreModel(tilt=tilt, scale=scale, max_lrsi=20.0, gamma=0.5)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -917,6 +923,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "asi":
         mandate = _with_rebalance(_ASI_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "laguerre":
+        mandate = _with_rebalance(_LAGUERRE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

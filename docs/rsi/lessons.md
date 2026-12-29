@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — laguerre ships; SPY-beater; PBO holds 0.4
+- Context: Laguerre RSI washout solo **+151.1%**; PBO arm **+151.1%** vs SPY. PBO stays **0.4**.
+- Lesson: Four-pole Laguerre RSI diversifies without inflating PBO (unlike connors_rsi) — keep beside fisher/qstick; skip soft triple for now.
+- Apply when: staffing smooth-RSI pods after rsi_osc/connors washouts.
+
 ### 2026-12-29 — asi ships; omit from default PBO (loses SPY)
 - Context: Accumulative Swing Index delta solo **+5.3%** loses SPY; omit from default grid (PBO stays **0.4**).
 - Lesson: Wilder SI accumulation is weaker than qstick/BOP on us20 — research-only once those cover body-swing poles.

@@ -97,6 +97,7 @@ TrialKind = Literal[
     "connors_rsi",
     "vpt",
     "asi",
+    "laguerre",
 ]
 
 
@@ -407,6 +408,13 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         tilt=1.0,
         rebalance="weekly",
         scale=0.5,
+    ),
+    DistinctTrialSpec(
+        "laguerre_weekly",
+        "laguerre",
+        tilt=1.0,
+        rebalance="weekly",
+        scale=20.0,
     ),
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
