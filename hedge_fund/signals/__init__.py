@@ -71,6 +71,7 @@ from hedge_fund.signals.keltner import KeltnerModel
 from hedge_fund.signals.trix import TrixModel
 from hedge_fund.signals.ppo import PpoModel
 from hedge_fund.signals.supertrend import SupertrendModel
+from hedge_fund.signals.elder_ray import ElderRayModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -126,6 +127,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "trix": TrixModel,
     "ppo": PpoModel,
     "supertrend": SupertrendModel,
+    "elder_ray": ElderRayModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

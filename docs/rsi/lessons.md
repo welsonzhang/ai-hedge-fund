@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — elder_ray ships; omit from default PBO (loses SPY)
+- Context: Elder Ray Bull Power solo **−10.2%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: High−EMA bull power alone is weaker than ema_spread/TRIX on us20 — research-only once those cover EMA-gap momentum.
+- Apply when: staffing bull/bear power pods; prefer ema_spread over Elder Ray for the default grid.
+
 ### 2026-12-29 — supertrend ships; omit from default PBO (loses SPY)
 - Context: SuperTrend uptrend solo **−13.2%** loses SPY; PBO held **0.4** with or without it.
 - Lesson: ATR band flip-state trailing is weaker than atr_breakout/Donchian on us20 — research-only once those cover vol-scaled trend.
