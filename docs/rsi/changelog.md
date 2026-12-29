@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 13:05 UTC — cycle 495 omit resid_delta_fast (+28.5% vs SPY +116.9%)
+
+- Fast residual-sum delta (5d) loses SPY; prefer resid_delta (10d) keeper.
+
 ## 2026-12-29 13:02 UTC — cycle 494 KEEP resid_trim_mid PBO 0.2 (+445.9% vs SPY +116.9%)
 
 - Mid trimmed residual mean (30d); WF 6/6 OOS 100%; distinct PBO **0.2** (held).

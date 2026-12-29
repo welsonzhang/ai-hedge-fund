@@ -1,3 +1,4 @@
+- resid_delta_fast (+28.5%): 5d residual-sum delta loses SPY; keep resid_delta window=10.
 - resid_trim_mid (+445.9%, PBO 0.2): 30d trimmed residual mean WF 6/6; trim family strong at 21/30/42.
 - resid_trim_fast (+473.3%, PBO 0.2): 21d trimmed residual mean is a strong fast keeper (unlike median/slope fast).
 - resid_slope_fast (+99.5%): 21d residual slope near-misses SPY; keep resid_slope 42d only.
