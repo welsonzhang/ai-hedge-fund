@@ -797,3 +797,8 @@
 ## 2026-12-29 09:34 UTC — cycle 465 omit resid_sum63
 - Idea: 63d cumulative beta residual (long cousin of resid_sum 21d)
 - Verify: fund +7.4% vs SPY ~+116.9%; WF 4/6 OOS 10%; PROMOTE False → omit
+
+## 2026-12-29 09:41 UTC — cycle 466 KEEP resid_sum10
+- Idea: 10d cumulative beta residual (ultra-short cousin of resid_sum)
+- Verify: fund +207.4% vs SPY ~+116.9%; WF 3/6 OOS 60%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm

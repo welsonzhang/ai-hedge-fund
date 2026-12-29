@@ -1975,3 +1975,6 @@
 
 ## 2026-12-29 09:34 UTC — resid_sum63 omit (cycle 465)
 - Long residual sum (+7.4%) fails where 21d resid_sum (+305%) worked; prefer short idio-drift windows
+
+## 2026-12-29 09:41 UTC — resid_sum10 KEEP (cycle 466)
+- Ultra-short residual sum (+207.4%, PBO 0.2) works; sweet spot ~10–21d (63d failed)
