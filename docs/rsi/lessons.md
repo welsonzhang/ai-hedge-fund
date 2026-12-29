@@ -1990,3 +1990,6 @@
 
 ## 2026-12-29 09:58 UTC — resid_ewm5 omit (cycle 470)
 - Faster EWM (+10%) collapses vs hl=10 (+357%); too reactive / noisy for weekly rebalance
+
+## 2026-12-29 10:12 UTC — resid_trim KEEP (cycle 471)
+- Trimmed residual mean (+291.2%, PBO 0.2) joins median/ewm/sum magnitude family

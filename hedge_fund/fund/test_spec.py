@@ -473,6 +473,7 @@ def test_all_profiles_are_explicit(name):
         ("vol_resid_sum", "long_only"),
         ("resid_delta", "long_only"),
         ("resid_ewm5", "long_only"),
+        ("resid_trim", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -723,6 +724,7 @@ def test_initial_analyst_horizons():
         "vol_resid_sum": 21,
         "resid_delta": 21,
         "resid_ewm5": 21,
+        "resid_trim": 42,
     }
 
 

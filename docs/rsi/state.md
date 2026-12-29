@@ -2149,3 +2149,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 09:58 UTC — after cycle 470
 - omit resid_ewm5 (+10.0% vs SPY); next cycle 471 vs dual champ
+
+## 2026-12-29 10:12 UTC — after cycle 471
+- KEEP resid_trim (+291.2%, PBO 0.2); next cycle 472 vs dual champ

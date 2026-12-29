@@ -820,3 +820,8 @@
 ## 2026-12-29 09:58 UTC — cycle 470 omit resid_ewm5
 - Idea: EWM residual mean with hl=5 (faster than resid_ewm hl=10)
 - Verify: fund +10.0% vs SPY ~+116.9%; WF 3/6 OOS 10%; PROMOTE False → omit
+
+## 2026-12-29 10:12 UTC — cycle 471 KEEP resid_trim
+- Idea: 20% trimmed mean of beta residuals
+- Verify: fund +291.2% vs SPY ~+116.9%; WF 4/6 OOS 90%; PROMOTE False
+- PBO=0.2 (≤0.2) → KEEP signal + DEFAULT_DISTINCT_TRIALS arm
