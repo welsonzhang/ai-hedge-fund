@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — cog ships; omit from default PBO (loses SPY)
+- Context: Ehlers Center of Gravity solo **−8.0%** loses SPY; omit from default grid (PBO stays **0.4**).
+- Lesson: CG washout is weaker than fisher/laguerre on us20 — research-only once those cover spectral-MR poles.
+- Apply when: staffing CG pods; prefer fisher or laguerre over CG for the default grid.
+
 ### 2026-12-29 — klinger ships; omit from default PBO (loses SPY)
 - Context: Klinger Volume Oscillator solo **−1.7%** loses SPY; omit from default grid (PBO stays **0.4**).
 - Lesson: Long-horizon volume-force EMA gap is weaker than II/OBV on us20 — research-only once those cover volume-flow poles.

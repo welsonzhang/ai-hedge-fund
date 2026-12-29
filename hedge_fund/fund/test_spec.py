@@ -335,6 +335,7 @@ def test_all_profiles_are_explicit(name):
         ("pivot", "long_only"),
         ("rwi", "long_only"),
         ("klinger", "long_only"),
+        ("cog", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -447,6 +448,7 @@ def test_initial_analyst_horizons():
         "pivot": 5,
         "rwi": 14,
         "klinger": 34,
+        "cog": 10,
     }
 
 
