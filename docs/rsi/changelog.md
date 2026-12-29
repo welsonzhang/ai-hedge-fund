@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle391 — gap_thrust omit (loses SPY) — 2026-12-29 06:14 UTC
+- Challenger fund=-27.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 0%.
+- Gap-up + upper-range close too sparse on weekly us20.
+
 ## cycle390 — elder_therm omit (loses SPY) — 2026-12-29 06:13 UTC
 - Challenger fund=-23.3% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 0%.
 - Cool-down + up-day filter too sparse / wrong regime.

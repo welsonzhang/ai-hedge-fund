@@ -394,6 +394,7 @@ def test_all_profiles_are_explicit(name):
         ("ehlers_cg", "long_only"),
         ("price_channel", "long_only"),
         ("elder_therm", "long_only"),
+        ("gap_thrust", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -565,6 +566,7 @@ def test_initial_analyst_horizons():
         "ehlers_cg": 10,
         "price_channel": 20,
         "elder_therm": 22,
+        "gap_thrust": 5,
     }
 
 

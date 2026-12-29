@@ -1725,3 +1725,4 @@
 - ehlers_cg (rising CG) solo weekly loses SPY (+42.2%); CG family remains weak vs dual resid.
 - price_channel (upper-half of HH/LL channel) solo weekly loses SPY (-9.4%); midpoint distance too coarse.
 - elder_therm (range cool vs EMA + up day) solo weekly loses SPY (-23.3%); cooling filter alone fails.
+- gap_thrust (gap-up + close in upper range) solo weekly loses SPY (-27.4%); event sparsity kills coverage.
