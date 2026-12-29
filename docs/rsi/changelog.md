@@ -4,6 +4,9 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | vol_roc alpha | _pending_ | `done` — solo **+86.4%** loses SPY; omit default PBO (holds **0.3**) |
+| 2026-12-29 | skew alpha | _pending_ | `done` — solo **−0.4%** loses SPY; omit default PBO (holds **0.3**) |
+| 2026-12-29 | ulcer alpha | _pending_ | `done` — solo **−9.9%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | rainbow alpha | _pending_ | `done` — solo **+208.1%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | elder_impulse alpha | _pending_ | `done` — solo **−16.8%** loses SPY; omit default PBO (holds **0.3**) |
 | 2026-12-29 | autocorr alpha | _pending_ | `done` — solo **+3.6%** loses SPY; omit default PBO (holds **0.3**) |

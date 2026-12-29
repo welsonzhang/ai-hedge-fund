@@ -2,6 +2,21 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — vol_roc ships; omit from default PBO (loses SPY)
+- Context: Volume ROC + price confirm solo **+86.4%** loses SPY with weak WF 2/5; omit from default grid (PBO stays **0.3**).
+- Lesson: Plain volume ROC is weaker than relative_volume/obv/ad_line on us20 — research-only.
+- Apply when: staffing vol_roc pods; prefer relative_volume or ad_line for volume poles.
+
+### 2026-12-29 — skew ships; omit from default PBO (loses SPY)
+- Context: Return skewness solo **−0.4%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Raw skew tilt is weaker than fisher/ret_z poles on us20 — research-only.
+- Apply when: staffing skew pods; prefer fisher for distribution-shape edges.
+
+### 2026-12-29 — ulcer ships; omit from default PBO (loses SPY)
+- Context: Low-ulcer positive-return solo **−9.9%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Ulcer comfort filter is weaker than hv_rank/atr_ratio on us20 — research-only.
+- Apply when: staffing Ulcer pods; prefer hv_rank for smoothness poles.
+
 ### 2026-12-29 — rainbow ships; omit from default PBO (inflates 0.5)
 - Context: Rainbow SMA stack solo **+208.1%** beats SPY, but wiring into distinct grid inflates PBO to **0.5** (omit restores **0.3**).
 - Lesson: SMA rainbow is collinear with alligator/ema_spread and a PBO inflater despite strong solo — keep alligator, omit rainbow.

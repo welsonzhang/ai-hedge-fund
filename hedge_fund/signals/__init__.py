@@ -138,6 +138,9 @@ from hedge_fund.signals.hurst import HurstModel
 from hedge_fund.signals.autocorr import AutocorrModel
 from hedge_fund.signals.elder_impulse import ElderImpulseModel
 from hedge_fund.signals.rainbow import RainbowModel
+from hedge_fund.signals.ulcer import UlcerModel
+from hedge_fund.signals.skew import SkewModel
+from hedge_fund.signals.vol_roc import VolRocModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -260,6 +263,9 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "autocorr": AutocorrModel,
     "elder_impulse": ElderImpulseModel,
     "rainbow": RainbowModel,
+    "ulcer": UlcerModel,
+    "skew": SkewModel,
+    "vol_roc": VolRocModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

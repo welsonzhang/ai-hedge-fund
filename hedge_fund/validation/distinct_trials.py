@@ -128,6 +128,9 @@ TrialKind = Literal[
     "autocorr",
     "elder_impulse",
     "rainbow",
+    "ulcer",
+    "skew",
+    "vol_roc",
 ]
 
 
@@ -500,7 +503,7 @@ DEFAULT_DISTINCT_TRIALS: tuple[DistinctTrialSpec, ...] = (
         lookback_days=16,
         scale=0.04,
     ),
-    # rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — rainbow/gator/pivot inflate PBO; others lose/near SPY.
+    # vol_roc / skew / ulcer / rainbow / elder_impulse / autocorr / hurst / rs_spy / t3 / decycler / chandelier / kama / dema / ssf / bb_pctb / hull / gator / pivot / rwi / klinger / cog / cyber_cycle / vidya / zlema wired but omitted — rainbow/gator/pivot inflate PBO; others lose/near SPY.
     DistinctTrialSpec("quality_hold_q", "quality_hold", rebalance="quarterly"),
 )
 
