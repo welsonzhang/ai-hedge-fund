@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 08:00 UTC — cycle445 resid_range OMIT (+75.4% vs SPY +116.9%)
+
+- Idio share of |moves| loses SPY; WF 2/6. Champ still dual (+1021.3% this window).
+
 ## 2026-12-29 07:58 UTC — cycle443/444 fix: restore vol_contraction; atr_squeeze_mom OMIT (+2.2%)
 
 - Accidental overwrite of existing vol_contraction; restored prior ATR-compression API.

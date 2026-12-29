@@ -447,6 +447,7 @@ def test_all_profiles_are_explicit(name):
         ("alpha_tstat", "long_only"),
         ("residual_hit", "long_only"),
         ("atr_squeeze_mom", "long_only"),
+        ("resid_range", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -671,6 +672,7 @@ def test_initial_analyst_horizons():
         "alpha_tstat": 63,
         "residual_hit": 63,
         "atr_squeeze_mom": 40,
+        "resid_range": 63,
     }
 
 

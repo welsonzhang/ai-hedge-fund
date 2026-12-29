@@ -215,6 +215,7 @@ TrialKind = Literal[
     "alpha_tstat",
     "residual_hit",
     "atr_squeeze_mom",
+    "resid_range",
 ]
 
 
