@@ -162,6 +162,7 @@ from hedge_fund.signals.jma import JmaModel
 from hedge_fund.signals.vhf import VhfModel
 from hedge_fund.signals.darvas import DarvasModel
 from hedge_fund.signals.twin_range import TwinRangeModel
+from hedge_fund.signals.zero_lag_macd import ZeroLagMacdModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -308,6 +309,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "vhf": VhfModel,
     "darvas": DarvasModel,
     "twin_range": TwinRangeModel,
+    "zero_lag_macd": ZeroLagMacdModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

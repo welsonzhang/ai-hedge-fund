@@ -137,6 +137,7 @@ from hedge_fund.signals.jma import JmaModel
 from hedge_fund.signals.vhf import VhfModel
 from hedge_fund.signals.darvas import DarvasModel
 from hedge_fund.signals.twin_range import TwinRangeModel
+from hedge_fund.signals.zero_lag_macd import ZeroLagMacdModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -279,6 +280,7 @@ _JMA_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-jma.yaml"
 _VHF_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vhf.yaml"
 _DARVAS_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-darvas.yaml"
 _TWIN_RANGE_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-twin-range.yaml"
+_ZERO_LAG_MACD_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-zero-lag-macd.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -899,6 +901,10 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.5 if trial.scale is None else float(trial.scale)
         models[0] = TwinRangeModel(lookback_days=lookback, tilt=tilt, scale=scale, min_excess=0.0)
+    elif trial.kind == "zero_lag_macd":
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.005 if trial.scale is None else float(trial.scale)
+        models[0] = ZeroLagMacdModel(tilt=tilt, scale=scale, min_hist=0.0)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1290,6 +1296,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "twin_range":
         mandate = _with_rebalance(_TWIN_RANGE_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "zero_lag_macd":
+        mandate = _with_rebalance(_ZERO_LAG_MACD_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

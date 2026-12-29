@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle381 — zero_lag_macd omit (PBO 0.3→0.4) — 2026-12-29 05:50 UTC
+- Solo weekly fund=+246.6% vs SPY +98.1% (beats SPY); champ +1150.7%; PROMOTE False; WF 4/5; OOS 90%.
+- Distinct gate with zl-macd arm: PBO **0.4** (was **0.3**). Omitting from default grid.
+
 ## cycle380 — twin_range omit (loses SPY) — 2026-12-29 05:46 UTC
 - Challenger fund=+77.3% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 4/5; OOS 60%.
 - Twin Range Filter solo weekly trails buy-and-hold despite decent WF.
