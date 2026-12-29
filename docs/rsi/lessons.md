@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft trix3 triple dilutes dual peak
+- Context: trix3 **+1109%** vs dual **+1150.7%**.
+- Lesson: Even a +140% TRIX diversifier dilutes when carved from resid — freeze smoothed-momentum sleeves off the dual.
+- Apply when: tempted to graft TRIX onto the live dual after PBO keep.
+
 ### 2026-12-29 — trix ships; SPY-beater; PBO holds 0.4
 - Context: Triple-smoothed EMA ROC solo **+139.6%**; PBO arm **+139.6%** vs SPY. PBO stays **0.4**.
 - Lesson: Persistent TRIX uptrend diversifies without inflating PBO (unlike MACD hist washout) — keep in default grid beside ema_spread/aroon.
