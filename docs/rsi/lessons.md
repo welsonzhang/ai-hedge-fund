@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — amihud ships; omit from default PBO (loses SPY)
+- Context: Self-relative Amihud improvement solo **−14.0%** vs SPY; PBO held **0.4**.
+- Lesson: Liquidity-improvement alone is a weak long book on us20 megacaps — research-only next to volume_trend.
+- Apply when: staffing liquidity pods; prefer volume×price gates over pure Amihud fades.
+
+### 2026-12-29 — soft mid triples dilute dual peak
+- Context: mid3 **+1119%** / mid5 **+1099%** vs dual **+1150.7%**.
+- Lesson: Even a +278% SPY-beater mid sleeve dilutes the relvol dual when carved from resid weight — freeze path sleeves off the dual book.
+- Apply when: tempted to stack mid/typical/high into the live dual after solo crush.
+
 ### 2026-12-29 — nr7 ships; omit from default PBO (loses hard)
 - Context: NR7+upper-half solo **−26.2%** vs SPY; adding it held PBO **0.4** but is a hard loser.
 - Lesson: Pure compression-without-breakout is too sparse/noisy as a solo long book — research-only.
