@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 11:31 UTC — cycle 481 omit up_gap_hold (+2.0% vs SPY +116.9%)
+
+- Up-gap hold-through mean year-beats often but path collapses; omit from default grid.
+
 ## 2026-12-29 11:29 UTC — cycle 480 omit turnover_mom (−4.0% vs SPY +116.9%)
 
 - High-turnover-day return sum collapses vs SPY; WF 4/6 but path fails; omit from default grid.

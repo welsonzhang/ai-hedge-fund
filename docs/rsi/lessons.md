@@ -1,3 +1,4 @@
+- up_gap_hold (+2.0%): up-gap hold-through year-beats but total collapses; prefer overnight_gap / closing_strength keepers.
 - turnover_mom (−4.0%): high-turnover-day return sum path-collapses vs SPY; prefer volume_thrust / volume_resid keepers.
 - dollar_thrust (+165.7%, PBO 0.3): dollar-vol thrust beats SPY but inflates PBO; omit from grid (volume_thrust keeper stays).
 - clv_resid (−20.8%): CLV×resid gate loses SPY; volume_resid hybrid worked, CLV hybrid did not.
