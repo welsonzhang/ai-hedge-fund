@@ -150,6 +150,7 @@ from hedge_fund.signals.sinewave import SinewaveModel
 from hedge_fund.signals.itrend import ItrendModel
 from hedge_fund.signals.stiffness import StiffnessModel
 from hedge_fund.signals.kalman import KalmanModel
+from hedge_fund.signals.ttm_squeeze import TtmSqueezeModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -284,6 +285,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "itrend": ItrendModel,
     "stiffness": StiffnessModel,
     "kalman": KalmanModel,
+    "ttm_squeeze": TtmSqueezeModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

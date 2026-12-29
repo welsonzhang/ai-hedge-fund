@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — ttm_squeeze ships; SPY-beater; PBO holds 0.3
+- Context: TTM Squeeze (BB outside KC + linreg mom) solo **+127.4%** OOS80%; PBO arm keeps grid at **0.3**.
+- Lesson: Squeeze-release momentum diversifies beside nr7/vol_contraction/bb_pctb without inflating PBO — keep; skip soft triple onto dual.
+- Apply when: staffing TTM Squeeze pods after vol-compression coverage; do not soft-triple onto resid+sa peak.
+
 ### 2026-12-29 — kalman ships; omit from default PBO (loses SPY)
 - Context: 1D Kalman level distance solo **−18.1%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Constant-velocity Kalman tracks too tightly vs tema/mcginley on us20 — research-only once those cover adaptive-mean poles.
