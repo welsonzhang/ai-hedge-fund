@@ -266,6 +266,7 @@ from hedge_fund.signals.vol_scaled_mom import VolScaledMomModel
 from hedge_fund.signals.resid_pos_sum import ResidPosSumModel
 from hedge_fund.signals.resid_l1 import ResidL1Model
 from hedge_fund.signals.resid_ewm21 import ResidEwm21Model
+from hedge_fund.signals.ols_ir_mid import OlsIrMidModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -516,6 +517,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "resid_pos_sum": ResidPosSumModel,
     "resid_l1": ResidL1Model,
     "resid_ewm21": ResidEwm21Model,
+    "ols_ir_mid": OlsIrMidModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

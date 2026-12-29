@@ -1,3 +1,4 @@
+- ols_ir_mid (+224.5%, PBO 0.2): 42d residual IR fills gap between ols_ir_fast(21)/ols_ir(63); safe grid keeper.
 - resid_ewm21 (+390.3%, PBO 0.3): slow EWM hl=21 beats SPY hard but inflates PBO; keep resid_ewm hl=10 in grid.
 - resid_l1 (−4.2%): signed residual L1 loses SPY; signed sum/ewm/trim beat L1 magnitude.
 - resid_pos_sum (−6.6%): positive-only residual sum path-collapses; signed resid_sum/resid_ewm keepers win.

@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 12:05 UTC — cycle 486 KEEP ols_ir_mid PBO 0.2 (+224.5% vs SPY +116.9%)
+
+- Mid-horizon beta residual IR (42d); WF 3/6 OOS 90%; distinct PBO **0.2** (held).
+- Keeper — leave in default grid; freeze off dual.
+
 ## 2026-12-29 11:50 UTC — cycle 485 omit resid_ewm21 (+390.3%, PBO 0.3→0.2)
 
 - Slow residual EWM hl=21 beats SPY (WF 6/6 OOS 100%) but raises distinct PBO 0.2→0.3; arm removed; PBO restored **0.2**.

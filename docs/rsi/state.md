@@ -16,7 +16,7 @@ _None._
 
 ## next
 
-1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.2** (typical/range/suw/mid/stochastic/obv/mfi/aroon/trix/dpo/vortex/coppock/fisher/qstick/schaff/demarker/chande_fo/ii/laguerre/alligator/tema/fractal/ad_line/mcginley/twiggs_mf/frama/roofing/bandpass/stiffness/ttm_squeeze/waddah/hilbert/projection/volume_flow/residual_vol/residual_sharpe/downside_capture/treynor/coskew/net_pressure/closing_strength/idio_slope/residual_accel/residual_corr/volume_thrust/resid_persistence/ols_ir/downside_resid/volume_resid/ols_ir_fast/ols_sortino/resid_slope/resid_sum/resid_ewm/resid_median/resid_sum10/vol_resid_sum/resid_delta/resid_trim kept; omit dollar_thrust/rs_vol/low_beta_mom/beta_resid_sum/resid_breakout/resid_iqr/resid_hmean/resid_winsor/resid_ewm5/ols_calmar/resid_sum63/resid_pos_frac/resid_vol_contract/body_momentum/gap_momentum/high_low_ratio/drawdown_recovery/return_entropy/vw_momentum/intraday_mom/overnight_drift). Freeze non-resid sleeves off dual.
+1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.2** (…/ols_ir/ols_ir_fast/ols_ir_mid/ols_sortino/resid_slope/resid_sum/resid_ewm/resid_median/resid_sum10/vol_resid_sum/resid_delta/resid_trim kept; omit resid_ewm21/dollar_thrust/rs_vol/low_beta_mom/beta_resid_sum/resid_breakout/resid_iqr/resid_hmean/resid_winsor/resid_ewm5/ols_calmar/resid_sum63/resid_pos_frac/resid_vol_contract/resid_l1/resid_pos_sum/vol_scaled_mom/turnover_mom/up_gap_hold). Freeze non-resid sleeves off dual.
 2. Freeze resid scale/hl/lb/weights/maxpos/relvol/min_avg_clv/min_ER/max_avg_upper_wick.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 
@@ -2194,3 +2194,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 11:50 UTC — after cycle 485
 - omit resid_ewm21 (+390.3%, PBO 0.3→0.2 restored); next cycle 486 vs dual champ
+
+## 2026-12-29 12:05 UTC — after cycle 486
+- KEEP ols_ir_mid (+224.5%, PBO 0.2); next cycle 487 vs dual champ
