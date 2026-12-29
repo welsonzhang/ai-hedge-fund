@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — residual_corr ships; keep in default PBO (held 0.3)
+- Context: Negative resid AC1 + positive resid mean solo **+113.1%**; distinct gate PBO stays **0.3**.
+- Lesson: Mean-reverting idio noise + positive drift is a useful residual-adjacent keeper — distinct from price autocorr.
+- Apply when: staffing resid-AC pods; safe to leave in the default grid.
+
 ### 2026-12-29 — drawdown_recovery ships; omit from default PBO (loses SPY)
 - Context: DD-recovery + positive ret solo **+85.4%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Recovery-from-trough is weaker than downside_capture on us20 — research-only.

@@ -432,6 +432,7 @@ def test_all_profiles_are_explicit(name):
         ("vw_momentum", "long_only"),
         ("return_entropy", "long_only"),
         ("drawdown_recovery", "long_only"),
+        ("residual_corr", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -641,6 +642,7 @@ def test_initial_analyst_horizons():
         "vw_momentum": 40,
         "return_entropy": 40,
         "drawdown_recovery": 60,
+        "residual_corr": 60,
     }
 
 
