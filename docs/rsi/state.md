@@ -2089,3 +2089,5 @@ Last: cycle446 omit beta_adj_clv (+76.1%); champ dual; 2026-12-29 08:01 UTC
 Last: cycle447 KEEP resid_persistence (+249%) PBO 0.2; champ dual; 2026-12-29 08:11 UTC
 
 Last: cycle448 omit resid_skew_mom (−14.3%); PBO 0.2; champ dual; 2026-12-29 08:12 UTC
+
+Last: cycle449 KEEP ols_ir (+164.7%) PBO 0.2; champ dual; 2026-12-29 08:19 UTC

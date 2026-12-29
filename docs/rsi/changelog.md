@@ -1,5 +1,10 @@
 # RSI Changelog
 
+## 2026-12-29 08:19 UTC — cycle449 ols_ir KEEP PBO 0.2 (+164.7% vs SPY +116.9%)
+
+- Beta-only CAPM residual IR; WF 4/6 OOS 80%; distinct PBO **0.2** (held).
+- Fixed intercept-residual bug (mean≈0); keeper — leave in default grid; freeze off dual.
+
 ## 2026-12-29 08:12 UTC — cycle448 resid_skew_mom OMIT (−14.3% vs SPY +116.9%)
 
 - Residual skew + mean gate loses SPY (raw residual_skew also lost); WF 3/6.

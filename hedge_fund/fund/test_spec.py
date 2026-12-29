@@ -451,6 +451,7 @@ def test_all_profiles_are_explicit(name):
         ("beta_adj_clv", "long_only"),
         ("resid_persistence", "long_only"),
         ("resid_skew_mom", "long_only"),
+        ("ols_ir", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -679,6 +680,7 @@ def test_initial_analyst_horizons():
         "beta_adj_clv": 42,
         "resid_persistence": 63,
         "resid_skew_mom": 63,
+        "ols_ir": 63,
     }
 
 
