@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | roc alpha | _pending_ | `done` — solo **+167.0%**; omit default PBO (inflates to **0.5**) |
 | 2026-12-29 | soft vortex3 triple | _pending_ | `blocked` — **+1101%** dilutes dual |
 | 2026-12-29 | mass_index alpha | _pending_ | `done` — solo **−6.1%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | vortex alpha + PBO | _pending_ | `done` — solo **+150.5%**; PBO arm **+150.5%**; PBO holds **0.4** |

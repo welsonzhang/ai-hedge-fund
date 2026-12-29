@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — roc ships; omit from default PBO (inflates)
+- Context: Absolute ROC solo **+167.0%** beats SPY, but raised PBO **0.4→0.5**. Omitting restores **0.4**.
+- Lesson: Raw price velocity is too collinear with residual_momentum for PBO hygiene — research-only once mid/typical poles cover path momentum.
+- Apply when: tempted to add absolute-return ROC next to the resid champion in the distinct grid.
+
 ### 2026-12-29 — soft vortex3 triple dilutes dual peak
 - Context: vortex3 **+1101%** vs dual **+1150.7%**.
 - Lesson: Even a +150% Vortex diversifier dilutes when carved from resid — freeze vortex sleeves off the dual with other non-resid grafts.
