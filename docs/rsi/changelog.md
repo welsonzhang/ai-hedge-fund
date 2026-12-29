@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 12:40 UTC — cycle 491 omit resid_median_fast (+4.3% vs SPY +116.9%)
+
+- Fast residual median collapses; prefer resid_median (42d) keeper.
+
 ## 2026-12-29 12:38 UTC — cycle 490 KEEP ols_sortino_mid PBO 0.2 (+236.2% vs SPY +116.9%)
 
 - Mid residual Sortino (42d); WF 4/6 OOS 90%; distinct PBO **0.2** (held).

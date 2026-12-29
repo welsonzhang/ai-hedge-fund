@@ -246,6 +246,7 @@ from hedge_fund.signals.resid_sum30 import ResidSum30Model
 from hedge_fund.signals.resid_sum15 import ResidSum15Model
 from hedge_fund.signals.ols_sortino_fast import OlsSortinoFastModel
 from hedge_fund.signals.ols_sortino_mid import OlsSortinoMidModel
+from hedge_fund.signals.resid_median_fast import ResidMedianFastModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -497,6 +498,7 @@ _RESID_SUM30_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-resid-sum30.yaml"
 _RESID_SUM15_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-resid-sum15.yaml"
 _OLS_SORTINO_FAST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ols-sortino-fast.yaml"
 _OLS_SORTINO_MID_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-ols-sortino-mid.yaml"
+_RESID_MEDIAN_FAST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-resid-median-fast.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1652,6 +1654,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.28 if trial.scale is None else float(trial.scale)
         models[0] = OlsSortinoMidModel(lookback_days=lookback, tilt=tilt, scale=scale, min_sortino=0.09)
+    elif trial.kind == "resid_median_fast":
+        lookback = 21 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.004 if trial.scale is None else float(trial.scale)
+        models[0] = ResidMedianFastModel(lookback_days=lookback, tilt=tilt, scale=scale, min_median=0.001)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -2370,6 +2377,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "ols_sortino_mid":
         mandate = _with_rebalance(_OLS_SORTINO_MID_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "resid_median_fast":
+        mandate = _with_rebalance(_RESID_MEDIAN_FAST_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

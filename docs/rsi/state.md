@@ -2209,3 +2209,6 @@ Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 
 
 ## 2026-12-29 12:38 UTC — after cycle 490
 - KEEP ols_sortino_mid (+236.2%, PBO 0.2); next cycle 491 vs dual champ
+
+## 2026-12-29 12:40 UTC — after cycle 491
+- omit resid_median_fast (+4.3% vs SPY); next cycle 492 vs dual champ
