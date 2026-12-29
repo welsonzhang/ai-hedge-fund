@@ -209,6 +209,7 @@ from hedge_fund.signals.intraday_mom import IntradayMomModel
 from hedge_fund.signals.residual_accel import ResidualAccelModel
 from hedge_fund.signals.vw_momentum import VwMomentumModel
 from hedge_fund.signals.return_entropy import ReturnEntropyModel
+from hedge_fund.signals.drawdown_recovery import DrawdownRecoveryModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -402,6 +403,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "residual_accel": ResidualAccelModel,
     "vw_momentum": VwMomentumModel,
     "return_entropy": ReturnEntropyModel,
+    "drawdown_recovery": DrawdownRecoveryModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

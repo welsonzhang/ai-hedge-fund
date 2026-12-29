@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — drawdown_recovery ships; omit from default PBO (loses SPY)
+- Context: DD-recovery + positive ret solo **+85.4%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Recovery-from-trough is weaker than downside_capture on us20 — research-only.
+- Apply when: staffing DD-recovery pods; prefer downside_capture for the default grid.
+
 ### 2026-12-29 — return_entropy ships; omit from default PBO (loses SPY)
 - Context: Low return-sign entropy solo **−16.9%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Sign entropy is weaker than efficiency_ratio / idio_slope on us20 — research-only.

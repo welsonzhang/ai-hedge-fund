@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle428 — drawdown_recovery omit (loses SPY) — 2026-12-29 07:33 UTC
+- Challenger fund=+85.4% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 40%.
+- DD-recovery score underperforms buy-and-hold (prefer downside_capture / calmar omit).
+
 ## cycle427 — return_entropy omit (loses SPY) — 2026-12-29 07:32 UTC
 - Challenger fund=-16.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 1/5; OOS 0%.
 - Low sign-entropy underperforms (prefer efficiency_ratio / trend_r2).
