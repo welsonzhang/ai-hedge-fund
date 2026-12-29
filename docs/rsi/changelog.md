@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 08:44 UTC — cycle456 clv_resid OMIT (−20.8% vs SPY +116.9%)
+
+- CLV × residual hybrid loses SPY hard; WF 0/6. Prefer separate closing_strength / ols_ir keepers.
+
 ## 2026-12-29 08:43 UTC — cycle455 volume_resid KEEP PBO 0.2 (+157.6% vs SPY +116.9%)
 
 - Beta residual × rel-vol confirm; WF 4/6 OOS 50%; distinct PBO **0.2** (held).

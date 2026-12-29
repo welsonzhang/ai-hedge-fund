@@ -2103,3 +2103,5 @@ Last: cycle453 omit vol_scaled_clv (+80.3%); PBO 0.2; champ dual; 2026-12-29 08:
 Last: cycle454 omit up_resid (−3.0%); PBO 0.2; champ dual; 2026-12-29 08:30 UTC
 
 Last: cycle455 KEEP volume_resid (+157.6%) PBO 0.2; champ dual; 2026-12-29 08:43 UTC
+
+Last: cycle456 omit clv_resid (−20.8%); PBO 0.2; champ dual; 2026-12-29 08:44 UTC
