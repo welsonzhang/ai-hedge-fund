@@ -4,6 +4,7 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | soft schaff3 triple | _pending_ | `blocked` — **+1086%** dilutes dual |
 | 2026-12-29 | schaff alpha + PBO | _pending_ | `done` — solo **+131.1%**; PBO arm **+131.1%**; PBO holds **0.4** |
 | 2026-12-29 | pvi alpha | _pending_ | `done` — solo **−4.5%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | soft qstick3 triple | _pending_ | `blocked` — **+1083%** dilutes dual |

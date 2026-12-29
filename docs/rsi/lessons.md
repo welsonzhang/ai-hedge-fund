@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — soft schaff3 triple dilutes dual peak
+- Context: schaff3 **+1086%** vs dual **+1150.7%**.
+- Lesson: Even a +131% Schaff diversifier dilutes when carved from resid — freeze cycle sleeves off the dual with other non-resid grafts.
+- Apply when: tempted to graft Schaff onto the live dual after PBO keep.
+
 ### 2026-12-29 — schaff ships; SPY-beater; PBO holds 0.4
 - Context: Schaff Trend Cycle (double-smoothed MACD stochastic) solo **+131.1%**; PBO arm **+131.1%** vs SPY. PBO stays **0.4**.
 - Lesson: Cycle washout on MACD diversifies without inflating PBO (unlike raw MACD) — keep beside stochastic/fisher; skip soft triple.
