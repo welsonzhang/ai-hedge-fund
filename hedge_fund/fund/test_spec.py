@@ -408,6 +408,7 @@ def test_all_profiles_are_explicit(name):
         ("sortino", "long_only"),
         ("mom_atr", "long_only"),
         ("omega", "long_only"),
+        ("calmar", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -593,6 +594,7 @@ def test_initial_analyst_horizons():
         "sortino": 60,
         "mom_atr": 20,
         "omega": 40,
+        "calmar": 60,
     }
 
 

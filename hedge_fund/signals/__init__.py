@@ -186,6 +186,7 @@ from hedge_fund.signals.downside_capture import DownsideCaptureModel
 from hedge_fund.signals.sortino import SortinoModel
 from hedge_fund.signals.mom_atr import MomAtrModel
 from hedge_fund.signals.omega import OmegaModel
+from hedge_fund.signals.calmar import CalmarModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -356,6 +357,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "sortino": SortinoModel,
     "mom_atr": MomAtrModel,
     "omega": OmegaModel,
+    "calmar": CalmarModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
