@@ -2,6 +2,16 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — dema ships; omit from default PBO (loses SPY)
+- Context: Double EMA distance solo **−9.7%** loses SPY with weak WF 3/5 / OOS0%; omit from default grid (PBO stays **0.4**).
+- Lesson: DEMA distance is weaker than tema/ema_spread on us20 — research-only once tema covers the nested-EMA pole.
+- Apply when: staffing DEMA pods; prefer tema over DEMA for the default grid.
+
+### 2026-12-29 — soft tema3 triple dilutes dual peak
+- Context: tema3 **+1056%** vs dual **+1150.7%**.
+- Lesson: Even a +261% TEMA diversifier dilutes when carved from resid — freeze TEMA sleeves off the dual with other non-resid grafts.
+- Apply when: tempted to graft TEMA onto the live dual after PBO keep.
+
 ### 2026-12-29 — tema ships; SPY-beater; PBO holds 0.4
 - Context: Triple EMA distance solo **+261.1%**; PBO arm keeps grid at **0.4**.
 - Lesson: Nested EMA de-lag diversifies beside ema_spread/alligator without inflating PBO (unlike hull/zlema) — keep; skip soft triple.

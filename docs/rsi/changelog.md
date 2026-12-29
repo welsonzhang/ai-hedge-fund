@@ -4,6 +4,8 @@
 
 | Date | Slice | PR | Outcome |
 |------|-------|----|---------|
+| 2026-12-29 | dema alpha | _pending_ | `done` — solo **−9.7%** loses SPY; omit default PBO (holds **0.4**) |
+| 2026-12-29 | soft tema3 triple | _pending_ | `blocked` — **+1056%** dilutes dual |
 | 2026-12-29 | tema alpha + PBO | _pending_ | `done` — solo **+261.1%**; PBO arm **+261.1%**; PBO holds **0.4** |
 | 2026-12-29 | hull alpha | _pending_ | `done` — solo **−9.6%** loses SPY; omit default PBO (holds **0.4**) |
 | 2026-12-29 | gator alpha | _pending_ | `done` — solo **+355.8%**; omit default PBO (inflates to **0.5**) |
