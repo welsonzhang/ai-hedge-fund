@@ -436,6 +436,7 @@ def test_all_profiles_are_explicit(name):
         ("high_low_ratio", "long_only"),
         ("volume_thrust", "long_only"),
         ("gap_momentum", "long_only"),
+        ("body_momentum", "long_only"),
         ("druckenmiller", "long_short"),
         ("michael_burry", "long_short"),
         ("bill_ackman", "long_short"),
@@ -649,6 +650,7 @@ def test_initial_analyst_horizons():
         "high_low_ratio": 40,
         "volume_thrust": 20,
         "gap_momentum": 20,
+        "body_momentum": 20,
     }
 
 

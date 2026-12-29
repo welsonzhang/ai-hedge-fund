@@ -189,6 +189,7 @@ from hedge_fund.signals.residual_corr import ResidualCorrModel
 from hedge_fund.signals.high_low_ratio import HighLowRatioModel
 from hedge_fund.signals.volume_thrust import VolumeThrustModel
 from hedge_fund.signals.gap_momentum import GapMomentumModel
+from hedge_fund.signals.body_momentum import BodyMomentumModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -383,6 +384,7 @@ _RESIDUAL_CORR_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-residual-corr.yaml"
 _HIGH_LOW_RATIO_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-high-low-ratio.yaml"
 _VOLUME_THRUST_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-volume-thrust.yaml"
 _GAP_MOMENTUM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-gap-momentum.yaml"
+_BODY_MOMENTUM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-body-momentum.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1256,6 +1258,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.04 if trial.scale is None else float(trial.scale)
         models[0] = GapMomentumModel(lookback_days=lookback, tilt=tilt, scale=scale, min_gap=0.01)
+    elif trial.kind == "body_momentum":
+        lookback = 20 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.25 if trial.scale is None else float(trial.scale)
+        models[0] = BodyMomentumModel(lookback_days=lookback, tilt=tilt, scale=scale, min_score=0.05)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1803,6 +1810,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "gap_momentum":
         mandate = _with_rebalance(_GAP_MOMENTUM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "body_momentum":
+        mandate = _with_rebalance(_BODY_MOMENTUM_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

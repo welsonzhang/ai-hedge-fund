@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — body_momentum ships; omit from default PBO (loses SPY)
+- Context: Mean signed body/(H-L) solo **+6.9%** loses SPY; omit from default grid (PBO stays **0.3**).
+- Lesson: Body momentum is weaker than closing_strength / qstick on us20 — research-only.
+- Apply when: staffing body-mom pods; prefer closing_strength for the default grid.
+
 ### 2026-12-29 — gap_momentum ships; omit from default PBO (loses SPY)
 - Context: Cum overnight gap solo **−10.7%** loses SPY; omit from default grid (PBO stays **0.3**).
 - Lesson: Cum-gap is weaker than overnight_gap on us20 — research-only (overnight_drift already omitted).

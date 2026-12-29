@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle433 — body_momentum omit (loses SPY) — 2026-12-29 07:48 UTC
+- Challenger fund=+6.9% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 20%.
+- Mean signed body fraction underperforms (prefer qstick / closing_strength / body_ratio).
+
 ## cycle432 — gap_momentum omit (loses SPY) — 2026-12-29 07:47 UTC
 - Challenger fund=-10.7% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
 - Cum overnight gap underperforms (prefer overnight_gap; overnight_drift already omitted).
