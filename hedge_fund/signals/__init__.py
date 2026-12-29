@@ -226,6 +226,7 @@ from hedge_fund.signals.alpha_tstat import AlphaTstatModel
 from hedge_fund.signals.residual_hit import ResidualHitModel
 from hedge_fund.signals.atr_squeeze_mom import AtrSqueezeMomModel
 from hedge_fund.signals.resid_range import ResidRangeModel
+from hedge_fund.signals.beta_adj_clv import BetaAdjClvModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -436,6 +437,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "residual_hit": ResidualHitModel,
     "atr_squeeze_mom": AtrSqueezeMomModel,
     "resid_range": ResidRangeModel,
+    "beta_adj_clv": BetaAdjClvModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,

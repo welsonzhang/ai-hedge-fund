@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 08:01 UTC — cycle446 beta_adj_clv OMIT (+76.1% vs SPY +116.9%)
+
+- Low-beta × CLV loses SPY; WF 2/6. Prefer closing_strength / treynor keepers.
+
 ## 2026-12-29 08:00 UTC — cycle445 resid_range OMIT (+75.4% vs SPY +116.9%)
 
 - Idio share of |moves| loses SPY; WF 2/6. Champ still dual (+1021.3% this window).

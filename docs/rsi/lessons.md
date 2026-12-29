@@ -1,3 +1,4 @@
+- beta_adj_clv (+76.1%): CLV gated by max beta loses SPY; weaker than closing_strength/treynor.
 - resid_range (+75.4%): high residual share alone loses SPY; prefer residual magnitude keepers.
 - atr_squeeze_mom (+2.2%): multi-window ATR squeeze×mom fails; do not collide with existing vol_contraction name.
 - residual_hit (+21.8%): hit-rate of positive resid loses SPY; prefer magnitude (resid mom/sharpe/slope).

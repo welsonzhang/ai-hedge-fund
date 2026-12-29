@@ -216,6 +216,7 @@ TrialKind = Literal[
     "residual_hit",
     "atr_squeeze_mom",
     "resid_range",
+    "beta_adj_clv",
 ]
 
 
