@@ -194,6 +194,7 @@ from hedge_fund.signals.spy_excess_mom import SpyExcessMomModel
 from hedge_fund.signals.residual_er import ResidualErModel
 from hedge_fund.signals.vp_confirm import VpConfirmModel
 from hedge_fund.signals.idio_er import IdioErModel
+from hedge_fund.signals.upside_resid import UpsideResidModel
 from hedge_fund.signals.efficiency_ratio import EfficiencyRatioModel
 from hedge_fund.signals.mean_reversion import MeanReversionModel
 from hedge_fund.signals.momentum import MomentumModel
@@ -393,6 +394,7 @@ _SPY_EXCESS_MOM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-spy-excess-mom.yaml"
 _RESIDUAL_ER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-residual-er.yaml"
 _VP_CONFIRM_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-vp-confirm.yaml"
 _IDIO_ER_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-idio-er.yaml"
+_UPSIDE_RESID_MANDATE = _REPO / "docs/rsi/mandates/sim-1m-upside-resid.yaml"
 _US20 = _REPO / "docs/rsi/universes/us20.yaml"
 _US50 = _REPO / "docs/rsi/universes/us50.yaml"
 
@@ -1291,6 +1293,11 @@ def _fund_for(spec_path: Path, trial: DistinctTrialSpec) -> Fund:
         tilt = 0.5 if trial.tilt is None else float(trial.tilt)
         scale = 0.5 if trial.scale is None else float(trial.scale)
         models[0] = IdioErModel(lookback_days=lookback, tilt=tilt, scale=scale, er_window=21, min_ratio=1.1)
+    elif trial.kind == "upside_resid":
+        lookback = 63 if trial.lookback_days is None else int(trial.lookback_days)
+        tilt = 0.5 if trial.tilt is None else float(trial.tilt)
+        scale = 0.003 if trial.scale is None else float(trial.scale)
+        models[0] = UpsideResidModel(lookback_days=lookback, tilt=tilt, scale=scale, min_mean=0.0005)
     else:
         raise ValueError(f"unknown trial kind {trial.kind!r}")
     return fund
@@ -1853,6 +1860,9 @@ def run_trial(
         universe = _tickers(_US20)
     elif trial.kind == "idio_er":
         mandate = _with_rebalance(_IDIO_ER_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
+        universe = _tickers(_US20)
+    elif trial.kind == "upside_resid":
+        mandate = _with_rebalance(_UPSIDE_RESID_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")
         universe = _tickers(_US20)
     else:
         mandate = _with_rebalance(_QUALITY_MANDATE, trial.rebalance, tmp_dir / f"{trial.name}.yaml")

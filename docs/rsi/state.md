@@ -2067,3 +2067,5 @@ Last: cycle435 omit residual_er (+120%); champ +1150.7% PBO 0.3; 2026-12-29 07:5
 Last: cycle436 omit vp_confirm (+115.8%); champ +1150.7% PBO 0.3; 2026-12-29 07:51 UTC
 
 Last: cycle437 omit idio_er (−17.1%); champ +1150.7% PBO 0.3; 2026-12-29 07:52 UTC
+
+Last: cycle438 omit upside_resid (+0.8%); champ +1150.7% PBO 0.3; 2026-12-29 07:53 UTC

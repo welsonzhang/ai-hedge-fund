@@ -1,3 +1,4 @@
+- upside_resid (+0.8%): up-market residual mean year-beats but total collapses; prefer full-path residual keepers.
 - idio_er (−17.1%): relative ER vs SPY + resid gate fails; prefer residual_er-style path ER or idio_slope keepers.
 - vp_confirm (+115.8%) soft SPY beat; CLV×relvol alone weaker than volume_thrust/closing_strength keepers.
 - residual_er (+120%) barely beats SPY; residual path-efficiency alone insufficient vs dual resid.

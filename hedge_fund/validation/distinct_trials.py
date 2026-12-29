@@ -209,6 +209,7 @@ TrialKind = Literal[
     "residual_er",
     "vp_confirm",
     "idio_er",
+    "upside_resid",
 ]
 
 

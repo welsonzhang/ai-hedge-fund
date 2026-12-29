@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## 2026-12-29 07:53 UTC — cycle438 upside_resid OMIT (+0.8% vs SPY +98.1%)
+
+- Upside-day residual mean loses SPY on total; WF 4/5 but path-dependent collapse.
+
 ## 2026-12-29 07:52 UTC — cycle437 idio_er OMIT (−17.1% vs SPY +98.1%)
 
 - Stock-ER/SPY-ER ratio gated on positive resid; loses SPY hard; WF 1/5.

@@ -219,6 +219,7 @@ from hedge_fund.signals.spy_excess_mom import SpyExcessMomModel
 from hedge_fund.signals.residual_er import ResidualErModel
 from hedge_fund.signals.vp_confirm import VpConfirmModel
 from hedge_fund.signals.idio_er import IdioErModel
+from hedge_fund.signals.upside_resid import UpsideResidModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -422,6 +423,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "residual_er": ResidualErModel,
     "vp_confirm": VpConfirmModel,
     "idio_er": IdioErModel,
+    "upside_resid": UpsideResidModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
