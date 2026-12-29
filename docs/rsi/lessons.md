@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — rsi_osc ships; omit from default PBO (loses SPY)
+- Context: Wilder RSI oversold solo **+61.6%** loses SPY; PBO held **0.4** with or without it.
+- Lesson: Classic RSI-oversold alone is weaker than stochastic on us20 — research-only once stochastic already covers range-position MR.
+- Apply when: staffing oscillator pods; prefer stochastic over raw RSI for the default grid.
+
 ### 2026-12-29 — obv ships; SPY-beater; PBO holds 0.4
 - Context: OBV lookback momentum solo **+186.9%**; PBO arm **+186.9%** vs SPY. PBO stays **0.4**.
 - Lesson: Cumulative signed-volume path diversifies price poles without inflating PBO (unlike CMF) — keep in default grid.

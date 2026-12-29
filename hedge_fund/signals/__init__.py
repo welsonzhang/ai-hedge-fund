@@ -58,6 +58,7 @@ from hedge_fund.signals.amihud import AmihudModel
 from hedge_fund.signals.stochastic import StochasticModel
 from hedge_fund.signals.cmf import CmfModel
 from hedge_fund.signals.obv import ObvModel
+from hedge_fund.signals.rsi_osc import RsiOscModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
@@ -100,6 +101,7 @@ ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     "stochastic": StochasticModel,
     "cmf": CmfModel,
     "obv": ObvModel,
+    "rsi_osc": RsiOscModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
