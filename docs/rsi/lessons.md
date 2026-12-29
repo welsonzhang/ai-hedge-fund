@@ -2,6 +2,11 @@
 
 > Short, actionable notes. Append newest entries at the top. Do not delete old lessons; strike through if obsolete.
 
+### 2026-12-29 — mcginley ships; SPY-beater; PBO holds 0.3
+- Context: McGinley Dynamic distance solo **+171.3%**; PBO arm keeps grid at **0.3**.
+- Lesson: Speed-adaptive MD diversifies beside tema/kama without inflating PBO — keep; skip soft triple onto dual.
+- Apply when: staffing McGinley pods after tema/kama coverage.
+
 ### 2026-12-29 — ad_line ships; SPY-beater; PBO improves 0.4→0.3
 - Context: A/D line slope solo **+231.2%** OOS100%; adding to distinct grid cuts PBO **0.4→0.3**.
 - Lesson: Volume-weighted accumulation slope diversifies vs cmf/obv/ii and *improves* PBO hygiene — keep; skip soft triple onto dual.
