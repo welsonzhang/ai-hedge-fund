@@ -1,5 +1,9 @@
 # RSI Changelog
 
+## cycle424 — intraday_mom omit (loses SPY) — 2026-12-29 07:25 UTC
+- Challenger fund=+1.7% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 10%.
+- Mean open→close underperforms (prefer qstick / body_ratio / closing_strength).
+
 ## cycle423 — overnight_drift omit (loses SPY) — 2026-12-29 07:25 UTC
 - Challenger fund=-3.6% vs SPY +98.1%; champ +1150.7%; PROMOTE False; WF 3/5; OOS 0%.
 - Mean overnight gap underperforms (prefer overnight_gap / gap_fade).
