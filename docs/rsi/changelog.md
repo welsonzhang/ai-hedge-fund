@@ -1,5 +1,12 @@
 # RSI Changelog
 
+## 2026-12-30 04:44 UTC — NDX100 quality-triple verify blocked (OpenD down)
+
+- Task 3 rolling verify for q05/q10 on `ndx100.yaml` plus q05 us20 control was **not run**.
+- Evidence: `nc -z 127.0.0.1 11111` → Connection refused; no TCP listener on 11111. Rechecked after dispatch; still down.
+- No fund/SPY/WF/OOS/promote numbers recorded. `sim-1m.yaml` not flipped. `ndx100.yaml` not trimmed.
+- Unblock: start OpenD on 11111 and re-run the three `aihf research verify` commands (`HEDGE_FUND_QUALITY_LLM=off`, `HEDGE_FUND_DATA_PROVIDER=futu`).
+
 ## 2026-12-29 22:54 UTC — cycle 496 omit resid_median_mid (+462.9%, PBO 0.3)
 
 - Mid residual median (30d) beats SPY hard (WF 5/6 OOS 100%) but raises distinct PBO 0.2→0.3; omit grid arm. Prefer resid_median (42d) / resid_trim_mid keepers.
