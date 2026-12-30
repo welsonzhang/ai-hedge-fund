@@ -37,7 +37,8 @@ class DeployedFund(BaseModel):
     name: str
     spec: FundSpec                      # snapshot of the mandate at deploy time
     universe: list[str]
-    broker: Literal["paper"] = "paper"
+    broker: Literal["paper", "futu_sim"] = "paper"
+    acc_id: int | None = None
     created: str                        # YYYY-MM-DD
 
 
@@ -53,14 +54,57 @@ def validate_fund_name(name: str) -> str:
 
 def deploy(
     name: str, spec: FundSpec, universe: list[str], *, root: Path = PAPER_DIR,
+    broker: Literal["paper", "futu_sim"] = "paper",
+    acc_id: int | None = None,
+    trade_session=None,
 ) -> Path:
     """Create paper/<name>/ with an empty ledger and a book seeded with the
-    mandate's capital. Returns the fund's directory. Refuses to overwrite."""
+    mandate's capital. Returns the fund's directory. Refuses to overwrite.
+
+    ``futu_sim`` funds persist ``acc_id`` in fund.yaml and do not write
+    broker.json; the sim account must be empty with cash equal to capital.
+    """
     validate_fund_name(name)
     universe = normalize_universe(universe)
     directory = Path(root) / name
     if directory.exists():
         raise FileExistsError(f"paper fund {name!r} already exists at {directory}")
+    if broker == "futu_sim":
+        if acc_id is None:
+            raise ValueError("futu_sim deploy requires acc_id")
+        session = trade_session
+        own_session = session is None
+        if own_session:
+            from hedge_fund.brokers.futu_sim import OpenDTradeSession
+            session = OpenDTradeSession.connect()
+        try:
+            shares = session.positions(acc_id)
+            cash = session.cash(acc_id)
+        finally:
+            if own_session:
+                session.close()
+        if shares:
+            raise ValueError(
+                f"futu_sim account {acc_id} has positions {shares}; "
+                "reset the sim account or use an empty one"
+            )
+        if float(cash) != float(spec.capital):
+            raise ValueError(
+                f"futu_sim cash {cash} != mandate capital {spec.capital}; "
+                "align the sim account or change capital"
+            )
+        deployed = DeployedFund(
+            name=name, spec=spec, universe=universe,
+            broker="futu_sim", acc_id=int(acc_id),
+            created=_date.today().isoformat(),
+        )
+        directory.mkdir(parents=True)
+        (directory / FUND_FILE).write_text(
+            yaml.safe_dump(deployed.model_dump(), sort_keys=False)
+        )
+        Ledger(directory).init()
+        return directory
+
     deployed = DeployedFund(
         name=name, spec=spec, universe=universe, created=_date.today().isoformat(),
     )
