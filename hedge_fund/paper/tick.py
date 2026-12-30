@@ -156,6 +156,7 @@ def tick(
     session: str | None = None,
     build_fund: Callable[[FundSpec], Fund] | None = None,
     now: Callable[[], datetime] | None = None,
+    trade_session=None,
 ) -> SessionRecord:
     """Advance the paper fund in *directory* by one session and record it.
 
@@ -198,7 +199,10 @@ def tick(
                 f"{deployed.name}: {spec.benchmark} has not printed today (market closed); "
                 f"next {following_session(spec, state.last_session, now())}"
             )
-    return _run(directory, deployed, ledger, state, due, data_client, build_fund, clock=clock)
+    return _run(
+        directory, deployed, ledger, state, due, data_client, build_fund,
+        clock=clock, trade_session=trade_session,
+    )
 
 
 def print_day(time: str) -> str:
@@ -211,6 +215,7 @@ def redo(
     data_client: DataClient,
     *,
     build_fund: Callable[[FundSpec], Fund] | None = None,
+    trade_session=None,
 ) -> SessionRecord:
     """Run the latest recorded session again and replace its record.
 
@@ -233,12 +238,57 @@ def redo(
 
     before = ledger.replay(deployed.spec.capital, before=state.last_session)
     superseded = ledger.rewind()
-    PaperBroker.restore(directory / BROKER_FILE, before.cash, before.positions, deployed.spec.costs)
+    if deployed.broker == "paper":
+        PaperBroker.restore(directory / BROKER_FILE, before.cash, before.positions, deployed.spec.costs)
+    elif deployed.broker == "futu_sim":
+        if deployed.acc_id is None:
+            raise ValueError(f"{deployed.name}: futu_sim fund missing acc_id")
+        session = trade_session
+        own_session = session is None
+        if own_session:
+            from hedge_fund.brokers.futu_sim import OpenDTradeSession
+            session = OpenDTradeSession.connect()
+        try:
+            _assert_futu_matches(
+                session, acc_id=deployed.acc_id,
+                cash=before.cash, positions=before.positions,
+            )
+        finally:
+            if own_session:
+                session.close()
+    else:
+        raise ValueError(f"unknown broker {deployed.broker!r}")
     ledger.log_event("redo", session=superseded.session, superseded=superseded.hash)
     clock = None
     if deployed.spec.is_intraday:  # a bar's prints are gone; run it at the ones it kept
         clock = RecordedClock(superseded, deployed.spec.interval_seconds, deployed.spec.window)
-    return _run(directory, deployed, ledger, before, superseded.session, data_client, build_fund, clock=clock)
+    return _run(
+        directory, deployed, ledger, before, superseded.session, data_client, build_fund,
+        clock=clock, trade_session=trade_session,
+    )
+
+
+def _open_broker(deployed, directory, trade_session=None):
+    if deployed.broker == "paper":
+        return PaperBroker(directory / BROKER_FILE, deployed.spec.costs)
+    if deployed.broker == "futu_sim":
+        if deployed.acc_id is None:
+            raise ValueError(f"{deployed.name}: futu_sim fund missing acc_id")
+        from hedge_fund.brokers.futu_sim import FutuSimBroker, OpenDTradeSession
+        session = trade_session or OpenDTradeSession.connect()
+        return FutuSimBroker(session, acc_id=deployed.acc_id)
+    raise ValueError(f"unknown broker {deployed.broker!r}")
+
+
+def _assert_futu_matches(session, *, acc_id: int, cash: float, positions: dict[str, int]) -> None:
+    got_shares = session.positions(acc_id)
+    got_cash = session.cash(acc_id)
+    want_shares = {t: s for t, s in positions.items() if s != 0}
+    if got_shares != want_shares or float(got_cash) != float(cash):
+        raise ValueError(
+            f"futu_sim redo refused: broker shares={got_shares} cash={got_cash} "
+            f"!= ledger shares={want_shares} cash={cash}; align the sim account manually"
+        )
 
 
 def _run(
@@ -252,13 +302,14 @@ def _run(
     *,
     clock: Clock | None = None,
     fund: Fund | None = None,
+    trade_session=None,
 ) -> SessionRecord:
     """Advance one session from *state* and record it, halting on failure.
     *fund* lets a long-running caller keep one Fund (and its analysts'
     caches) across sessions instead of staffing a new one each time. A
     minute fund's closing bar also checkpoints the day, so tomorrow's
     replay starts from tonight."""
-    broker = PaperBroker(directory / BROKER_FILE, deployed.spec.costs)
+    broker = _open_broker(deployed, directory, trade_session=trade_session)
     fund = fund or (build_fund or Fund)(deployed.spec)
     try:
         allocation = (current_allocation(deployed.spec, state, session, ledger.records)

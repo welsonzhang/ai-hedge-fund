@@ -68,3 +68,39 @@ def test_deploy_paper_still_creates_broker_json(tmp_path):
     directory = deploy("paper-a", _spec(), ["AAPL"], root=tmp_path)
     assert load_deployed(directory).broker == "paper"
     assert (directory / BROKER_FILE).is_file()
+
+
+def test_open_broker_futu_sim_uses_session(tmp_path):
+    import importlib
+    from hedge_fund.brokers.futu_sim import FutuSimBroker
+    tick_mod = importlib.import_module("hedge_fund.paper.tick")
+    session = GateSession(cash=100_000.0)
+    directory = deploy(
+        "f1", _spec(), ["AAPL"], root=tmp_path,
+        broker="futu_sim", acc_id=7, trade_session=session,
+    )
+    deployed = load_deployed(directory)
+    broker = tick_mod._open_broker(deployed, directory, trade_session=session)
+    assert isinstance(broker, FutuSimBroker)
+    assert broker.cash() == 100_000.0
+
+
+def test_redo_futu_sim_refuses_when_book_drifted(tmp_path):
+    session = GateSession(cash=100_000.0, shares={"AAPL": 3})
+    deploy(
+        "f2", _spec(), ["AAPL"], root=tmp_path,
+        broker="futu_sim", acc_id=7, trade_session=GateSession(cash=100_000.0),
+    )
+    from hedge_fund.paper.tick import _assert_futu_matches
+    with pytest.raises(ValueError, match="redo"):
+        _assert_futu_matches(
+            session, acc_id=7, cash=100_000.0, positions={},
+        )
+
+
+def test_assert_futu_matches_when_book_agrees():
+    from hedge_fund.paper.tick import _assert_futu_matches
+    session = GateSession(cash=100_000.0, shares={"AAPL": 3})
+    _assert_futu_matches(
+        session, acc_id=7, cash=100_000.0, positions={"AAPL": 3},
+    )
