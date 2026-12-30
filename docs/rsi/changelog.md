@@ -1,5 +1,12 @@
 # RSI Changelog
 
+## 2026-12-30 07:36 UTC — SPX50 dual + q05 rolling verify (no us20 flip)
+
+- OpenD up on 127.0.0.1:11111. `spx50.yaml` priced all **50** names; no trim. us20 ⊆ spx50 still holds.
+- **Dual @ SPX50:** +939.0% vs SPY +116.2%; Sharpe 1.37; Max DD 32.1%; WF **6/6**; OOS **100%**; self-compare PROMOTE True — **do not flip** us20 champ.
+- **q05 @ SPX50:** +865.6% vs champ +939.0% / SPY +116.2%; WF **6/6**; OOS **100%**; PROMOTE False — quality dilutes dual.
+- Lesson: dual resid+sa still crushes SPY on a wider liquid SPX pool, but trails us20 rolling (~+1021%). Keep us20 primary.
+
 ## 2026-12-30 06:51 UTC — NDX100 quality-triple verify (no us20 flip)
 
 - Trimmed `ndx100.yaml` for OpenD gaps: SNDK/ALAB/FER/ARM/CEG/GEHC/NBIS/APP → **88** names.

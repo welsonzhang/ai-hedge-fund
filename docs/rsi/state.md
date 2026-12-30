@@ -20,6 +20,7 @@ _None._
 2. Freeze resid scale/hl/lb/weights/maxpos/relvol/min_avg_clv/min_ER/max_avg_upper_wick.
 3. Paper promote remains human-gated (`aihf research promote-check`).
 4. Optional: redesign NDX100 book (dual edge does not transfer; do not treat NDX-local PROMOTE as us20 flip).
+5. Keep us20 primary; SPX50 dual still ≫ SPY but trails us20 rolling — do not treat spx50 self-PROMOTE as a us20 flip.
 
 ## last_accepted
 
@@ -34,6 +35,32 @@ _None._
 | Decision | **Flip champion** |
 | Mandate | `docs/rsi/mandates/sim-1m.yaml` |
 | Artifact | `~/.hedge-fund/research/dual-relvol04-5y-*.json` |
+
+## last_dual_spx50
+
+| Field | Value |
+|-------|-------|
+| Slice | Dual champion self-verify on **spx50** (50 names; no OpenD trim) |
+| Window | Rolling `2021-01-01` → 2026-12-29 |
+| Fund / SPY / Sharpe / Max DD | **+939.0%** / **+116.2%** / **1.37** / **32.1%** |
+| Champ on same universe | **+939.0%** (same mandate) |
+| Walk-forward | **6/6** (incl. 2026 partial **+36.3%** vs SPY **+9.0%**) |
+| CPCV OOS / promote | **100%** / **True** (self-compare only) |
+| Decision | **Record robustness; do not flip** — cross-universe self-PROMOTE is not a us20 production flip; us20 rolling champ remains **+1020.9%** |
+| Artifact | `~/.hedge-fund/research/dual-spx50-5y-20261230-073432.json` |
+
+## last_triple_q05_spx50
+
+| Field | Value |
+|-------|-------|
+| Slice | Quality-triple q05 vs champ on **spx50** |
+| Window | Rolling `2021-01-01` → 2026-12-29 |
+| Fund / SPY / Sharpe / Max DD | **+865.6%** / **+116.2%** / **1.36** / **31.0%** |
+| Champ on same universe | **+939.0%** |
+| Walk-forward | **6/6** |
+| CPCV OOS / promote | **100%** / **False** |
+| Decision | **Ship trial; do not flip** — 5% quality dilutes dual on spx50 (same pattern as us20) |
+| Artifact | `~/.hedge-fund/research/triple-q05-spx50-5y-20261230-073538.json` |
 
 ## last_triple_ndx_q05
 

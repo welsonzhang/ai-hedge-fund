@@ -1,3 +1,4 @@
+- SPX50 dual (rolling): dual resid+sa on static SPX50 posts **+939%** vs SPY **+116%** (WF 6/6, OOS 100%) but trails us20 rolling dual **~+1021%**. Wider liquid SPX dilutes vs concentrated us20; q05 still dilutes (**+866%** vs **+939%**). Do not treat spx50 self-PROMOTE as a us20 flip. OpenD priced all 50 names (no trim; BRK.B ok).
 - NDX100 dual/quality-triple (rolling): static NDX pool + resid/sa (+5–10% quality) posts ~+31–40% vs SPY +116%; us20 dual peak stays ~+1000%. Dual edge is universe-specific — do not promote NDX-local PROMOTE over the us20 champion; quality 5% on us20 dilutes (+938% vs +1021%).
 - resid_median_mid (+462.9%, PBO 0.3): 30d residual median beats SPY but inflates PBO; keep resid_median 42d / resid_trim_mid; mid works for trim/IR/Sortino not median.
 - resid_delta_fast (+28.5%): 5d residual-sum delta loses SPY; keep resid_delta window=10.
