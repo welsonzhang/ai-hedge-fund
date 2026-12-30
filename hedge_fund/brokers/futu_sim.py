@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 import time
 from math import isfinite
@@ -24,10 +25,45 @@ SELL_SLIP_MULT = 0.995
 MIN_TICK = 0.01
 
 
+def _ceil_penny(price: float) -> float:
+    return math.ceil(price * 100.0 - 1e-9) / 100.0
+
+
+def _floor_penny(price: float) -> float:
+    return math.floor(price * 100.0 + 1e-9) / 100.0
+
+
 def limit_price(side: str, ref: float) -> float:
     if side == "buy":
-        return max(ref * BUY_SLIP_MULT, ref + MIN_TICK)
-    return min(ref * SELL_SLIP_MULT, ref - MIN_TICK)
+        return _ceil_penny(max(ref * BUY_SLIP_MULT, ref + MIN_TICK))
+    return _floor_penny(min(ref * SELL_SLIP_MULT, ref - MIN_TICK))
+
+
+def _usd_cash_from_accinfo(data) -> float:
+    row = data.iloc[0]
+    for key in ("us_cash", "usd_cash", "cash", "avl_withdrawal_cash"):
+        if key in data.columns:
+            return float(row[key])
+    raise RuntimeError(f"accinfo_query: no cash column in {list(data.columns)}")
+
+
+def _signed_position_qty(qty, position_side) -> int:
+    shares = int(qty)
+    if str(position_side or "").strip().upper() == "SHORT":
+        return -abs(shares)
+    return shares
+
+
+_TERMINAL_ORDER_STATUSES = frozenset({
+    "CANCELLED_PART", "FILL_CANCELLED", "CANCELLED_ALL", "FAILED", "DISABLED", "DELETED",
+})
+
+
+def _normalize_order_status(status) -> str:
+    text = str(status or "").strip().upper()
+    if "." in text:
+        text = text.rsplit(".", 1)[-1]
+    return text
 
 
 class FutuTradeSession(Protocol):
@@ -76,17 +112,14 @@ class OpenDTradeSession:
         return cls(ctx, trd_env=TrdEnv.SIMULATE)
 
     def cash(self, acc_id: int) -> float:
-        from futu import RET_OK
+        from futu import RET_OK, Currency
         ret, data = self._ctx.accinfo_query(
             trd_env=self._trd_env, acc_id=acc_id, refresh_cache=True,
+            currency=Currency.USD,
         )
         if ret != RET_OK:
             raise RuntimeError(f"accinfo_query failed: {data}")
-        row = data.iloc[0]
-        for key in ("cash", "us_cash", "usd_cash", "avl_withdrawal_cash"):
-            if key in data.columns:
-                return float(row[key])
-        raise RuntimeError(f"accinfo_query: no cash column in {list(data.columns)}")
+        return _usd_cash_from_accinfo(data)
 
     def positions(self, acc_id: int) -> dict[str, int]:
         from futu import RET_OK
@@ -100,7 +133,8 @@ class OpenDTradeSession:
         out: dict[str, int] = {}
         for _, row in data.iterrows():
             ticker = from_futu_code(str(row["code"]))
-            qty = int(row["qty"])
+            side = row["position_side"] if "position_side" in data.columns else None
+            qty = _signed_position_qty(row["qty"], side)
             if qty != 0:
                 out[ticker] = qty
         return out
@@ -111,6 +145,7 @@ class OpenDTradeSession:
         ret, data = self._ctx.place_order(
             price=float(price), qty=int(qty), code=code, trd_side=trd_side,
             order_type=OrderType.NORMAL, trd_env=self._trd_env, acc_id=acc_id,
+            fill_outside_rth=True,  # SIMULATE paper ticks often run after the US cash session
         )
         if ret != RET_OK:
             raise RuntimeError(f"place_order failed: {data}")
@@ -131,14 +166,15 @@ class OpenDTradeSession:
                 time.sleep(FILL_POLL_S)
                 continue
             row = data.iloc[0]
-            status = str(row.get("order_status", row.get("status", ""))).upper()
+            status = _normalize_order_status(row.get("order_status", row.get("status", "")))
             dealt_qty = int(float(row.get("dealt_qty", 0) or 0))
             qty = int(float(row.get("qty", 0) or 0))
             avg = float(row.get("dealt_avg_price", 0) or 0)
-            if "FILL" in status and dealt_qty == qty and qty > 0:
+            if status == "FILLED_ALL" and dealt_qty == qty and qty > 0:
                 return avg, dealt_qty
-            if status in {"CANCELLED_ALL", "FAILED", "DISABLED", "DELETED"}:
+            if status in _TERMINAL_ORDER_STATUSES:
                 raise RuntimeError(f"order {order_id} ended with status {status}")
+            # SUBMITTED / WAITING_SUBMIT / FILLED_PART keep polling until timeout.
             time.sleep(FILL_POLL_S)
         raise TimeoutError(f"order {order_id} not filled within {timeout_s}s")
 
