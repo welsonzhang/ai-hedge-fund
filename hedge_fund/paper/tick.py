@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from datetime import date as _date
 from datetime import datetime, timedelta
+from math import isclose
 from pathlib import Path
 from typing import Callable
 
@@ -39,6 +40,8 @@ from hedge_fund.scorecard import current_allocation
 # A fresh fund starts at the most recent completed session; this is how far
 # back to look for one (covers a long weekend plus a holiday cluster).
 _FRESH_LOOKBACK_DAYS = 14
+# Same 0.01 abs tolerance as pipeline.session._CASH_TOLERANCE (reconcile).
+_CASH_TOLERANCE = 0.01
 
 
 class NothingDue(RuntimeError):
@@ -285,7 +288,8 @@ def _assert_futu_matches(session, *, acc_id: int, cash: float, positions: dict[s
     got_shares = session.positions(acc_id)
     got_cash = session.cash(acc_id)
     want_shares = {t: s for t, s in positions.items() if s != 0}
-    if got_shares != want_shares or float(got_cash) != float(cash):
+    cash_ok = isclose(float(got_cash), float(cash), rel_tol=0, abs_tol=_CASH_TOLERANCE)
+    if got_shares != want_shares or not cash_ok:
         raise ValueError(
             f"futu_sim redo refused: broker shares={got_shares} cash={got_cash} "
             f"!= ledger shares={want_shares} cash={cash}; align the sim account manually"

@@ -93,6 +93,11 @@ def test_deploy_paper_still_creates_broker_json(tmp_path):
     assert (directory / BROKER_FILE).is_file()
 
 
+def test_deploy_rejects_unknown_broker(tmp_path):
+    with pytest.raises(ValueError, match="broker"):
+        deploy("bad", _spec(), ["AAPL"], root=tmp_path, broker="live")
+
+
 def test_open_broker_futu_sim_uses_session(tmp_path):
     import importlib
     from hedge_fund.brokers.futu_sim import FutuSimBroker
@@ -127,6 +132,23 @@ def test_assert_futu_matches_when_book_agrees():
     _assert_futu_matches(
         session, acc_id=7, cash=100_000.0, positions={"AAPL": 3},
     )
+
+
+def test_assert_futu_matches_allows_cent_cash_noise():
+    from hedge_fund.paper.tick import _assert_futu_matches
+    session = GateSession(cash=100_000.005, shares={"AAPL": 3})
+    _assert_futu_matches(
+        session, acc_id=7, cash=100_000.0, positions={"AAPL": 3},
+    )
+
+
+def test_assert_futu_matches_rejects_cash_beyond_cent():
+    from hedge_fund.paper.tick import _assert_futu_matches
+    session = GateSession(cash=100_000.02, shares={"AAPL": 3})
+    with pytest.raises(ValueError, match="redo"):
+        _assert_futu_matches(
+            session, acc_id=7, cash=100_000.0, positions={"AAPL": 3},
+        )
 
 
 def test_redo_futu_sim_refuses_before_rewind_when_book_drifted(tmp_path, clock):
@@ -176,6 +198,69 @@ def test_redo_futu_sim_rewinds_when_book_matches(tmp_path, clock):
     kept = list((directory / "ledger" / "superseded").glob("*.json"))
     assert len(kept) == 1
     assert matching.closed is False
+
+
+class FillSession:
+    """Trade session that records limits and updates cash/shares on fill."""
+
+    def __init__(self, cash=100_000.0, shares=None, fill_price=200.0):
+        self._cash = float(cash)
+        self._shares = dict(shares or {})
+        self._fill_price = float(fill_price)
+        self._pending = None
+        self.orders = []
+        self.closed = False
+
+    def cash(self, acc_id):
+        return self._cash
+
+    def positions(self, acc_id):
+        return {t: s for t, s in self._shares.items() if s != 0}
+
+    def place_limit(self, *, code, side, qty, price, acc_id):
+        self.orders.append((code, side, qty, price, acc_id))
+        self._pending = (code, side, qty)
+        return "oid-fill"
+
+    def wait_filled(self, order_id, *, acc_id, timeout_s=30.0):
+        code, side, qty = self._pending
+        ticker = code[3:] if str(code).startswith("US.") else str(code)
+        signed = qty if side == "buy" else -qty
+        self._shares[ticker] = self._shares.get(ticker, 0) + signed
+        self._cash -= signed * self._fill_price
+        return self._fill_price, qty
+
+    def cancel(self, order_id, *, acc_id):
+        pass
+
+    def close(self):
+        self.closed = True
+
+
+def test_futu_sim_second_tick_places_order_and_records_fill(tmp_path, clock):
+    clock("2024-06-04")
+    session = FillSession(cash=100_000.0)
+    directory = deploy(
+        "f-fill", _spec(), ["AAPL"], root=tmp_path,
+        broker="futu_sim", acc_id=7, trade_session=session,
+    )
+    first = tick(
+        directory, FakeDataClient(SERIES), build_fund=_build_fund, trade_session=session,
+    )
+    assert first.decision is not None and first.executed is None
+    assert session.orders == []
+
+    clock("2024-06-06")
+    second = tick(
+        directory, FakeDataClient(SERIES), build_fund=_build_fund, trade_session=session,
+    )
+    assert session.orders, "place_limit should run on the execution tick"
+    assert second.executed is not None
+    assert second.executed.fills
+    assert second.positions == {"AAPL": 500}
+    ledger = Ledger(directory)
+    assert ledger.latest().executed is not None
+    assert ledger.latest().executed.fills
 
 
 def test_run_closes_owned_opend_session(tmp_path, clock, monkeypatch):

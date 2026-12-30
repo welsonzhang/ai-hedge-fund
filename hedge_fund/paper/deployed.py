@@ -69,6 +69,8 @@ def deploy(
     directory = Path(root) / name
     if directory.exists():
         raise FileExistsError(f"paper fund {name!r} already exists at {directory}")
+    if broker not in ("paper", "futu_sim"):
+        raise ValueError(f"unknown broker {broker!r}")
     if broker == "futu_sim":
         if acc_id is None:
             raise ValueError("futu_sim deploy requires acc_id")
