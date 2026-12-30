@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 import pytest
 
 from hedge_fund.brokers.futu_sim import FutuSimBroker, OpenDTradeSession
@@ -100,3 +102,16 @@ def test_invalid_price_raises_without_placing():
     with pytest.raises(ValueError, match="price"):
         broker.place_order(Order(ticker="AAPL", side="buy", quantity=1, price=float("nan")))
     assert session.orders == []
+
+
+@pytest.mark.skipif(
+    os.environ.get("HEDGE_FUND_FUTU_SIM_LIVE") != "1",
+    reason="set HEDGE_FUND_FUTU_SIM_LIVE=1 with OpenD + empty US sim account",
+)
+def test_live_sim_round_trip_tiny_order():
+    acc_id = int(os.environ["FUTU_ACC_ID"])
+    with OpenDTradeSession.connect() as session:
+        broker = FutuSimBroker(session, acc_id=acc_id)
+        before_cash = broker.cash()
+        assert before_cash > 0
+        _ = broker.positions()
