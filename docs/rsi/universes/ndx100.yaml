@@ -1,7 +1,8 @@
 # RSI Nasdaq-100 research universe (static snapshot).
 # As-of: ~2026-12-28 (Nasdaq NDX weighting list / public constituents).
 # Not a live reconstitution feed. Alphabet: GOOGL only (no GOOG).
-# Excluded from initial list as likely untradeable / private / noisy: ANT, SPCX, HONA, MDLN.
+# Excluded as likely untradeable / private / noisy: ANT, SPCX, HONA, MDLN.
+# Trimmed for 2021–2026 OpenD price gaps: SNDK, ALAB, FER, ARM, CEG, GEHC, NBIS, APP.
 tickers:
   - ADBE
   - AMD
@@ -13,10 +14,7 @@ tickers:
   - ADI
   - AAPL
   - AMAT
-  - APP
-  - ARM
   - ASML
-  - ALAB
   - ADSK
   - ADP
   - AXON
@@ -28,7 +26,6 @@ tickers:
   - CSCO
   - CCEP
   - CMCSA
-  - CEG
   - CPRT
   - COST
   - CRWD
@@ -38,9 +35,7 @@ tickers:
   - DASH
   - EXC
   - FAST
-  - FER
   - FTNT
-  - GEHC
   - GM
   - GILD
   - HLT
@@ -65,7 +60,6 @@ tickers:
   - MDLZ
   - MPWR
   - MNST
-  - NBIS
   - NFLX
   - NVDA
   - NXPI
@@ -82,7 +76,6 @@ tickers:
   - RKLB
   - ROP
   - ROST
-  - SNDK
   - STX
   - SHOP
   - SBUX

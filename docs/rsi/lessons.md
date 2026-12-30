@@ -1,3 +1,4 @@
+- NDX100 dual/quality-triple (rolling): static NDX pool + resid/sa (+5–10% quality) posts ~+31–40% vs SPY +116%; us20 dual peak stays ~+1000%. Dual edge is universe-specific — do not promote NDX-local PROMOTE over the us20 champion; quality 5% on us20 dilutes (+938% vs +1021%).
 - resid_median_mid (+462.9%, PBO 0.3): 30d residual median beats SPY but inflates PBO; keep resid_median 42d / resid_trim_mid; mid works for trim/IR/Sortino not median.
 - resid_delta_fast (+28.5%): 5d residual-sum delta loses SPY; keep resid_delta window=10.
 - resid_trim_mid (+445.9%, PBO 0.2): 30d trimmed residual mean WF 6/6; trim family strong at 21/30/42.

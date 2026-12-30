@@ -1,5 +1,13 @@
 # RSI Changelog
 
+## 2026-12-30 06:51 UTC — NDX100 quality-triple verify (no us20 flip)
+
+- Trimmed `ndx100.yaml` for OpenD gaps: SNDK/ALAB/FER/ARM/CEG/GEHC/NBIS/APP → **88** names.
+- **q05 @ NDX100:** +31.4% vs champ +31.7% / SPY +116.2%; WF 4/6; OOS 30%; PROMOTE False.
+- **q10 @ NDX100:** +40.0% vs champ +31.7%; WF 5/6; OOS 30%; PROMOTE True *on NDX only* — still ≪ SPY; **do not flip** us20 champ.
+- **q05 @ us20:** +938.2% vs champ +1020.9%; WF 5/6 (2026 miss); PROMOTE False — quality dilutes dual.
+- Lesson: dual resid+sa edge is us20-specific; static NDX100 destroys full-sample vs SPY. Keep quality triple as research trial.
+
 ## 2026-12-30 04:44 UTC — NDX100 quality-triple verify blocked (OpenD down)
 
 - Task 3 rolling verify for q05/q10 on `ndx100.yaml` plus q05 us20 control was **not run**.

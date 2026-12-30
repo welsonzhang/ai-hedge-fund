@@ -13,7 +13,7 @@ def test_ndx100_universe_file_invariants():
     data = yaml.safe_load(_PATH.read_text())
     tickers = data["tickers"]
     assert isinstance(tickers, list)
-    assert 90 <= len(tickers) <= 101
+    assert 80 <= len(tickers) <= 101
     assert len(tickers) == len(set(tickers))
     assert "GOOGL" in tickers
     assert "AAPL" in tickers and "MSFT" in tickers and "NVDA" in tickers

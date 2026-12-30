@@ -8,22 +8,18 @@ _None — pick `next[0]`._
 
 ## status
 
-`blocked`
+`idle`
 
 ## blocked
 
-- **NDX100 quality-triple rolling verify** (Task 3) — OpenD down on `127.0.0.1:11111`.
-- Evidence (2026-12-30 04:44 UTC): `nc -z -v 127.0.0.1 11111` → `connectx … Connection refused` (exit 1); `lsof -nP -iTCP:11111 -sTCP:LISTEN` → no listener. Rechecked after dispatch; still down. `Futu_OpenD.app` is installed but not listening. 富途牛牛 desktop is running; that is not OpenD.
-- Did **not** run `aihf research verify` for `triple-ndx-q05`, `triple-ndx-q10`, or `triple-ndx-q05-us20`. No fund/SPY/Sharpe/DD/WF/OOS/promote numbers recorded.
-- Champion `docs/rsi/mandates/sim-1m.yaml` unchanged. `ndx100.yaml` not trimmed (no per-ticker OpenD pricing failures observed).
-- Unblock: start OpenD on 11111, then re-run the three verifies with `HEDGE_FUND_DATA_PROVIDER=futu` and `HEDGE_FUND_QUALITY_LLM=off`.
+_None._
 
 ## next
 
-1. When OpenD is up: rolling verify q05/q10 on NDX100 + q05 us20 control (`docs/rsi/mandates/sim-1m-triple-ndx-q05.yaml` / `sim-1m-triple-ndx-q10.yaml`); do not flip `sim-1m.yaml` without PROMOTE True and human OK.
-2. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.2** (…/ols_ir/ols_ir_fast/ols_ir_mid/ols_sortino/resid_slope/resid_sum/resid_ewm/resid_median/resid_sum10/vol_resid_sum/resid_delta/resid_trim kept; omit resid_ewm21/dollar_thrust/rs_vol/low_beta_mom/beta_resid_sum/resid_breakout/resid_iqr/resid_hmean/resid_winsor/resid_ewm5/ols_calmar/resid_sum63/resid_pos_frac/resid_vol_contract/resid_l1/resid_pos_sum/vol_scaled_mom/turnover_mom/up_gap_hold). Freeze non-resid sleeves off dual.
-3. Freeze resid scale/hl/lb/weights/maxpos/relvol/min_avg_clv/min_ER/max_avg_upper_wick.
-4. Paper promote remains human-gated (`aihf research promote-check`).
+1. New alpha vs dual resid min_rel_volume=0.4 peak (+1150.7%); PBO **0.2** (…/ols_ir/ols_ir_fast/ols_ir_mid/ols_sortino/resid_slope/resid_sum/resid_ewm/resid_median/resid_sum10/vol_resid_sum/resid_delta/resid_trim kept; omit resid_ewm21/dollar_thrust/rs_vol/low_beta_mom/beta_resid_sum/resid_breakout/resid_iqr/resid_hmean/resid_winsor/resid_ewm5/ols_calmar/resid_sum63/resid_pos_frac/resid_vol_contract/resid_l1/resid_pos_sum/vol_scaled_mom/turnover_mom/up_gap_hold). Freeze non-resid sleeves off dual.
+2. Freeze resid scale/hl/lb/weights/maxpos/relvol/min_avg_clv/min_ER/max_avg_upper_wick.
+3. Paper promote remains human-gated (`aihf research promote-check`).
+4. Optional: redesign NDX100 book (dual edge does not transfer; do not treat NDX-local PROMOTE as us20 flip).
 
 ## last_accepted
 
@@ -43,34 +39,40 @@ _None — pick `next[0]`._
 
 | Field | Value |
 |-------|-------|
-| Slice | Quality-triple q05 (`sim-1m-triple-ndx-q05.yaml`) vs champ on **NDX100** |
-| Window | Rolling `2021-01-01` → `completed_through()` — **not run** |
-| Fund / SPY / Sharpe / Max DD | _not recorded_ — OpenD down |
-| Walk-forward / CPCV OOS / promote | _not recorded_ |
-| Decision | **Blocked** — no metrics; do not flip champion |
-| Artifact | none |
+| Slice | Quality-triple q05 vs champ on **NDX100** (trimmed 88 names) |
+| Window | Rolling `2021-01-01` → ~2026-12-29 |
+| Fund / SPY / Sharpe / Max DD | **+31.4%** / **+116.2%** / **0.31** / **38.8%** |
+| Champ on same universe | **+31.7%** |
+| Walk-forward | **4/6** (miss 2024, 2026) |
+| CPCV OOS / promote | **30%** / **False** |
+| Decision | **Ship trial; do not flip** — loses SPY hard on NDX100 |
+| Artifact | `~/.hedge-fund/research/triple-ndx-q05-5y-20261230-064947.json` |
 
 ## last_triple_ndx_q10
 
 | Field | Value |
 |-------|-------|
-| Slice | Quality-triple q10 (`sim-1m-triple-ndx-q10.yaml`) vs champ on **NDX100** |
-| Window | Rolling `2021-01-01` → `completed_through()` — **not run** |
-| Fund / SPY / Sharpe / Max DD | _not recorded_ — OpenD down |
-| Walk-forward / CPCV OOS / promote | _not recorded_ |
-| Decision | **Blocked** — no metrics; do not flip champion |
-| Artifact | none |
+| Slice | Quality-triple q10 vs champ on **NDX100** |
+| Window | Rolling `2021-01-01` → ~2026-12-29 |
+| Fund / SPY / Sharpe / Max DD | **+40.0%** / **+116.2%** / **0.35** / **37.0%** |
+| Champ on same universe | **+31.7%** |
+| Walk-forward | **5/6** (miss 2024; beat 2026 hairline) |
+| CPCV OOS / promote | **30%** / **True** (vs NDX champ only) |
+| Decision | **Do not flip us20 champion** — both books ≪ SPY on NDX100; NDX-local promote ≠ production flip |
+| Artifact | `~/.hedge-fund/research/triple-ndx-q10-5y-20261230-065108.json` |
 
 ## last_triple_ndx_q05_us20
 
 | Field | Value |
 |-------|-------|
 | Slice | Quality-triple q05 control vs champ on **us20** |
-| Window | Rolling `2021-01-01` → `completed_through()` — **not run** |
-| Fund / SPY / Sharpe / Max DD | _not recorded_ — OpenD down |
-| Walk-forward / CPCV OOS / promote | _not recorded_ |
-| Decision | **Blocked** — no metrics; do not flip champion |
-| Artifact | none |
+| Window | Rolling `2021-01-01` → ~2026-12-29 |
+| Fund / SPY / Sharpe / Max DD | **+938.2%** / **+116.2%** / **1.35** / **28.7%** |
+| Champ on same universe | **+1020.9%** |
+| Walk-forward | **5/6** (miss 2026) |
+| CPCV OOS / promote | **90%** / **False** |
+| Decision | **Ship trial; do not flip** — 5% quality dilutes dual on us20 |
+| Artifact | `~/.hedge-fund/research/triple-ndx-q05-us20-5y-20261230-065134.json` |
 
 
 
