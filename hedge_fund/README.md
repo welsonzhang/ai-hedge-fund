@@ -91,8 +91,9 @@ free, and work offline once warmed.
 mandates/<name>.yaml            a mandate: strategies, staff, risk, capital, cadence
 research/<name>-<start>-<end>-<stamp>.json   one backtest result each
 paper/<name>/
-  fund.yaml                     the deployed fund: mandate snapshot + universe
-  broker.json                   the paper broker's book (cash, shares)
+  fund.yaml                     the deployed fund: mandate snapshot + universe;
+                                broker: paper|futu_sim (+ acc_id when futu_sim)
+  broker.json                   local PaperBroker book (cash, shares); not used for futu_sim
   ledger/<session>.json         one SessionRecord per session, hash-chained
   ledger/<date>/<HHMMSS>.json   a minute fund's records, one directory per day
   ledger/<date>/checkpoint.json the state after that day's last bar; replay starts here
@@ -123,7 +124,7 @@ Data (point-in-time) → Alpha models → Portfolio → Risk → Execution → L
 | `strategies/` | Strategy library (fundamental-ls, deep-value, inflections, earnings-drift) — add yours as a YAML | ✅ |
 | `portfolio/` | View blending → target weights (conviction-weighted, optional market-neutral) | ✅ |
 | `risk/` | Hard limits — per-position and gross-exposure clamps | ✅ |
-| `brokers/` | `Broker` protocol + `SimBroker` (backtest) + `PaperBroker` (the same book, persisted to `broker.json`) + `TradingCosts` (half-spread and commission on every fill); live brokers planned | ◐ |
+| `brokers/` | `Broker` protocol + `SimBroker` (backtest) + `PaperBroker` (book in `broker.json`) + `FutuSimBroker` (OpenD `SIMULATE` only — optional paper execution) + `TradingCosts` (half-spread and commission on every fill); live brokers planned | ◐ |
 | `pipeline/` | `advance` — one session of the fund, the same code path in every mode — over the two stages in `stages.py` (`assess_fund` → `DecisionRecord`, `execute_decision` → `CycleRecord`); `SessionRecord`, `FundState` | ✅ |
 | `paper/` | A deployed fund: `deploy`, the hash-chained `Ledger` (replay, halt/resume, events), `tick` | ✅ |
 | `backtesting/` | `backtest_fund` — `advance` looped over history | ✅ |

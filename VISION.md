@@ -82,7 +82,8 @@ where the state lives:**
 ```
   BACKTEST   =  historical clock  +  simulated broker  +  state in memory    (the past, fake money)
   PAPER      =  live clock        +  paper broker      +  state in a ledger  (right now, fake money)
-  LIVE       =  live clock        +  real broker       +  state in a ledger  (right now, real money)
+  LIVE       =  live clock        +  real broker       +  state in a ledger  (right now, real money;
+                                                                                opt-in, separate from paper)
 ```
 
 Because it's **one code path by design**, what you backtest is what trades — no
@@ -90,8 +91,10 @@ separate "research" implementation that quietly diverges from production. (Two o
 the three modes ship today. The backtester is `advance` looped over history; a
 paper fund is `advance` called once per completed session, with its state replayed
 from an append-only, hash-chained ledger and its book reconciled against the paper
-broker first. Stepping a paper fund through the same sessions produces the same
-records as the backtest, byte for byte. Live is a broker away.)
+broker first — either a local `PaperBroker` (`broker.json` on disk) or a
+`FutuSimBroker` through Futu OpenD's `SIMULATE` environment (still fake money).
+Stepping a paper fund through the same sessions produces the same records as the
+backtest, byte for byte. Live is a broker away and remains opt-in.)
 
 ### One session
 

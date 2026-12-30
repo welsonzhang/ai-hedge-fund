@@ -1,11 +1,14 @@
 """Paper trading — a deployed fund, its ledger, and the tick that advances it.
 
-    paper/<name>/fund.yaml        the DeployedFund: mandate snapshot + universe
+    paper/<name>/fund.yaml        the DeployedFund: mandate snapshot + universe;
+                                  broker: paper|futu_sim (default paper); futu_sim
+                                  also stores acc_id for OpenD SIMULATE
     paper/<name>/ledger/          one SessionRecord per session, hash-chained
                                   (a minute fund's bars sit in a directory per day,
                                   with a checkpoint once the day closes)
     paper/<name>/ledger/superseded/   records replaced by a redo, off the chain
-    paper/<name>/broker.json      the PaperBroker's own book
+    paper/<name>/broker.json      the PaperBroker's own book (paper broker only;
+                                  futu_sim funds use the sim account as the book)
     paper/<name>/control.json     the kill switch
     paper/<name>/events.jsonl     halts, failures, resumes, gaps, checkpoints
     paper/<name>/runner.pid       the fund's runner, while it is alive
