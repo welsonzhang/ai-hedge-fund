@@ -9,20 +9,40 @@ from math import isfinite
 from typing import Protocol
 
 from hedge_fund.brokers.models import Fill, Order, Position
-from hedge_fund.data.futu_client import (
-    DEFAULT_HOST,
-    DEFAULT_PORT,
-    FUTU_HOST_ENV,
-    FUTU_PORT_ENV,
-    from_futu_code,
-    to_futu_code,
-)
+
+FUTU_HOST_ENV = "FUTU_OPEND_HOST"
+FUTU_PORT_ENV = "FUTU_OPEND_PORT"
+DEFAULT_HOST = "127.0.0.1"
+DEFAULT_PORT = 11111
+_KNOWN_PREFIXES = frozenset({
+    "US", "HK", "SH", "SZ", "BJ", "SG", "JP", "KR", "AU", "CA", "BMS", "FX", "GI", "CC",
+})
 
 FILL_TIMEOUT_S = 30.0
 FILL_POLL_S = 0.5
 BUY_SLIP_MULT = 1.005
 SELL_SLIP_MULT = 0.995
 MIN_TICK = 0.01
+
+
+def to_futu_code(ticker: str) -> str:
+    """Map engine tickers (``AAPL``, ``SPY``) to Futu codes (``US.AAPL``)."""
+    text = ticker.strip().upper()
+    if not text:
+        raise ValueError("empty ticker")
+    if "." in text:
+        prefix, _, rest = text.partition(".")
+        if prefix in _KNOWN_PREFIXES and rest:
+            return f"{prefix}.{rest}"
+    return f"US.{text}"
+
+
+def from_futu_code(code: str) -> str:
+    """Strip a leading ``US.`` so engine books keep bare US tickers."""
+    text = code.strip().upper()
+    if text.startswith("US."):
+        return text[3:]
+    return text
 
 
 def _ceil_penny(price: float) -> float:
