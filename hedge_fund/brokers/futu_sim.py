@@ -1,0 +1,165 @@
+"""FutuSimBroker — Broker backed by Futu OpenD TrdEnv.SIMULATE (US)."""
+
+from __future__ import annotations
+
+import os
+import time
+from typing import Protocol
+
+from hedge_fund.brokers.models import Fill, Order, Position
+from hedge_fund.data.futu_client import (
+    DEFAULT_HOST,
+    DEFAULT_PORT,
+    FUTU_HOST_ENV,
+    FUTU_PORT_ENV,
+    from_futu_code,
+)
+
+FILL_TIMEOUT_S = 30.0
+FILL_POLL_S = 0.5
+BUY_SLIP_MULT = 1.005
+SELL_SLIP_MULT = 0.995
+MIN_TICK = 0.01
+
+
+class FutuTradeSession(Protocol):
+    def cash(self, acc_id: int) -> float: ...
+    def positions(self, acc_id: int) -> dict[str, int]: ...
+    def place_limit(
+        self, *, code: str, side: str, qty: int, price: float, acc_id: int,
+    ) -> str: ...
+    def wait_filled(
+        self, order_id: str, *, acc_id: int, timeout_s: float = FILL_TIMEOUT_S,
+    ) -> tuple[float, int]: ...
+    def cancel(self, order_id: str, *, acc_id: int) -> None: ...
+    def close(self) -> None: ...
+
+
+class OpenDTradeSession:
+    """Real OpenD OpenSecTradeContext wrapper. Hard-locks SIMULATE."""
+
+    def __init__(self, ctx, *, trd_env) -> None:
+        from futu import TrdEnv
+        if trd_env != TrdEnv.SIMULATE:
+            ctx.close()
+            raise ValueError("FutuSimBroker only supports TrdEnv.SIMULATE")
+        self._ctx = ctx
+        self._trd_env = trd_env
+
+    def __enter__(self) -> OpenDTradeSession:
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.close()
+
+    @classmethod
+    def connect(
+        cls,
+        host: str | None = None,
+        port: int | None = None,
+        trd_env: str = "SIMULATE",
+    ) -> OpenDTradeSession:
+        if str(trd_env).upper() != "SIMULATE":
+            raise ValueError("FutuSimBroker only supports TrdEnv.SIMULATE")
+        from futu import OpenSecTradeContext, TrdEnv, TrdMarket
+        host = host or os.environ.get(FUTU_HOST_ENV, DEFAULT_HOST)
+        port = port if port is not None else int(os.environ.get(FUTU_PORT_ENV, DEFAULT_PORT))
+        ctx = OpenSecTradeContext(host=host, port=port, filter_trdmarket=TrdMarket.US)
+        return cls(ctx, trd_env=TrdEnv.SIMULATE)
+
+    def cash(self, acc_id: int) -> float:
+        from futu import RET_OK
+        ret, data = self._ctx.accinfo_query(
+            trd_env=self._trd_env, acc_id=acc_id, refresh_cache=True,
+        )
+        if ret != RET_OK:
+            raise RuntimeError(f"accinfo_query failed: {data}")
+        row = data.iloc[0]
+        for key in ("cash", "us_cash", "usd_cash", "avl_withdrawal_cash"):
+            if key in data.columns:
+                return float(row[key])
+        raise RuntimeError(f"accinfo_query: no cash column in {list(data.columns)}")
+
+    def positions(self, acc_id: int) -> dict[str, int]:
+        from futu import RET_OK
+        ret, data = self._ctx.position_list_query(
+            trd_env=self._trd_env, acc_id=acc_id, refresh_cache=True,
+        )
+        if ret != RET_OK:
+            raise RuntimeError(f"position_list_query failed: {data}")
+        if data is None or getattr(data, "empty", True):
+            return {}
+        out: dict[str, int] = {}
+        for _, row in data.iterrows():
+            ticker = from_futu_code(str(row["code"]))
+            qty = int(row["qty"])
+            if qty != 0:
+                out[ticker] = qty
+        return out
+
+    def place_limit(self, *, code: str, side: str, qty: int, price: float, acc_id: int) -> str:
+        from futu import RET_OK, TrdSide, OrderType
+        trd_side = TrdSide.BUY if side == "buy" else TrdSide.SELL
+        ret, data = self._ctx.place_order(
+            price=float(price), qty=int(qty), code=code, trd_side=trd_side,
+            order_type=OrderType.NORMAL, trd_env=self._trd_env, acc_id=acc_id,
+        )
+        if ret != RET_OK:
+            raise RuntimeError(f"place_order failed: {data}")
+        return str(data.iloc[0]["order_id"])
+
+    def wait_filled(
+        self, order_id: str, *, acc_id: int, timeout_s: float = FILL_TIMEOUT_S,
+    ) -> tuple[float, int]:
+        from futu import RET_OK
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            ret, data = self._ctx.order_list_query(
+                order_id=order_id, trd_env=self._trd_env, acc_id=acc_id, refresh_cache=True,
+            )
+            if ret != RET_OK:
+                raise RuntimeError(f"order_list_query failed: {data}")
+            if data is None or getattr(data, "empty", True):
+                time.sleep(FILL_POLL_S)
+                continue
+            row = data.iloc[0]
+            status = str(row.get("order_status", row.get("status", ""))).upper()
+            dealt_qty = int(float(row.get("dealt_qty", 0) or 0))
+            qty = int(float(row.get("qty", 0) or 0))
+            avg = float(row.get("dealt_avg_price", 0) or 0)
+            if "FILL" in status and dealt_qty == qty and qty > 0:
+                return avg, dealt_qty
+            if status in {"CANCELLED_ALL", "FAILED", "DISABLED", "DELETED"}:
+                raise RuntimeError(f"order {order_id} ended with status {status}")
+            time.sleep(FILL_POLL_S)
+        raise TimeoutError(f"order {order_id} not filled within {timeout_s}s")
+
+    def cancel(self, order_id: str, *, acc_id: int) -> None:
+        from futu import RET_OK, ModifyOrderOp
+        ret, data = self._ctx.modify_order(
+            modify_order_op=ModifyOrderOp.CANCEL, order_id=order_id, qty=0, price=0,
+            trd_env=self._trd_env, acc_id=acc_id,
+        )
+        if ret != RET_OK:
+            raise RuntimeError(f"cancel failed: {data}")
+
+    def close(self) -> None:
+        self._ctx.close()
+
+
+class FutuSimBroker:
+    def __init__(self, session: FutuTradeSession, *, acc_id: int) -> None:
+        if int(acc_id) <= 0:
+            raise ValueError("acc_id must be a positive int")
+        self._session = session
+        self._acc_id = int(acc_id)
+
+    def positions(self) -> dict[str, Position]:
+        shares = self._session.positions(self._acc_id)
+        return {t: Position(ticker=t, shares=s) for t, s in shares.items() if s != 0}
+
+    def cash(self) -> float:
+        return float(self._session.cash(self._acc_id))
+
+    def place_order(self, order: Order) -> Fill:
+        raise NotImplementedError("Task 2")
