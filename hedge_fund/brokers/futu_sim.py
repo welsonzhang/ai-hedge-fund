@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import time
+from math import isfinite
 from typing import Protocol
 
 from hedge_fund.brokers.models import Fill, Order, Position
@@ -13,6 +14,7 @@ from hedge_fund.data.futu_client import (
     FUTU_HOST_ENV,
     FUTU_PORT_ENV,
     from_futu_code,
+    to_futu_code,
 )
 
 FILL_TIMEOUT_S = 30.0
@@ -20,6 +22,12 @@ FILL_POLL_S = 0.5
 BUY_SLIP_MULT = 1.005
 SELL_SLIP_MULT = 0.995
 MIN_TICK = 0.01
+
+
+def limit_price(side: str, ref: float) -> float:
+    if side == "buy":
+        return max(ref * BUY_SLIP_MULT, ref + MIN_TICK)
+    return min(ref * SELL_SLIP_MULT, ref - MIN_TICK)
 
 
 class FutuTradeSession(Protocol):
@@ -162,4 +170,32 @@ class FutuSimBroker:
         return float(self._session.cash(self._acc_id))
 
     def place_order(self, order: Order) -> Fill:
-        raise NotImplementedError("Task 2")
+        if not isfinite(order.price) or order.price <= 0:
+            raise ValueError(
+                f"cannot fill {order.ticker} at price {order.price} — "
+                "the caller must price every order"
+            )
+        code = to_futu_code(order.ticker)
+        px = limit_price(order.side, order.price)
+        order_id = self._session.place_limit(
+            code=code, side=order.side, qty=order.quantity, price=px, acc_id=self._acc_id,
+        )
+        try:
+            avg, dealt = self._session.wait_filled(order_id, acc_id=self._acc_id)
+        except Exception:
+            try:
+                self._session.cancel(order_id, acc_id=self._acc_id)
+            except Exception:
+                pass
+            raise
+        if dealt != order.quantity:
+            try:
+                self._session.cancel(order_id, acc_id=self._acc_id)
+            except Exception:
+                pass
+            raise RuntimeError(
+                f"partial fill for {order.ticker}: dealt {dealt} of {order.quantity}"
+            )
+        return Fill(
+            ticker=order.ticker, side=order.side, quantity=order.quantity, price=float(avg),
+        )
