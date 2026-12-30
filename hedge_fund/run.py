@@ -154,6 +154,8 @@ def _parser() -> argparse.ArgumentParser:
     create.add_argument("name", help="fund name; becomes ~/.hedge-fund/paper/<name>/")
     create.add_argument("--mandate", required=True, help="path to a mandate YAML")
     create.add_argument("--universe", required=True, help=_UNIVERSE_HELP)
+    create.add_argument("--broker", choices=["paper", "futu_sim"], default="paper")
+    create.add_argument("--acc-id", type=int, default=None)
 
     advance = actions.add_parser("tick", help="advance the fund by one session")
     advance.add_argument("name")
@@ -266,8 +268,13 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
             spec = load_spec(args.mandate)
         except ValueError as exc:
             parser.error(str(exc))
+        if args.broker == "futu_sim" and args.acc_id is None:
+            parser.error("--acc-id is required when --broker futu_sim")
         try:
-            directory = deploy(args.name, spec, universe, root=PAPER_DIR)
+            directory = deploy(
+                args.name, spec, universe, root=PAPER_DIR,
+                broker=args.broker, acc_id=args.acc_id,
+            )
         except FileExistsError as exc:
             parser.error(str(exc))
         cadence = f"{spec.cadence_label}, {spec.window.label}" if spec.is_intraday else spec.cadence_label
