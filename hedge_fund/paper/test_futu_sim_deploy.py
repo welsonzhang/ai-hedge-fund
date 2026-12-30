@@ -1,8 +1,13 @@
+from datetime import datetime
+
 import yaml
 import pytest
-from hedge_fund.backtesting.test_fund import FakeAnalyst
-from hedge_fund.fund import FundSpec
+from hedge_fund.backtesting.test_fund import FakeAnalyst, FakeDataClient, SERIES
+from hedge_fund.data import sessions
+from hedge_fund.fund import Fund, FundSpec
 from hedge_fund.paper.deployed import deploy, load_deployed, BROKER_FILE
+from hedge_fund.paper.ledger import Ledger
+from hedge_fund.paper.tick import redo, tick
 
 
 @pytest.fixture(autouse=True)
@@ -27,9 +32,27 @@ class GateSession:
     def __init__(self, cash, shares=None):
         self._cash = cash
         self._shares = dict(shares or {})
+        self.closed = False
     def cash(self, acc_id): return self._cash
     def positions(self, acc_id): return dict(self._shares)
-    def close(self): pass
+    def close(self):
+        self.closed = True
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    def set_today(day: str, hour: int = 12):
+        y, m, d = map(int, day.split("-"))
+        class Clock:
+            @staticmethod
+            def now(tz):
+                return datetime(y, m, d, hour, tzinfo=tz)
+        monkeypatch.setattr(sessions, "datetime", Clock)
+    return set_today
+
+
+def _build_fund(spec):
+    return Fund(spec, models={"solo": [FakeAnalyst("a", {"AAPL": 1})]})
 
 
 def test_deploy_futu_sim_writes_fund_yaml_without_broker_json(tmp_path):
@@ -104,3 +127,67 @@ def test_assert_futu_matches_when_book_agrees():
     _assert_futu_matches(
         session, acc_id=7, cash=100_000.0, positions={"AAPL": 3},
     )
+
+
+def test_redo_futu_sim_refuses_before_rewind_when_book_drifted(tmp_path, clock):
+    clock("2024-06-04")
+    empty = GateSession(cash=100_000.0)
+    directory = deploy(
+        "f-redo", _spec(), ["AAPL"], root=tmp_path,
+        broker="futu_sim", acc_id=7, trade_session=empty,
+    )
+    first = tick(
+        directory, FakeDataClient(SERIES), build_fund=_build_fund, trade_session=empty,
+    )
+    ledger = Ledger(directory)
+    assert ledger.sessions() == [first.session]
+    assert empty.closed is False
+
+    drifted = GateSession(cash=100_000.0, shares={"AAPL": 3})
+    with pytest.raises(ValueError, match="redo"):
+        redo(
+            directory, FakeDataClient(SERIES),
+            build_fund=_build_fund, trade_session=drifted,
+        )
+    assert ledger.latest() == first
+    assert ledger.sessions() == [first.session]
+    assert not (directory / "ledger" / "superseded").exists()
+    assert drifted.closed is False
+
+
+def test_redo_futu_sim_rewinds_when_book_matches(tmp_path, clock):
+    clock("2024-06-04")
+    empty = GateSession(cash=100_000.0)
+    directory = deploy(
+        "f-match", _spec(), ["AAPL"], root=tmp_path,
+        broker="futu_sim", acc_id=7, trade_session=empty,
+    )
+    first = tick(
+        directory, FakeDataClient(SERIES), build_fund=_build_fund, trade_session=empty,
+    )
+    matching = GateSession(cash=100_000.0)
+    again = redo(
+        directory, FakeDataClient(SERIES),
+        build_fund=_build_fund, trade_session=matching,
+    )
+    ledger = Ledger(directory)
+    assert again.session == first.session
+    assert ledger.sessions() == [first.session]
+    kept = list((directory / "ledger" / "superseded").glob("*.json"))
+    assert len(kept) == 1
+    assert matching.closed is False
+
+
+def test_run_closes_owned_opend_session(tmp_path, clock, monkeypatch):
+    clock("2024-06-04")
+    owned = GateSession(cash=100_000.0)
+    monkeypatch.setattr(
+        "hedge_fund.brokers.futu_sim.OpenDTradeSession.connect",
+        classmethod(lambda cls: owned),
+    )
+    directory = deploy(
+        "f-own", _spec(), ["AAPL"], root=tmp_path,
+        broker="futu_sim", acc_id=7, trade_session=GateSession(cash=100_000.0),
+    )
+    tick(directory, FakeDataClient(SERIES), build_fund=_build_fund)
+    assert owned.closed is True

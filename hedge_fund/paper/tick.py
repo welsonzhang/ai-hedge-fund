@@ -237,10 +237,7 @@ def redo(
         raise NothingDue(f"{deployed.name}: no session recorded yet, nothing to run again")
 
     before = ledger.replay(deployed.spec.capital, before=state.last_session)
-    superseded = ledger.rewind()
-    if deployed.broker == "paper":
-        PaperBroker.restore(directory / BROKER_FILE, before.cash, before.positions, deployed.spec.costs)
-    elif deployed.broker == "futu_sim":
+    if deployed.broker == "futu_sim":
         if deployed.acc_id is None:
             raise ValueError(f"{deployed.name}: futu_sim fund missing acc_id")
         session = trade_session
@@ -256,6 +253,10 @@ def redo(
         finally:
             if own_session:
                 session.close()
+        superseded = ledger.rewind()
+    elif deployed.broker == "paper":
+        superseded = ledger.rewind()
+        PaperBroker.restore(directory / BROKER_FILE, before.cash, before.positions, deployed.spec.costs)
     else:
         raise ValueError(f"unknown broker {deployed.broker!r}")
     ledger.log_event("redo", session=superseded.session, superseded=superseded.hash)
@@ -309,24 +310,30 @@ def _run(
     caches) across sessions instead of staffing a new one each time. A
     minute fund's closing bar also checkpoints the day, so tomorrow's
     replay starts from tonight."""
+    own_session = deployed.broker == "futu_sim" and trade_session is None
     broker = _open_broker(deployed, directory, trade_session=trade_session)
     fund = fund or (build_fund or Fund)(deployed.spec)
     try:
-        allocation = (current_allocation(deployed.spec, state, session, ledger.records)
-                      if is_rebalance_session(session, state.last_session, deployed.spec.rebalance) else None)
-        record = advance(fund, state, session, broker, data_client, deployed.universe, clock, allocation)
-        ledger.append(record)
-    except FundHalted:
-        raise
-    except Exception as exc:
-        reason = f"tick {session} failed: {type(exc).__name__}: {exc}"
-        ledger.log_event("tick_failed", session=session, error=f"{type(exc).__name__}: {exc}")
-        ledger.halt(reason)
-        raise
-    ledger.log_event(
-        "tick", session=session, nav=record.nav,
-        executed=record.executed is not None, decided=record.decision is not None,
-    )
-    if is_intraday(session) and is_last_bar(session, deployed.spec.window):
-        ledger.checkpoint(next_state(state, record))
-    return record
+        try:
+            allocation = (current_allocation(deployed.spec, state, session, ledger.records)
+                          if is_rebalance_session(session, state.last_session, deployed.spec.rebalance) else None)
+            record = advance(fund, state, session, broker, data_client, deployed.universe, clock, allocation)
+            ledger.append(record)
+        except FundHalted:
+            raise
+        except Exception as exc:
+            reason = f"tick {session} failed: {type(exc).__name__}: {exc}"
+            ledger.log_event("tick_failed", session=session, error=f"{type(exc).__name__}: {exc}")
+            ledger.halt(reason)
+            raise
+        ledger.log_event(
+            "tick", session=session, nav=record.nav,
+            executed=record.executed is not None, decided=record.decision is not None,
+        )
+        if is_intraday(session) and is_last_bar(session, deployed.spec.window):
+            ledger.checkpoint(next_state(state, record))
+        return record
+    finally:
+        if own_session:
+            broker._session.close()
+
